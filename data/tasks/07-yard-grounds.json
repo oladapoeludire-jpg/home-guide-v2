@@ -899,7 +899,7 @@
           "text": "Check the fence has no gaps or climbable spots, and the gate closes and latches by itself every time."
         },
         {
-          "text": "Check drain covers are secure and undamaged, and any pool or door alarms work."
+          "text": "Turn off the pool's filter system, then check the drain covers are in good condition and secure, and that any pool or door alarms work."
         },
         {
           "text": "Make sure a life ring or reaching pole is beside the pool, and check your local pool barrier bylaws."
@@ -929,7 +929,108 @@
       "climate_boost": [],
       "priority": 5,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "Health Canada",
+          "title": "Swimming safety",
+          "url": "https://www.canada.ca/en/health-canada/services/injury-prevention/swimming-safety.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Fence the pool with a self-closing, self-latching gate.",
+              "fields": [
+                "why",
+                "how[0]",
+                "how_short[0]"
+              ]
+            },
+            {
+              "claim": "Keep climbable items away from the fence.",
+              "fields": [
+                "how[0]"
+              ]
+            },
+            {
+              "claim": "Keep lifesaving equipment by the pool; check local rules.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Build a fence all the way around the pool with a self-closing, self-latching gate and a latch out of a child's reach; keep the gate locked and toys and furniture away from the fence. Keep a safety ring with a rope and a first aid kit by the pool, and check your town's pool fence rules.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "Safety Barrier Guidelines for Residential Pools",
+          "url": "https://www.cpsc.gov/s3fs-public/362%20Safety%20Barrier%20Guidelines%20for%20Pools.pdf",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Fence the pool with a self-closing, self-latching gate.",
+              "fields": [
+                "why",
+                "how[0]",
+                "how_short[0]"
+              ]
+            },
+            {
+              "claim": "Keep climbable items away from the fence.",
+              "fields": [
+                "how[0]"
+              ]
+            },
+            {
+              "claim": "Use door alarms where the house forms part of the barrier.",
+              "fields": [
+                "how[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Completely fence pools and use self-closing, self-latching gates that open away from the pool; keep objects that could be used to climb away from the barrier; if the house is one side, put alarms on doors to the pool area.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "CPSC Publication 362 (PDF); guidelines, not a mandatory standard."
+        },
+        {
+          "publisher": "Lifesaving Society",
+          "title": "Backyard Pool Safety - Lifesaving Society Guidelines and Inspection Checklist",
+          "url": "https://www.lifesavingsociety.com/media/533748/lifesavingsocietyon_backyardpoolsafety_2026.pdf",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Turn off the filter, then check drain covers are in good condition and secure.",
+              "fields": [
+                "how[1]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "standards_body",
+          "audience": "consumer",
+          "paraphrase": "Drain covers and other fittings are an entrapment risk: keep main drain covers in good condition, check that drains and other inlets and outlets are secure and can't be removed, and turn off the filter system first to avoid suction injuries.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "Lifesaving Society (Ontario branch) PDF guide, 2026. Found through a search result."
+        }
+      ],
       "legacy_sources": [
         {
           "org": "Manufacturer guidance",
@@ -987,7 +1088,55 @@
       ],
       "priority": 3,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
+          "title": "Swimming Pool Products",
+          "url": "https://www.ccohs.ca/oshanswers/chemicals/swimming.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Store pool chemicals cool, dry, separately and away from children.",
+              "fields": [
+                "how[2]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "general",
+          "paraphrase": "Store pool products in their original containers in a cool, dry place away from sunlight, keep each type separate (never oxidizers near acids), and keep them out of reach of children and pets.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "U.S. Centers for Disease Control and Prevention (CDC)",
+          "title": "Pool Chemical Safety",
+          "url": "https://www.cdc.gov/healthy-swimming/toolkit/pool-chemical-safety.html",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Store pool chemicals cool, dry, separately and away from children.",
+              "fields": [
+                "how[2]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "worker",
+          "paraphrase": "Store each pool chemical separately in a dedicated spot, keep it dry and cool, and secure the storage area to limit access by children and animals. Written for pool operators.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "Written for pool operators. Read in a browser."
+        }
+      ],
       "legacy_sources": [
         {
           "org": "Manufacturer guidance",
@@ -1096,7 +1245,56 @@
       "climate_boost": [],
       "priority": 3,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "Prevent Child In-Home Drowning Deaths",
+          "url": "https://www.cpsc.gov/s3fs-public/PreventChildInHomeDrowningDeaths.pdf",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Keep the hot tub cover secured.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Spas and hot tubs are a drowning hazard; always secure the safety cover, and don't rely on a solar cover, which a child can slip under.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "CPSC Publication 5013 (PDF)."
+        },
+        {
+          "publisher": "Health Canada",
+          "title": "Swimming safety",
+          "url": "https://www.canada.ca/en/health-canada/services/injury-prevention/swimming-safety.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Keep a safety cover on when not in use.",
+              "fields": [
+                "how[2]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Keep a safety cover on your pool when it is not in use. (Written for pools.)",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        }
+      ],
       "legacy_sources": [
         {
           "org": "Manufacturer guidance",

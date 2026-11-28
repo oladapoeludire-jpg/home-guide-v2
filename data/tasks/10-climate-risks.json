@@ -1372,7 +1372,194 @@
       "climate_boost": [],
       "priority": 5,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "Electrical Safety Authority (Ontario)",
+          "title": "Flood Safety - ESA",
+          "url": "https://esasafe.com/safety/storm-safety/flood-safety/",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Don't enter a flooded basement until the power is off.",
+              "fields": [
+                "why",
+                "how[0]",
+                "how_short[0]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "provincial",
+          "audience": "consumer",
+          "paraphrase": "Don't enter a basement where water is above outlets, baseboard heaters or the furnace, or near the panel; call the utility to disconnect power, and have a licensed electrical contractor check the system before it is restored.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "Public Safety Canada (Get Prepared)",
+          "title": "Floods – Get prepared",
+          "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/floods/how-prepare.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Don't enter a flooded basement until the power is off.",
+              "fields": [
+                "how[0]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Do not try to shut off electricity if any water is present.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "FEMA / Ready.gov",
+          "title": "Floods",
+          "url": "https://www.ready.gov/floods",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Don't enter a flooded basement until the power is off.",
+              "fields": [
+                "how[0]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Don't touch electrical equipment if it is wet or you are standing in water; turn off electricity only if it is safe to do so.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "Health Canada",
+          "title": "Guide to addressing moisture and mould indoors",
+          "url": "https://www.canada.ca/en/health-canada/services/publications/healthy-living/addressing-moisture-mould-your-home.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Mould starts growing within 48 hours.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Wear gloves and a mask for cleanup.",
+              "fields": [
+                "how[2]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Mould will begin to grow in an excessively wet area within 48 hours; minimum cleanup gear is safety glasses, a well-fitting N95 respirator and disposable gloves.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "U.S. Environmental Protection Agency (EPA)",
+          "title": "Homeowner's and Renter's Guide to Mold Cleanup After Disasters",
+          "url": "https://www.epa.gov/sites/default/files/2017-08/documents/mold._homeowners_and_renters_guide_to_cleanup_after_disasters.pdf",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Dry the area within 24 to 48 hours.",
+              "fields": [
+                "why",
+                "how[2]",
+                "how_short[1]"
+              ]
+            },
+            {
+              "claim": "Wear gloves and a mask for cleanup.",
+              "fields": [
+                "how[2]"
+              ]
+            },
+            {
+              "claim": "Throw out what can't be dried.",
+              "fields": [
+                "how[3]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Wait to re-enter until it is safe, with electricity and gas turned off. Wear an N-95 respirator, goggles and gloves. Dry the home within 24 to 48 hours if you can, and throw away anything wet with floodwater that can't be cleaned and dried in that time.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "PDF guide."
+        },
+        {
+          "publisher": "Technical Safety BC",
+          "title": "Flood Safety",
+          "url": "https://www.technicalsafetybc.ca/public-safety/flood-safety",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Have flooded gas appliances checked before use.",
+              "fields": [
+                "how[3]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "provincial",
+          "audience": "consumer",
+          "paraphrase": "Don't turn on gas or electrical equipment exposed to floodwater until a licensed gas or electrical contractor has looked at it.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "Provincial safety authority. The search result address (technicalsafetybc.ca/safety-education/flood) now forwards here."
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "CPSC Urges Flood Victims to Take Steps to Prevent CO Poisoning, Electrocution, Explosion and Fires",
+          "url": "https://www.cpsc.gov/Newsroom/News-Releases/2024/CPSC-Urges-Flood-Victims-to-Take-Steps-to-Prevent-CO-Poisoning-Electrocution-Explosion-and-Fires",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Have flooded gas appliances checked before use.",
+              "fields": [
+                "how[3]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Before using appliances after a flood, have a professional or the gas or electric company evaluate them and replace gas control valves, wiring, breakers and fuses that were under water.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "CPSC news release, 2024. Read in a browser."
+        }
+      ],
       "legacy_sources": [
         {
           "org": "EPA",
@@ -1424,7 +1611,72 @@
       "climate_boost": [],
       "priority": 4,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "Health Canada",
+          "title": "Extreme heat events: How to protect yourself from the health effects of extreme heat",
+          "url": "https://www.canada.ca/en/health-canada/services/climate-change-health/extreme-heat/how-protect-yourself.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Check the AC works and block the sun.",
+              "fields": [
+                "how[0]",
+                "how[1]",
+                "how_short[0]"
+              ]
+            },
+            {
+              "claim": "Know where to cool off and arrange check-ins.",
+              "fields": [
+                "how[2]",
+                "how[3]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Before hot weather, make sure your air conditioner works and find a nearby air-conditioned spot; block the sun with awnings, curtains or blinds; arrange regular visits from family, neighbours or friends during very hot days.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "FEMA / Ready.gov",
+          "title": "Extreme Heat",
+          "url": "https://www.ready.gov/heat",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Check the AC works and block the sun.",
+              "fields": [
+                "how[1]",
+                "how_short[0]"
+              ]
+            },
+            {
+              "claim": "Know where to cool off and arrange check-ins.",
+              "fields": [
+                "how[2]",
+                "how[3]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Cover windows with drapes or shades, don't rely on a fan as your main cooling, find cooling places such as libraries or malls, and check on family, older adults and neighbours.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        }
+      ],
       "legacy_sources": [
         {
           "org": "Health Canada",
@@ -1489,7 +1741,7 @@
       "id": "wildfire-defensible-space",
       "category": "climate_risks",
       "title": "Clear the area closest to your home before wildfire season",
-      "why": "Most homes lost to wildfire are ignited by embers landing on or near them. Removing fuel from right around the house gives embers nothing to catch.",
+      "why": "Embers landing on or near a home are a common way homes catch fire in a wildfire. Removing fuel from right around the house gives embers nothing to catch.",
       "how": [
         {
           "text": "Clear dead leaves, needles and debris from the roof, gutters, deck and the ground right next to the house."
@@ -1534,7 +1786,134 @@
       ],
       "priority": 5,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "FireSmart Canada (Canadian Interagency Forest Fire Centre)",
+          "title": "FireSmart Begins at Home Guide",
+          "url": "https://firesmartcanada.ca/wp-content/uploads/2023/04/Begins-at-Home-Guide-WEB.pdf",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Embers ignite homes.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Clear debris from the roof, gutters and around the house.",
+              "fields": [
+                "how[0]",
+                "how_short[0]"
+              ]
+            },
+            {
+              "claim": "Move firewood away from the house.",
+              "fields": [
+                "how[1]",
+                "how_short[1]"
+              ]
+            },
+            {
+              "claim": "Avoid bark mulch near the house.",
+              "fields": [
+                "how[2]"
+              ]
+            },
+            {
+              "claim": "Screen vents.",
+              "fields": [
+                "how[3]"
+              ]
+            }
+          ],
+          "tier": "standards_body",
+          "audience": "consumer",
+          "paraphrase": "Embers can blow far ahead of a wildland fire and ignite materials on or near the home. Clean combustibles off the roof and debris from gutters, keep a non-combustible zone around the home, avoid bark or needle mulch near the house, move firewood piles well away, and use vents with fine screening.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "National wildfire program run by the Canadian Interagency Forest Fire Centre; PDF guide."
+        },
+        {
+          "publisher": "FireSmart Canada (Canadian Interagency Forest Fire Centre)",
+          "title": "The Home Ignition Zone",
+          "url": "https://firesmartcanada.ca/about-firesmart-2/the-home-ignition-zone/",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Clear debris from the roof, gutters and around the house.",
+              "fields": [
+                "how[0]"
+              ]
+            },
+            {
+              "claim": "Move firewood away from the house.",
+              "fields": [
+                "how[1]"
+              ]
+            },
+            {
+              "claim": "Avoid bark mulch near the house.",
+              "fields": [
+                "how[2]"
+              ]
+            }
+          ],
+          "tier": "standards_body",
+          "audience": "consumer",
+          "paraphrase": "The zone right around the home should be non-combustible (gravel, brick or concrete), with no woody debris or mulch; keep firewood, furniture and other combustibles out of the next zone.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "FEMA",
+          "title": "3 Tips to Make Your Home Resilient Against Wildfires",
+          "url": "https://www.fema.gov/blog/3-tips-make-your-home-resilient-against-wildfires",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Embers ignite homes.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Clear debris from the roof, gutters and around the house.",
+              "fields": [
+                "how[0]",
+                "how_short[0]"
+              ]
+            },
+            {
+              "claim": "Move firewood away from the house.",
+              "fields": [
+                "how[1]"
+              ]
+            },
+            {
+              "claim": "Screen vents.",
+              "fields": [
+                "how[3]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Homes often catch fire from embers. In the zone closest to the home, remove anything that could fuel a fire, including dead vegetation, mulch, leaves and outdoor furniture, and clean the roof and gutters; cover vents with metal mesh.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "FEMA blog post. Read in a browser."
+        }
+      ],
       "legacy_sources": [
         {
           "org": "NFPA",
@@ -1595,7 +1974,80 @@
       "climate_boost": [],
       "priority": 4,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "Health Canada",
+          "title": "Wildfire smoke and your health",
+          "url": "https://www.canada.ca/en/health-canada/services/publications/healthy-living/wildfire-smoke-health.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Keep windows and doors closed.",
+              "fields": [
+                "how[0]",
+                "how_short[0]"
+              ]
+            },
+            {
+              "claim": "Use the best filter and a portable air cleaner.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Keep windows and doors closed as much as possible, use the highest-quality filter your ventilation system can handle and a certified portable air cleaner, and change filters often during smoke events.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "U.S. Environmental Protection Agency (EPA)",
+          "title": "Wildfires and Indoor Air Quality (IAQ)",
+          "url": "https://www.epa.gov/emergencies-iaq/wildfires-and-indoor-air-quality-iaq",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Smoke gets in through windows and ventilation.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Set the system to recirculate.",
+              "fields": [
+                "how[0]"
+              ]
+            },
+            {
+              "claim": "Use the best filter and a portable air cleaner.",
+              "fields": [
+                "how[2]"
+              ]
+            },
+            {
+              "claim": "Avoid candles, frying and vacuuming without a HEPA filter.",
+              "fields": [
+                "how[3]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Smoke enters through windows, doors and ventilation with outdoor air intakes; close the intake or use recirculate, use a MERV 13 or best-fitting filter and a properly sized portable air cleaner, and avoid frying, candles and vacuuming without a HEPA filter.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        }
+      ],
       "legacy_sources": [
         {
           "org": "Health Canada",

@@ -2236,7 +2236,7 @@
           "text": "Put an inexpensive hygrometer in the basement or lowest floor and one main room."
         },
         {
-          "text": "If readings stay above the range EPA recommends, run the AC or a dehumidifier, and use bathroom and kitchen fans."
+          "text": "If readings stay above the recommended range (Health Canada and EPA both suggest 30 to 50 percent), run the AC or a dehumidifier, and use bathroom and kitchen fans."
         },
         {
           "text": "Look in closets, behind furniture on outside walls and in the basement for musty smells or spots of mould."
@@ -2282,7 +2282,67 @@
       ],
       "priority": 3,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "Health Canada",
+          "title": "Guide to addressing moisture and mould indoors",
+          "url": "https://www.canada.ca/en/health-canada/services/publications/healthy-living/addressing-moisture-mould-your-home.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Keep humidity in the recommended range with a dehumidifier.",
+              "fields": [
+                "how[1]",
+                "how_short[1]"
+              ]
+            },
+            {
+              "claim": "Clean small mould spots with proper precautions.",
+              "fields": [
+                "how[3]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Keep relative humidity between 30% and 50%, using a dehumidifier as needed; small mould areas can be cleaned with proper precautions.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "U.S. Environmental Protection Agency (EPA)",
+          "title": "A Brief Guide to Mold, Moisture and Your Home",
+          "url": "https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Keep humidity in the recommended range with a dehumidifier.",
+              "fields": [
+                "how[1]"
+              ]
+            },
+            {
+              "claim": "Fix leaks and dry wet areas quickly.",
+              "fields": [
+                "how[3]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Keep indoor humidity below 60%, ideally 30 to 50%; vent moisture-producing appliances outdoors; fix leaks and dry wet areas within 24 to 48 hours.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        }
+      ],
       "legacy_sources": [
         {
           "org": "EPA",

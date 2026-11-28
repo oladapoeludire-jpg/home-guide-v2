@@ -109,7 +109,73 @@
       ],
       "priority": 4,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "Health Canada",
+          "title": "Guide to addressing moisture and mould indoors",
+          "url": "https://www.canada.ca/en/health-canada/services/publications/healthy-living/addressing-moisture-mould-your-home.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Damp areas grow mould.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Look for leaks, condensation and musty smells.",
+              "fields": [
+                "how[0]",
+                "how_short[0]"
+              ]
+            },
+            {
+              "claim": "Fix the moisture source, including grading and eavestroughs.",
+              "fields": [
+                "how[3]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Check basements and crawl spaces for signs of leaks, condensation or flooding and for musty or earthy odours; prevent moisture by sloping the grade away and keeping eavestroughs clear.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "U.S. Environmental Protection Agency (EPA)",
+          "title": "A Brief Guide to Mold, Moisture and Your Home",
+          "url": "https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Damp areas grow mould.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Fix the moisture source, including grading and eavestroughs.",
+              "fields": [
+                "how[3]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Fix leaks and water problems quickly and dry wet areas within 24 to 48 hours to prevent mould.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        }
+      ],
       "legacy_sources": [
         {
           "org": "EPA",
@@ -457,7 +523,101 @@
       ],
       "priority": 4,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "Health Canada",
+          "title": "Mould",
+          "url": "https://www.canada.ca/en/health-canada/services/air-quality/indoor-air-contaminants/reduce-humidity-moisture-mould.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Wear a mask and gloves; get professional help for larger mould areas.",
+              "fields": [
+                "how[3]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Small mould areas are up to three patches under 1 m² each; for small to moderate areas wear safety glasses, an N95 respirator and gloves, and consider professional help for extensive mould.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "Health Canada",
+          "title": "Guide to addressing moisture and mould indoors",
+          "url": "https://www.canada.ca/en/health-canada/services/publications/healthy-living/addressing-moisture-mould-your-home.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Check crawl spaces for leaks and mould.",
+              "fields": [
+                "why"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Include crawl spaces in a walk-through for leaks, condensation, flooding and musty odours; large mould areas need expert assessment and cleanup.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "U.S. Environmental Protection Agency (EPA)",
+          "title": "A Brief Guide to Mold, Moisture and Your Home",
+          "url": "https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Wear a mask and gloves; get professional help for larger mould areas.",
+              "fields": [
+                "how[3]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Areas under about 10 square feet can usually be handled yourself; larger areas call for EPA's professional remediation guidance.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "Government of Alberta",
+          "title": "Reducing the risk of hantavirus",
+          "url": "https://www.alberta.ca/reducing-the-risk-of-hantavirus",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Don't disturb droppings; wear gloves and soak them first.",
+              "fields": [
+                "how[3]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "provincial",
+          "audience": "consumer",
+          "paraphrase": "Wear rubber gloves and soak droppings, nests and dead mice with bleach solution or disinfectant before cleaning; never vacuum or sweep them.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        }
+      ],
       "legacy_sources": [
         {
           "org": "EPA",
@@ -800,7 +960,7 @@
           "text": "Pack gaps with steel wool and seal with caulk; fit door sweeps where daylight shows."
         },
         {
-          "text": "If you find droppings, don't sweep or vacuum them dry. Wet them with disinfectant first and wear gloves, following Health Canada's cleanup advice."
+          "text": "If you find droppings, don't sweep or vacuum them. Wear gloves and soak them with disinfectant first, then wipe them up."
         }
       ],
       "how_short": [
@@ -836,7 +996,68 @@
       "climate_boost": [],
       "priority": 3,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "Public Health Agency of Canada",
+          "title": "Hantavirus: Spread, prevention and risks",
+          "url": "https://www.canada.ca/en/public-health/services/diseases/hantaviruses/prevention-hantavirus-infection.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Droppings can spread hantavirus.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Seal holes with steel wool.",
+              "fields": [
+                "how[1]",
+                "how_short[0]"
+              ]
+            },
+            {
+              "claim": "Don't sweep or vacuum droppings; wear gloves and soak them with disinfectant first.",
+              "fields": [
+                "how[2]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Hantavirus can be inhaled when droppings or nesting material are stirred up by sweeping or vacuuming. Block openings and seal holes with wire screening, steel wool, metal flashing or cement, and clean and disinfect contaminated areas properly.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "Government of Alberta",
+          "title": "Reducing the risk of hantavirus",
+          "url": "https://www.alberta.ca/reducing-the-risk-of-hantavirus",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Don't sweep or vacuum droppings; wear gloves and soak them with disinfectant first.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "provincial",
+          "audience": "consumer",
+          "paraphrase": "Wear rubber gloves and soak droppings with a bleach solution or household disinfectant before picking them up; never vacuum or sweep them.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        }
+      ],
       "legacy_sources": [
         {
           "org": "Health Canada",
