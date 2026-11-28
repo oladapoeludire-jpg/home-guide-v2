@@ -1,0 +1,2187 @@
+{
+  "step": 4,
+  "title": "Batch plan and batch 1 sources (report only)",
+  "retrieved": "2026-11-28",
+  "method": "Same rules as Step 2. Every URL came from a search result or a link on a page already read, and was opened and read. Pages that block scripted fetches were read in a browser. Pages behind a bot check were not read and are not cited. Sources follow data/schema/source.schema.json.",
+  "batch_plan": [
+    {
+      "batch": "1",
+      "topic": "Carbon monoxide and fuel-burning appliances",
+      "task_count": 11,
+      "priority_5_count": 7,
+      "tasks": [
+        {
+          "id": "fuel-furnace-service",
+          "title": "Book a yearly furnace service",
+          "priority": 5
+        },
+        {
+          "id": "heating-vents-clear",
+          "title": "Keep outside furnace and boiler vents clear",
+          "priority": 5
+        },
+        {
+          "id": "heating-vents-after-snow",
+          "title": "Clear heating vents after heavy snow",
+          "priority": 5
+        },
+        {
+          "id": "boiler-service",
+          "title": "Book a yearly boiler service",
+          "priority": 5
+        },
+        {
+          "id": "chimney-inspect-sweep",
+          "title": "Have the chimney inspected and swept",
+          "priority": 5
+        },
+        {
+          "id": "wh-gas-vent-check",
+          "title": "Check the gas water heater's vent",
+          "priority": 5
+        },
+        {
+          "id": "outage-generator-safety",
+          "title": "Use backup power safely during an outage",
+          "priority": 5
+        },
+        {
+          "id": "gas-fireplace-service",
+          "title": "Have the gas fireplace serviced",
+          "priority": 4
+        },
+        {
+          "id": "oil-tank-inspect",
+          "title": "Inspect the heating oil tank",
+          "priority": 4,
+          "not_really_safety": "The hazard named is soil and water contamination and cleanup cost, which is environmental and financial, not a danger to people in the home."
+        },
+        {
+          "id": "generator-service",
+          "title": "Service and test the generator",
+          "priority": 3
+        },
+        {
+          "id": "oven-range-check",
+          "title": "Clean the oven and check the stove",
+          "priority": 2
+        }
+      ]
+    },
+    {
+      "batch": "2",
+      "topic": "Fire, alarms and escape",
+      "task_count": 12,
+      "priority_5_count": 3,
+      "tasks": [
+        {
+          "id": "alarm-test-monthly",
+          "title": "Test smoke and CO alarms",
+          "priority": 5
+        },
+        {
+          "id": "alarm-batteries-dates",
+          "title": "Replace alarm batteries and check expiry dates",
+          "priority": 5
+        },
+        {
+          "id": "alarm-coverage-check",
+          "title": "Make sure you have enough smoke and CO alarms",
+          "priority": 5
+        },
+        {
+          "id": "heating-clearance",
+          "title": "Clear space around the furnace or boiler",
+          "priority": 4
+        },
+        {
+          "id": "wood-burning-ash-check",
+          "title": "Empty ashes safely and check the stove or fireplace",
+          "priority": 4
+        },
+        {
+          "id": "basement-egress-check",
+          "title": "Check basement bedroom windows open for escape",
+          "priority": 4
+        },
+        {
+          "id": "dryer-vent-clean",
+          "title": "Clean the dryer vent",
+          "priority": 4
+        },
+        {
+          "id": "baseboard-heater-clean",
+          "title": "Vacuum and clear electric baseboard heaters",
+          "priority": 3
+        },
+        {
+          "id": "range-hood-filter",
+          "title": "Clean the range hood filter",
+          "priority": 3
+        },
+        {
+          "id": "extinguisher-check",
+          "title": "Check your fire extinguishers",
+          "priority": 3
+        },
+        {
+          "id": "fire-escape-drill",
+          "title": "Practise your home fire escape plan",
+          "priority": 3
+        },
+        {
+          "id": "grill-safety-check",
+          "title": "Check the gas grill for leaks",
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "batch": "3",
+      "topic": "Drinking water, radon, lead and water heaters",
+      "task_count": 10,
+      "priority_5_count": 4,
+      "tasks": [
+        {
+          "id": "well-water-test",
+          "title": "Test your well water",
+          "priority": 5
+        },
+        {
+          "id": "well-test-after-flood",
+          "title": "Test the well after flooding",
+          "priority": 5
+        },
+        {
+          "id": "septic-pump-inspect",
+          "title": "Have the septic tank inspected and pumped",
+          "priority": 5,
+          "not_really_safety": "The \"why\" is about protecting the drain field and avoiding cost; no personal-safety step is in the text."
+        },
+        {
+          "id": "radon-test",
+          "title": "Test your home for radon",
+          "priority": 5
+        },
+        {
+          "id": "well-cap-inspect",
+          "title": "Inspect the wellhead and cap",
+          "priority": 4
+        },
+        {
+          "id": "lead-service-line",
+          "title": "Check for a lead water service line",
+          "priority": 4
+        },
+        {
+          "id": "lead-paint-check",
+          "title": "Test for lead paint before scraping or sanding",
+          "priority": 4
+        },
+        {
+          "id": "radon-system-check",
+          "title": "Check the radon mitigation system",
+          "priority": 4
+        },
+        {
+          "id": "wh-relief-valve-test",
+          "title": "Test the water heater's relief valve",
+          "priority": 4
+        },
+        {
+          "id": "septic-drainfield-care",
+          "title": "Walk the septic drain field",
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "batch": "4",
+      "topic": "Electrical, ladders, structures and garage doors",
+      "task_count": 11,
+      "priority_5_count": 2,
+      "tasks": [
+        {
+          "id": "mobile-home-level-anchors",
+          "title": "Check the home is level and the tie-downs are tight",
+          "priority": 5
+        },
+        {
+          "id": "garage-door-safety-test",
+          "title": "Test the garage door's auto-reverse and sensors",
+          "priority": 5
+        },
+        {
+          "id": "electrical-panel-check",
+          "title": "Check the electrical panel and warning signs",
+          "priority": 4
+        },
+        {
+          "id": "gfci-test",
+          "title": "Test GFCI outlets and breakers",
+          "priority": 4
+        },
+        {
+          "id": "old-wiring-inspection",
+          "title": "Have older wiring inspected by an electrician",
+          "priority": 4
+        },
+        {
+          "id": "gutter-clean",
+          "title": "Clean and check the gutters",
+          "priority": 4
+        },
+        {
+          "id": "deck-structure-check",
+          "title": "Check the deck's structure, railings and stairs",
+          "priority": 4
+        },
+        {
+          "id": "balcony-check-report",
+          "title": "Check your balcony and report problems",
+          "priority": 4
+        },
+        {
+          "id": "chimney-exterior-check",
+          "title": "Check the chimney cap, crown and flashing",
+          "priority": 3
+        },
+        {
+          "id": "porch-check",
+          "title": "Check the porch floor, steps, railings and posts",
+          "priority": 3
+        },
+        {
+          "id": "garage-door-tuneup",
+          "title": "Tune up the garage door",
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "batch": "5",
+      "topic": "Water damage, mould and pests",
+      "task_count": 9,
+      "priority_5_count": 1,
+      "tasks": [
+        {
+          "id": "after-flood",
+          "title": "Clean up safely after a flood",
+          "priority": 5
+        },
+        {
+          "id": "backwater-valve-check",
+          "title": "Check the backwater valve",
+          "priority": 4,
+          "not_really_safety": "Protects the basement from sewage backup (property damage); the steps carry no personal-safety instruction."
+        },
+        {
+          "id": "basement-moisture-check",
+          "title": "Check the basement for moisture and mould",
+          "priority": 4
+        },
+        {
+          "id": "basement-after-heavy-rain",
+          "title": "Check the basement after heavy rain",
+          "priority": 4,
+          "not_really_safety": "Tracing where water gets in is property maintenance; the mould angle is already covered by basement-moisture-check."
+        },
+        {
+          "id": "crawlspace-inspect",
+          "title": "Inspect the crawl space",
+          "priority": 4
+        },
+        {
+          "id": "humid-season-humidity-check",
+          "title": "Keep indoor humidity in check during humid months",
+          "priority": 3
+        },
+        {
+          "id": "dehumidifier-maintain",
+          "title": "Empty and clean the dehumidifier",
+          "priority": 3,
+          "not_really_safety": "Routine appliance care (empty, clean, set humidity); no hazard to people beyond general mould prevention."
+        },
+        {
+          "id": "rodent-proofing",
+          "title": "Seal gaps to keep mice and rats out",
+          "priority": 3
+        },
+        {
+          "id": "humidifier-startup",
+          "title": "Service the furnace humidifier for winter",
+          "priority": 2,
+          "not_really_safety": "Routine appliance care (replace the pad, clean the tray); the mould risk is minor and handled by following the manual."
+        }
+      ]
+    },
+    {
+      "batch": "6",
+      "topic": "Pools, hot tubs, heat and wildfire",
+      "task_count": 6,
+      "priority_5_count": 2,
+      "tasks": [
+        {
+          "id": "pool-safety-check",
+          "title": "Check pool fencing, gates and safety gear",
+          "priority": 5
+        },
+        {
+          "id": "wildfire-defensible-space",
+          "title": "Clear the area closest to your home before wildfire season",
+          "priority": 5
+        },
+        {
+          "id": "extreme-heat-prep",
+          "title": "Get ready for extreme heat",
+          "priority": 4
+        },
+        {
+          "id": "wildfire-smoke-actions",
+          "title": "Keep wildfire smoke out of your home",
+          "priority": 4
+        },
+        {
+          "id": "pool-water-check",
+          "title": "Test pool water and clean the filter",
+          "priority": 3
+        },
+        {
+          "id": "hot-tub-filter",
+          "title": "Clean the hot tub filter and check the water",
+          "priority": 3
+        }
+      ]
+    }
+  ],
+  "batch_1": {
+    "topic": "Carbon monoxide and fuel-burning appliances",
+    "tasks": {
+      "fuel-furnace-service": {
+        "title": "Book a yearly furnace service",
+        "priority": 5,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "A cracked heat exchanger or blocked vent can leak carbon monoxide.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[0], how[1], how_short[0], how_short[1]",
+            "text": "Have a licensed heating contractor do a yearly combustion and safety check.",
+            "kind": "call a pro"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Health Canada",
+            "title": "Carbon monoxide: Preventing exposure",
+            "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Fuel-burning appliances can leak carbon monoxide.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Have a professional inspect fuel-burning appliances every year.",
+                "fields": [
+                  "how[0]",
+                  "how[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Keep fuel-burning appliances maintained and have a professional inspect them at least once a year or as the manufacturer says.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "Government of Ontario",
+            "title": "Carbon monoxide safety",
+            "url": "https://www.ontario.ca/page/carbon-monoxide-safety",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Have a professional inspect fuel-burning appliances every year.",
+                "fields": [
+                  "how[0]",
+                  "how[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Have fuel-burning appliances, chimneys and vents cleaned and inspected by professionals every year before cold weather.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "Technical Safety BC",
+            "title": "Carbon Monoxide Safety",
+            "url": "https://www.technicalsafetybc.ca/public-safety/carbon-monoxide-safety",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Have a professional inspect fuel-burning appliances every year.",
+                "fields": [
+                  "how[0]",
+                  "how[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Book a yearly inspection with a licensed gas contractor so appliances stay safe and properly vented; furnaces are named as a carbon monoxide source.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "Provincial safety authority. The search result address (technicalsafetybc.ca/guidelines-gas-service-industry-carbon-monoxide) now forwards here; this is the address of the page that was read."
+          },
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "Carbon-Monoxide-Questions-and-Answers",
+            "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Fuel-burning appliances can leak carbon monoxide.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Have a professional inspect fuel-burning appliances every year.",
+                "fields": [
+                  "how[0]",
+                  "how[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Have the heating system professionally inspected and serviced every year; the inspector should also check chimneys and flues for blockages, corrosion and loose or broken connections.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Centers for Disease Control and Prevention (CDC)",
+            "title": "Carbon Monoxide (CO) Poisoning Basics",
+            "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Have a professional inspect fuel-burning appliances every year.",
+                "fields": [
+                  "how[0]",
+                  "how[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Have the heating system, water heater and other gas, oil or coal appliances serviced by a qualified technician every year.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Environmental Protection Agency (EPA)",
+            "title": "Carbon Monoxide Poisoning: Protect Your Family and Yourself Factsheet",
+            "url": "https://www.epa.gov/indoor-air-quality-iaq/carbon-monoxide-poisoning-protect-your-family-and-yourself-factsheet",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Fuel-burning appliances can leak carbon monoxide.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Have a professional inspect fuel-burning appliances every year.",
+                "fields": [
+                  "how[0]",
+                  "how[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "A leaking furnace is listed as a carbon monoxide source; hire a certified professional to inspect, clean and tune fuel-burning appliances every year.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          }
+        ],
+        "status": "verified",
+        "not_verified": [
+          "\"Licensed\" is supported for gas work in BC (Technical Safety BC). Other sources say \"professional\", \"qualified\" or \"certified\"."
+        ],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [],
+        "notes": [
+          "The task does not mention a CO alarm. Alarm placement is covered by alarm-coverage-check (batch 2), so I am not proposing to repeat it here."
+        ]
+      },
+      "heating-vents-clear": {
+        "title": "Keep outside furnace and boiler vents clear",
+        "priority": 5,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "Blocked wall vents can shut the system down or push exhaust (carbon monoxide) back inside.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[1], how[2], how_short[1]",
+            "text": "Keep vents clear of snow, ice, leaves and nests, and check again after heavy snow.",
+            "kind": "always"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Health Canada",
+            "title": "Carbon monoxide: Preventing exposure",
+            "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Keep outside vents clear of snow and debris, and check after storms.",
+                "fields": [
+                  "how[1]",
+                  "how[2]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Check exhaust vents during and after snowstorms so they are not blocked by ice, snow or debris, including furnace, dryer and fireplace vents.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "Government of Ontario",
+            "title": "Carbon monoxide safety",
+            "url": "https://www.ontario.ca/page/carbon-monoxide-safety",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Keep outside vents clear of snow and debris, and check after storms.",
+                "fields": [
+                  "how[1]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Keep outside vents and chimneys for the dryer, furnace, stove and fireplace clear of snow and debris at all times.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "Technical Safety BC",
+            "title": "Carbon Monoxide Safety",
+            "url": "https://www.technicalsafetybc.ca/public-safety/carbon-monoxide-safety",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Keep outside vents clear of snow and debris, and check after storms.",
+                "fields": [
+                  "how[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Check that exhaust vents, flues, chimneys and air intakes are free of snow, ice, leaves and other debris.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "Provincial safety authority. The search result address (technicalsafetybc.ca/guidelines-gas-service-industry-carbon-monoxide) now forwards here; this is the address of the page that was read."
+          },
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "CPSC Issues Winter Weather Safety Tips to Prevent Fires and Carbon Monoxide Poisoning",
+            "url": "https://www.cpsc.gov/Newsroom/News-Releases/2026/CPSC-Issues-Winter-Weather-Safety-Tips-to-Prevent-Fires-and-Carbon-Monoxide-Poisoning",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Blocked vents let carbon monoxide build up inside.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Keep outside vents clear of snow and debris, and check after storms.",
+                "fields": [
+                  "how[1]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Clear snow away from outside vents of fuel-burning appliances such as furnaces so carbon monoxide does not build up in the house.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          }
+        ],
+        "status": "verified",
+        "not_verified": [
+          "\"Don't pile shovelled snow nearby\" is a sensible extension but no source says it in those words."
+        ],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [],
+        "notes": []
+      },
+      "heating-vents-after-snow": {
+        "title": "Clear heating vents after heavy snow",
+        "priority": 5,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "A buried vent can shut off the heat or push exhaust inside.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[0], how_short[0]",
+            "text": "After a storm, clear snow and ice from furnace, boiler and dryer vents.",
+            "kind": "always"
+          },
+          {
+            "id": "c3",
+            "field": "how[1], how_short[1]",
+            "text": "If the furnace shut off, clear the vents, then restart it as the manual says.",
+            "kind": "method"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Health Canada",
+            "title": "Carbon monoxide: Preventing exposure",
+            "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "After a storm, clear snow and ice from furnace, boiler and dryer vents.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Check exhaust vents during and after snowstorms, naming the dryer, furnace, fireplace and other vented appliances.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "Government of Ontario",
+            "title": "Carbon monoxide safety",
+            "url": "https://www.ontario.ca/page/carbon-monoxide-safety",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "After a storm, clear snow and ice from furnace, boiler and dryer vents.",
+                "fields": [
+                  "how[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Keep outside vents for the dryer, furnace and other fuel-burning appliances clear of snow and debris.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "CPSC Issues Winter Weather Safety Tips to Prevent Fires and Carbon Monoxide Poisoning",
+            "url": "https://www.cpsc.gov/Newsroom/News-Releases/2026/CPSC-Issues-Winter-Weather-Safety-Tips-to-Prevent-Fires-and-Carbon-Monoxide-Poisoning",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "A buried vent can let carbon monoxide build up inside.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "After a storm, clear snow and ice from furnace, boiler and dryer vents.",
+                "fields": [
+                  "how[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Clear snow from outside vents of fuel-burning appliances so carbon monoxide does not build up indoors.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          }
+        ],
+        "status": "verified",
+        "not_verified": [
+          "c3 (restart as the manual says) is a manufacturer instruction; no source was looked for, since it is not a safety claim."
+        ],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [],
+        "notes": [
+          "This task overlaps heavily with heating-vents-clear. Not a safety issue; you may want to merge them later."
+        ]
+      },
+      "boiler-service": {
+        "title": "Book a yearly boiler service",
+        "priority": 5,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "Fuel-burning boilers can leak carbon monoxide if venting or combustion is off.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[0], how[1], how_short[0], how_short[1]",
+            "text": "Have a licensed heating contractor check combustion, venting and the relief valve every year.",
+            "kind": "call a pro"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Health Canada",
+            "title": "Carbon monoxide: Preventing exposure",
+            "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Fuel-burning appliances can leak carbon monoxide.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Have a professional inspect the boiler every year.",
+                "fields": [
+                  "how[0]",
+                  "how[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Have a professional inspect fuel-burning appliances at least once a year or as the manufacturer says.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "Technical Safety BC",
+            "title": "Carbon Monoxide Safety",
+            "url": "https://www.technicalsafetybc.ca/public-safety/carbon-monoxide-safety",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Fuel-burning appliances can leak carbon monoxide.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Have a professional inspect the boiler every year.",
+                "fields": [
+                  "how[0]",
+                  "how[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Boilers are named as a carbon monoxide source; book yearly inspections with a licensed gas contractor.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "Provincial safety authority. The search result address (technicalsafetybc.ca/guidelines-gas-service-industry-carbon-monoxide) now forwards here; this is the address of the page that was read."
+          },
+          {
+            "publisher": "U.S. Centers for Disease Control and Prevention (CDC)",
+            "title": "Carbon Monoxide (CO) Poisoning Basics",
+            "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Have a professional inspect the boiler every year.",
+                "fields": [
+                  "how[0]",
+                  "how[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Have the heating system and other gas, oil or coal appliances serviced by a qualified technician every year.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Environmental Protection Agency (EPA)",
+            "title": "Carbon Monoxide Poisoning: Protect Your Family and Yourself Factsheet",
+            "url": "https://www.epa.gov/indoor-air-quality-iaq/carbon-monoxide-poisoning-protect-your-family-and-yourself-factsheet",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Have a professional inspect the boiler every year.",
+                "fields": [
+                  "how[0]",
+                  "how[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Hire a certified professional to inspect, clean and tune fuel-burning appliances every year.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          }
+        ],
+        "status": "verified",
+        "not_verified": [
+          "The relief valve and expansion tank checks are part of the technician's scope; no source was opened for them specifically."
+        ],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [],
+        "notes": []
+      },
+      "chimney-inspect-sweep": {
+        "title": "Have the chimney inspected and swept",
+        "priority": 5,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "Creosote builds up in chimneys and can cause a chimney fire.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "why",
+            "text": "Cracks or blockages can let smoke and carbon monoxide inside.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c3",
+            "field": "how[0], how[1], how_short[0], how_short[1]",
+            "text": "Have a certified chimney sweep inspect and sweep the chimney before each burning season.",
+            "kind": "call a pro"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Health Canada",
+            "title": "Carbon monoxide: Preventing exposure",
+            "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Have the chimney cleaned every year.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "If you have a wood-burning fireplace, have the chimney cleaned every year.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "Government of Ontario",
+            "title": "Carbon monoxide safety",
+            "url": "https://www.ontario.ca/page/carbon-monoxide-safety",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Have the chimney inspected and cleaned every year before cold weather.",
+                "fields": [
+                  "how[0]",
+                  "how[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Have chimneys and vents cleaned and inspected by professionals every year before cold weather sets in.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "Public Safety Canada (Get Prepared)",
+            "title": "Power outages - Get prepared",
+            "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/power-outages/how-prepare.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Have the chimney cleaned every year.",
+                "fields": [
+                  "how[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "If you have a wood-burning fireplace, clean the chimney every fall.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Environmental Protection Agency (EPA)",
+            "title": "Frequent Questions about Wood-Burning Appliances",
+            "url": "https://www.epa.gov/burnwise/frequent-questions-about-wood-burning-appliances",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Creosote builds up in chimneys and can cause a chimney fire.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Have a certified professional check the chimney every year.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Smoke condenses into creosote, a highly flammable residue that can cause a chimney fire if enough builds up; have the wood-burning appliance checked yearly by a certified chimney sweep or similar certified professional.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Fire Administration (FEMA)",
+            "title": "Fireplace and Wood Stove Safety",
+            "url": "https://www.usfa.fema.gov/downloads/pdf/publications/fireplace_woodstove_safety_card.pdf",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Have the chimney inspected and cleaned every year.",
+                "fields": [
+                  "how[0]",
+                  "how[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Have your chimney inspected and cleaned by a professional each year.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "PDF card; the title is its heading (the file's metadata says \"Electrical and Appliance Fire Safety\")."
+          },
+          {
+            "publisher": "U.S. Centers for Disease Control and Prevention (CDC)",
+            "title": "Carbon Monoxide (CO) Poisoning Basics",
+            "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Chimney blockages can let carbon monoxide build up inside.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Have the chimney checked every year.",
+                "fields": [
+                  "how[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Have the chimney checked or cleaned every year; debris can block it and let carbon monoxide build up indoors.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          }
+        ],
+        "status": "verified",
+        "not_verified": [
+          "\"Certified\" is supported by EPA (US). No Canadian page I opened names a certification for chimney sweeps."
+        ],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [],
+        "notes": []
+      },
+      "wh-gas-vent-check": {
+        "title": "Check the gas water heater's vent",
+        "priority": 5,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "A disconnected, rusted or blocked vent can spill carbon monoxide into the home.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[0], how_short[0]",
+            "text": "Every joint of the vent pipe should be connected and slope upward.",
+            "kind": "check"
+          },
+          {
+            "id": "c3",
+            "field": "how[2], how_short[1]",
+            "text": "Call a licensed gas technician if anything is loose, rusted or sooty; keep a CO alarm nearby.",
+            "kind": "call a pro"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Health Canada",
+            "title": "Carbon monoxide: Preventing exposure",
+            "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Disconnected or corroded vent pipes can spill carbon monoxide.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Check the vent pipe for corrosion or disconnection.",
+                "fields": [
+                  "how[0]",
+                  "how[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Regularly check gas appliances for blocked vents, poor connections and corroded or disconnected venting pipes; a carbon monoxide alarm is the only way to detect the gas.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Centers for Disease Control and Prevention (CDC)",
+            "title": "Carbon Monoxide (CO) Poisoning Basics",
+            "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Vent pipe joints should be connected and slope upward.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Gas appliances must be vented properly; horizontal vent pipes, such as a water heater's, should rise slightly toward the outdoors so loose joints don't leak carbon monoxide.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "Carbon-Monoxide-Questions-and-Answers",
+            "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Disconnected or corroded vent pipes can spill carbon monoxide.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Have a professional check the venting.",
+                "fields": [
+                  "how[2]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Malfunctioning water heaters are a carbon monoxide source; a yearly professional inspection should check chimneys and flues for blockages, corrosion and loose or broken connections.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "Technical Safety BC",
+            "title": "Carbon Monoxide Safety",
+            "url": "https://www.technicalsafetybc.ca/public-safety/carbon-monoxide-safety",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Have a licensed gas contractor keep appliances properly vented.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Hot water tanks are named as a carbon monoxide source; have gas appliances serviced by a licensed gas contractor so they stay properly vented.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "Provincial safety authority. The search result address (technicalsafetybc.ca/guidelines-gas-service-industry-carbon-monoxide) now forwards here; this is the address of the page that was read."
+          }
+        ],
+        "status": "verified",
+        "not_verified": [],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [],
+        "notes": []
+      },
+      "outage-generator-safety": {
+        "title": "Use backup power safely during an outage",
+        "priority": 5,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "Generators and fuel-burning heaters run indoors cause carbon monoxide poisoning.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[0], how_short[0]",
+            "text": "Run generators outdoors only, away from doors, windows and vents; never in a garage, basement or porch, even with the door open.",
+            "kind": "never"
+          },
+          {
+            "id": "c3",
+            "field": "how[1], how_short[1]",
+            "text": "Never use a barbecue, camp stove or outdoor heater indoors.",
+            "kind": "never"
+          },
+          {
+            "id": "c4",
+            "field": "how[2], how_short[1]",
+            "text": "Keep CO alarms working; if one sounds, get everyone outside and call for help.",
+            "kind": "always"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Health Canada",
+            "title": "Carbon monoxide: Preventing exposure",
+            "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Never run a generator indoors, in a garage or in a shed.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              },
+              {
+                "claim": "If a CO alarm sounds, leave right away.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Never run a fuel-burning generator indoors or in a garage or shed; if a carbon monoxide alarm sounds, leave the home immediately for fresh air.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "Public Safety Canada (Get Prepared)",
+            "title": "Floods – Get prepared",
+            "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/floods/how-prepare.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Never run a generator indoors, in a garage or in a shed.",
+                "fields": [
+                  "how[0]"
+                ]
+              },
+              {
+                "claim": "Never use a barbecue or camp stove indoors.",
+                "fields": [
+                  "how[1]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Never use gas-powered appliances such as generators, barbecues or camp stoves indoors, including in a garage, basement, crawlspace or shed, or under a covered area outside.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "Technical Safety BC",
+            "title": "Carbon Monoxide Safety",
+            "url": "https://www.technicalsafetybc.ca/public-safety/carbon-monoxide-safety",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Never use a barbecue or camp stove indoors.",
+                "fields": [
+                  "how[1]"
+                ]
+              },
+              {
+                "claim": "If a CO alarm sounds, leave right away.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Never use barbecues, camp stoves, generators or other outdoor fuel-burning equipment indoors; opening doors or windows does not make it safe. If a CO alarm sounds, leave and call 911 from outside.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "Provincial safety authority. The search result address (technicalsafetybc.ca/guidelines-gas-service-industry-carbon-monoxide) now forwards here; this is the address of the page that was read."
+          },
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "CPSC Issues Winter Weather Safety Tips to Prevent Fires and Carbon Monoxide Poisoning",
+            "url": "https://www.cpsc.gov/Newsroom/News-Releases/2026/CPSC-Issues-Winter-Weather-Safety-Tips-to-Prevent-Fires-and-Carbon-Monoxide-Poisoning",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Never run a generator indoors, in a garage or in a shed.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Never run a portable generator in a home, garage, basement, crawlspace or shed; open doors and windows don't give enough ventilation. Don't run one on a porch or in a carport, and point the exhaust away from the house.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Centers for Disease Control and Prevention (CDC)",
+            "title": "Carbon Monoxide (CO) Poisoning Basics",
+            "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Never run a generator indoors, in a garage or in a shed.",
+                "fields": [
+                  "how[0]"
+                ]
+              },
+              {
+                "claim": "Keep CO alarms working.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Never use a generator in the home or garage, even with doors and windows open; use a battery-powered or battery-backup CO detector when running one.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "Carbon-Monoxide-Questions-and-Answers",
+            "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "If a CO alarm sounds, leave right away.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "When a CO alarm sounds, move outside to fresh air immediately.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          }
+        ],
+        "status": "verified",
+        "not_verified": [],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [],
+        "notes": [
+          "Sources give distances (6 m in Canada; 20 feet in the US). The task uses \"well away\", so no number was added."
+        ]
+      },
+      "gas-fireplace-service": {
+        "title": "Have the gas fireplace serviced",
+        "priority": 4,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "Poor venting can leak carbon monoxide.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[0], how_short[0]",
+            "text": "Have a licensed gas technician service the fireplace before the heating season.",
+            "kind": "call a pro"
+          },
+          {
+            "id": "c3",
+            "field": "how[2]",
+            "text": "The glass gets very hot; if you have small children, ask about a safety screen.",
+            "kind": "hazard / always"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Technical Safety BC",
+            "title": "Carbon Monoxide Safety",
+            "url": "https://www.technicalsafetybc.ca/public-safety/carbon-monoxide-safety",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Fireplaces can leak carbon monoxide.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Have a licensed gas contractor service gas appliances every year.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Fireplaces are named as a carbon monoxide source; gas appliances should be serviced by a licensed gas contractor every year or as the manufacturer says.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "Provincial safety authority. The search result address (technicalsafetybc.ca/guidelines-gas-service-industry-carbon-monoxide) now forwards here; this is the address of the page that was read."
+          },
+          {
+            "publisher": "Government of Alberta",
+            "title": "Safety Tips: Natural Gas and Propane Safety",
+            "url": "https://open.alberta.ca/dataset/8eb475db-c941-4c9d-8336-8f5afef1a80b/resource/ebf6f68a-5c01-4a6c-b716-8b06bcbd996d/download/safety-tips-natural-gas-and-propane-safety.pdf",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Have a licensed gas technician service gas appliances every year.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Only a certified gasfitter should install or repair gas appliances; have the furnace, water heater, stove and fireplace serviced every year.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "One-page PDF."
+          },
+          {
+            "publisher": "U.S. Environmental Protection Agency (EPA)",
+            "title": "Carbon Monoxide Poisoning: Protect Your Family and Yourself Factsheet",
+            "url": "https://www.epa.gov/indoor-air-quality-iaq/carbon-monoxide-poisoning-protect-your-family-and-yourself-factsheet",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Fireplaces can leak carbon monoxide.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Have a professional service the fireplace every year.",
+                "fields": [
+                  "how[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Improperly vented fireplaces are a carbon monoxide source; hire a certified professional to inspect and tune fuel-burning appliances and fireplaces every year.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "Health Canada",
+            "title": "Is Your Child Safe?",
+            "url": "https://www.canada.ca/en/health-canada/services/consumer-product-safety/reports-publications/consumer-education/your-child-safe/is-your-child-safe.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Fireplace glass gets very hot; keep children away with a barrier.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Put a barrier around a gas or wood fireplace so children can't touch hot surfaces; fireplace doors get very hot during and after use.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "Protect Young Children from Burns on Glass Fronts of Gas Fireplaces—Use Protective Barriers",
+            "url": "https://onsafety.cpsc.gov/blog/2014/12/19/protect-young-children-from-burns-on-glass-fronts-of-gas-fireplaces-use-protective-barriers/",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Fireplace glass gets very hot; keep children away with a barrier.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Gas fireplace glass can get hot enough to cause severe burns in seconds; use the protective barrier that comes with newer units, or buy a retrofit barrier for an older fireplace.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "CPSC OnSafety blog post from December 2014."
+          }
+        ],
+        "status": "verified",
+        "not_verified": [],
+        "proposed_text_changes": [
+          {
+            "field": "how[2].text",
+            "current": "If you have small children, ask about a safety screen; the glass gets very hot.",
+            "proposed": "If you have small children, put a barrier or safety screen in front of the fireplace. The glass gets very hot and stays hot after it's turned off.",
+            "reason": "\"Ask about\" is weaker than both sources, which say to use a barrier. Health Canada adds that the surface stays hot after use.",
+            "my_decision_needed": true
+          }
+        ],
+        "decisions_for_dapo": [
+          "Approve the stronger barrier wording."
+        ],
+        "notes": []
+      },
+      "oil-tank-inspect": {
+        "title": "Inspect the heating oil tank",
+        "priority": 4,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "A rusting or leaking oil tank can contaminate soil and water.",
+            "kind": "hazard (environmental)"
+          },
+          {
+            "id": "c2",
+            "field": "how[0], how[1], how[2], how_short[0], how_short[1]",
+            "text": "Look for rust, wet spots, drips, a fuel smell and blocked vent or fill pipes.",
+            "kind": "check"
+          },
+          {
+            "id": "c3",
+            "field": "how[3], how_short[1]",
+            "text": "Call your oil supplier or a tank inspector right away if you see a leak.",
+            "kind": "call a pro"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Government of New Brunswick",
+            "title": "Guidelines on oil tank maintenance and spill prevention",
+            "url": "https://www.gnb.ca/en/topic/environment-resources/waste-management/oil-tank-maintenance.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Leaking oil tanks are a common source of spills.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Look for rust, wet spots, drips and a fuel smell.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              },
+              {
+                "claim": "Call a professional about a leak.",
+                "fields": [
+                  "how[3]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Domestic tanks cause a large share of reported oil spills. Have the tank inspected yearly by a licensed installer; check it yourself for dents, cracks and rust blisters without pushing on weak spots, look for staining underneath, and treat a stronger oil smell as a reason to look further. Report a known or suspected spill to the province.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "Government of Nova Scotia (Fuel Safety)",
+            "title": "Domestic Oil Tanks",
+            "url": "https://novascotia.ca/lae/fuelsafety/petroleum-domestic/",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Look for rust, wet spots, drips and a fuel smell.",
+                "fields": [
+                  "how[0]",
+                  "how[1]"
+                ]
+              },
+              {
+                "claim": "Call a professional about a leak.",
+                "fields": [
+                  "how[3]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Check the tank for rust from time to time and be careful with damp spots or rust bubbles, since light pressure can open a leak; inspect the vent and fill pipes and the tank bottom before and after each fill; have a service professional look at any weep right away.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "The page's browser title is blank apart from \"| novascotia.ca\"; the title given is its heading."
+          },
+          {
+            "publisher": "Maine Department of Environmental Protection",
+            "title": "Check Your Tank, Prevent a Leak",
+            "url": "https://www.maine.gov/dep/waste/publications/check-your-tank.html",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Leaking oil tanks are a common source of spills.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Look for rust, wet spots, drips and a fuel smell.",
+                "fields": [
+                  "how[0]",
+                  "how[1]",
+                  "how[2]",
+                  "how_short[0]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "state",
+            "audience": "consumer",
+            "paraphrase": "Checklist: rust, weeps, wet spots or dents on the tank, drips around the filter and valves, a blocked vent, and staining around the tank all point to a leak or weak spot.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "Heading shown on the page; the browser title is \"Is Your Tank in Shape?\". Read in a browser (the site blocks scripted fetches)."
+          }
+        ],
+        "status": "verified",
+        "not_verified": [
+          "No US federal page was opened; the US source is a state agency (Maine). The New York DEC pages sit behind a bot check and were not read."
+        ],
+        "proposed_text_changes": [
+          {
+            "field": "how[0].text",
+            "current": "Look over the tank, legs and lines for rust, wet spots, drips or a fuel smell.",
+            "proposed": "Look over the tank, legs and lines for rust, wet spots, drips or a fuel smell. Don't press on rust bubbles or damp spots; a corroded tank can start leaking.",
+            "reason": "Nova Scotia and New Brunswick both warn that pressing on weak spots can open a leak.",
+            "my_decision_needed": true
+          },
+          {
+            "field": "how[3].text",
+            "current": "Call your oil supplier or a tank inspector right away if you see a leak.",
+            "proposed": "Call your oil supplier or a licensed tank installer right away if you see a leak, and report any spill to your provincial or state environment department.",
+            "reason": "New Brunswick names a licensed installer and asks homeowners to report spills.",
+            "my_decision_needed": true
+          }
+        ],
+        "decisions_for_dapo": [
+          "Keep oil-tank-inspect marked as safety, or set it back to false (the hazard is environmental and financial).",
+          "If it stays, approve the two small wording additions."
+        ],
+        "notes": []
+      },
+      "generator-service": {
+        "title": "Service and test the generator",
+        "priority": 3,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "A badly set-up generator can cause carbon monoxide poisoning or back-feed power lines.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[1]",
+            "text": "Store fuel in approved containers away from the house.",
+            "kind": "always"
+          },
+          {
+            "id": "c3",
+            "field": "how[2], how_short[1]",
+            "text": "Connect to the house only through a transfer switch installed by an electrician; never plug into an outlet.",
+            "kind": "never / call a pro"
+          },
+          {
+            "id": "c4",
+            "field": "how[3], how_short[1]",
+            "text": "Run a portable unit outdoors, well away from doors, windows and vents.",
+            "kind": "always"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Public Safety Canada (Get Prepared)",
+            "title": "Power outages - Get prepared",
+            "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/power-outages/how-prepare.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Connect only through a transfer switch installed by an electrician; never plug into an outlet.",
+                "fields": [
+                  "how[2]",
+                  "how_short[1]"
+                ]
+              },
+              {
+                "claim": "Run a portable generator outdoors, away from doors and windows.",
+                "fields": [
+                  "how[3]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "A back-up generator may only be connected to the home's wiring through an approved transfer panel and switch installed by a qualified electrician; never plug a generator into a wall outlet. Run portable generators well away from buildings with the exhaust pointed away from doors and windows.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "Portable Generator Hazards",
+            "url": "https://www.cpsc.gov/s3fs-public/Portable_Generator_Safety_Alert_2017_5123.pdf",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Plugging a generator into an outlet back-feeds power lines.",
+                "fields": [
+                  "why",
+                  "how[2]"
+                ]
+              },
+              {
+                "claim": "Store fuel outside living areas in proper containers.",
+                "fields": [
+                  "how[1]"
+                ]
+              },
+              {
+                "claim": "Run a portable generator outdoors, away from doors and windows.",
+                "fields": [
+                  "how[3]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Plugging a generator into a wall outlet (\"backfeeding\") can electrocute utility workers and neighbours. Never run one indoors or in a garage, basement, crawlspace or shed. Store fuel outside living areas in labelled, non-glass safety containers, away from fuel-burning appliances.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "CPSC safety alert (PDF, 2017); the title is its heading."
+          },
+          {
+            "publisher": "Electrical Safety Foundation International (ESFI)",
+            "title": "Portable Generators",
+            "url": "https://www.esfi.org/portable-generators/",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Connect only through a transfer switch installed by an electrician; never plug into an outlet.",
+                "fields": [
+                  "how[2]"
+                ]
+              },
+              {
+                "claim": "Store fuel outside living areas in proper containers.",
+                "fields": [
+                  "how[1]"
+                ]
+              }
+            ],
+            "tier": "standards_body",
+            "audience": "consumer",
+            "paraphrase": "Have a licensed electrician install home generators and never connect one to house wiring without a transfer switch, because power can back-feed along the lines. Store fuel away from living areas in labelled containers.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "Health Canada",
+            "title": "Carbon monoxide: Preventing exposure",
+            "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Generators can cause carbon monoxide poisoning.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Run a portable generator outdoors, away from doors and windows.",
+                "fields": [
+                  "how[3]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Never operate a generator indoors; close windows and doors closest to or downwind of it.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          }
+        ],
+        "status": "verified",
+        "not_verified": [
+          "\"Fresh, stabilized fuel\" (how[1]) is maintenance advice; not checked."
+        ],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [],
+        "notes": []
+      },
+      "oven-range-check": {
+        "title": "Clean the oven and check the stove",
+        "priority": 2,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "Built-up grease in the oven can catch fire.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[1], how_short[1]",
+            "text": "Yellow, flickering flames or a gas smell mean you should call a gas technician.",
+            "kind": "call a pro"
+          },
+          {
+            "id": "c3",
+            "field": "how[2]",
+            "text": "Never use the oven or stovetop to heat your home.",
+            "kind": "never"
+          },
+          {
+            "id": "c4",
+            "field": "(missing)",
+            "text": "If you smell gas, leave the home first and call from outside. The text treats a gas smell as a reason to book a technician.",
+            "kind": "never (not covered)"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Government of Ontario",
+            "title": "Carbon monoxide safety",
+            "url": "https://www.ontario.ca/page/carbon-monoxide-safety",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Never use the oven or stovetop to heat your home.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Never use a stove or oven to heat your home.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "Carbon-Monoxide-Questions-and-Answers",
+            "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Never use the oven or stovetop to heat your home.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Never use gas appliances such as ranges, ovens or clothes dryers to heat the home; don't line the bottom of a gas oven with foil.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Centers for Disease Control and Prevention (CDC)",
+            "title": "Carbon Monoxide (CO) Poisoning Basics",
+            "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Never use the oven or stovetop to heat your home.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Never heat the house with a gas oven.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "CPSC Issues Winter Weather Safety Tips to Prevent Fires and Carbon Monoxide Poisoning",
+            "url": "https://www.cpsc.gov/Newsroom/News-Releases/2026/CPSC-Issues-Winter-Weather-Safety-Tips-to-Prevent-Fires-and-Carbon-Monoxide-Poisoning",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "If you smell gas, leave and call from outside.",
+                "fields": [
+                  "how[1]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "If you smell or hear gas leaking, leave the home immediately and call the gas authorities from outside; don't operate lights, phones or other electronics before leaving.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "FEMA / Ready.gov",
+            "title": "Safety Skills",
+            "url": "https://www.ready.gov/safety-skills",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "If you smell gas, leave and call from outside.",
+                "fields": [
+                  "how[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "If you smell gas or hear hissing, open a window, get everyone out, shut the gas at the outside main valve if you can, and call the gas company from a neighbour's home. Only a qualified professional should turn it back on.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "Technical Safety BC (formerly BC Safety Authority)",
+            "title": "Information Bulletin: Annual Servicing for Gas Appliances",
+            "url": "https://www.technicalsafetybc.ca/regulatory-resources/regulatory-notices/information-bulletin-annual-servicing-gas-appliances",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "If you smell gas, leave and call from outside.",
+                "fields": [
+                  "how[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "If you smell gas, open doors and windows, don't turn on lights or appliances that could spark, get everyone out, and call the gas utility or propane supplier from outside or a neighbour's house.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "Bulletin dated May 19, 2010; still published."
+          },
+          {
+            "publisher": "Government of Alberta",
+            "title": "Safety Tips: Natural Gas and Propane Safety",
+            "url": "https://open.alberta.ca/dataset/8eb475db-c941-4c9d-8336-8f5afef1a80b/resource/ebf6f68a-5c01-4a6c-b716-8b06bcbd996d/download/safety-tips-natural-gas-and-propane-safety.pdf",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "If you smell gas, leave and call from outside.",
+                "fields": [
+                  "how[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "If you smell gas, don't use any electric switches and leave right away, leaving the door open, then call the gas or propane supplier once you are out.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "One-page PDF."
+          }
+        ],
+        "status": "partial",
+        "not_verified": [
+          "c1 (grease fire in the oven) and the \"yellow, flickering flames\" sign have no verified source in this batch. Kitchen fire sources come in batch 2.",
+          "The self-clean advice about pet birds is not a safety claim for people; not checked."
+        ],
+        "proposed_text_changes": [
+          {
+            "field": "how[1].text",
+            "current": "Check burner flames are mostly blue and even. Yellow, flickering flames or a gas smell mean you should call a gas technician.",
+            "proposed": "Check burner flames are mostly blue and even; if they burn yellow or flicker, call a gas technician. If you smell gas, don't touch light switches. Leave the home and call your gas utility from outside.",
+            "reason": "A gas smell is an emergency in every source (CPSC, Ready.gov, Technical Safety BC, Alberta), not a reason to book a technician. Adds the missing step in the sources' words.",
+            "my_decision_needed": true
+          },
+          {
+            "field": "how_short[1]",
+            "current": "Gas burners burning yellow or smelling? Call a gas technician.",
+            "proposed": "Yellow flames? Call a gas technician. Smell gas? Get out and call from outside.",
+            "reason": "Same reason.",
+            "my_decision_needed": true
+          }
+        ],
+        "decisions_for_dapo": [
+          "Approve the gas-smell step (recommended).",
+          "Keep \"yellow, flickering flames\" without a source for now, or wait for batch 2."
+        ],
+        "notes": []
+      }
+    }
+  },
+  "not_cited": [
+    {
+      "url": "https://www.quebec.ca/en/public-safety-emergencies/fire-safety/fire-prevention/heaters/heating-wood",
+      "reason": "Search lead; returns \"page not found\" (404)."
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/safety/emergency-management/education-programs-toolkits/social-media-toolkits/heating-safety",
+      "reason": "Search lead; returns 404."
+    },
+    {
+      "url": "https://dec.ny.gov/news/press-releases/2024/10/dec-reminds-property-owners-to-prioritize-home-heating-safety-this-winter-by-inspecting-oil-fuel-tanks-and-equipment-for-leaks-and-spills",
+      "reason": "Behind a bot check (CAPTCHA); not read."
+    }
+  ]
+}
