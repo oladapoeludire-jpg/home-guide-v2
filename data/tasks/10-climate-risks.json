@@ -49,9 +49,7 @@
       "conditions": [
         "has_attic|roof_material=flat"
       ],
-      "climate_requires": [
-        "heavy_snow"
-      ],
+      "climate_requires": [],
       "climate_boost": [
         "ice_dam_risk"
       ],
@@ -692,9 +690,7 @@
         "after": "high_wind"
       },
       "conditions": [],
-      "climate_requires": [
-        "high_wind|hurricane_prone|tornado_prone"
-      ],
+      "climate_requires": [],
       "climate_boost": [
         "hurricane_prone"
       ],
@@ -1358,9 +1354,7 @@
         "after": "flood"
       },
       "conditions": [],
-      "climate_requires": [
-        "flood_prone|heavy_rain"
-      ],
+      "climate_requires": [],
       "climate_boost": [],
       "priority": 5,
       "safety": true,
@@ -1960,9 +1954,7 @@
         "after": "wildfire_smoke"
       },
       "conditions": [],
-      "climate_requires": [
-        "wildfire_risk"
-      ],
+      "climate_requires": [],
       "climate_boost": [],
       "priority": 4,
       "safety": true,

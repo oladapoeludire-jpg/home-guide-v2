@@ -668,9 +668,7 @@
       "conditions": [
         "fuel_burning_heat"
       ],
-      "climate_requires": [
-        "heavy_snow"
-      ],
+      "climate_requires": [],
       "climate_boost": [],
       "priority": 5,
       "safety": true,

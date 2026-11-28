@@ -1962,9 +1962,7 @@
         "after": "freeze_warning"
       },
       "conditions": [],
-      "climate_requires": [
-        "hard_freeze"
-      ],
+      "climate_requires": [],
       "climate_boost": [],
       "priority": 4,
       "safety": true,

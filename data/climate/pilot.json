@@ -1,0 +1,3992 @@
+{
+ "step": 7,
+ "generated": "2026-11-28",
+ "period": "1991–2020",
+ "matching": {
+  "tiers_km_m": [
+   [
+    50,
+    150
+   ],
+   [
+    100,
+    300
+   ]
+  ],
+  "year_complete": 0.9,
+  "min_years": 20,
+  "join": "stations within 3 km and 30 m are joined into one series"
+ },
+ "rules": {
+  "hard_freeze": "A daily minimum of −2 °C (28 °F) or colder in at least half of years (Step 7 decision 2).",
+  "heavy_snow": "Normal annual snowfall of at least 100 cm (39 in).",
+  "freeze_thaw": "At least 60 days a year with maximum above 0 °C (32 °F) and minimum 0 °C (32 °F) or lower.",
+  "ice_dam_risk": "heavy_snow and freeze_thaw both apply (locked definition).",
+  "heavy_rain": "At least 5 days a year with 25 mm (US: 1.00 in = 25.4 mm) or more of precipitation.",
+  "high_humidity": "At least 20 days a year with humidex 30 or more (daily maximum from hourly data, May to September).",
+  "extreme_heat": "At least 10 days a year with a maximum of 30 °C (86 °F) or more.",
+  "high_wind": "Official maps: NBC Table C-2 wind pressures (Canada), FEMA National Risk Index strong wind (US) (Step 7 decision 4).",
+  "radon_zone": "Applies everywhere (Step 7 decision 9).",
+  "termite_zone": "Off everywhere until a source is chosen (Step 7 decision 10).",
+  "flood_prone": "Decided by the buyer at intake; the flood task shows unless they answer no (Step 7 decision 8).",
+  "hail_prone": "No cut-off decided yet.",
+  "hurricane_prone": "No cut-off decided yet.",
+  "tornado_prone": "No cut-off decided yet.",
+  "drought": "No cut-off decided yet.",
+  "wildfire_risk": "No cut-off decided yet."
+ },
+ "date_rules": {
+  "last_frost": "50% date of the last spring minimum of 0 °C (32 °F) or lower; only where frost happens in at least half of years. Fallback 1 March.",
+  "first_frost": "50% date of the first fall minimum of 0 °C (32 °F) or lower; same gate. Fallback 1 December.",
+  "heating_season_start": "Normal daily mean falls below 10 °C (50 °F), interpolated between mid-month values. Fallback 1 November.",
+  "heating_season_end": "Normal daily mean rises back to 10 °C (50 °F). Fallback 1 March.",
+  "cooling_season_start": "Normal daily maximum reaches 20 °C (68 °F); in hot places (every month's normal maximum is 15 °C / 59 °F or more) it must reach 29 °C (84 °F) instead (Step 7 decision 6). Fallback 1 April.",
+  "cooling_season_end": "Normal daily maximum falls back below the same threshold. Fallback 1 November.",
+  "snowmelt": "Average snow depth on the ground drops below 1 cm (10 mm) in spring. Falls back to last_frost (as the task data already say).",
+  "leaf_drop": "21 days after first_frost (old project rule; no official dataset). Fallback 1 December.",
+  "humid_season_start": "First month averaging at least 1 day with humidex 30 or more. Falls back to cooling_season_start.",
+  "hail_season_start": "No data built yet; fallback 1 May.",
+  "hurricane_season_start": "Atlantic hurricane season start, 1 June (NOAA National Hurricane Center).",
+  "wildfire_season_start": "No data built yet; fallback 1 May."
+ },
+ "sources": {
+  "eccc_daily": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+  "eccc_hourly": "ECCC hourly climate observations (HUMIDEX field), MSC GeoMet climate-hourly (https://api.weather.gc.ca/collections/climate-hourly), May–Sep 1991–2020",
+  "ncei_ann": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+  "ncei_mly": "NOAA NCEI U.S. Climate Normals 1991–2020, monthly by station (https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/)",
+  "ghcnd": "NOAA NCEI GHCN-Daily via the Access Data Service (dataset=daily-summaries), 1991–2020, computed in scripts/climate",
+  "isd": "NOAA NCEI Global Hourly (ISD) via the Access Data Service (dataset=global-hourly), TMP and DEW, May–Sep 1991–2020; humidex by the ECCC formula"
+ },
+ "downloaded_mb": 104.9,
+ "places": {
+  "Calgary": {
+   "place": "Calgary",
+   "country": "CA",
+   "postal": "T2P",
+   "point": {
+    "lon": -113.68119366376408,
+    "lat": 51.057675148693555,
+    "method": "area centroid of the 2021 Census FSA polygon (cartographic boundary file)",
+    "elev_m": 1003.0,
+    "elev_source": "NRCan Elevation API (CDEM)"
+   },
+   "values": {
+    "last_frost_50": {
+     "value": "05-19",
+     "years": 29,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "3031094",
+      "name": "CALGARY INT'L CS",
+      "dist_km": 23.0,
+      "elev_m": 1081.9,
+      "delev_m": 78.9,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "3031094",
+       "3031093",
+       "3031092"
+      ]
+     }
+    },
+    "first_frost_50": {
+     "value": "09-19",
+     "years": 29,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "3031094",
+      "name": "CALGARY INT'L CS",
+      "dist_km": 23.0,
+      "elev_m": 1081.9,
+      "delev_m": 78.9,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "3031094",
+       "3031093",
+       "3031092"
+      ]
+     }
+    },
+    "frost_share": {
+     "value": 100.0,
+     "years": 29,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "3031094",
+      "name": "CALGARY INT'L CS",
+      "dist_km": 23.0,
+      "elev_m": 1081.9,
+      "delev_m": 78.9,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "3031094",
+       "3031093",
+       "3031092"
+      ]
+     }
+    },
+    "hard_freeze_share": {
+     "value": 100.0,
+     "years": 29,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "3031094",
+      "name": "CALGARY INT'L CS",
+      "dist_km": 23.0,
+      "elev_m": 1081.9,
+      "delev_m": 78.9,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "3031094",
+       "3031093",
+       "3031092"
+      ]
+     }
+    },
+    "freeze_thaw_days": {
+     "value": 131.3,
+     "years": 29,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "3031094",
+      "name": "CALGARY INT'L CS",
+      "dist_km": 23.0,
+      "elev_m": 1081.9,
+      "delev_m": 78.9,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "3031094",
+       "3031093",
+       "3031092"
+      ]
+     }
+    },
+    "heat30_days": {
+     "value": 6.0,
+     "years": 29,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "3031094",
+      "name": "CALGARY INT'L CS",
+      "dist_km": 23.0,
+      "elev_m": 1081.9,
+      "delev_m": 78.9,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "3031094",
+       "3031093",
+       "3031092"
+      ]
+     }
+    },
+    "rain25_days": {
+     "value": 2.2,
+     "years": 29,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "3031094",
+      "name": "CALGARY INT'L CS",
+      "dist_km": 23.0,
+      "elev_m": 1081.9,
+      "delev_m": 78.9,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "3031094",
+       "3031093",
+       "3031092"
+      ]
+     }
+    },
+    "snowfall_cm": {
+     "value": 145.5,
+     "years": 28,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "3031094",
+      "name": "CALGARY INT'L CS",
+      "dist_km": 23.0,
+      "elev_m": 1081.9,
+      "delev_m": 78.9,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "3031094",
+       "3031093",
+       "3031092"
+      ]
+     }
+    },
+    "snowmelt": {
+     "value": "04-17",
+     "years": 20,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "3031094",
+      "name": "CALGARY INT'L CS",
+      "dist_km": 23.0,
+      "elev_m": 1081.9,
+      "delev_m": 78.9,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "3031094",
+       "3031093",
+       "3031092"
+      ]
+     }
+    },
+    "monthly_mean_c": {
+     "value": [
+      -6.99,
+      -5.79,
+      -2.03,
+      4.29,
+      9.77,
+      13.73,
+      16.93,
+      16.23,
+      11.55,
+      4.91,
+      -1.94,
+      -6.5
+     ],
+     "years": 29,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "3031094",
+      "name": "CALGARY INT'L CS",
+      "dist_km": 23.0,
+      "elev_m": 1081.9,
+      "delev_m": 78.9,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "3031094",
+       "3031093",
+       "3031092"
+      ]
+     }
+    },
+    "monthly_max_c": {
+     "value": [
+      -1.06,
+      0.15,
+      3.91,
+      10.73,
+      16.36,
+      19.87,
+      23.71,
+      23.32,
+      18.47,
+      11.24,
+      3.8,
+      -0.69
+     ],
+     "years": 29,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "3031094",
+      "name": "CALGARY INT'L CS",
+      "dist_km": 23.0,
+      "elev_m": 1081.9,
+      "delev_m": 78.9,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "3031094",
+       "3031093",
+       "3031092"
+      ]
+     }
+    },
+    "heat30_share": {
+     "value": 96.6,
+     "years": 29,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "3031094",
+      "name": "CALGARY INT'L CS",
+      "dist_km": 23.0,
+      "elev_m": 1081.9,
+      "delev_m": 78.9,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "3031094",
+       "3031093",
+       "3031092"
+      ]
+     }
+    },
+    "snow10_days": {
+     "value": 2.32,
+     "years": 28,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "3031094",
+      "name": "CALGARY INT'L CS",
+      "dist_km": 23.0,
+      "elev_m": 1081.9,
+      "delev_m": 78.9,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "3031094",
+       "3031093",
+       "3031092"
+      ]
+     }
+    },
+    "humidex30_days": {
+     "value": 8.2,
+     "years": 30,
+     "source": "ECCC hourly climate observations (HUMIDEX field), MSC GeoMet climate-hourly (https://api.weather.gc.ca/collections/climate-hourly), May–Sep 1991–2020",
+     "station": {
+      "id": "3031094",
+      "name": "CALGARY INT'L CS",
+      "dist_km": 23.0,
+      "elev_m": 1081.9,
+      "delev_m": 78.9,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "3031094",
+       "3031093",
+       "3031092"
+      ],
+      "by_month": {
+       "5": 0,
+       "6": 0.4,
+       "7": 4.57,
+       "8": 3,
+       "9": 0.27
+      }
+     }
+    }
+   },
+   "flags": {
+    "hard_freeze": {
+     "value": true,
+     "rule": "A daily minimum of −2 °C (28 °F) or colder in at least half of years (Step 7 decision 2).",
+     "basis": "hard_freeze_share"
+    },
+    "heavy_snow": {
+     "value": true,
+     "rule": "Normal annual snowfall of at least 100 cm (39 in).",
+     "basis": "snowfall_cm"
+    },
+    "freeze_thaw": {
+     "value": true,
+     "rule": "At least 60 days a year with maximum above 0 °C (32 °F) and minimum 0 °C (32 °F) or lower.",
+     "basis": "freeze_thaw_days"
+    },
+    "ice_dam_risk": {
+     "value": true,
+     "rule": "heavy_snow and freeze_thaw both apply (locked definition).",
+     "basis": "heavy_snow and freeze_thaw"
+    },
+    "heavy_rain": {
+     "value": false,
+     "rule": "At least 5 days a year with 25 mm (US: 1.00 in = 25.4 mm) or more of precipitation.",
+     "basis": "rain25_days"
+    },
+    "high_humidity": {
+     "value": false,
+     "rule": "At least 20 days a year with humidex 30 or more (daily maximum from hourly data, May to September).",
+     "basis": "humidex30_days"
+    },
+    "extreme_heat": {
+     "value": false,
+     "rule": "At least 10 days a year with a maximum of 30 °C (86 °F) or more.",
+     "basis": "heat30_days"
+    },
+    "high_wind": {
+     "value": "unknown",
+     "rule": "Official maps: NBC Table C-2 wind pressures (Canada), FEMA National Risk Index strong wind (US) (Step 7 decision 4).",
+     "basis": "not built: the National Building Code PDF is behind an archive notice that a script cannot pass"
+    },
+    "radon_zone": {
+     "value": true,
+     "rule": "Applies everywhere (Step 7 decision 9).",
+     "basis": "decision"
+    },
+    "termite_zone": {
+     "value": false,
+     "rule": "Off everywhere until a source is chosen (Step 7 decision 10).",
+     "basis": "decision"
+    },
+    "flood_prone": {
+     "value": "unknown",
+     "rule": "Decided by the buyer at intake; the flood task shows unless they answer no (Step 7 decision 8).",
+     "basis": "intake question; shows unless the buyer says no"
+    },
+    "hail_prone": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "hurricane_prone": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "tornado_prone": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "drought": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "wildfire_risk": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    }
+   },
+   "dates": {
+    "last_frost": {
+     "date": "05-19",
+     "how": "calculated",
+     "rule": "50% date of the last spring minimum of 0 °C (32 °F) or lower; only where frost happens in at least half of years. Fallback 1 March."
+    },
+    "first_frost": {
+     "date": "09-19",
+     "how": "calculated",
+     "rule": "50% date of the first fall minimum of 0 °C (32 °F) or lower; same gate. Fallback 1 December."
+    },
+    "heating_season_start": {
+     "date": "09-22",
+     "how": "calculated",
+     "rule": "Normal daily mean falls below 10 °C (50 °F), interpolated between mid-month values. Fallback 1 November."
+    },
+    "heating_season_end": {
+     "date": "05-17",
+     "how": "calculated",
+     "rule": "Normal daily mean rises back to 10 °C (50 °F). Fallback 1 March."
+    },
+    "cooling_season_start": {
+     "date": "06-16",
+     "how": "calculated at 20 °C",
+     "rule": "Normal daily maximum reaches 20 °C (68 °F); in hot places (every month's normal maximum is 15 °C / 59 °F or more) it must reach 29 °C (84 °F) instead (Step 7 decision 6). Fallback 1 April."
+    },
+    "cooling_season_end": {
+     "date": "09-05",
+     "how": "calculated at 20 °C",
+     "rule": "Normal daily maximum falls back below the same threshold. Fallback 1 November."
+    },
+    "snowmelt": {
+     "date": "04-17",
+     "how": "calculated",
+     "rule": "Average snow depth on the ground drops below 1 cm (10 mm) in spring. Falls back to last_frost (as the task data already say)."
+    },
+    "leaf_drop": {
+     "date": "10-10",
+     "how": "calculated",
+     "rule": "21 days after first_frost (old project rule; no official dataset). Fallback 1 December."
+    },
+    "humid_season_start": {
+     "date": "07-01",
+     "how": "calculated",
+     "rule": "First month averaging at least 1 day with humidex 30 or more. Falls back to cooling_season_start."
+    },
+    "hail_season_start": {
+     "date": "05-01",
+     "how": "fallback (not built)",
+     "rule": "No data built yet; fallback 1 May."
+    },
+    "hurricane_season_start": {
+     "date": "06-01",
+     "how": "fixed (NHC)",
+     "rule": "Atlantic hurricane season start, 1 June (NOAA National Hurricane Center)."
+    },
+    "wildfire_season_start": {
+     "date": "05-01",
+     "how": "fallback (not built)",
+     "rule": "No data built yet; fallback 1 May."
+    }
+   },
+   "stations": {},
+   "cooling_threshold_c": 20,
+   "cooling_before": {
+    "start": "06-16",
+    "end": "09-05"
+   }
+  },
+  "Halifax": {
+   "place": "Halifax",
+   "country": "CA",
+   "postal": "B3J",
+   "point": {
+    "lon": -63.57162957535768,
+    "lat": 44.64237040287907,
+    "method": "area centroid of the 2021 Census FSA polygon (cartographic boundary file)",
+    "elev_m": 18.0,
+    "elev_source": "NRCan Elevation API (CDEM)"
+   },
+   "values": {
+    "last_frost_50": {
+     "value": "04-26",
+     "years": 30,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "8205092",
+      "name": "SHEARWATER RCS",
+      "dist_km": 4.5,
+      "elev_m": 45.3,
+      "delev_m": 27.3,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "8205092",
+       "8205090",
+       "8205091"
+      ]
+     }
+    },
+    "first_frost_50": {
+     "value": "11-02",
+     "years": 30,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "8205092",
+      "name": "SHEARWATER RCS",
+      "dist_km": 4.5,
+      "elev_m": 45.3,
+      "delev_m": 27.3,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "8205092",
+       "8205090",
+       "8205091"
+      ]
+     }
+    },
+    "frost_share": {
+     "value": 100.0,
+     "years": 30,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "8205092",
+      "name": "SHEARWATER RCS",
+      "dist_km": 4.5,
+      "elev_m": 45.3,
+      "delev_m": 27.3,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "8205092",
+       "8205090",
+       "8205091"
+      ]
+     }
+    },
+    "hard_freeze_share": {
+     "value": 100.0,
+     "years": 30,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "8205092",
+      "name": "SHEARWATER RCS",
+      "dist_km": 4.5,
+      "elev_m": 45.3,
+      "delev_m": 27.3,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "8205092",
+       "8205090",
+       "8205091"
+      ]
+     }
+    },
+    "freeze_thaw_days": {
+     "value": 90.5,
+     "years": 30,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "8205092",
+      "name": "SHEARWATER RCS",
+      "dist_km": 4.5,
+      "elev_m": 45.3,
+      "delev_m": 27.3,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "8205092",
+       "8205090",
+       "8205091"
+      ]
+     }
+    },
+    "heat30_days": {
+     "value": 1.6,
+     "years": 30,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "8205092",
+      "name": "SHEARWATER RCS",
+      "dist_km": 4.5,
+      "elev_m": 45.3,
+      "delev_m": 27.3,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "8205092",
+       "8205090",
+       "8205091"
+      ]
+     }
+    },
+    "rain25_days": {
+     "value": 15.1,
+     "years": 30,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "8205092",
+      "name": "SHEARWATER RCS",
+      "dist_km": 4.5,
+      "elev_m": 45.3,
+      "delev_m": 27.3,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "8205092",
+       "8205090",
+       "8205091"
+      ]
+     }
+    },
+    "snowfall_cm": {
+     "value": null,
+     "note": "not found at the nearest stations tried within the matching limits (up to 12 for ECCC daily, 6 for GHCN-Daily)"
+    },
+    "snowmelt": {
+     "value": null,
+     "note": "not found at the nearest stations tried within the matching limits (up to 12 for ECCC daily, 6 for GHCN-Daily)"
+    },
+    "monthly_mean_c": {
+     "value": [
+      -3.99,
+      -3.68,
+      -0.31,
+      4.56,
+      9.57,
+      14.39,
+      18.48,
+      19.0,
+      15.72,
+      10.21,
+      4.98,
+      -0.17
+     ],
+     "years": 30,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "8205092",
+      "name": "SHEARWATER RCS",
+      "dist_km": 4.5,
+      "elev_m": 45.3,
+      "delev_m": 27.3,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "8205092",
+       "8205090",
+       "8205091"
+      ]
+     }
+    },
+    "monthly_max_c": {
+     "value": [
+      0.23,
+      0.54,
+      3.69,
+      8.67,
+      14.04,
+      18.88,
+      22.72,
+      23.3,
+      20.1,
+      14.23,
+      8.61,
+      3.61
+     ],
+     "years": 30,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "8205092",
+      "name": "SHEARWATER RCS",
+      "dist_km": 4.5,
+      "elev_m": 45.3,
+      "delev_m": 27.3,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "8205092",
+       "8205090",
+       "8205091"
+      ]
+     }
+    },
+    "heat30_share": {
+     "value": 73.3,
+     "years": 30,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "8205092",
+      "name": "SHEARWATER RCS",
+      "dist_km": 4.5,
+      "elev_m": 45.3,
+      "delev_m": 27.3,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "8205092",
+       "8205090",
+       "8205091"
+      ]
+     }
+    },
+    "snow10_days": {
+     "value": null,
+     "note": "not found at the nearest stations tried within the matching limits (up to 12 for ECCC daily, 6 for GHCN-Daily)"
+    },
+    "humidex30_days": {
+     "value": 21.3,
+     "years": 29,
+     "source": "ECCC hourly climate observations (HUMIDEX field), MSC GeoMet climate-hourly (https://api.weather.gc.ca/collections/climate-hourly), May–Sep 1991–2020",
+     "station": {
+      "id": "8205092",
+      "name": "SHEARWATER RCS",
+      "dist_km": 4.5,
+      "elev_m": 45.3,
+      "delev_m": 27.3,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "8205092",
+       "8205090",
+       "8205091"
+      ],
+      "by_month": {
+       "5": 0.21,
+       "6": 1.69,
+       "7": 7.79,
+       "8": 9.17,
+       "9": 2.45
+      }
+     }
+    }
+   },
+   "flags": {
+    "hard_freeze": {
+     "value": true,
+     "rule": "A daily minimum of −2 °C (28 °F) or colder in at least half of years (Step 7 decision 2).",
+     "basis": "hard_freeze_share"
+    },
+    "heavy_snow": {
+     "value": "unknown",
+     "rule": "Normal annual snowfall of at least 100 cm (39 in).",
+     "basis": "snowfall_cm"
+    },
+    "freeze_thaw": {
+     "value": true,
+     "rule": "At least 60 days a year with maximum above 0 °C (32 °F) and minimum 0 °C (32 °F) or lower.",
+     "basis": "freeze_thaw_days"
+    },
+    "ice_dam_risk": {
+     "value": "unknown",
+     "rule": "heavy_snow and freeze_thaw both apply (locked definition).",
+     "basis": "heavy_snow and freeze_thaw"
+    },
+    "heavy_rain": {
+     "value": true,
+     "rule": "At least 5 days a year with 25 mm (US: 1.00 in = 25.4 mm) or more of precipitation.",
+     "basis": "rain25_days"
+    },
+    "high_humidity": {
+     "value": true,
+     "rule": "At least 20 days a year with humidex 30 or more (daily maximum from hourly data, May to September).",
+     "basis": "humidex30_days"
+    },
+    "extreme_heat": {
+     "value": false,
+     "rule": "At least 10 days a year with a maximum of 30 °C (86 °F) or more.",
+     "basis": "heat30_days"
+    },
+    "high_wind": {
+     "value": "unknown",
+     "rule": "Official maps: NBC Table C-2 wind pressures (Canada), FEMA National Risk Index strong wind (US) (Step 7 decision 4).",
+     "basis": "not built: the National Building Code PDF is behind an archive notice that a script cannot pass"
+    },
+    "radon_zone": {
+     "value": true,
+     "rule": "Applies everywhere (Step 7 decision 9).",
+     "basis": "decision"
+    },
+    "termite_zone": {
+     "value": false,
+     "rule": "Off everywhere until a source is chosen (Step 7 decision 10).",
+     "basis": "decision"
+    },
+    "flood_prone": {
+     "value": "unknown",
+     "rule": "Decided by the buyer at intake; the flood task shows unless they answer no (Step 7 decision 8).",
+     "basis": "intake question; shows unless the buyer says no"
+    },
+    "hail_prone": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "hurricane_prone": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "tornado_prone": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "drought": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "wildfire_risk": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    }
+   },
+   "dates": {
+    "last_frost": {
+     "date": "04-26",
+     "how": "calculated",
+     "rule": "50% date of the last spring minimum of 0 °C (32 °F) or lower; only where frost happens in at least half of years. Fallback 1 March."
+    },
+    "first_frost": {
+     "date": "11-02",
+     "how": "calculated",
+     "rule": "50% date of the first fall minimum of 0 °C (32 °F) or lower; same gate. Fallback 1 December."
+    },
+    "heating_season_start": {
+     "date": "10-16",
+     "how": "calculated",
+     "rule": "Normal daily mean falls below 10 °C (50 °F), interpolated between mid-month values. Fallback 1 November."
+    },
+    "heating_season_end": {
+     "date": "05-18",
+     "how": "calculated",
+     "rule": "Normal daily mean rises back to 10 °C (50 °F). Fallback 1 March."
+    },
+    "cooling_season_start": {
+     "date": "06-24",
+     "how": "calculated at 20 °C",
+     "rule": "Normal daily maximum reaches 20 °C (68 °F); in hot places (every month's normal maximum is 15 °C / 59 °F or more) it must reach 29 °C (84 °F) instead (Step 7 decision 6). Fallback 1 April."
+    },
+    "cooling_season_end": {
+     "date": "09-16",
+     "how": "calculated at 20 °C",
+     "rule": "Normal daily maximum falls back below the same threshold. Fallback 1 November."
+    },
+    "snowmelt": {
+     "date": "04-26",
+     "how": "falls back to last_frost (no lasting snow cover)",
+     "rule": "Average snow depth on the ground drops below 1 cm (10 mm) in spring. Falls back to last_frost (as the task data already say)."
+    },
+    "leaf_drop": {
+     "date": "11-23",
+     "how": "calculated",
+     "rule": "21 days after first_frost (old project rule; no official dataset). Fallback 1 December."
+    },
+    "humid_season_start": {
+     "date": "06-01",
+     "how": "calculated",
+     "rule": "First month averaging at least 1 day with humidex 30 or more. Falls back to cooling_season_start."
+    },
+    "hail_season_start": {
+     "date": "05-01",
+     "how": "fallback (not built)",
+     "rule": "No data built yet; fallback 1 May."
+    },
+    "hurricane_season_start": {
+     "date": "06-01",
+     "how": "fixed (NHC)",
+     "rule": "Atlantic hurricane season start, 1 June (NOAA National Hurricane Center)."
+    },
+    "wildfire_season_start": {
+     "date": "05-01",
+     "how": "fallback (not built)",
+     "rule": "No data built yet; fallback 1 May."
+    }
+   },
+   "stations": {},
+   "cooling_threshold_c": 20,
+   "cooling_before": {
+    "start": "06-24",
+    "end": "09-16"
+   }
+  },
+  "Toronto": {
+   "place": "Toronto",
+   "country": "CA",
+   "postal": "M5H",
+   "point": {
+    "lon": -79.38215096882021,
+    "lat": 43.64859509276917,
+    "method": "area centroid of the 2021 Census FSA polygon (cartographic boundary file)",
+    "elev_m": 85.0,
+    "elev_source": "NRCan Elevation API (CDEM)"
+   },
+   "values": {
+    "last_frost_50": {
+     "value": "04-13",
+     "years": 30,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "6158350",
+      "name": "TORONTO",
+      "dist_km": 2.5,
+      "elev_m": 112.5,
+      "delev_m": 27.5,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "6158350",
+       "6158355"
+      ]
+     }
+    },
+    "first_frost_50": {
+     "value": "11-06",
+     "years": 30,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "6158350",
+      "name": "TORONTO",
+      "dist_km": 2.5,
+      "elev_m": 112.5,
+      "delev_m": 27.5,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "6158350",
+       "6158355"
+      ]
+     }
+    },
+    "frost_share": {
+     "value": 100.0,
+     "years": 30,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "6158350",
+      "name": "TORONTO",
+      "dist_km": 2.5,
+      "elev_m": 112.5,
+      "delev_m": 27.5,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "6158350",
+       "6158355"
+      ]
+     }
+    },
+    "hard_freeze_share": {
+     "value": 100.0,
+     "years": 30,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "6158350",
+      "name": "TORONTO",
+      "dist_km": 2.5,
+      "elev_m": 112.5,
+      "delev_m": 27.5,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "6158350",
+       "6158355"
+      ]
+     }
+    },
+    "freeze_thaw_days": {
+     "value": 58.0,
+     "years": 30,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "6158350",
+      "name": "TORONTO",
+      "dist_km": 2.5,
+      "elev_m": 112.5,
+      "delev_m": 27.5,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "6158350",
+       "6158355"
+      ]
+     }
+    },
+    "heat30_days": {
+     "value": 14.6,
+     "years": 30,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "6158350",
+      "name": "TORONTO",
+      "dist_km": 2.5,
+      "elev_m": 112.5,
+      "delev_m": 27.5,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "6158350",
+       "6158355"
+      ]
+     }
+    },
+    "rain25_days": {
+     "value": 5.1,
+     "years": 30,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "6158350",
+      "name": "TORONTO",
+      "dist_km": 2.5,
+      "elev_m": 112.5,
+      "delev_m": 27.5,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "6158350",
+       "6158355"
+      ]
+     }
+    },
+    "snowfall_cm": {
+     "value": null,
+     "note": "not found at the nearest stations tried within the matching limits (up to 12 for ECCC daily, 6 for GHCN-Daily)"
+    },
+    "snowmelt": {
+     "value": null,
+     "note": "not found at the nearest stations tried within the matching limits (up to 12 for ECCC daily, 6 for GHCN-Daily)"
+    },
+    "monthly_mean_c": {
+     "value": [
+      -3.49,
+      -2.71,
+      1.64,
+      7.78,
+      14.43,
+      19.74,
+      22.54,
+      21.87,
+      17.9,
+      11.15,
+      5.18,
+      -0.06
+     ],
+     "years": 30,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "6158350",
+      "name": "TORONTO",
+      "dist_km": 2.5,
+      "elev_m": 112.5,
+      "delev_m": 27.5,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "6158350",
+       "6158355"
+      ]
+     }
+    },
+    "monthly_max_c": {
+     "value": [
+      -0.3,
+      0.58,
+      5.1,
+      11.66,
+      18.84,
+      24.22,
+      26.99,
+      26.1,
+      21.98,
+      14.61,
+      8.09,
+      2.62
+     ],
+     "years": 30,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "6158350",
+      "name": "TORONTO",
+      "dist_km": 2.5,
+      "elev_m": 112.5,
+      "delev_m": 27.5,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "6158350",
+       "6158355"
+      ]
+     }
+    },
+    "heat30_share": {
+     "value": 100.0,
+     "years": 30,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "6158350",
+      "name": "TORONTO",
+      "dist_km": 2.5,
+      "elev_m": 112.5,
+      "delev_m": 27.5,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "6158350",
+       "6158355"
+      ]
+     }
+    },
+    "snow10_days": {
+     "value": null,
+     "note": "not found at the nearest stations tried within the matching limits (up to 12 for ECCC daily, 6 for GHCN-Daily)"
+    },
+    "humidex30_days": {
+     "value": 49.6,
+     "years": 26,
+     "source": "ECCC hourly climate observations (HUMIDEX field), MSC GeoMet climate-hourly (https://api.weather.gc.ca/collections/climate-hourly), May–Sep 1991–2020",
+     "station": {
+      "id": "6158666",
+      "name": "TORONTO IS A (AUT)",
+      "dist_km": 2.2,
+      "elev_m": 76.5,
+      "delev_m": -8.5,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "6158666",
+       "6158665",
+       "6158667",
+       "6158359"
+      ],
+      "by_month": {
+       "5": 1.31,
+       "6": 7.31,
+       "7": 17.27,
+       "8": 17.15,
+       "9": 6.58
+      }
+     }
+    }
+   },
+   "flags": {
+    "hard_freeze": {
+     "value": true,
+     "rule": "A daily minimum of −2 °C (28 °F) or colder in at least half of years (Step 7 decision 2).",
+     "basis": "hard_freeze_share"
+    },
+    "heavy_snow": {
+     "value": "unknown",
+     "rule": "Normal annual snowfall of at least 100 cm (39 in).",
+     "basis": "snowfall_cm"
+    },
+    "freeze_thaw": {
+     "value": false,
+     "rule": "At least 60 days a year with maximum above 0 °C (32 °F) and minimum 0 °C (32 °F) or lower.",
+     "basis": "freeze_thaw_days"
+    },
+    "ice_dam_risk": {
+     "value": false,
+     "rule": "heavy_snow and freeze_thaw both apply (locked definition).",
+     "basis": "heavy_snow and freeze_thaw"
+    },
+    "heavy_rain": {
+     "value": true,
+     "rule": "At least 5 days a year with 25 mm (US: 1.00 in = 25.4 mm) or more of precipitation.",
+     "basis": "rain25_days"
+    },
+    "high_humidity": {
+     "value": true,
+     "rule": "At least 20 days a year with humidex 30 or more (daily maximum from hourly data, May to September).",
+     "basis": "humidex30_days"
+    },
+    "extreme_heat": {
+     "value": true,
+     "rule": "At least 10 days a year with a maximum of 30 °C (86 °F) or more.",
+     "basis": "heat30_days"
+    },
+    "high_wind": {
+     "value": "unknown",
+     "rule": "Official maps: NBC Table C-2 wind pressures (Canada), FEMA National Risk Index strong wind (US) (Step 7 decision 4).",
+     "basis": "not built: the National Building Code PDF is behind an archive notice that a script cannot pass"
+    },
+    "radon_zone": {
+     "value": true,
+     "rule": "Applies everywhere (Step 7 decision 9).",
+     "basis": "decision"
+    },
+    "termite_zone": {
+     "value": false,
+     "rule": "Off everywhere until a source is chosen (Step 7 decision 10).",
+     "basis": "decision"
+    },
+    "flood_prone": {
+     "value": "unknown",
+     "rule": "Decided by the buyer at intake; the flood task shows unless they answer no (Step 7 decision 8).",
+     "basis": "intake question; shows unless the buyer says no"
+    },
+    "hail_prone": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "hurricane_prone": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "tornado_prone": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "drought": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "wildfire_risk": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    }
+   },
+   "dates": {
+    "last_frost": {
+     "date": "04-13",
+     "how": "calculated",
+     "rule": "50% date of the last spring minimum of 0 °C (32 °F) or lower; only where frost happens in at least half of years. Fallback 1 March."
+    },
+    "first_frost": {
+     "date": "11-06",
+     "how": "calculated",
+     "rule": "50% date of the first fall minimum of 0 °C (32 °F) or lower; same gate. Fallback 1 December."
+    },
+    "heating_season_start": {
+     "date": "10-21",
+     "how": "calculated",
+     "rule": "Normal daily mean falls below 10 °C (50 °F), interpolated between mid-month values. Fallback 1 November."
+    },
+    "heating_season_end": {
+     "date": "04-25",
+     "how": "calculated",
+     "rule": "Normal daily mean rises back to 10 °C (50 °F). Fallback 1 March."
+    },
+    "cooling_season_start": {
+     "date": "05-22",
+     "how": "calculated at 20 °C",
+     "rule": "Normal daily maximum reaches 20 °C (68 °F); in hot places (every month's normal maximum is 15 °C / 59 °F or more) it must reach 29 °C (84 °F) instead (Step 7 decision 6). Fallback 1 April."
+    },
+    "cooling_season_end": {
+     "date": "09-23",
+     "how": "calculated at 20 °C",
+     "rule": "Normal daily maximum falls back below the same threshold. Fallback 1 November."
+    },
+    "snowmelt": {
+     "date": "04-13",
+     "how": "falls back to last_frost (no lasting snow cover)",
+     "rule": "Average snow depth on the ground drops below 1 cm (10 mm) in spring. Falls back to last_frost (as the task data already say)."
+    },
+    "leaf_drop": {
+     "date": "11-27",
+     "how": "calculated",
+     "rule": "21 days after first_frost (old project rule; no official dataset). Fallback 1 December."
+    },
+    "humid_season_start": {
+     "date": "05-01",
+     "how": "calculated",
+     "rule": "First month averaging at least 1 day with humidex 30 or more. Falls back to cooling_season_start."
+    },
+    "hail_season_start": {
+     "date": "05-01",
+     "how": "fallback (not built)",
+     "rule": "No data built yet; fallback 1 May."
+    },
+    "hurricane_season_start": {
+     "date": "06-01",
+     "how": "fixed (NHC)",
+     "rule": "Atlantic hurricane season start, 1 June (NOAA National Hurricane Center)."
+    },
+    "wildfire_season_start": {
+     "date": "05-01",
+     "how": "fallback (not built)",
+     "rule": "No data built yet; fallback 1 May."
+    }
+   },
+   "stations": {},
+   "cooling_threshold_c": 20,
+   "cooling_before": {
+    "start": "05-22",
+    "end": "09-23"
+   }
+  },
+  "Vancouver": {
+   "place": "Vancouver",
+   "country": "CA",
+   "postal": "V6C",
+   "point": {
+    "lon": -123.1178878826839,
+    "lat": 49.286302235236654,
+    "method": "area centroid of the 2021 Census FSA polygon (cartographic boundary file)",
+    "elev_m": 24.0,
+    "elev_source": "NRCan Elevation API (CDEM)"
+   },
+   "values": {
+    "last_frost_50": {
+     "value": "02-27",
+     "years": 27,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "1108446",
+      "name": "VANCOUVER HARBOUR CS",
+      "dist_km": 1.0,
+      "elev_m": 2.5,
+      "delev_m": -21.5,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "1108446",
+       "1105669"
+      ]
+     }
+    },
+    "first_frost_50": {
+     "value": "11-25",
+     "years": 23,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "1108446",
+      "name": "VANCOUVER HARBOUR CS",
+      "dist_km": 1.0,
+      "elev_m": 2.5,
+      "delev_m": -21.5,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "1108446",
+       "1105669"
+      ]
+     }
+    },
+    "frost_share": {
+     "value": 100.0,
+     "years": 28,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "1108446",
+      "name": "VANCOUVER HARBOUR CS",
+      "dist_km": 1.0,
+      "elev_m": 2.5,
+      "delev_m": -21.5,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "1108446",
+       "1105669"
+      ]
+     }
+    },
+    "hard_freeze_share": {
+     "value": 82.1,
+     "years": 28,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "1108446",
+      "name": "VANCOUVER HARBOUR CS",
+      "dist_km": 1.0,
+      "elev_m": 2.5,
+      "delev_m": -21.5,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "1108446",
+       "1105669"
+      ]
+     }
+    },
+    "freeze_thaw_days": {
+     "value": 14.5,
+     "years": 28,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "1108446",
+      "name": "VANCOUVER HARBOUR CS",
+      "dist_km": 1.0,
+      "elev_m": 2.5,
+      "delev_m": -21.5,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "1108446",
+       "1105669"
+      ]
+     }
+    },
+    "heat30_days": {
+     "value": 0.8,
+     "years": 28,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "1108446",
+      "name": "VANCOUVER HARBOUR CS",
+      "dist_km": 1.0,
+      "elev_m": 2.5,
+      "delev_m": -21.5,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "1108446",
+       "1105669"
+      ]
+     }
+    },
+    "rain25_days": {
+     "value": 12.8,
+     "years": 30,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "1108446",
+      "name": "VANCOUVER HARBOUR CS",
+      "dist_km": 1.0,
+      "elev_m": 2.5,
+      "delev_m": -21.5,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "1108446",
+       "1105669"
+      ]
+     }
+    },
+    "snowfall_cm": {
+     "value": 52.4,
+     "years": 20,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "110EF56",
+      "name": "N VANCOUVER CLEVELAND",
+      "dist_km": 8.2,
+      "elev_m": 157.0,
+      "delev_m": 133.0,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "110EF56",
+       "110EFNN",
+       "110N6FF"
+      ]
+     }
+    },
+    "snowmelt": {
+     "value": "02-02",
+     "years": 20,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "110EF56",
+      "name": "N VANCOUVER CLEVELAND",
+      "dist_km": 8.2,
+      "elev_m": 157.0,
+      "delev_m": 133.0,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "110EF56",
+       "110EFNN",
+       "110N6FF"
+      ]
+     }
+    },
+    "monthly_mean_c": {
+     "value": [
+      5.39,
+      5.93,
+      7.59,
+      10.41,
+      13.99,
+      16.48,
+      18.93,
+      18.93,
+      15.78,
+      11.23,
+      7.52,
+      5.19
+     ],
+     "years": 28,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "1108446",
+      "name": "VANCOUVER HARBOUR CS",
+      "dist_km": 1.0,
+      "elev_m": 2.5,
+      "delev_m": -21.5,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "1108446",
+       "1105669"
+      ]
+     }
+    },
+    "monthly_max_c": {
+     "value": [
+      7.45,
+      8.52,
+      10.56,
+      13.94,
+      17.77,
+      20.19,
+      23.01,
+      22.99,
+      19.39,
+      13.9,
+      9.72,
+      7.19
+     ],
+     "years": 28,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "1108446",
+      "name": "VANCOUVER HARBOUR CS",
+      "dist_km": 1.0,
+      "elev_m": 2.5,
+      "delev_m": -21.5,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "1108446",
+       "1105669"
+      ]
+     }
+    },
+    "heat30_share": {
+     "value": 46.4,
+     "years": 28,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "1108446",
+      "name": "VANCOUVER HARBOUR CS",
+      "dist_km": 1.0,
+      "elev_m": 2.5,
+      "delev_m": -21.5,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "1108446",
+       "1105669"
+      ]
+     }
+    },
+    "snow10_days": {
+     "value": 1.45,
+     "years": 20,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "110EF56",
+      "name": "N VANCOUVER CLEVELAND",
+      "dist_km": 8.2,
+      "elev_m": 157.0,
+      "delev_m": 133.0,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "110EF56",
+       "110EFNN",
+       "110N6FF"
+      ]
+     }
+    },
+    "humidex30_days": {
+     "value": 5.4,
+     "years": 22,
+     "source": "ECCC hourly climate observations (HUMIDEX field), MSC GeoMet climate-hourly (https://api.weather.gc.ca/collections/climate-hourly), May–Sep 1991–2020",
+     "station": {
+      "id": "1108446",
+      "name": "VANCOUVER HARBOUR CS",
+      "dist_km": 1.0,
+      "elev_m": 2.5,
+      "delev_m": -21.5,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "1108446"
+      ],
+      "by_month": {
+       "5": 0,
+       "6": 0.55,
+       "7": 2.09,
+       "8": 2.55,
+       "9": 0.18
+      }
+     }
+    }
+   },
+   "flags": {
+    "hard_freeze": {
+     "value": true,
+     "rule": "A daily minimum of −2 °C (28 °F) or colder in at least half of years (Step 7 decision 2).",
+     "basis": "hard_freeze_share"
+    },
+    "heavy_snow": {
+     "value": false,
+     "rule": "Normal annual snowfall of at least 100 cm (39 in).",
+     "basis": "snowfall_cm"
+    },
+    "freeze_thaw": {
+     "value": false,
+     "rule": "At least 60 days a year with maximum above 0 °C (32 °F) and minimum 0 °C (32 °F) or lower.",
+     "basis": "freeze_thaw_days"
+    },
+    "ice_dam_risk": {
+     "value": false,
+     "rule": "heavy_snow and freeze_thaw both apply (locked definition).",
+     "basis": "heavy_snow and freeze_thaw"
+    },
+    "heavy_rain": {
+     "value": true,
+     "rule": "At least 5 days a year with 25 mm (US: 1.00 in = 25.4 mm) or more of precipitation.",
+     "basis": "rain25_days"
+    },
+    "high_humidity": {
+     "value": false,
+     "rule": "At least 20 days a year with humidex 30 or more (daily maximum from hourly data, May to September).",
+     "basis": "humidex30_days"
+    },
+    "extreme_heat": {
+     "value": false,
+     "rule": "At least 10 days a year with a maximum of 30 °C (86 °F) or more.",
+     "basis": "heat30_days"
+    },
+    "high_wind": {
+     "value": "unknown",
+     "rule": "Official maps: NBC Table C-2 wind pressures (Canada), FEMA National Risk Index strong wind (US) (Step 7 decision 4).",
+     "basis": "not built: the National Building Code PDF is behind an archive notice that a script cannot pass"
+    },
+    "radon_zone": {
+     "value": true,
+     "rule": "Applies everywhere (Step 7 decision 9).",
+     "basis": "decision"
+    },
+    "termite_zone": {
+     "value": false,
+     "rule": "Off everywhere until a source is chosen (Step 7 decision 10).",
+     "basis": "decision"
+    },
+    "flood_prone": {
+     "value": "unknown",
+     "rule": "Decided by the buyer at intake; the flood task shows unless they answer no (Step 7 decision 8).",
+     "basis": "intake question; shows unless the buyer says no"
+    },
+    "hail_prone": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "hurricane_prone": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "tornado_prone": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "drought": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "wildfire_risk": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    }
+   },
+   "dates": {
+    "last_frost": {
+     "date": "02-27",
+     "how": "calculated",
+     "rule": "50% date of the last spring minimum of 0 °C (32 °F) or lower; only where frost happens in at least half of years. Fallback 1 March."
+    },
+    "first_frost": {
+     "date": "11-25",
+     "how": "calculated",
+     "rule": "50% date of the first fall minimum of 0 °C (32 °F) or lower; same gate. Fallback 1 December."
+    },
+    "heating_season_start": {
+     "date": "10-25",
+     "how": "calculated",
+     "rule": "Normal daily mean falls below 10 °C (50 °F), interpolated between mid-month values. Fallback 1 November."
+    },
+    "heating_season_end": {
+     "date": "04-10",
+     "how": "calculated",
+     "rule": "Normal daily mean rises back to 10 °C (50 °F). Fallback 1 March."
+    },
+    "cooling_season_start": {
+     "date": "06-13",
+     "how": "calculated at 20 °C",
+     "rule": "Normal daily maximum reaches 20 °C (68 °F); in hot places (every month's normal maximum is 15 °C / 59 °F or more) it must reach 29 °C (84 °F) instead (Step 7 decision 6). Fallback 1 April."
+    },
+    "cooling_season_end": {
+     "date": "09-10",
+     "how": "calculated at 20 °C",
+     "rule": "Normal daily maximum falls back below the same threshold. Fallback 1 November."
+    },
+    "snowmelt": {
+     "date": "02-02",
+     "how": "calculated",
+     "rule": "Average snow depth on the ground drops below 1 cm (10 mm) in spring. Falls back to last_frost (as the task data already say)."
+    },
+    "leaf_drop": {
+     "date": "12-16",
+     "how": "calculated",
+     "rule": "21 days after first_frost (old project rule; no official dataset). Fallback 1 December."
+    },
+    "humid_season_start": {
+     "date": "07-01",
+     "how": "calculated",
+     "rule": "First month averaging at least 1 day with humidex 30 or more. Falls back to cooling_season_start."
+    },
+    "hail_season_start": {
+     "date": "05-01",
+     "how": "fallback (not built)",
+     "rule": "No data built yet; fallback 1 May."
+    },
+    "hurricane_season_start": {
+     "date": "06-01",
+     "how": "fixed (NHC)",
+     "rule": "Atlantic hurricane season start, 1 June (NOAA National Hurricane Center)."
+    },
+    "wildfire_season_start": {
+     "date": "05-01",
+     "how": "fallback (not built)",
+     "rule": "No data built yet; fallback 1 May."
+    }
+   },
+   "stations": {},
+   "cooling_threshold_c": 20,
+   "cooling_before": {
+    "start": "06-13",
+    "end": "09-10"
+   }
+  },
+  "Winnipeg": {
+   "place": "Winnipeg",
+   "country": "CA",
+   "postal": "R3C",
+   "point": {
+    "lon": -97.26058830453727,
+    "lat": 50.002699177287596,
+    "method": "area centroid of the 2021 Census FSA polygon (cartographic boundary file)",
+    "elev_m": 239.0,
+    "elev_source": "NRCan Elevation API (CDEM)"
+   },
+   "values": {
+    "last_frost_50": {
+     "value": "05-24",
+     "years": 29,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "502S001",
+      "name": "WINNIPEG A CS",
+      "dist_km": 9.6,
+      "elev_m": 238.7,
+      "delev_m": -0.3,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "502S001",
+       "5023222",
+       "5023224",
+       "5023223",
+       "5023226",
+       "5023227"
+      ]
+     }
+    },
+    "first_frost_50": {
+     "value": "09-23",
+     "years": 29,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "502S001",
+      "name": "WINNIPEG A CS",
+      "dist_km": 9.6,
+      "elev_m": 238.7,
+      "delev_m": -0.3,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "502S001",
+       "5023222",
+       "5023224",
+       "5023223",
+       "5023226",
+       "5023227"
+      ]
+     }
+    },
+    "frost_share": {
+     "value": 100.0,
+     "years": 29,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "502S001",
+      "name": "WINNIPEG A CS",
+      "dist_km": 9.6,
+      "elev_m": 238.7,
+      "delev_m": -0.3,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "502S001",
+       "5023222",
+       "5023224",
+       "5023223",
+       "5023226",
+       "5023227"
+      ]
+     }
+    },
+    "hard_freeze_share": {
+     "value": 100.0,
+     "years": 29,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "502S001",
+      "name": "WINNIPEG A CS",
+      "dist_km": 9.6,
+      "elev_m": 238.7,
+      "delev_m": -0.3,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "502S001",
+       "5023222",
+       "5023224",
+       "5023223",
+       "5023226",
+       "5023227"
+      ]
+     }
+    },
+    "freeze_thaw_days": {
+     "value": 78.8,
+     "years": 29,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "502S001",
+      "name": "WINNIPEG A CS",
+      "dist_km": 9.6,
+      "elev_m": 238.7,
+      "delev_m": -0.3,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "502S001",
+       "5023222",
+       "5023224",
+       "5023223",
+       "5023226",
+       "5023227"
+      ]
+     }
+    },
+    "heat30_days": {
+     "value": 12.0,
+     "years": 29,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "502S001",
+      "name": "WINNIPEG A CS",
+      "dist_km": 9.6,
+      "elev_m": 238.7,
+      "delev_m": -0.3,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "502S001",
+       "5023222",
+       "5023224",
+       "5023223",
+       "5023226",
+       "5023227"
+      ]
+     }
+    },
+    "rain25_days": {
+     "value": 3,
+     "years": 29,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "502S001",
+      "name": "WINNIPEG A CS",
+      "dist_km": 9.6,
+      "elev_m": 238.7,
+      "delev_m": -0.3,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "502S001",
+       "5023222",
+       "5023224",
+       "5023223",
+       "5023226",
+       "5023227"
+      ]
+     }
+    },
+    "snowfall_cm": {
+     "value": null,
+     "note": "not found at the nearest stations tried within the matching limits (up to 12 for ECCC daily, 6 for GHCN-Daily)"
+    },
+    "snowmelt": {
+     "value": null,
+     "note": "not found at the nearest stations tried within the matching limits (up to 12 for ECCC daily, 6 for GHCN-Daily)"
+    },
+    "monthly_mean_c": {
+     "value": [
+      -16.39,
+      -14.11,
+      -6.17,
+      3.64,
+      10.96,
+      16.99,
+      19.38,
+      18.56,
+      13.21,
+      5.05,
+      -4.49,
+      -12.75
+     ],
+     "years": 29,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "502S001",
+      "name": "WINNIPEG A CS",
+      "dist_km": 9.6,
+      "elev_m": 238.7,
+      "delev_m": -0.3,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "502S001",
+       "5023222",
+       "5023224",
+       "5023223",
+       "5023226",
+       "5023227"
+      ]
+     }
+    },
+    "monthly_max_c": {
+     "value": [
+      -11.46,
+      -8.87,
+      -0.96,
+      9.86,
+      17.84,
+      23.22,
+      25.74,
+      25.36,
+      19.6,
+      10.32,
+      -0.07,
+      -8.18
+     ],
+     "years": 29,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "502S001",
+      "name": "WINNIPEG A CS",
+      "dist_km": 9.6,
+      "elev_m": 238.7,
+      "delev_m": -0.3,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "502S001",
+       "5023222",
+       "5023224",
+       "5023223",
+       "5023226",
+       "5023227"
+      ]
+     }
+    },
+    "heat30_share": {
+     "value": 100.0,
+     "years": 29,
+     "source": "ECCC daily climate observations, MSC GeoMet climate-daily (https://api.weather.gc.ca/collections/climate-daily), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "502S001",
+      "name": "WINNIPEG A CS",
+      "dist_km": 9.6,
+      "elev_m": 238.7,
+      "delev_m": -0.3,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "502S001",
+       "5023222",
+       "5023224",
+       "5023223",
+       "5023226",
+       "5023227"
+      ]
+     }
+    },
+    "snow10_days": {
+     "value": null,
+     "note": "not found at the nearest stations tried within the matching limits (up to 12 for ECCC daily, 6 for GHCN-Daily)"
+    },
+    "humidex30_days": {
+     "value": 40.1,
+     "years": 30,
+     "source": "ECCC hourly climate observations (HUMIDEX field), MSC GeoMet climate-hourly (https://api.weather.gc.ca/collections/climate-hourly), May–Sep 1991–2020",
+     "station": {
+      "id": "502S001",
+      "name": "WINNIPEG A CS",
+      "dist_km": 9.6,
+      "elev_m": 238.7,
+      "delev_m": -0.3,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "502S001",
+       "5023222",
+       "5023226",
+       "5023227"
+      ],
+      "by_month": {
+       "5": 1.2,
+       "6": 7.4,
+       "7": 15.4,
+       "8": 12.57,
+       "9": 3.53
+      }
+     }
+    }
+   },
+   "flags": {
+    "hard_freeze": {
+     "value": true,
+     "rule": "A daily minimum of −2 °C (28 °F) or colder in at least half of years (Step 7 decision 2).",
+     "basis": "hard_freeze_share"
+    },
+    "heavy_snow": {
+     "value": "unknown",
+     "rule": "Normal annual snowfall of at least 100 cm (39 in).",
+     "basis": "snowfall_cm"
+    },
+    "freeze_thaw": {
+     "value": true,
+     "rule": "At least 60 days a year with maximum above 0 °C (32 °F) and minimum 0 °C (32 °F) or lower.",
+     "basis": "freeze_thaw_days"
+    },
+    "ice_dam_risk": {
+     "value": "unknown",
+     "rule": "heavy_snow and freeze_thaw both apply (locked definition).",
+     "basis": "heavy_snow and freeze_thaw"
+    },
+    "heavy_rain": {
+     "value": false,
+     "rule": "At least 5 days a year with 25 mm (US: 1.00 in = 25.4 mm) or more of precipitation.",
+     "basis": "rain25_days"
+    },
+    "high_humidity": {
+     "value": true,
+     "rule": "At least 20 days a year with humidex 30 or more (daily maximum from hourly data, May to September).",
+     "basis": "humidex30_days"
+    },
+    "extreme_heat": {
+     "value": true,
+     "rule": "At least 10 days a year with a maximum of 30 °C (86 °F) or more.",
+     "basis": "heat30_days"
+    },
+    "high_wind": {
+     "value": "unknown",
+     "rule": "Official maps: NBC Table C-2 wind pressures (Canada), FEMA National Risk Index strong wind (US) (Step 7 decision 4).",
+     "basis": "not built: the National Building Code PDF is behind an archive notice that a script cannot pass"
+    },
+    "radon_zone": {
+     "value": true,
+     "rule": "Applies everywhere (Step 7 decision 9).",
+     "basis": "decision"
+    },
+    "termite_zone": {
+     "value": false,
+     "rule": "Off everywhere until a source is chosen (Step 7 decision 10).",
+     "basis": "decision"
+    },
+    "flood_prone": {
+     "value": "unknown",
+     "rule": "Decided by the buyer at intake; the flood task shows unless they answer no (Step 7 decision 8).",
+     "basis": "intake question; shows unless the buyer says no"
+    },
+    "hail_prone": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "hurricane_prone": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "tornado_prone": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "drought": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "wildfire_risk": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    }
+   },
+   "dates": {
+    "last_frost": {
+     "date": "05-24",
+     "how": "calculated",
+     "rule": "50% date of the last spring minimum of 0 °C (32 °F) or lower; only where frost happens in at least half of years. Fallback 1 March."
+    },
+    "first_frost": {
+     "date": "09-23",
+     "how": "calculated",
+     "rule": "50% date of the first fall minimum of 0 °C (32 °F) or lower; same gate. Fallback 1 December."
+    },
+    "heating_season_start": {
+     "date": "09-27",
+     "how": "calculated",
+     "rule": "Normal daily mean falls below 10 °C (50 °F), interpolated between mid-month values. Fallback 1 November."
+    },
+    "heating_season_end": {
+     "date": "05-11",
+     "how": "calculated",
+     "rule": "Normal daily mean rises back to 10 °C (50 °F). Fallback 1 March."
+    },
+    "cooling_season_start": {
+     "date": "05-27",
+     "how": "calculated at 20 °C",
+     "rule": "Normal daily maximum reaches 20 °C (68 °F); in hot places (every month's normal maximum is 15 °C / 59 °F or more) it must reach 29 °C (84 °F) instead (Step 7 decision 6). Fallback 1 April."
+    },
+    "cooling_season_end": {
+     "date": "09-13",
+     "how": "calculated at 20 °C",
+     "rule": "Normal daily maximum falls back below the same threshold. Fallback 1 November."
+    },
+    "snowmelt": {
+     "date": "05-24",
+     "how": "falls back to last_frost (no lasting snow cover)",
+     "rule": "Average snow depth on the ground drops below 1 cm (10 mm) in spring. Falls back to last_frost (as the task data already say)."
+    },
+    "leaf_drop": {
+     "date": "10-14",
+     "how": "calculated",
+     "rule": "21 days after first_frost (old project rule; no official dataset). Fallback 1 December."
+    },
+    "humid_season_start": {
+     "date": "05-01",
+     "how": "calculated",
+     "rule": "First month averaging at least 1 day with humidex 30 or more. Falls back to cooling_season_start."
+    },
+    "hail_season_start": {
+     "date": "05-01",
+     "how": "fallback (not built)",
+     "rule": "No data built yet; fallback 1 May."
+    },
+    "hurricane_season_start": {
+     "date": "06-01",
+     "how": "fixed (NHC)",
+     "rule": "Atlantic hurricane season start, 1 June (NOAA National Hurricane Center)."
+    },
+    "wildfire_season_start": {
+     "date": "05-01",
+     "how": "fallback (not built)",
+     "rule": "No data built yet; fallback 1 May."
+    }
+   },
+   "stations": {},
+   "cooling_threshold_c": 20,
+   "cooling_before": {
+    "start": "05-27",
+    "end": "09-13"
+   }
+  },
+  "Phoenix": {
+   "place": "Phoenix",
+   "country": "US",
+   "postal": "85004",
+   "point": {
+    "lat": 33.451609,
+    "lon": -112.06988,
+    "method": "internal point of the ZCTA (Census 2024 Gazetteer)",
+    "elev_m": 332.0,
+    "elev_source": "USGS Elevation Point Query Service (3DEP)"
+   },
+   "values": {
+    "last_frost_50": {
+     "value": "01-05",
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USW00023183",
+      "name": "PHOENIX SKY HARBOR INTL AP GSN 72278",
+      "dist_km": 6.7,
+      "elev_m": 337.4,
+      "delev_m": 5.4,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-TMIN-PRBLST-T32FP50"
+     }
+    },
+    "first_frost_50": {
+     "value": "01-03",
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USW00023183",
+      "name": "PHOENIX SKY HARBOR INTL AP GSN 72278",
+      "dist_km": 6.7,
+      "elev_m": 337.4,
+      "delev_m": 5.4,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-TMIN-PRBFST-T32FP50"
+     }
+    },
+    "frost_share": {
+     "value": 17.5,
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USW00023183",
+      "name": "PHOENIX SKY HARBOR INTL AP GSN 72278",
+      "dist_km": 6.7,
+      "elev_m": 337.4,
+      "delev_m": 5.4,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-TMIN-PRBOCC-LSTH032"
+     }
+    },
+    "hard_freeze_share": {
+     "value": 0.8,
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USW00023183",
+      "name": "PHOENIX SKY HARBOR INTL AP GSN 72278",
+      "dist_km": 6.7,
+      "elev_m": 337.4,
+      "delev_m": 5.4,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-TMIN-PRBOCC-LSTH028"
+     }
+    },
+    "rain25_days": {
+     "value": 0.9,
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USW00023183",
+      "name": "PHOENIX SKY HARBOR INTL AP GSN 72278",
+      "dist_km": 6.7,
+      "elev_m": 337.4,
+      "delev_m": 5.4,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-PRCP-AVGNDS-GE100HI"
+     }
+    },
+    "snowfall_cm": {
+     "value": 0.0,
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USC00028112",
+      "name": "SOUTH PHOENIX",
+      "dist_km": 7.8,
+      "elev_m": 352.0,
+      "delev_m": 20.0,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-SNOW-NORMAL"
+     }
+    },
+    "snow10_days": {
+     "value": 0.0,
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USC00028112",
+      "name": "SOUTH PHOENIX",
+      "dist_km": 7.8,
+      "elev_m": 352.0,
+      "delev_m": 20.0,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-SNOW-AVGNDS-GE040TI"
+     }
+    },
+    "freeze_thaw_days": {
+     "value": 0.6,
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USW00023183",
+      "name": "PHOENIX SKY HARBOR INTL AP GSN 72278",
+      "dist_km": 6.7,
+      "elev_m": 337.4,
+      "delev_m": 5.4,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-TMIN-AVGNDS-LSTH032 minus ANN-TMAX-AVGNDS-LSTH032"
+     }
+    },
+    "monthly_mean_c": {
+     "value": [
+      13.78,
+      15.5,
+      19.06,
+      22.89,
+      27.78,
+      33.0,
+      35.28,
+      34.67,
+      31.78,
+      25.22,
+      18.39,
+      13.22
+     ],
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, monthly by station (https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/)",
+     "station": {
+      "id": "USW00023183",
+      "name": "PHOENIX SKY HARBOR INTL AP GSN 72278",
+      "dist_km": 6.7,
+      "elev_m": 337.4,
+      "delev_m": 5.4,
+      "tier": "within 50 km and 150 m",
+      "field": "MLY-TAVG-NORMAL"
+     }
+    },
+    "monthly_max_c": {
+     "value": [
+      19.78,
+      21.56,
+      25.61,
+      29.72,
+      34.72,
+      40.11,
+      41.39,
+      40.61,
+      38.0,
+      31.78,
+      24.72,
+      19.0
+     ],
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, monthly by station (https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/)",
+     "station": {
+      "id": "USW00023183",
+      "name": "PHOENIX SKY HARBOR INTL AP GSN 72278",
+      "dist_km": 6.7,
+      "elev_m": 337.4,
+      "delev_m": 5.4,
+      "tier": "within 50 km and 150 m",
+      "field": "MLY-TMAX-NORMAL"
+     }
+    },
+    "heat30_days": {
+     "value": 197.6,
+     "years": 30,
+     "source": "NOAA NCEI GHCN-Daily via the Access Data Service (dataset=daily-summaries), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "USW00023183",
+      "name": "PHOENIX SKY HARBOR INTL AP GSN 72278",
+      "dist_km": 6.7,
+      "elev_m": 337.4,
+      "delev_m": 5.4,
+      "tier": "within 50 km and 150 m"
+     }
+    },
+    "snowmelt": {
+     "value": null,
+     "note": "not found at the nearest stations tried within the matching limits (up to 12 for ECCC daily, 6 for GHCN-Daily)"
+    },
+    "heat30_share": {
+     "value": 100.0,
+     "years": 30,
+     "source": "NOAA NCEI GHCN-Daily via the Access Data Service (dataset=daily-summaries), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "USW00023183",
+      "name": "PHOENIX SKY HARBOR INTL AP GSN 72278",
+      "dist_km": 6.7,
+      "elev_m": 337.4,
+      "delev_m": 5.4,
+      "tier": "within 50 km and 150 m"
+     }
+    },
+    "humidex30_days": {
+     "value": null,
+     "note": "not downloaded: the 100 MB download cap was reached"
+    }
+   },
+   "flags": {
+    "hard_freeze": {
+     "value": false,
+     "rule": "A daily minimum of −2 °C (28 °F) or colder in at least half of years (Step 7 decision 2).",
+     "basis": "hard_freeze_share"
+    },
+    "heavy_snow": {
+     "value": false,
+     "rule": "Normal annual snowfall of at least 100 cm (39 in).",
+     "basis": "snowfall_cm"
+    },
+    "freeze_thaw": {
+     "value": false,
+     "rule": "At least 60 days a year with maximum above 0 °C (32 °F) and minimum 0 °C (32 °F) or lower.",
+     "basis": "freeze_thaw_days"
+    },
+    "ice_dam_risk": {
+     "value": false,
+     "rule": "heavy_snow and freeze_thaw both apply (locked definition).",
+     "basis": "heavy_snow and freeze_thaw"
+    },
+    "heavy_rain": {
+     "value": false,
+     "rule": "At least 5 days a year with 25 mm (US: 1.00 in = 25.4 mm) or more of precipitation.",
+     "basis": "rain25_days"
+    },
+    "high_humidity": {
+     "value": "unknown",
+     "rule": "At least 20 days a year with humidex 30 or more (daily maximum from hourly data, May to September).",
+     "basis": "humidex30_days"
+    },
+    "extreme_heat": {
+     "value": true,
+     "rule": "At least 10 days a year with a maximum of 30 °C (86 °F) or more.",
+     "basis": "heat30_days"
+    },
+    "high_wind": {
+     "value": "unknown",
+     "rule": "Official maps: NBC Table C-2 wind pressures (Canada), FEMA National Risk Index strong wind (US) (Step 7 decision 4).",
+     "basis": "not built: FEMA's National Risk Index site (hazards.fema.gov) resets connections from this computer"
+    },
+    "radon_zone": {
+     "value": true,
+     "rule": "Applies everywhere (Step 7 decision 9).",
+     "basis": "decision"
+    },
+    "termite_zone": {
+     "value": false,
+     "rule": "Off everywhere until a source is chosen (Step 7 decision 10).",
+     "basis": "decision"
+    },
+    "flood_prone": {
+     "value": "unknown",
+     "rule": "Decided by the buyer at intake; the flood task shows unless they answer no (Step 7 decision 8).",
+     "basis": "intake question; shows unless the buyer says no"
+    },
+    "hail_prone": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "hurricane_prone": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "tornado_prone": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "drought": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "wildfire_risk": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    }
+   },
+   "dates": {
+    "last_frost": {
+     "date": "03-01",
+     "how": "fallback (frost in fewer than half of years)",
+     "rule": "50% date of the last spring minimum of 0 °C (32 °F) or lower; only where frost happens in at least half of years. Fallback 1 March."
+    },
+    "first_frost": {
+     "date": "12-01",
+     "how": "fallback (frost in fewer than half of years)",
+     "rule": "50% date of the first fall minimum of 0 °C (32 °F) or lower; same gate. Fallback 1 December."
+    },
+    "heating_season_start": {
+     "date": "11-01",
+     "how": "fallback (mean never below 10 °C)",
+     "rule": "Normal daily mean falls below 10 °C (50 °F), interpolated between mid-month values. Fallback 1 November."
+    },
+    "heating_season_end": {
+     "date": "03-01",
+     "how": "fallback (mean never below 10 °C)",
+     "rule": "Normal daily mean rises back to 10 °C (50 °F). Fallback 1 March."
+    },
+    "cooling_season_start": {
+     "date": "04-10",
+     "how": "calculated at 29 °C",
+     "rule": "Normal daily maximum reaches 20 °C (68 °F); in hot places (every month's normal maximum is 15 °C / 59 °F or more) it must reach 29 °C (84 °F) instead (Step 7 decision 6). Fallback 1 April."
+    },
+    "cooling_season_end": {
+     "date": "10-27",
+     "how": "calculated at 29 °C",
+     "rule": "Normal daily maximum falls back below the same threshold. Fallback 1 November."
+    },
+    "snowmelt": {
+     "date": "03-01",
+     "how": "falls back to last_frost (no lasting snow cover)",
+     "rule": "Average snow depth on the ground drops below 1 cm (10 mm) in spring. Falls back to last_frost (as the task data already say)."
+    },
+    "leaf_drop": {
+     "date": "12-01",
+     "how": "fallback (no regular frost)",
+     "rule": "21 days after first_frost (old project rule; no official dataset). Fallback 1 December."
+    },
+    "humid_season_start": {
+     "date": "04-10",
+     "how": "falls back to cooling_season_start",
+     "rule": "First month averaging at least 1 day with humidex 30 or more. Falls back to cooling_season_start."
+    },
+    "hail_season_start": {
+     "date": "05-01",
+     "how": "fallback (not built)",
+     "rule": "No data built yet; fallback 1 May."
+    },
+    "hurricane_season_start": {
+     "date": "06-01",
+     "how": "fixed (NHC)",
+     "rule": "Atlantic hurricane season start, 1 June (NOAA National Hurricane Center)."
+    },
+    "wildfire_season_start": {
+     "date": "05-01",
+     "how": "fallback (not built)",
+     "rule": "No data built yet; fallback 1 May."
+    }
+   },
+   "stations": {},
+   "cooling_threshold_c": 29,
+   "cooling_before": {
+    "start": "01-19",
+    "end": "12-10"
+   }
+  },
+  "Miami": {
+   "place": "Miami",
+   "country": "US",
+   "postal": "33130",
+   "point": {
+    "lat": 25.768524,
+    "lon": -80.203359,
+    "method": "internal point of the ZCTA (Census 2024 Gazetteer)",
+    "elev_m": 1.5,
+    "elev_source": "USGS Elevation Point Query Service (3DEP)"
+   },
+   "values": {
+    "last_frost_50": {
+     "value": null,
+     "note": "not found at the nearest stations tried within the matching limits (up to 12 for ECCC daily, 6 for GHCN-Daily)"
+    },
+    "first_frost_50": {
+     "value": null,
+     "note": "not found at the nearest stations tried within the matching limits (up to 12 for ECCC daily, 6 for GHCN-Daily)"
+    },
+    "frost_share": {
+     "value": 0.2,
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USW00092811",
+      "name": "MIAMI BEACH",
+      "dist_km": 8.2,
+      "elev_m": 0.3,
+      "delev_m": -1.2,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-TMIN-PRBOCC-LSTH032"
+     }
+    },
+    "hard_freeze_share": {
+     "value": 0.0,
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USW00092811",
+      "name": "MIAMI BEACH",
+      "dist_km": 8.2,
+      "elev_m": 0.3,
+      "delev_m": -1.2,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-TMIN-PRBOCC-LSTH028"
+     }
+    },
+    "rain25_days": {
+     "value": 17.2,
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USW00092811",
+      "name": "MIAMI BEACH",
+      "dist_km": 8.2,
+      "elev_m": 0.3,
+      "delev_m": -1.2,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-PRCP-AVGNDS-GE100HI"
+     }
+    },
+    "snowfall_cm": {
+     "value": 0.0,
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USW00092811",
+      "name": "MIAMI BEACH",
+      "dist_km": 8.2,
+      "elev_m": 0.3,
+      "delev_m": -1.2,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-SNOW-NORMAL"
+     }
+    },
+    "snow10_days": {
+     "value": 0.0,
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USW00092811",
+      "name": "MIAMI BEACH",
+      "dist_km": 8.2,
+      "elev_m": 0.3,
+      "delev_m": -1.2,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-SNOW-AVGNDS-GE040TI"
+     }
+    },
+    "freeze_thaw_days": {
+     "value": 0.0,
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USW00092811",
+      "name": "MIAMI BEACH",
+      "dist_km": 8.2,
+      "elev_m": 0.3,
+      "delev_m": -1.2,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-TMIN-AVGNDS-LSTH032 minus ANN-TMAX-AVGNDS-LSTH032"
+     }
+    },
+    "monthly_mean_c": {
+     "value": [
+      19.67,
+      20.56,
+      21.61,
+      23.72,
+      25.67,
+      27.39,
+      28.28,
+      28.39,
+      27.83,
+      26.11,
+      23.22,
+      21.28
+     ],
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, monthly by station (https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/)",
+     "station": {
+      "id": "USW00092811",
+      "name": "MIAMI BEACH",
+      "dist_km": 8.2,
+      "elev_m": 0.3,
+      "delev_m": -1.2,
+      "tier": "within 50 km and 150 m",
+      "field": "MLY-TAVG-NORMAL"
+     }
+    },
+    "monthly_max_c": {
+     "value": [
+      23.11,
+      23.78,
+      24.72,
+      26.44,
+      28.17,
+      30.0,
+      31.0,
+      31.17,
+      30.56,
+      28.72,
+      26.06,
+      24.5
+     ],
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, monthly by station (https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/)",
+     "station": {
+      "id": "USW00092811",
+      "name": "MIAMI BEACH",
+      "dist_km": 8.2,
+      "elev_m": 0.3,
+      "delev_m": -1.2,
+      "tier": "within 50 km and 150 m",
+      "field": "MLY-TMAX-NORMAL"
+     }
+    },
+    "heat30_days": {
+     "value": 123.1,
+     "years": 23,
+     "source": "NOAA NCEI GHCN-Daily via the Access Data Service (dataset=daily-summaries), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "USW00092811",
+      "name": "MIAMI BEACH",
+      "dist_km": 8.2,
+      "elev_m": 0.3,
+      "delev_m": -1.2,
+      "tier": "within 50 km and 150 m"
+     }
+    },
+    "snowmelt": {
+     "value": null,
+     "note": "not found at the nearest stations tried within the matching limits (up to 12 for ECCC daily, 6 for GHCN-Daily)"
+    },
+    "heat30_share": {
+     "value": 100.0,
+     "years": 23,
+     "source": "NOAA NCEI GHCN-Daily via the Access Data Service (dataset=daily-summaries), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "USW00092811",
+      "name": "MIAMI BEACH",
+      "dist_km": 8.2,
+      "elev_m": 0.3,
+      "delev_m": -1.2,
+      "tier": "within 50 km and 150 m"
+     }
+    },
+    "humidex30_days": {
+     "value": null,
+     "note": "not downloaded: the 100 MB download cap was reached"
+    }
+   },
+   "flags": {
+    "hard_freeze": {
+     "value": false,
+     "rule": "A daily minimum of −2 °C (28 °F) or colder in at least half of years (Step 7 decision 2).",
+     "basis": "hard_freeze_share"
+    },
+    "heavy_snow": {
+     "value": false,
+     "rule": "Normal annual snowfall of at least 100 cm (39 in).",
+     "basis": "snowfall_cm"
+    },
+    "freeze_thaw": {
+     "value": false,
+     "rule": "At least 60 days a year with maximum above 0 °C (32 °F) and minimum 0 °C (32 °F) or lower.",
+     "basis": "freeze_thaw_days"
+    },
+    "ice_dam_risk": {
+     "value": false,
+     "rule": "heavy_snow and freeze_thaw both apply (locked definition).",
+     "basis": "heavy_snow and freeze_thaw"
+    },
+    "heavy_rain": {
+     "value": true,
+     "rule": "At least 5 days a year with 25 mm (US: 1.00 in = 25.4 mm) or more of precipitation.",
+     "basis": "rain25_days"
+    },
+    "high_humidity": {
+     "value": "unknown",
+     "rule": "At least 20 days a year with humidex 30 or more (daily maximum from hourly data, May to September).",
+     "basis": "humidex30_days"
+    },
+    "extreme_heat": {
+     "value": true,
+     "rule": "At least 10 days a year with a maximum of 30 °C (86 °F) or more.",
+     "basis": "heat30_days"
+    },
+    "high_wind": {
+     "value": "unknown",
+     "rule": "Official maps: NBC Table C-2 wind pressures (Canada), FEMA National Risk Index strong wind (US) (Step 7 decision 4).",
+     "basis": "not built: FEMA's National Risk Index site (hazards.fema.gov) resets connections from this computer"
+    },
+    "radon_zone": {
+     "value": true,
+     "rule": "Applies everywhere (Step 7 decision 9).",
+     "basis": "decision"
+    },
+    "termite_zone": {
+     "value": false,
+     "rule": "Off everywhere until a source is chosen (Step 7 decision 10).",
+     "basis": "decision"
+    },
+    "flood_prone": {
+     "value": "unknown",
+     "rule": "Decided by the buyer at intake; the flood task shows unless they answer no (Step 7 decision 8).",
+     "basis": "intake question; shows unless the buyer says no"
+    },
+    "hail_prone": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "hurricane_prone": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "tornado_prone": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "drought": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "wildfire_risk": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    }
+   },
+   "dates": {
+    "last_frost": {
+     "date": "03-01",
+     "how": "fallback (frost in fewer than half of years)",
+     "rule": "50% date of the last spring minimum of 0 °C (32 °F) or lower; only where frost happens in at least half of years. Fallback 1 March."
+    },
+    "first_frost": {
+     "date": "12-01",
+     "how": "fallback (frost in fewer than half of years)",
+     "rule": "50% date of the first fall minimum of 0 °C (32 °F) or lower; same gate. Fallback 1 December."
+    },
+    "heating_season_start": {
+     "date": "11-01",
+     "how": "fallback (mean never below 10 °C)",
+     "rule": "Normal daily mean falls below 10 °C (50 °F), interpolated between mid-month values. Fallback 1 November."
+    },
+    "heating_season_end": {
+     "date": "03-01",
+     "how": "fallback (mean never below 10 °C)",
+     "rule": "Normal daily mean rises back to 10 °C (50 °F). Fallback 1 March."
+    },
+    "cooling_season_start": {
+     "date": "05-29",
+     "how": "calculated at 29 °C",
+     "rule": "Normal daily maximum reaches 20 °C (68 °F); in hot places (every month's normal maximum is 15 °C / 59 °F or more) it must reach 29 °C (84 °F) instead (Step 7 decision 6). Fallback 1 April."
+    },
+    "cooling_season_end": {
+     "date": "10-10",
+     "how": "calculated at 29 °C",
+     "rule": "Normal daily maximum falls back below the same threshold. Fallback 1 November."
+    },
+    "snowmelt": {
+     "date": "03-01",
+     "how": "falls back to last_frost (no lasting snow cover)",
+     "rule": "Average snow depth on the ground drops below 1 cm (10 mm) in spring. Falls back to last_frost (as the task data already say)."
+    },
+    "leaf_drop": {
+     "date": "12-01",
+     "how": "fallback (no regular frost)",
+     "rule": "21 days after first_frost (old project rule; no official dataset). Fallback 1 December."
+    },
+    "humid_season_start": {
+     "date": "05-29",
+     "how": "falls back to cooling_season_start",
+     "rule": "First month averaging at least 1 day with humidex 30 or more. Falls back to cooling_season_start."
+    },
+    "hail_season_start": {
+     "date": "05-01",
+     "how": "fallback (not built)",
+     "rule": "No data built yet; fallback 1 May."
+    },
+    "hurricane_season_start": {
+     "date": "06-01",
+     "how": "fixed (NHC)",
+     "rule": "Atlantic hurricane season start, 1 June (NOAA National Hurricane Center)."
+    },
+    "wildfire_season_start": {
+     "date": "05-01",
+     "how": "fallback (not built)",
+     "rule": "No data built yet; fallback 1 May."
+    }
+   },
+   "stations": {},
+   "cooling_threshold_c": 29,
+   "cooling_before": {
+    "start": null,
+    "end": null
+   }
+  },
+  "Denver": {
+   "place": "Denver",
+   "country": "US",
+   "postal": "80202",
+   "point": {
+    "lat": 39.751526,
+    "lon": -104.997673,
+    "method": "internal point of the ZCTA (Census 2024 Gazetteer)",
+    "elev_m": 1584.1,
+    "elev_source": "USGS Elevation Point Query Service (3DEP)"
+   },
+   "values": {
+    "last_frost_50": {
+     "value": "04-30",
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USC00052223",
+      "name": "DENVER WATER DEPT",
+      "dist_km": 2.6,
+      "elev_m": 1593.5,
+      "delev_m": 9.4,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-TMIN-PRBLST-T32FP50"
+     }
+    },
+    "first_frost_50": {
+     "value": "10-12",
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USC00052223",
+      "name": "DENVER WATER DEPT",
+      "dist_km": 2.6,
+      "elev_m": 1593.5,
+      "delev_m": 9.4,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-TMIN-PRBFST-T32FP50"
+     }
+    },
+    "frost_share": {
+     "value": 100.0,
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USC00052223",
+      "name": "DENVER WATER DEPT",
+      "dist_km": 2.6,
+      "elev_m": 1593.5,
+      "delev_m": 9.4,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-TMIN-PRBOCC-LSTH032"
+     }
+    },
+    "hard_freeze_share": {
+     "value": 100.0,
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USC00052223",
+      "name": "DENVER WATER DEPT",
+      "dist_km": 2.6,
+      "elev_m": 1593.5,
+      "delev_m": 9.4,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-TMIN-PRBOCC-LSTH028"
+     }
+    },
+    "rain25_days": {
+     "value": 1.8,
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USC00052223",
+      "name": "DENVER WATER DEPT",
+      "dist_km": 2.6,
+      "elev_m": 1593.5,
+      "delev_m": 9.4,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-PRCP-AVGNDS-GE100HI"
+     }
+    },
+    "snowfall_cm": {
+     "value": 103.4,
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USC00052223",
+      "name": "DENVER WATER DEPT",
+      "dist_km": 2.6,
+      "elev_m": 1593.5,
+      "delev_m": 9.4,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-SNOW-NORMAL"
+     }
+    },
+    "snow10_days": {
+     "value": 2.6,
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USC00052223",
+      "name": "DENVER WATER DEPT",
+      "dist_km": 2.6,
+      "elev_m": 1593.5,
+      "delev_m": 9.4,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-SNOW-AVGNDS-GE040TI"
+     }
+    },
+    "freeze_thaw_days": {
+     "value": 136.5,
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USC00052223",
+      "name": "DENVER WATER DEPT",
+      "dist_km": 2.6,
+      "elev_m": 1593.5,
+      "delev_m": 9.4,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-TMIN-AVGNDS-LSTH032 minus ANN-TMAX-AVGNDS-LSTH032"
+     }
+    },
+    "monthly_mean_c": {
+     "value": [
+      1.61,
+      1.89,
+      6.5,
+      10.06,
+      15.22,
+      21.44,
+      24.78,
+      23.78,
+      19.0,
+      11.44,
+      5.39,
+      1.11
+     ],
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, monthly by station (https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/)",
+     "station": {
+      "id": "USC00052223",
+      "name": "DENVER WATER DEPT",
+      "dist_km": 2.6,
+      "elev_m": 1593.5,
+      "delev_m": 9.4,
+      "tier": "within 50 km and 150 m",
+      "field": "MLY-TAVG-NORMAL"
+     }
+    },
+    "monthly_max_c": {
+     "value": [
+      9.17,
+      9.44,
+      14.39,
+      17.83,
+      22.78,
+      29.61,
+      33.0,
+      32.0,
+      27.56,
+      19.78,
+      13.28,
+      8.5
+     ],
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, monthly by station (https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/)",
+     "station": {
+      "id": "USC00052223",
+      "name": "DENVER WATER DEPT",
+      "dist_km": 2.6,
+      "elev_m": 1593.5,
+      "delev_m": 9.4,
+      "tier": "within 50 km and 150 m",
+      "field": "MLY-TMAX-NORMAL"
+     }
+    },
+    "heat30_days": {
+     "value": 86.4,
+     "years": 23,
+     "source": "NOAA NCEI GHCN-Daily via the Access Data Service (dataset=daily-summaries), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "USC00052223",
+      "name": "DENVER WATER DEPT",
+      "dist_km": 2.6,
+      "elev_m": 1593.5,
+      "delev_m": 9.4,
+      "tier": "within 50 km and 150 m"
+     }
+    },
+    "snowmelt": {
+     "value": "03-26",
+     "years": 23,
+     "source": "NOAA NCEI GHCN-Daily via the Access Data Service (dataset=daily-summaries), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "USC00052223",
+      "name": "DENVER WATER DEPT",
+      "dist_km": 2.6,
+      "elev_m": 1593.5,
+      "delev_m": 9.4,
+      "tier": "within 50 km and 150 m"
+     }
+    },
+    "heat30_share": {
+     "value": 100.0,
+     "years": 23,
+     "source": "NOAA NCEI GHCN-Daily via the Access Data Service (dataset=daily-summaries), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "USC00052223",
+      "name": "DENVER WATER DEPT",
+      "dist_km": 2.6,
+      "elev_m": 1593.5,
+      "delev_m": 9.4,
+      "tier": "within 50 km and 150 m"
+     }
+    },
+    "humidex30_days": {
+     "value": null,
+     "note": "not downloaded: the 100 MB download cap was reached"
+    }
+   },
+   "flags": {
+    "hard_freeze": {
+     "value": true,
+     "rule": "A daily minimum of −2 °C (28 °F) or colder in at least half of years (Step 7 decision 2).",
+     "basis": "hard_freeze_share"
+    },
+    "heavy_snow": {
+     "value": true,
+     "rule": "Normal annual snowfall of at least 100 cm (39 in).",
+     "basis": "snowfall_cm"
+    },
+    "freeze_thaw": {
+     "value": true,
+     "rule": "At least 60 days a year with maximum above 0 °C (32 °F) and minimum 0 °C (32 °F) or lower.",
+     "basis": "freeze_thaw_days"
+    },
+    "ice_dam_risk": {
+     "value": true,
+     "rule": "heavy_snow and freeze_thaw both apply (locked definition).",
+     "basis": "heavy_snow and freeze_thaw"
+    },
+    "heavy_rain": {
+     "value": false,
+     "rule": "At least 5 days a year with 25 mm (US: 1.00 in = 25.4 mm) or more of precipitation.",
+     "basis": "rain25_days"
+    },
+    "high_humidity": {
+     "value": "unknown",
+     "rule": "At least 20 days a year with humidex 30 or more (daily maximum from hourly data, May to September).",
+     "basis": "humidex30_days"
+    },
+    "extreme_heat": {
+     "value": true,
+     "rule": "At least 10 days a year with a maximum of 30 °C (86 °F) or more.",
+     "basis": "heat30_days"
+    },
+    "high_wind": {
+     "value": "unknown",
+     "rule": "Official maps: NBC Table C-2 wind pressures (Canada), FEMA National Risk Index strong wind (US) (Step 7 decision 4).",
+     "basis": "not built: FEMA's National Risk Index site (hazards.fema.gov) resets connections from this computer"
+    },
+    "radon_zone": {
+     "value": true,
+     "rule": "Applies everywhere (Step 7 decision 9).",
+     "basis": "decision"
+    },
+    "termite_zone": {
+     "value": false,
+     "rule": "Off everywhere until a source is chosen (Step 7 decision 10).",
+     "basis": "decision"
+    },
+    "flood_prone": {
+     "value": "unknown",
+     "rule": "Decided by the buyer at intake; the flood task shows unless they answer no (Step 7 decision 8).",
+     "basis": "intake question; shows unless the buyer says no"
+    },
+    "hail_prone": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "hurricane_prone": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "tornado_prone": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "drought": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "wildfire_risk": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    }
+   },
+   "dates": {
+    "last_frost": {
+     "date": "04-30",
+     "how": "calculated",
+     "rule": "50% date of the last spring minimum of 0 °C (32 °F) or lower; only where frost happens in at least half of years. Fallback 1 March."
+    },
+    "first_frost": {
+     "date": "10-12",
+     "how": "calculated",
+     "rule": "50% date of the first fall minimum of 0 °C (32 °F) or lower; same gate. Fallback 1 December."
+    },
+    "heating_season_start": {
+     "date": "10-22",
+     "how": "calculated",
+     "rule": "Normal daily mean falls below 10 °C (50 °F), interpolated between mid-month values. Fallback 1 November."
+    },
+    "heating_season_end": {
+     "date": "04-14",
+     "how": "calculated",
+     "rule": "Normal daily mean rises back to 10 °C (50 °F). Fallback 1 March."
+    },
+    "cooling_season_start": {
+     "date": "04-28",
+     "how": "calculated at 20 °C",
+     "rule": "Normal daily maximum reaches 20 °C (68 °F); in hot places (every month's normal maximum is 15 °C / 59 °F or more) it must reach 29 °C (84 °F) instead (Step 7 decision 6). Fallback 1 April."
+    },
+    "cooling_season_end": {
+     "date": "10-14",
+     "how": "calculated at 20 °C",
+     "rule": "Normal daily maximum falls back below the same threshold. Fallback 1 November."
+    },
+    "snowmelt": {
+     "date": "03-26",
+     "how": "calculated",
+     "rule": "Average snow depth on the ground drops below 1 cm (10 mm) in spring. Falls back to last_frost (as the task data already say)."
+    },
+    "leaf_drop": {
+     "date": "11-02",
+     "how": "calculated",
+     "rule": "21 days after first_frost (old project rule; no official dataset). Fallback 1 December."
+    },
+    "humid_season_start": {
+     "date": "04-28",
+     "how": "falls back to cooling_season_start",
+     "rule": "First month averaging at least 1 day with humidex 30 or more. Falls back to cooling_season_start."
+    },
+    "hail_season_start": {
+     "date": "05-01",
+     "how": "fallback (not built)",
+     "rule": "No data built yet; fallback 1 May."
+    },
+    "hurricane_season_start": {
+     "date": "06-01",
+     "how": "fixed (NHC)",
+     "rule": "Atlantic hurricane season start, 1 June (NOAA National Hurricane Center)."
+    },
+    "wildfire_season_start": {
+     "date": "05-01",
+     "how": "fallback (not built)",
+     "rule": "No data built yet; fallback 1 May."
+    }
+   },
+   "stations": {},
+   "cooling_threshold_c": 20,
+   "cooling_before": {
+    "start": "04-28",
+    "end": "10-14"
+   }
+  },
+  "Minneapolis": {
+   "place": "Minneapolis",
+   "country": "US",
+   "postal": "55401",
+   "point": {
+    "lat": 44.985367,
+    "lon": -93.270208,
+    "method": "internal point of the ZCTA (Census 2024 Gazetteer)",
+    "elev_m": 255.7,
+    "elev_source": "USGS Elevation Point Query Service (3DEP)"
+   },
+   "values": {
+    "last_frost_50": {
+     "value": "04-23",
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USC00214884",
+      "name": "LOWER ST ANTHONY FALLS",
+      "dist_km": 2.0,
+      "elev_m": 229.8,
+      "delev_m": -25.9,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-TMIN-PRBLST-T32FP50"
+     }
+    },
+    "first_frost_50": {
+     "value": "10-16",
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USC00214884",
+      "name": "LOWER ST ANTHONY FALLS",
+      "dist_km": 2.0,
+      "elev_m": 229.8,
+      "delev_m": -25.9,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-TMIN-PRBFST-T32FP50"
+     }
+    },
+    "frost_share": {
+     "value": 100.0,
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USC00214884",
+      "name": "LOWER ST ANTHONY FALLS",
+      "dist_km": 2.0,
+      "elev_m": 229.8,
+      "delev_m": -25.9,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-TMIN-PRBOCC-LSTH032"
+     }
+    },
+    "hard_freeze_share": {
+     "value": 100.0,
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USC00214884",
+      "name": "LOWER ST ANTHONY FALLS",
+      "dist_km": 2.0,
+      "elev_m": 229.8,
+      "delev_m": -25.9,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-TMIN-PRBOCC-LSTH028"
+     }
+    },
+    "rain25_days": {
+     "value": 8.1,
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USC00214884",
+      "name": "LOWER ST ANTHONY FALLS",
+      "dist_km": 2.0,
+      "elev_m": 229.8,
+      "delev_m": -25.9,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-PRCP-AVGNDS-GE100HI"
+     }
+    },
+    "snowfall_cm": {
+     "value": 102.6,
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USC00218450",
+      "name": "U OF MN ST PAUL",
+      "dist_km": 7.1,
+      "elev_m": 295.7,
+      "delev_m": 40.0,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-SNOW-NORMAL"
+     }
+    },
+    "snow10_days": {
+     "value": 1.8,
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USC00218450",
+      "name": "U OF MN ST PAUL",
+      "dist_km": 7.1,
+      "elev_m": 295.7,
+      "delev_m": 40.0,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-SNOW-AVGNDS-GE040TI"
+     }
+    },
+    "freeze_thaw_days": {
+     "value": 74.9,
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USC00214884",
+      "name": "LOWER ST ANTHONY FALLS",
+      "dist_km": 2.0,
+      "elev_m": 229.8,
+      "delev_m": -25.9,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-TMIN-AVGNDS-LSTH032 minus ANN-TMAX-AVGNDS-LSTH032"
+     }
+    },
+    "monthly_mean_c": {
+     "value": [
+      -9.5,
+      -7.0,
+      0.0,
+      7.56,
+      14.94,
+      20.33,
+      23.11,
+      21.67,
+      17.11,
+      9.0,
+      0.78,
+      -6.11
+     ],
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, monthly by station (https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/)",
+     "station": {
+      "id": "USC00214884",
+      "name": "LOWER ST ANTHONY FALLS",
+      "dist_km": 2.0,
+      "elev_m": 229.8,
+      "delev_m": -25.9,
+      "tier": "within 50 km and 150 m",
+      "field": "MLY-TAVG-NORMAL"
+     }
+    },
+    "monthly_max_c": {
+     "value": [
+      -5.72,
+      -3.0,
+      4.56,
+      12.89,
+      20.56,
+      25.89,
+      28.39,
+      26.72,
+      22.06,
+      13.33,
+      4.28,
+      -2.78
+     ],
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, monthly by station (https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/)",
+     "station": {
+      "id": "USC00214884",
+      "name": "LOWER ST ANTHONY FALLS",
+      "dist_km": 2.0,
+      "elev_m": 229.8,
+      "delev_m": -25.9,
+      "tier": "within 50 km and 150 m",
+      "field": "MLY-TMAX-NORMAL"
+     }
+    },
+    "heat30_days": {
+     "value": 38.6,
+     "years": 27,
+     "source": "NOAA NCEI GHCN-Daily via the Access Data Service (dataset=daily-summaries), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "USC00214884",
+      "name": "LOWER ST ANTHONY FALLS",
+      "dist_km": 2.0,
+      "elev_m": 229.8,
+      "delev_m": -25.9,
+      "tier": "within 50 km and 150 m"
+     }
+    },
+    "snowmelt": {
+     "value": null,
+     "note": "not found at the nearest stations tried within the matching limits (up to 12 for ECCC daily, 6 for GHCN-Daily)"
+    },
+    "heat30_share": {
+     "value": 100.0,
+     "years": 27,
+     "source": "NOAA NCEI GHCN-Daily via the Access Data Service (dataset=daily-summaries), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "USC00214884",
+      "name": "LOWER ST ANTHONY FALLS",
+      "dist_km": 2.0,
+      "elev_m": 229.8,
+      "delev_m": -25.9,
+      "tier": "within 50 km and 150 m"
+     }
+    },
+    "humidex30_days": {
+     "value": null,
+     "note": "not downloaded: the 100 MB download cap was reached"
+    }
+   },
+   "flags": {
+    "hard_freeze": {
+     "value": true,
+     "rule": "A daily minimum of −2 °C (28 °F) or colder in at least half of years (Step 7 decision 2).",
+     "basis": "hard_freeze_share"
+    },
+    "heavy_snow": {
+     "value": true,
+     "rule": "Normal annual snowfall of at least 100 cm (39 in).",
+     "basis": "snowfall_cm"
+    },
+    "freeze_thaw": {
+     "value": true,
+     "rule": "At least 60 days a year with maximum above 0 °C (32 °F) and minimum 0 °C (32 °F) or lower.",
+     "basis": "freeze_thaw_days"
+    },
+    "ice_dam_risk": {
+     "value": true,
+     "rule": "heavy_snow and freeze_thaw both apply (locked definition).",
+     "basis": "heavy_snow and freeze_thaw"
+    },
+    "heavy_rain": {
+     "value": true,
+     "rule": "At least 5 days a year with 25 mm (US: 1.00 in = 25.4 mm) or more of precipitation.",
+     "basis": "rain25_days"
+    },
+    "high_humidity": {
+     "value": "unknown",
+     "rule": "At least 20 days a year with humidex 30 or more (daily maximum from hourly data, May to September).",
+     "basis": "humidex30_days"
+    },
+    "extreme_heat": {
+     "value": true,
+     "rule": "At least 10 days a year with a maximum of 30 °C (86 °F) or more.",
+     "basis": "heat30_days"
+    },
+    "high_wind": {
+     "value": "unknown",
+     "rule": "Official maps: NBC Table C-2 wind pressures (Canada), FEMA National Risk Index strong wind (US) (Step 7 decision 4).",
+     "basis": "not built: FEMA's National Risk Index site (hazards.fema.gov) resets connections from this computer"
+    },
+    "radon_zone": {
+     "value": true,
+     "rule": "Applies everywhere (Step 7 decision 9).",
+     "basis": "decision"
+    },
+    "termite_zone": {
+     "value": false,
+     "rule": "Off everywhere until a source is chosen (Step 7 decision 10).",
+     "basis": "decision"
+    },
+    "flood_prone": {
+     "value": "unknown",
+     "rule": "Decided by the buyer at intake; the flood task shows unless they answer no (Step 7 decision 8).",
+     "basis": "intake question; shows unless the buyer says no"
+    },
+    "hail_prone": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "hurricane_prone": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "tornado_prone": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "drought": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "wildfire_risk": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    }
+   },
+   "dates": {
+    "last_frost": {
+     "date": "04-23",
+     "how": "calculated",
+     "rule": "50% date of the last spring minimum of 0 °C (32 °F) or lower; only where frost happens in at least half of years. Fallback 1 March."
+    },
+    "first_frost": {
+     "date": "10-16",
+     "how": "calculated",
+     "rule": "50% date of the first fall minimum of 0 °C (32 °F) or lower; same gate. Fallback 1 December."
+    },
+    "heating_season_start": {
+     "date": "10-11",
+     "how": "calculated",
+     "rule": "Normal daily mean falls below 10 °C (50 °F), interpolated between mid-month values. Fallback 1 November."
+    },
+    "heating_season_end": {
+     "date": "04-25",
+     "how": "calculated",
+     "rule": "Normal daily mean rises back to 10 °C (50 °F). Fallback 1 March."
+    },
+    "cooling_season_start": {
+     "date": "05-13",
+     "how": "calculated at 20 °C",
+     "rule": "Normal daily maximum reaches 20 °C (68 °F); in hot places (every month's normal maximum is 15 °C / 59 °F or more) it must reach 29 °C (84 °F) instead (Step 7 decision 6). Fallback 1 April."
+    },
+    "cooling_season_end": {
+     "date": "09-22",
+     "how": "calculated at 20 °C",
+     "rule": "Normal daily maximum falls back below the same threshold. Fallback 1 November."
+    },
+    "snowmelt": {
+     "date": "04-23",
+     "how": "falls back to last_frost (no lasting snow cover)",
+     "rule": "Average snow depth on the ground drops below 1 cm (10 mm) in spring. Falls back to last_frost (as the task data already say)."
+    },
+    "leaf_drop": {
+     "date": "11-06",
+     "how": "calculated",
+     "rule": "21 days after first_frost (old project rule; no official dataset). Fallback 1 December."
+    },
+    "humid_season_start": {
+     "date": "05-13",
+     "how": "falls back to cooling_season_start",
+     "rule": "First month averaging at least 1 day with humidex 30 or more. Falls back to cooling_season_start."
+    },
+    "hail_season_start": {
+     "date": "05-01",
+     "how": "fallback (not built)",
+     "rule": "No data built yet; fallback 1 May."
+    },
+    "hurricane_season_start": {
+     "date": "06-01",
+     "how": "fixed (NHC)",
+     "rule": "Atlantic hurricane season start, 1 June (NOAA National Hurricane Center)."
+    },
+    "wildfire_season_start": {
+     "date": "05-01",
+     "how": "fallback (not built)",
+     "rule": "No data built yet; fallback 1 May."
+    }
+   },
+   "stations": {},
+   "cooling_threshold_c": 20,
+   "cooling_before": {
+    "start": "05-13",
+    "end": "09-22"
+   }
+  },
+  "Houston": {
+   "place": "Houston",
+   "country": "US",
+   "postal": "77002",
+   "point": {
+    "lat": 29.756845,
+    "lon": -95.365652,
+    "method": "internal point of the ZCTA (Census 2024 Gazetteer)",
+    "elev_m": 14.2,
+    "elev_source": "USGS Elevation Point Query Service (3DEP)"
+   },
+   "values": {
+    "last_frost_50": {
+     "value": "02-02",
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USC00414326",
+      "name": "HOUSTON-PORT",
+      "dist_km": 8.4,
+      "elev_m": 5.8,
+      "delev_m": -8.4,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-TMIN-PRBLST-T32FP50"
+     }
+    },
+    "first_frost_50": {
+     "value": "12-25",
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USC00414326",
+      "name": "HOUSTON-PORT",
+      "dist_km": 8.4,
+      "elev_m": 5.8,
+      "delev_m": -8.4,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-TMIN-PRBFST-T32FP50"
+     }
+    },
+    "frost_share": {
+     "value": 90.2,
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USC00414326",
+      "name": "HOUSTON-PORT",
+      "dist_km": 8.4,
+      "elev_m": 5.8,
+      "delev_m": -8.4,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-TMIN-PRBOCC-LSTH032"
+     }
+    },
+    "hard_freeze_share": {
+     "value": 54.6,
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USC00414326",
+      "name": "HOUSTON-PORT",
+      "dist_km": 8.4,
+      "elev_m": 5.8,
+      "delev_m": -8.4,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-TMIN-PRBOCC-LSTH028"
+     }
+    },
+    "rain25_days": {
+     "value": 19.6,
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USC00414321",
+      "name": "HOUSTON HTS",
+      "dist_km": 7.0,
+      "elev_m": 19.8,
+      "delev_m": 5.6,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-PRCP-AVGNDS-GE100HI"
+     }
+    },
+    "snowfall_cm": {
+     "value": 0.0,
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USC00414321",
+      "name": "HOUSTON HTS",
+      "dist_km": 7.0,
+      "elev_m": 19.8,
+      "delev_m": 5.6,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-SNOW-NORMAL"
+     }
+    },
+    "snow10_days": {
+     "value": 0.0,
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USC00414321",
+      "name": "HOUSTON HTS",
+      "dist_km": 7.0,
+      "elev_m": 19.8,
+      "delev_m": 5.6,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-SNOW-AVGNDS-GE040TI"
+     }
+    },
+    "freeze_thaw_days": {
+     "value": 4.8,
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
+     "station": {
+      "id": "USC00414326",
+      "name": "HOUSTON-PORT",
+      "dist_km": 8.4,
+      "elev_m": 5.8,
+      "delev_m": -8.4,
+      "tier": "within 50 km and 150 m",
+      "field": "ANN-TMIN-AVGNDS-LSTH032 minus ANN-TMAX-AVGNDS-LSTH032"
+     }
+    },
+    "monthly_mean_c": {
+     "value": [
+      12.0,
+      14.33,
+      17.5,
+      21.17,
+      25.11,
+      28.39,
+      29.44,
+      29.78,
+      27.11,
+      22.39,
+      16.89,
+      13.11
+     ],
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, monthly by station (https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/)",
+     "station": {
+      "id": "USC00414326",
+      "name": "HOUSTON-PORT",
+      "dist_km": 8.4,
+      "elev_m": 5.8,
+      "delev_m": -8.4,
+      "tier": "within 50 km and 150 m",
+      "field": "MLY-TAVG-NORMAL"
+     }
+    },
+    "monthly_max_c": {
+     "value": [
+      17.11,
+      19.28,
+      22.94,
+      26.22,
+      29.83,
+      32.94,
+      34.0,
+      34.61,
+      32.11,
+      27.72,
+      22.22,
+      18.44
+     ],
+     "years": null,
+     "source": "NOAA NCEI U.S. Climate Normals 1991–2020, monthly by station (https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/)",
+     "station": {
+      "id": "USC00414326",
+      "name": "HOUSTON-PORT",
+      "dist_km": 8.4,
+      "elev_m": 5.8,
+      "delev_m": -8.4,
+      "tier": "within 50 km and 150 m",
+      "field": "MLY-TMAX-NORMAL"
+     }
+    },
+    "heat30_days": {
+     "value": null,
+     "note": "not found at the nearest stations tried within the matching limits (up to 12 for ECCC daily, 6 for GHCN-Daily)"
+    },
+    "snowmelt": {
+     "value": null,
+     "years": 20,
+     "source": "NOAA NCEI GHCN-Daily via the Access Data Service (dataset=daily-summaries), 1991–2020, computed in scripts/climate",
+     "station": {
+      "id": "USC00414321",
+      "name": "HOUSTON HTS",
+      "dist_km": 7.0,
+      "elev_m": 19.8,
+      "delev_m": 5.6,
+      "tier": "within 50 km and 150 m"
+     }
+    },
+    "heat30_share": {
+     "value": null,
+     "note": "not found at the nearest stations tried within the matching limits (up to 12 for ECCC daily, 6 for GHCN-Daily)"
+    },
+    "humidex30_days": {
+     "value": null,
+     "note": "not downloaded: the 100 MB download cap was reached"
+    }
+   },
+   "flags": {
+    "hard_freeze": {
+     "value": true,
+     "rule": "A daily minimum of −2 °C (28 °F) or colder in at least half of years (Step 7 decision 2).",
+     "basis": "hard_freeze_share"
+    },
+    "heavy_snow": {
+     "value": false,
+     "rule": "Normal annual snowfall of at least 100 cm (39 in).",
+     "basis": "snowfall_cm"
+    },
+    "freeze_thaw": {
+     "value": false,
+     "rule": "At least 60 days a year with maximum above 0 °C (32 °F) and minimum 0 °C (32 °F) or lower.",
+     "basis": "freeze_thaw_days"
+    },
+    "ice_dam_risk": {
+     "value": false,
+     "rule": "heavy_snow and freeze_thaw both apply (locked definition).",
+     "basis": "heavy_snow and freeze_thaw"
+    },
+    "heavy_rain": {
+     "value": true,
+     "rule": "At least 5 days a year with 25 mm (US: 1.00 in = 25.4 mm) or more of precipitation.",
+     "basis": "rain25_days"
+    },
+    "high_humidity": {
+     "value": "unknown",
+     "rule": "At least 20 days a year with humidex 30 or more (daily maximum from hourly data, May to September).",
+     "basis": "humidex30_days"
+    },
+    "extreme_heat": {
+     "value": "unknown",
+     "rule": "At least 10 days a year with a maximum of 30 °C (86 °F) or more.",
+     "basis": "heat30_days"
+    },
+    "high_wind": {
+     "value": "unknown",
+     "rule": "Official maps: NBC Table C-2 wind pressures (Canada), FEMA National Risk Index strong wind (US) (Step 7 decision 4).",
+     "basis": "not built: FEMA's National Risk Index site (hazards.fema.gov) resets connections from this computer"
+    },
+    "radon_zone": {
+     "value": true,
+     "rule": "Applies everywhere (Step 7 decision 9).",
+     "basis": "decision"
+    },
+    "termite_zone": {
+     "value": false,
+     "rule": "Off everywhere until a source is chosen (Step 7 decision 10).",
+     "basis": "decision"
+    },
+    "flood_prone": {
+     "value": "unknown",
+     "rule": "Decided by the buyer at intake; the flood task shows unless they answer no (Step 7 decision 8).",
+     "basis": "intake question; shows unless the buyer says no"
+    },
+    "hail_prone": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "hurricane_prone": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "tornado_prone": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "drought": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    },
+    "wildfire_risk": {
+     "value": "unknown",
+     "rule": "No cut-off decided yet.",
+     "basis": "not built in the pilot"
+    }
+   },
+   "dates": {
+    "last_frost": {
+     "date": "02-02",
+     "how": "calculated",
+     "rule": "50% date of the last spring minimum of 0 °C (32 °F) or lower; only where frost happens in at least half of years. Fallback 1 March."
+    },
+    "first_frost": {
+     "date": "12-25",
+     "how": "calculated",
+     "rule": "50% date of the first fall minimum of 0 °C (32 °F) or lower; same gate. Fallback 1 December."
+    },
+    "heating_season_start": {
+     "date": "11-01",
+     "how": "fallback (mean never below 10 °C)",
+     "rule": "Normal daily mean falls below 10 °C (50 °F), interpolated between mid-month values. Fallback 1 November."
+    },
+    "heating_season_end": {
+     "date": "03-01",
+     "how": "fallback (mean never below 10 °C)",
+     "rule": "Normal daily mean rises back to 10 °C (50 °F). Fallback 1 March."
+    },
+    "cooling_season_start": {
+     "date": "05-08",
+     "how": "calculated at 29 °C",
+     "rule": "Normal daily maximum reaches 20 °C (68 °F); in hot places (every month's normal maximum is 15 °C / 59 °F or more) it must reach 29 °C (84 °F) instead (Step 7 decision 6). Fallback 1 April."
+    },
+    "cooling_season_end": {
+     "date": "10-06",
+     "how": "calculated at 29 °C",
+     "rule": "Normal daily maximum falls back below the same threshold. Fallback 1 November."
+    },
+    "snowmelt": {
+     "date": "02-02",
+     "how": "falls back to last_frost (no lasting snow cover)",
+     "rule": "Average snow depth on the ground drops below 1 cm (10 mm) in spring. Falls back to last_frost (as the task data already say)."
+    },
+    "leaf_drop": {
+     "date": "01-15",
+     "how": "calculated",
+     "rule": "21 days after first_frost (old project rule; no official dataset). Fallback 1 December."
+    },
+    "humid_season_start": {
+     "date": "05-08",
+     "how": "falls back to cooling_season_start",
+     "rule": "First month averaging at least 1 day with humidex 30 or more. Falls back to cooling_season_start."
+    },
+    "hail_season_start": {
+     "date": "05-01",
+     "how": "fallback (not built)",
+     "rule": "No data built yet; fallback 1 May."
+    },
+    "hurricane_season_start": {
+     "date": "06-01",
+     "how": "fixed (NHC)",
+     "rule": "Atlantic hurricane season start, 1 June (NOAA National Hurricane Center)."
+    },
+    "wildfire_season_start": {
+     "date": "05-01",
+     "how": "fallback (not built)",
+     "rule": "No data built yet; fallback 1 May."
+    }
+   },
+   "stations": {},
+   "cooling_threshold_c": 29,
+   "cooling_before": {
+    "start": "02-21",
+    "end": "12-03"
+   }
+  }
+ }
+}
