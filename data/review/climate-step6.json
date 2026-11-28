@@ -1,0 +1,1640 @@
+{
+  "step": 6,
+  "title": "Climate data plan (report only)",
+  "generated": "2026-11-28",
+  "tasks": 170,
+  "decided": [
+    "Canada: postal code prefix (first 3 characters); US: full 5-digit ZIP; each matched to its nearest suitable station",
+    "Lookup table built once ahead of time and shipped with the code; no live lookups",
+    "Only the 16 flags in data/raw/old-reference/climate_flags.json"
+  ],
+  "timing_usage": {
+    "anchors": {
+      "heating_season_start": 18,
+      "first_frost": 26,
+      "cooling_season_start": 10,
+      "cooling_season_end": 3,
+      "heating_season_end": 2,
+      "humid_season_start": 1,
+      "last_frost": 49,
+      "flexible": 23,
+      "snowmelt": 18,
+      "leaf_drop": 5,
+      "hail_season_start": 1,
+      "hurricane_season_start": 1,
+      "wildfire_season_start": 1
+    },
+    "next_anchor_rules": {
+      "flexible": 9,
+      "heating_season_start": 1
+    },
+    "seasons": {
+      "heating": 2,
+      "cooling": 3,
+      "humid": 1,
+      "year": 4
+    },
+    "after_events": {
+      "heavy_snow": 2,
+      "flood": 2,
+      "freeze_warning": 1,
+      "heavy_rain": 1,
+      "power_outage": 1,
+      "hailstorm": 1,
+      "high_wind": 1,
+      "wildfire_smoke": 1
+    },
+    "fallbacks": {
+      "snowmelt->last_frost": 18
+    },
+    "anchor_offset_range": {
+      "heating_season_start": [
+        -45,
+        0
+      ],
+      "first_frost": [
+        -30,
+        60
+      ],
+      "cooling_season_start": [
+        -30,
+        30
+      ],
+      "cooling_season_end": [
+        7,
+        14
+      ],
+      "heating_season_end": [
+        0,
+        14
+      ],
+      "humid_season_start": [
+        0,
+        0
+      ],
+      "last_frost": [
+        -14,
+        60
+      ],
+      "flexible": [
+        0,
+        0
+      ],
+      "snowmelt": [
+        -21,
+        30
+      ],
+      "leaf_drop": [
+        7,
+        14
+      ],
+      "hail_season_start": [
+        -14,
+        -14
+      ],
+      "hurricane_season_start": [
+        -30,
+        -30
+      ],
+      "wildfire_season_start": [
+        -30,
+        -30
+      ]
+    }
+  },
+  "flag_use": {
+    "hard_freeze": {
+      "requires": 8,
+      "requires_safety": [
+        "pipe-freeze-warning"
+      ],
+      "requires_shared_with_or": [],
+      "boost": 11,
+      "boost_safety": 3,
+      "total_tasks": 19
+    },
+    "heavy_snow": {
+      "requires": 7,
+      "requires_safety": [
+        "after-heavy-snow-roof",
+        "garage-floor-care",
+        "heating-vents-after-snow",
+        "heating-vents-clear"
+      ],
+      "requires_shared_with_or": [
+        "garage-floor-care"
+      ],
+      "boost": 14,
+      "boost_safety": 8,
+      "total_tasks": 21
+    },
+    "freeze_thaw": {
+      "requires": 1,
+      "requires_safety": [
+        "garage-floor-care"
+      ],
+      "requires_shared_with_or": [
+        "garage-floor-care"
+      ],
+      "boost": 18,
+      "boost_safety": 3,
+      "total_tasks": 19
+    },
+    "ice_dam_risk": {
+      "requires": 0,
+      "requires_safety": [],
+      "requires_shared_with_or": [],
+      "boost": 7,
+      "boost_safety": 5,
+      "total_tasks": 7
+    },
+    "heavy_rain": {
+      "requires": 3,
+      "requires_safety": [
+        "after-flood",
+        "humid-season-humidity-check"
+      ],
+      "requires_shared_with_or": [
+        "after-flood",
+        "humid-season-humidity-check",
+        "roof-moss-control"
+      ],
+      "boost": 41,
+      "boost_safety": 12,
+      "total_tasks": 44
+    },
+    "high_humidity": {
+      "requires": 2,
+      "requires_safety": [
+        "humid-season-humidity-check"
+      ],
+      "requires_shared_with_or": [
+        "humid-season-humidity-check",
+        "roof-moss-control"
+      ],
+      "boost": 22,
+      "boost_safety": 5,
+      "total_tasks": 24
+    },
+    "flood_prone": {
+      "requires": 2,
+      "requires_safety": [
+        "after-flood",
+        "flood-season-prep"
+      ],
+      "requires_shared_with_or": [
+        "after-flood"
+      ],
+      "boost": 17,
+      "boost_safety": 7,
+      "total_tasks": 19
+    },
+    "hail_prone": {
+      "requires": 2,
+      "requires_safety": [],
+      "requires_shared_with_or": [],
+      "boost": 4,
+      "boost_safety": 3,
+      "total_tasks": 6
+    },
+    "hurricane_prone": {
+      "requires": 2,
+      "requires_safety": [
+        "hurricane-season-prep",
+        "wind-warning-actions"
+      ],
+      "requires_shared_with_or": [
+        "wind-warning-actions"
+      ],
+      "boost": 8,
+      "boost_safety": 6,
+      "total_tasks": 9
+    },
+    "high_wind": {
+      "requires": 1,
+      "requires_safety": [
+        "wind-warning-actions"
+      ],
+      "requires_shared_with_or": [
+        "wind-warning-actions"
+      ],
+      "boost": 18,
+      "boost_safety": 10,
+      "total_tasks": 19
+    },
+    "tornado_prone": {
+      "requires": 2,
+      "requires_safety": [
+        "tornado-shelter-plan",
+        "wind-warning-actions"
+      ],
+      "requires_shared_with_or": [
+        "wind-warning-actions"
+      ],
+      "boost": 1,
+      "boost_safety": 1,
+      "total_tasks": 3
+    },
+    "extreme_heat": {
+      "requires": 1,
+      "requires_safety": [
+        "extreme-heat-prep"
+      ],
+      "requires_shared_with_or": [],
+      "boost": 19,
+      "boost_safety": 5,
+      "total_tasks": 20
+    },
+    "drought": {
+      "requires": 1,
+      "requires_safety": [],
+      "requires_shared_with_or": [],
+      "boost": 5,
+      "boost_safety": 3,
+      "total_tasks": 6
+    },
+    "wildfire_risk": {
+      "requires": 2,
+      "requires_safety": [
+        "wildfire-defensible-space",
+        "wildfire-smoke-actions"
+      ],
+      "requires_shared_with_or": [],
+      "boost": 16,
+      "boost_safety": 9,
+      "total_tasks": 18
+    },
+    "termite_zone": {
+      "requires": 2,
+      "requires_safety": [],
+      "requires_shared_with_or": [],
+      "boost": 8,
+      "boost_safety": 4,
+      "total_tasks": 10
+    },
+    "radon_zone": {
+      "requires": 0,
+      "requires_safety": [],
+      "requires_shared_with_or": [],
+      "boost": 2,
+      "boost_safety": 2,
+      "total_tasks": 2
+    }
+  },
+  "dates": [
+    {
+      "date": "last_frost",
+      "uses": 49,
+      "ca": "ECCC 1981–2010 normals: date with 50% probability that the last spring minimum of 0 °C or lower is on or after it. (1991–2020 pages show no frost dates; the build can recompute 1991–2020 from ECCC daily data.)",
+      "us": "NCEI 1991–2020 ANN-TMIN-PRBLST-T32FP50 (50% date for the last 32 °F).",
+      "gate": "Use only where frost happens in at least half of years (US: ANN-TMIN-PRBOCC-LSTH032 ≥ 50; Canada: every populated station I checked has frost every year).",
+      "fallback": "Frost-free places (e.g. Miami; Phoenix, where 32 °F happens in 17.5% of years): proposal is to anchor to 1 March. No official basis; decision needed."
+    },
+    {
+      "date": "first_frost",
+      "uses": 26,
+      "ca": "ECCC 1981–2010: 50% date for the first fall minimum of 0 °C or lower.",
+      "us": "NCEI ANN-TMIN-PRBFST-T32FP50.",
+      "gate": "Same gate as last_frost.",
+      "fallback": "Frost-free places: proposal is 1 December. No official basis; decision needed."
+    },
+    {
+      "date": "heating_season_start",
+      "uses": 19,
+      "ca": "Old project rule: date the normal daily mean temperature falls below 10 °C (50 °F), interpolated between mid-month 1991–2020 values.",
+      "us": "Same rule on NCEI 1991–2020 monthly means.",
+      "gate": "Applies where the monthly mean drops below 10 °C.",
+      "fallback": "Where it never does (Phoenix, Miami, Houston): proposal is 1 November so heating checks still appear for homes with heat. No official basis."
+    },
+    {
+      "date": "heating_season_end",
+      "uses": 2,
+      "ca": "Mean rises back above 10 °C.",
+      "us": "Same.",
+      "gate": "As above.",
+      "fallback": "Proposal: 1 March."
+    },
+    {
+      "date": "cooling_season_start",
+      "uses": 10,
+      "ca": "Old project rule: normal daily maximum reaches 20 °C (68 °F).",
+      "us": "Same rule on NCEI.",
+      "gate": "Applies where the maximum is below 20 °C for part of the year.",
+      "fallback": "Where it is 20 °C or more all year (Miami): proposal is 1 April. The rule gives Phoenix January 19 and Houston February 16, which is early; decision needed on a warmer threshold for hot places."
+    },
+    {
+      "date": "cooling_season_end",
+      "uses": 3,
+      "ca": "Maximum falls below 20 °C.",
+      "us": "Same.",
+      "gate": "As above.",
+      "fallback": "Proposal: 1 November."
+    },
+    {
+      "date": "snowmelt",
+      "uses": 18,
+      "ca": "Old project rule: normal mean snow depth falls below 1 cm in spring (ECCC normals have monthly average snow depth). Interim in this report: date the normal mean rises above 0 °C.",
+      "us": "NCEI monthly snow-depth normals where the station has them; same interim rule.",
+      "gate": "Only where the station has snowfall.",
+      "fallback": "All 18 uses already fall back to last_frost in the task data; keep that."
+    },
+    {
+      "date": "leaf_drop",
+      "uses": 5,
+      "ca": "No ECCC dataset. Old project rule: 21 days after the mean first fall frost (this report uses the 50% date).",
+      "us": "Same rule on NCEI first-frost date.",
+      "gate": "Needs first_frost.",
+      "fallback": "Frost-free places: proposal is 1 December. No official basis."
+    },
+    {
+      "date": "humid_season_start",
+      "uses": 1,
+      "ca": "No official definition. Proposal: first month when days with humidex ≥ 30 average at least 1 (ECCC normals).",
+      "us": "Same, computed from hourly data.",
+      "gate": "Only where high_humidity applies.",
+      "fallback": "cooling_season_start."
+    },
+    {
+      "date": "hail_season_start",
+      "uses": 1,
+      "ca": "Old project rule: first month averaging at least 0.5 days with hail (ECCC 1981–2010 normals, principal stations; not checked in this step).",
+      "us": "Proposal: first month with at least 10% of the yearly SPC hail reports within 100 km. No official basis.",
+      "gate": "Only where hail_prone applies.",
+      "fallback": "Proposal: 1 May."
+    },
+    {
+      "date": "hurricane_season_start",
+      "uses": 1,
+      "ca": "Atlantic season start, June 1 (NHC climatology).",
+      "us": "June 1 (NHC).",
+      "gate": "Only where hurricane_prone applies.",
+      "fallback": "None needed."
+    },
+    {
+      "date": "wildfire_season_start",
+      "uses": 1,
+      "ca": "No official start date found. Proposal: first month the Fire Weather Index normal passes a level to be set from CWFIS data.",
+      "us": "No national start date found. Proposal: 1 May where wildfire_risk applies.",
+      "gate": "Only where wildfire_risk applies.",
+      "fallback": "Proposal: 1 May."
+    }
+  ],
+  "sources": [
+    {
+      "id": "eccc-normals-1991",
+      "publisher": "Environment and Climate Change Canada",
+      "dataset": "Canadian Climate Normals 1991–2020 (station data)",
+      "url": "https://climate.weather.gc.ca/climate_normals/index_e.html",
+      "country": "CA",
+      "used_for": [
+        "heavy_snow",
+        "heating_season_start",
+        "heating_season_end",
+        "cooling_season_start",
+        "cooling_season_end",
+        "snowmelt"
+      ],
+      "resolution": "weather station",
+      "years": "1991–2020",
+      "licence": "ECCC says information on the site \"is considered public information and may be distributed or copied\", with a byline requested (see eccc-data-quality)",
+      "access": "Station pages reached through the site's own search form; the 1991–2020 pages show monthly temperature, rain, snow, precipitation and snow depth only.",
+      "opened": "2026-11-28",
+      "note": "The 1991–2020 pages I opened have no frost dates, threshold-day counts, humidex, humidity or wind rows."
+    },
+    {
+      "id": "eccc-normals-1981",
+      "publisher": "Environment and Climate Change Canada",
+      "dataset": "Climate Normals 1981–2010",
+      "url": "https://open.canada.ca/data/en/dataset/746f9469-ab78-5dcc-b165-4b51e8ab8652",
+      "country": "CA",
+      "used_for": [
+        "last_frost",
+        "first_frost",
+        "leaf_drop",
+        "hard_freeze",
+        "freeze_thaw",
+        "heavy_rain",
+        "high_humidity",
+        "extreme_heat",
+        "high_wind"
+      ],
+      "resolution": "weather station (stations with at least 15 years of data)",
+      "years": "1981–2010",
+      "licence": "Open Government Licence – Canada",
+      "access": "Station pages (same search form, 1981–2010 tab) and the MSC GeoMet API collection \"climate-normals\" (https://api.weather.gc.ca/collections/climate-normals?f=html).",
+      "opened": "2026-11-28",
+      "note": "Has frost dates by probability, days above and below thresholds, days with humidex ≥ 30, relative humidity, vapour pressure and days with winds ≥ 52 km/h at principal stations."
+    },
+    {
+      "id": "eccc-normals-techdoc",
+      "publisher": "Environment and Climate Change Canada",
+      "dataset": "Technical documentation: Climate Normals",
+      "url": "https://www.canada.ca/en/environment-climate-change/services/climate-change/canadian-centre-climate-services/display-download/technical-documentation-climate-normals.html",
+      "country": "CA",
+      "used_for": [
+        "freeze_thaw",
+        "last_frost",
+        "first_frost"
+      ],
+      "resolution": "n/a",
+      "years": "n/a",
+      "licence": "not stated on the page opened",
+      "access": "Read only.",
+      "opened": "2026-11-28",
+      "note": "States that freezing occurs whenever temperatures fall to 0 °C or lower, and explains the frost-free period."
+    },
+    {
+      "id": "eccc-data-quality",
+      "publisher": "Environment and Climate Change Canada",
+      "dataset": "Quality of Historical Climate Data (terms of use)",
+      "url": "https://climate.weather.gc.ca/climate_data/data_quality_e.html",
+      "country": "CA",
+      "used_for": [
+        "terms"
+      ],
+      "resolution": "n/a",
+      "years": "n/a",
+      "licence": "Public information; may be distributed or copied; byline acknowledging ECCC requested",
+      "access": "Read only.",
+      "opened": "2026-11-28",
+      "note": ""
+    },
+    {
+      "id": "eccc-daily-hourly",
+      "publisher": "Environment and Climate Change Canada",
+      "dataset": "Daily and Hourly climate data (Display and download historical climate data)",
+      "url": "https://www.canada.ca/en/environment-climate-change/services/climate-change/canadian-centre-climate-services/display-download/climate-data.html",
+      "country": "CA",
+      "used_for": [
+        "hard_freeze",
+        "high_humidity",
+        "extreme_heat",
+        "heavy_rain",
+        "high_wind"
+      ],
+      "resolution": "weather station",
+      "years": "full period of record",
+      "licence": "Conditions set by \"the end-user licence for Environment and Climate Change Canada's data servers\" (MSC open data readme)",
+      "access": "MSC Datamart / GeoMet, described at https://eccc-msc.github.io/open-data/msc-data/climate_obs/readme_climateobs_en ; variables listed at https://www.canada.ca/en/environment-climate-change/services/climate-change/canadian-centre-climate-services/display-download/technical-documentation-hourly-data.html (dew point, relative humidity, wind, humidex).",
+      "opened": "2026-11-28",
+      "note": "Needed in the build to put Canada on 1991–2020 for counts the 1991–2020 normals pages do not show."
+    },
+    {
+      "id": "eccc-ahccd",
+      "publisher": "Environment and Climate Change Canada",
+      "dataset": "Adjusted and Homogenized Canadian Climate Data – Daily Temperature and Precipitation (AHCCD)",
+      "url": "https://open.canada.ca/data/en/dataset/d6813de6-b20a-46cc-8990-01862ae15c5f",
+      "country": "CA",
+      "used_for": [
+        "hard_freeze",
+        "extreme_heat",
+        "heavy_rain"
+      ],
+      "resolution": "more than 330 temperature and 460 precipitation locations",
+      "years": "entire period of observation",
+      "licence": "Open Government Licence – Canada",
+      "access": "Open Government Portal download.",
+      "opened": "2026-11-28",
+      "note": "Optional cross-check; not needed if station daily data are used."
+    },
+    {
+      "id": "eccc-impact-guides",
+      "publisher": "Environment and Climate Change Canada",
+      "dataset": "Weather Impact Guides",
+      "url": "https://www.canada.ca/en/services/environment/weather/severeweather/weather-alerts/weather-impact-guides.html",
+      "country": "CA",
+      "used_for": [
+        "heavy_snow",
+        "heavy_rain",
+        "high_wind",
+        "extreme_heat"
+      ],
+      "resolution": "n/a",
+      "years": "n/a",
+      "licence": "not stated on the page opened",
+      "access": "Read only.",
+      "opened": "2026-11-28",
+      "note": "Says the guides replace the former criteria for public weather alerts. The page gives impact levels, not numbers, so there is no current ECCC numeric warning threshold to borrow."
+    },
+    {
+      "id": "eccc-humidex",
+      "publisher": "Government of Canada (ECCC)",
+      "dataset": "How to use the Humidex",
+      "url": "https://www.canada.ca/en/services/environment/weather/severeweather/humidex.html",
+      "country": "CA",
+      "used_for": [
+        "high_humidity"
+      ],
+      "resolution": "n/a",
+      "years": "n/a",
+      "licence": "not stated on the page opened",
+      "access": "Read only.",
+      "opened": "2026-11-28",
+      "note": "Humidex 30–39: \"some discomfort\"."
+    },
+    {
+      "id": "pcic-dve",
+      "publisher": "Pacific Climate Impacts Consortium (University of Victoria)",
+      "dataset": "Design Value Explorer",
+      "url": "https://www.uvic.ca/pcic/data-analysis-tools/analysis-tools/design-value-explorer/index.php",
+      "country": "CA",
+      "used_for": [
+        "high_wind",
+        "heavy_snow"
+      ],
+      "resolution": "NBC Table C-2 locations",
+      "years": "not stated on the page opened",
+      "licence": "not stated on the page opened",
+      "access": "Web tool.",
+      "opened": "2026-11-28",
+      "note": "Gives National Building Code of Canada climatic design values (wind pressures, snow loads). Not a federal agency; the NRC page about it was behind a security check, so I did not cite it."
+    },
+    {
+      "id": "aafc-cdm",
+      "publisher": "Agriculture and Agri-Food Canada",
+      "dataset": "Canadian Drought Monitor",
+      "url": "https://open.canada.ca/data/en/dataset/292646cd-619f-4200-afb1-8b2c52f984a2",
+      "country": "CA",
+      "used_for": [
+        "drought"
+      ],
+      "resolution": "national map (polygons)",
+      "years": "monthly; AAFC lead agency since 2002",
+      "licence": "Open Government Licence – Canada",
+      "access": "Open Government Portal (GeoJSON, shapefile, map services); overview at https://agriculture.canada.ca/en/agricultural-production/weather/canadian-drought-monitor",
+      "opened": "2026-11-28",
+      "note": ""
+    },
+    {
+      "id": "cwfis-catalogue",
+      "publisher": "Natural Resources Canada",
+      "dataset": "Canadian Wildland Fire Information System data catalogue (Fire Weather Index; fire risk)",
+      "url": "https://cwfis.cfs.nrcan.gc.ca/en/catalogue",
+      "country": "CA",
+      "used_for": [
+        "wildfire_risk",
+        "wildfire_season_start"
+      ],
+      "resolution": "not stated on the page opened",
+      "years": "not stated on the page opened",
+      "licence": "Open Government Licence – Canada (catalogue's \"Data licences and use\" link)",
+      "access": "Catalogue download.",
+      "opened": "2026-11-28",
+      "note": "The older CWFIS fire-weather normals pages from search results now return 404, so I could not confirm a normals product, period or grid size."
+    },
+    {
+      "id": "nrcan-fhimp",
+      "publisher": "Natural Resources Canada",
+      "dataset": "Flood Hazard Identification and Mapping Program",
+      "url": "https://natural-resources.canada.ca/science-data/science-research/flood-mapping/flood-hazard-identification-mapping-program",
+      "country": "CA",
+      "used_for": [
+        "flood_prone"
+      ],
+      "resolution": "varies by province and project",
+      "years": "2021–2028 programme",
+      "licence": "not stated on the page opened",
+      "access": "Maps come from provinces and territories.",
+      "opened": "2026-11-28",
+      "note": "Programme aims to complete flood hazard maps of higher-risk areas with provinces and territories; there is no single national flood map."
+    },
+    {
+      "id": "hc-radon",
+      "publisher": "Health Canada",
+      "dataset": "Cross-Canada Survey of Radon Concentrations in Homes – Final Report",
+      "url": "https://www.canada.ca/en/health-canada/services/environmental-workplace-health/reports-publications/radiation/cross-canada-survey-radon-concentrations-homes-final-report-health-canada-2012.html",
+      "country": "CA",
+      "used_for": [
+        "radon_zone"
+      ],
+      "resolution": "121 Health Regions",
+      "years": "2-year survey (report 2012); page also cites a 2024 survey",
+      "licence": "not stated on the page opened",
+      "access": "Report tables.",
+      "opened": "2026-11-28",
+      "note": "6.9% of Canadians lived above 200 Bq/m³; 54 of 121 Health Regions had 10% or more homes above the guideline."
+    },
+    {
+      "id": "ntp-tornado",
+      "publisher": "Northern Tornadoes Project (Western University, with ECCC)",
+      "dataset": "NTP Dashboard and 1980–2023 tornado data set",
+      "url": "https://www.uwo.ca/ntp/blog/2024/new_19802023_tornado_data_set_and_advanced_dashboard.html",
+      "country": "CA",
+      "used_for": [
+        "tornado_prone"
+      ],
+      "resolution": "individual tornado tracks",
+      "years": "1980–2023 (dashboard from 2017)",
+      "licence": "not stated on the page opened",
+      "access": "Open Data portal described at https://www.uwo.ca/ntp/faqs/where_can_i_find_canadian_tornado_data_and_information.html",
+      "opened": "2026-11-28",
+      "note": "University-run, ECCC partner. NTP says the original ECCC 1980–2009 tornado database is now essentially obsolete."
+    },
+    {
+      "id": "statcan-fsa",
+      "publisher": "Statistics Canada",
+      "dataset": "2021 Census – Boundary files (includes Census Forward Sortation Areas)",
+      "url": "https://open.canada.ca/data/dataset/ef70dc3b-1069-4037-9bce-61f47e628a1d",
+      "country": "CA",
+      "used_for": [
+        "matching"
+      ],
+      "resolution": "forward sortation area polygons",
+      "years": "2021 Census",
+      "licence": "Open Government Licence – Canada",
+      "access": "Open Government Portal download.",
+      "opened": "2026-11-28",
+      "note": "Statistics Canada's own catalogue pages showed a security check, so I used the portal record. Polygons only: centroids and elevation must be computed."
+    },
+    {
+      "id": "ncei-normals",
+      "publisher": "NOAA National Centers for Environmental Information",
+      "dataset": "U.S. Climate Normals 1991–2020 (annual/seasonal, monthly, daily, hourly)",
+      "url": "https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals",
+      "country": "US",
+      "used_for": [
+        "last_frost",
+        "first_frost",
+        "hard_freeze",
+        "heavy_snow",
+        "freeze_thaw",
+        "heavy_rain",
+        "extreme_heat",
+        "heating_season_start",
+        "heating_season_end",
+        "cooling_season_start",
+        "cooling_season_end",
+        "snowmelt",
+        "leaf_drop",
+        "high_humidity"
+      ],
+      "resolution": "weather station (Quick Access covers more than 15,000 stations)",
+      "years": "1991–2020 (also 2006–2020)",
+      "licence": "not stated on the page opened",
+      "access": "Bulk CSV by station and by variable in NCEI web folders (e.g. https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/); Quick Access tool at https://www.ncei.noaa.gov/access/us-climate-normals/",
+      "opened": "2026-11-28",
+      "note": "Field meanings from https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/doc/Readme_By-Variable_By-Station_Normals_Files.txt : GRTH/LSTH mean ≥ / ≤; PRBOCC is the probability of a given minimum or lower; WMO files give days ≥ 25/30/35/40 °C. Hourly normals include dew point, heat index and wind."
+    },
+    {
+      "id": "ghcnd",
+      "publisher": "NOAA National Centers for Environmental Information",
+      "dataset": "Global Historical Climatology Network – Daily (station list and data)",
+      "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+      "country": "US",
+      "used_for": [
+        "matching",
+        "high_wind",
+        "high_humidity"
+      ],
+      "resolution": "weather station",
+      "years": "period of record",
+      "licence": "not stated on the page opened",
+      "access": "ghcnd-stations.txt gives latitude, longitude and elevation (metres) for every station.",
+      "opened": "2026-11-28",
+      "note": ""
+    },
+    {
+      "id": "nws-freeze-oax",
+      "publisher": "NOAA National Weather Service (Omaha/Valley office)",
+      "dataset": "Freeze and Frost Dates",
+      "url": "https://www.weather.gov/oax/freeze",
+      "country": "US",
+      "used_for": [
+        "hard_freeze"
+      ],
+      "resolution": "n/a",
+      "years": "n/a",
+      "licence": "not stated on the page opened",
+      "access": "Read only.",
+      "opened": "2026-11-28",
+      "note": "\"Hard freeze occurs when the temperature reaches 28°-or-lower for at least a few hours.\""
+    },
+    {
+      "id": "nws-freeze-rlx",
+      "publisher": "NOAA National Weather Service (Charleston, WV office)",
+      "dataset": "Frost-Freeze Climatology/Information",
+      "url": "https://www.weather.gov/rlx/frost-freeze-information",
+      "country": "US",
+      "used_for": [
+        "hard_freeze"
+      ],
+      "resolution": "n/a",
+      "years": "n/a",
+      "licence": "not stated on the page opened",
+      "access": "Read only.",
+      "opened": "2026-11-28",
+      "note": "Hard Freeze Warning was for 28 °F or less during the growing season; since fall 2024 Hard Freeze products are folded into the Freeze Warning."
+    },
+    {
+      "id": "nws-criteria-rlx",
+      "publisher": "NOAA National Weather Service (Charleston, WV office)",
+      "dataset": "Product Issuance Criteria",
+      "url": "https://www.weather.gov/rlx/criteria",
+      "country": "US",
+      "used_for": [
+        "high_wind",
+        "heavy_snow"
+      ],
+      "resolution": "n/a",
+      "years": "n/a",
+      "licence": "not stated on the page opened",
+      "access": "Read only.",
+      "opened": "2026-11-28",
+      "note": "Wind Advisory: sustained 30–39 mph or gusts 46–57 mph; High Wind Warning: sustained ≥ 40 mph for an hour or gusts ≥ 58 mph; Winter Storm Warning: 4–6 in or more of snow."
+    },
+    {
+      "id": "doe-climate-zones",
+      "publisher": "U.S. Department of Energy",
+      "dataset": "Climate Zones (Building America)",
+      "url": "https://www.energy.gov/eere/buildings/climate-zones",
+      "country": "US",
+      "used_for": [
+        "high_humidity"
+      ],
+      "resolution": "n/a",
+      "years": "n/a",
+      "licence": "not stated on the page opened",
+      "access": "Read only.",
+      "opened": "2026-11-28",
+      "note": "Hot-humid: more than 20 in (50 cm) of yearly precipitation and wet-bulb ≥ 67 °F for 3,000+ hours or ≥ 73 °F for 1,500+ hours in the warmest six months."
+    },
+    {
+      "id": "fema-nri",
+      "publisher": "FEMA (Department of Homeland Security)",
+      "dataset": "National Risk Index (NRI) Data",
+      "url": "https://catalog.data.gov/dataset/national-risk-index-nri-data",
+      "country": "US",
+      "used_for": [
+        "high_wind",
+        "hail_prone",
+        "tornado_prone",
+        "hurricane_prone",
+        "wildfire_risk",
+        "flood_prone",
+        "drought"
+      ],
+      "resolution": "county and census tract",
+      "years": "dataset last updated 2025-07-01",
+      "licence": "https://www.usa.gov/government-works (as listed on data.gov)",
+      "access": "Download linked from the data.gov record.",
+      "opened": "2026-11-28",
+      "note": "Covers 18 natural hazards. FEMA's own NRI pages (hazards.fema.gov) did not open for me, so I cite the data.gov record only."
+    },
+    {
+      "id": "fema-nfhl",
+      "publisher": "FEMA (Department of Homeland Security)",
+      "dataset": "National Flood Hazard Layer",
+      "url": "https://catalog.data.gov/dataset/national-flood-hazard-layer",
+      "country": "US",
+      "used_for": [
+        "flood_prone"
+      ],
+      "resolution": "parcel-level flood zones",
+      "years": "dataset last updated 2025-04-01",
+      "licence": "https://www.usa.gov/government-works (as listed on data.gov)",
+      "access": "Access through FEMA's Map Service Center (https://msc.fema.gov/nfhl, as listed on data.gov).",
+      "opened": "2026-11-28",
+      "note": "Address-level; a 5-digit ZIP or 3-character FSA is too coarse to say a home is in a flood zone."
+    },
+    {
+      "id": "spc-svrgis",
+      "publisher": "NOAA Storm Prediction Center",
+      "dataset": "Severe Weather GIS (SVRGIS): tornado, hail and wind reports",
+      "url": "https://www.spc.noaa.gov/gis/svrgis/",
+      "country": "US",
+      "used_for": [
+        "tornado_prone",
+        "hail_prone",
+        "high_wind"
+      ],
+      "resolution": "individual reports (points and paths)",
+      "years": "tornadoes 1950–2025; hail and wind 1955–2025",
+      "licence": "not stated on the page opened",
+      "access": "Shapefile download.",
+      "opened": "2026-11-28",
+      "note": ""
+    },
+    {
+      "id": "nhc-hurdat2",
+      "publisher": "NOAA National Hurricane Center",
+      "dataset": "Atlantic hurricane database (HURDAT2)",
+      "url": "https://www.nhc.noaa.gov/data/",
+      "country": "US/CA",
+      "used_for": [
+        "hurricane_prone"
+      ],
+      "resolution": "six-hourly storm positions",
+      "years": "Atlantic 1851–2025",
+      "licence": "not stated on the page opened",
+      "access": "Text file download.",
+      "opened": "2026-11-28",
+      "note": "Covers the whole Atlantic basin, so it also serves Atlantic Canada."
+    },
+    {
+      "id": "nhc-climo",
+      "publisher": "NOAA National Hurricane Center",
+      "dataset": "Tropical Cyclone Climatology",
+      "url": "https://www.nhc.noaa.gov/climo/?text=",
+      "country": "US/CA",
+      "used_for": [
+        "hurricane_season_start"
+      ],
+      "resolution": "basin",
+      "years": "n/a",
+      "licence": "not stated on the page opened",
+      "access": "Read only.",
+      "opened": "2026-11-28",
+      "note": "Official Atlantic season: June 1 to November 30."
+    },
+    {
+      "id": "usfs-wrc",
+      "publisher": "USDA Forest Service",
+      "dataset": "Wildfire Risk to Communities: spatial datasets (RDS-2020-0016, 2nd edition; RDS-2020-0060)",
+      "url": "https://www.fs.usda.gov/rds/archive/catalog/RDS-2020-0016",
+      "country": "US",
+      "used_for": [
+        "wildfire_risk"
+      ],
+      "resolution": "raster (community, county and state summaries in RDS-2020-0060)",
+      "years": "not stated on the page opened",
+      "licence": "not stated on the page opened",
+      "access": "Research Data Archive download; metadata at https://www.fs.usda.gov/rds/archive/products/RDS-2020-0060/_metadata_RDS-2020-0060.html",
+      "opened": "2026-11-28",
+      "note": "Includes Risk to Potential Structures (\"Risk to Homes\"). wildfirerisk.org blocked my browser, so I did not cite it."
+    },
+    {
+      "id": "usdm-stats",
+      "publisher": "U.S. Drought Monitor (National Drought Mitigation Center with NOAA and USDA)",
+      "dataset": "Comprehensive Statistics",
+      "url": "https://droughtmonitor.unl.edu/DmData/DataDownload/ComprehensiveStatistics.aspx",
+      "country": "US",
+      "used_for": [
+        "drought"
+      ],
+      "resolution": "county (also state, national, urban areas)",
+      "years": "weekly",
+      "licence": "not stated on the page opened",
+      "access": "Download or REST services.",
+      "opened": "2026-11-28",
+      "note": ""
+    },
+    {
+      "id": "epa-radon",
+      "publisher": "U.S. Environmental Protection Agency",
+      "dataset": "EPA Map of Radon Zones",
+      "url": "https://www.epa.gov/radon/epa-map-radon-zones-0",
+      "country": "US",
+      "used_for": [
+        "radon_zone"
+      ],
+      "resolution": "county, three zones",
+      "years": "developed 1993",
+      "licence": "not stated on the page opened",
+      "access": "Table on the page (searchable by county or state).",
+      "opened": "2026-11-28",
+      "note": "EPA says the map should not be used to decide whether a home should be tested, and elevated radon has been found in all three zones."
+    },
+    {
+      "id": "census-zcta",
+      "publisher": "U.S. Census Bureau",
+      "dataset": "2024 Gazetteer Files: ZIP Code Tabulation Areas",
+      "url": "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2024.html",
+      "country": "US",
+      "used_for": [
+        "matching"
+      ],
+      "resolution": "ZIP Code Tabulation Area",
+      "years": "based on 2020 Census blocks",
+      "licence": "not stated on the page opened",
+      "access": "Single file download (about 1 MB).",
+      "opened": "2026-11-28",
+      "note": "Gives an internal point for each ZCTA. ZCTAs are not the same as USPS ZIP codes; PO-box-only and new ZIPs have no ZCTA."
+    }
+  ],
+  "cutoffs": {
+    "hard_freeze": {
+      "rule": "A hard freeze (daily minimum −2 °C / 28 °F or colder) happens in at least half of years.",
+      "metric_ca": "Build: share of years 1991–2020 with at least one day ≤ −2 °C, from ECCC daily data. Interim in this report: 1981–2010 normal days with minimum < −2 °C (needs ≥ 1).",
+      "metric_us": "NCEI 1991–2020 annual normals: ANN-TMIN-PRBOCC-LSTH028 (probability of 28 °F or lower in a year) ≥ 50.",
+      "why": "28 °F is the hard-freeze level the National Weather Service uses; the Charleston, WV office says Hard Freeze products ended in fall 2024 and the 28 °F level was a growing-season (plant) criterion, so it is not an official pipe-burst threshold. No Canadian or US agency publishes a pipe-burst temperature that I could open. −2 °C and 28 °F (−2.2 °C) agree within 1 degree.",
+      "old_rule": "Old project: January normal daily minimum ≤ −5 °C.",
+      "official": false
+    },
+    "heavy_snow": {
+      "rule": "Normal annual snowfall of at least 100 cm (39 in).",
+      "metric_ca": "ECCC 1991–2020 normals: annual snowfall (cm).",
+      "metric_us": "NCEI 1991–2020 normals: ANN-SNOW-NORMAL (inches) × 2.54.",
+      "why": "Same rule as the old project. No agency publishes an annual-snowfall threshold for \"heavy snow\" climates; NWS warning criteria are per storm (for example 4–6 in at Charleston, WV; 6 in at Gray, ME). Both countries publish annual snowfall the same way, so the rule is comparable.",
+      "old_rule": "Old project: normal annual snowfall ≥ 100 cm.",
+      "official": false
+    },
+    "freeze_thaw": {
+      "rule": "At least 60 days a year when the maximum is above 0 °C (32 °F) and the minimum is 0 °C (32 °F) or lower.",
+      "metric_ca": "ECCC normals: days with minimum ≤ 0 °C minus days with maximum ≤ 0 °C (exact: every day with maximum ≤ 0 also has minimum ≤ 0).",
+      "metric_us": "NCEI normals: ANN-TMIN-AVGNDS-LSTH032 minus ANN-TMAX-AVGNDS-LSTH032 (NCEI says LSTH means \"less than or equal to\").",
+      "why": "ECCC defines freezing as 0 °C or lower. The count is the locked flag definition (\"daily max above, min below\") computed exactly the same way in both countries. 60 days keeps the old project number; there is no official freeze-thaw day threshold.",
+      "old_rule": "Old project: ≥ 60 days, using an upper-bound estimate; the subtraction above is exact.",
+      "official": false
+    },
+    "ice_dam_risk": {
+      "rule": "heavy_snow and freeze_thaw both apply (locked definition in climate_flags.json).",
+      "metric_ca": "Derived.",
+      "metric_us": "Derived.",
+      "why": "Already fixed by the locked flag file.",
+      "old_rule": "Same.",
+      "official": false
+    },
+    "heavy_rain": {
+      "rule": "At least 5 days a year with 25 mm (1 in) or more of precipitation.",
+      "metric_ca": "Build: ECCC normals \"Days with Precipitation ≥ 25 mm\". Interim in this report: 1981–2010 \"Days with Rainfall ≥ 25 mm\" (rain only).",
+      "metric_us": "NCEI 1991–2020 normals: ANN-PRCP-AVGNDS-GE100HI (≥ 1.00 in); NCEI also publishes a metric ≥ 25 mm version in its by-variable files.",
+      "why": "Both agencies publish a 25 mm / 1 in day count, so the metric matches. 5 days keeps the old project number; no agency publishes a \"heavy rain climate\" threshold I could open. ECCC's old numeric rainfall-warning criteria were replaced by Weather Impact Guides, so I do not cite them.",
+      "old_rule": "Old project: annual rainfall ≥ 1000 mm, or ≥ 5 days with ≥ 25 mm.",
+      "official": false
+    },
+    "high_humidity": {
+      "rule": "At least 20 days a year with humidex 30 or more (the start of ECCC's \"some discomfort\" band), computed the same way in both countries from hourly temperature and dew point.",
+      "metric_ca": "ECCC 1981–2010 normals: \"Days with Humidex ≥ 30\" (principal stations). Build: compute from ECCC hourly data where the normal is missing.",
+      "metric_us": "Not in NCEI normals. Build: compute humidex from NCEI hourly observations (temperature and dew point). Interim in this report: warmest-month normal dew point from NCEI hourly normals, as context only.",
+      "why": "ECCC's humidex page sets 30–39 as \"some discomfort\". The old project used the same 20-day rule. The US Department of Energy defines hot-humid climates by wet-bulb hours plus more than 20 in (50 cm) of yearly precipitation, but that only covers the Gulf and southeast, which is too narrow for indoor mould and condensation tasks.",
+      "old_rule": "Old project: ≥ 20 days a year with humidex ≥ 30.",
+      "official": false
+    },
+    "extreme_heat": {
+      "rule": "At least 10 days a year with a maximum of 30 °C (86 °F) or more.",
+      "metric_ca": "ECCC 1981–2010 normals: days with maximum > 30 °C. Build: same count from 1991–2020 daily data.",
+      "metric_us": "NCEI 1991–2020 WMO threshold normals (by-variable files): days with maximum ≥ 30 °C. Interim in this report: days ≥ 90 °F, which is a lower bound (90 °F is hotter than 30 °C), so a \"yes\" at 90 °F is certain.",
+      "why": "Same rule as the old project. Heat warning criteria differ by region in both countries; no single national cut-off. NCEI publishes a 30 °C count for the WMO, so both countries can use the same threshold.",
+      "old_rule": "Old project: ≥ 10 days a year above 30 °C.",
+      "official": false
+    },
+    "high_wind": {
+      "rule": "Proposal A (normals): at least 20 days a year with hourly wind of 52 km/h (28 knots, 32 mph) or more. Proposal B (design maps): use a design-wind or strong-wind hazard map in each country.",
+      "metric_ca": "A: ECCC 1981–2010 normals \"Days with Winds ≥ 52 km/h\" (principal stations only). B: National Building Code of Canada Table C-2 hourly wind pressures, via the Design Value Explorer.",
+      "metric_us": "A: not in NCEI normals; would need hourly observations. B: FEMA National Risk Index strong-wind rating by county or census tract.",
+      "why": "52 km/h sits inside the NWS wind-advisory band (sustained 30–39 mph) published by the Charleston, WV office. The locked flag file says design wind maps (ASCE 7 / NBC). ASCE 7 maps are not free to use that I could find, so Proposal B swaps in FEMA's National Risk Index for the US.",
+      "old_rule": "Old project: ≥ 20 days a year with wind ≥ 28 knots (52 km/h).",
+      "official": false
+    }
+  },
+  "ten_places": {
+    "Calgary": {
+      "country": "CA",
+      "station": "CALGARY INTL A (ECCC 3031092/3031093, 1099.1 m)",
+      "hard_freeze": {
+        "value": "163.7 days/yr < −2 °C (1981–2010)",
+        "applies": true,
+        "status": "provisional: days, not share of years"
+      },
+      "heavy_snow": {
+        "value": "138.7 cm/yr (1991–2020)",
+        "applies": true,
+        "status": "ok"
+      },
+      "freeze_thaw": {
+        "value": "135.1 days/yr (1981–2010)",
+        "applies": true,
+        "status": "ok"
+      },
+      "ice_dam_risk": {
+        "value": "heavy_snow and freeze_thaw",
+        "applies": true,
+        "status": "ok"
+      },
+      "heavy_rain": {
+        "value": "1.8 days/yr rain ≥ 25 mm (1981–2010)",
+        "applies": false,
+        "status": "provisional: rain only, not precipitation"
+      },
+      "high_humidity": {
+        "value": "7.8 days/yr humidex ≥ 30 (1981–2010); July dew point ≈ 9.7 °C from vapour pressure",
+        "applies": false,
+        "status": "ok"
+      },
+      "extreme_heat": {
+        "value": "5.1 days/yr > 30 °C (1981–2010)",
+        "applies": false,
+        "status": "ok"
+      },
+      "high_wind": {
+        "value": "27.7 days/yr ≥ 52 km/h (1981–2010)",
+        "applies": true,
+        "status": "Proposal A only"
+      },
+      "dates": {
+        "last_frost": "May 26 (50%, 0 °C, 1981–2010)",
+        "first_frost": "Sep 10 (50%, 0 °C, 1981–2010)",
+        "heating_season_start": "Sep 22",
+        "heating_season_end": "May 16",
+        "cooling_season_start": "Jun 17",
+        "cooling_season_end": "Sep 04",
+        "snowmelt": "Mar 25",
+        "leaf_drop": "Oct 01"
+      }
+    },
+    "Halifax": {
+      "country": "CA",
+      "station": "HALIFAX STANFIELD INT'L A (ECCC 8202250/8202251, 145.4 m)",
+      "hard_freeze": {
+        "value": "118.6 days/yr < −2 °C (1981–2010)",
+        "applies": true,
+        "status": "provisional: days, not share of years"
+      },
+      "heavy_snow": {
+        "value": "215.2 cm/yr (1991–2020)",
+        "applies": true,
+        "status": "ok"
+      },
+      "freeze_thaw": {
+        "value": "97.5 days/yr (1981–2010)",
+        "applies": true,
+        "status": "ok"
+      },
+      "ice_dam_risk": {
+        "value": "heavy_snow and freeze_thaw",
+        "applies": true,
+        "status": "ok"
+      },
+      "heavy_rain": {
+        "value": "12.9 days/yr rain ≥ 25 mm (1981–2010)",
+        "applies": true,
+        "status": "provisional: rain only, not precipitation"
+      },
+      "high_humidity": {
+        "value": "24.5 days/yr humidex ≥ 30 (1981–2010); July dew point ≈ 14.0 °C from vapour pressure",
+        "applies": true,
+        "status": "ok"
+      },
+      "extreme_heat": {
+        "value": "2.8 days/yr > 30 °C (1981–2010)",
+        "applies": false,
+        "status": "ok"
+      },
+      "high_wind": {
+        "value": "13.3 days/yr ≥ 52 km/h (1981–2010)",
+        "applies": false,
+        "status": "Proposal A only"
+      },
+      "dates": {
+        "last_frost": "May 09 (50%, 0 °C, 1981–2010)",
+        "first_frost": "Oct 17 (50%, 0 °C, 1981–2010)",
+        "heating_season_start": "Oct 11",
+        "heating_season_end": "May 15",
+        "cooling_season_start": "Jun 12",
+        "cooling_season_end": "Sep 15",
+        "snowmelt": "Mar 20",
+        "leaf_drop": "Nov 07"
+      }
+    },
+    "Toronto": {
+      "country": "CA",
+      "station": "TORONTO PEARSON INT'L A (ECCC 6158731/6158733, 173.4 m)",
+      "hard_freeze": {
+        "value": "106.0 days/yr < −2 °C (1981–2010)",
+        "applies": true,
+        "status": "provisional: days, not share of years"
+      },
+      "heavy_snow": {
+        "value": "114.5 cm/yr (1991–2020)",
+        "applies": true,
+        "status": "ok"
+      },
+      "freeze_thaw": {
+        "value": "83.7 days/yr (1981–2010)",
+        "applies": true,
+        "status": "ok"
+      },
+      "ice_dam_risk": {
+        "value": "heavy_snow and freeze_thaw",
+        "applies": true,
+        "status": "ok"
+      },
+      "heavy_rain": {
+        "value": "4.2 days/yr rain ≥ 25 mm (1981–2010)",
+        "applies": false,
+        "status": "provisional: rain only, not precipitation"
+      },
+      "high_humidity": {
+        "value": "50.3 days/yr humidex ≥ 30 (1981–2010); July dew point ≈ 15.0 °C from vapour pressure",
+        "applies": true,
+        "status": "ok"
+      },
+      "extreme_heat": {
+        "value": "15.8 days/yr > 30 °C (1981–2010)",
+        "applies": true,
+        "status": "ok"
+      },
+      "high_wind": {
+        "value": "22.2 days/yr ≥ 52 km/h (1981–2010)",
+        "applies": true,
+        "status": "Proposal A only"
+      },
+      "dates": {
+        "last_frost": "May 04 (50%, 0 °C, 1981–2010)",
+        "first_frost": "Oct 09 (50%, 0 °C, 1981–2010)",
+        "heating_season_start": "Oct 15",
+        "heating_season_end": "Apr 29",
+        "cooling_season_start": "May 20",
+        "cooling_season_end": "Sep 24",
+        "snowmelt": "Mar 12",
+        "leaf_drop": "Oct 30"
+      }
+    },
+    "Vancouver": {
+      "country": "CA",
+      "station": "VANCOUVER INT'L A (ECCC 1108395/1108447, 4.3 m)",
+      "hard_freeze": {
+        "value": "20.5 days/yr < −2 °C (1981–2010)",
+        "applies": true,
+        "status": "provisional: days, not share of years"
+      },
+      "heavy_snow": {
+        "value": "36.6 cm/yr (1991–2020)",
+        "applies": false,
+        "status": "ok"
+      },
+      "freeze_thaw": {
+        "value": "37.5 days/yr (1981–2010)",
+        "applies": false,
+        "status": "ok"
+      },
+      "ice_dam_risk": {
+        "value": "heavy_snow and freeze_thaw",
+        "applies": false,
+        "status": "ok"
+      },
+      "heavy_rain": {
+        "value": "6.6 days/yr rain ≥ 25 mm (1981–2010)",
+        "applies": true,
+        "status": "provisional: rain only, not precipitation"
+      },
+      "high_humidity": {
+        "value": "5.0 days/yr humidex ≥ 30 (1981–2010); July dew point ≈ 13.0 °C from vapour pressure",
+        "applies": false,
+        "status": "ok"
+      },
+      "extreme_heat": {
+        "value": "0.29 days/yr > 30 °C (1981–2010)",
+        "applies": false,
+        "status": "ok"
+      },
+      "high_wind": {
+        "value": "6.6 days/yr ≥ 52 km/h (1981–2010)",
+        "applies": false,
+        "status": "Proposal A only"
+      },
+      "dates": {
+        "last_frost": "Mar 27 (50%, 0 °C, 1981–2010)",
+        "first_frost": "Nov 05 (50%, 0 °C, 1981–2010)",
+        "heating_season_start": "Oct 17",
+        "heating_season_end": "Apr 20",
+        "cooling_season_start": "Jun 19",
+        "cooling_season_end": "Sep 07",
+        "snowmelt": "no snowmelt (mean stays above 0 °C): use fallback",
+        "leaf_drop": "Nov 26"
+      }
+    },
+    "Winnipeg": {
+      "country": "CA",
+      "station": "WINNIPEG RICHARDSON INT'L A (ECCC 5023222 (and joined stations), 238.7 m)",
+      "hard_freeze": {
+        "value": "171.4 days/yr < −2 °C (1981–2010)",
+        "applies": true,
+        "status": "provisional: days, not share of years"
+      },
+      "heavy_snow": {
+        "value": "126.2 cm/yr (1991–2020)",
+        "applies": true,
+        "status": "ok"
+      },
+      "freeze_thaw": {
+        "value": "80.1 days/yr (1981–2010)",
+        "applies": true,
+        "status": "ok"
+      },
+      "ice_dam_risk": {
+        "value": "heavy_snow and freeze_thaw",
+        "applies": true,
+        "status": "ok"
+      },
+      "heavy_rain": {
+        "value": "3.0 days/yr rain ≥ 25 mm (1981–2010)",
+        "applies": false,
+        "status": "provisional: rain only, not precipitation"
+      },
+      "high_humidity": {
+        "value": "37.1 days/yr humidex ≥ 30 (1981–2010); July dew point ≈ 15.0 °C from vapour pressure",
+        "applies": true,
+        "status": "ok"
+      },
+      "extreme_heat": {
+        "value": "13.3 days/yr > 30 °C (1981–2010)",
+        "applies": true,
+        "status": "ok"
+      },
+      "high_wind": {
+        "value": "not available at this station",
+        "applies": null,
+        "status": "missing"
+      },
+      "dates": {
+        "last_frost": "May 24 (50%, 0 °C, 1981–2010)",
+        "first_frost": "Sep 22 (50%, 0 °C, 1981–2010)",
+        "heating_season_start": "Sep 27",
+        "heating_season_end": "May 10",
+        "cooling_season_start": "May 26",
+        "cooling_season_end": "Sep 13",
+        "snowmelt": "Apr 03",
+        "leaf_drop": "Oct 13"
+      }
+    },
+    "Phoenix": {
+      "country": "US",
+      "station": "PHOENIX SKY HARBOR INTL AP, AZ (NCEI USW00023183, 337.4 m)",
+      "hard_freeze": {
+        "value": "0.8% of years reach 28 °F (1991–2020)",
+        "applies": false,
+        "status": "ok"
+      },
+      "heavy_snow": {
+        "value": "not available at this station",
+        "applies": null,
+        "status": "missing"
+      },
+      "freeze_thaw": {
+        "value": "0.6 days/yr (1991–2020)",
+        "applies": false,
+        "status": "ok"
+      },
+      "ice_dam_risk": {
+        "value": "heavy_snow and freeze_thaw",
+        "applies": false,
+        "status": "ok"
+      },
+      "heavy_rain": {
+        "value": "0.9 days/yr ≥ 1.00 in (1991–2020)",
+        "applies": false,
+        "status": "ok"
+      },
+      "high_humidity": {
+        "value": "humidex days not in NCEI normals; warmest-month normal dew point 57.9 °F (14.4 °C, Aug)",
+        "applies": null,
+        "status": "not computed: needs hourly data"
+      },
+      "extreme_heat": {
+        "value": "173.4 days/yr ≥ 90 °F (1991–2020; lower bound for ≥ 30 °C)",
+        "applies": true,
+        "status": "lower bound for 30 °C, so yes is certain"
+      },
+      "high_wind": {
+        "value": "not in NCEI normals",
+        "applies": null,
+        "status": "not computed: needs hourly data or FEMA NRI"
+      },
+      "dates": {
+        "last_frost": "frost in only 17.5% of years: use fallback",
+        "first_frost": "frost in only 17.5% of years: use fallback",
+        "heating_season_start": "never below 10 °C: use fallback",
+        "heating_season_end": "never below 10 °C: use fallback",
+        "cooling_season_start": "Jan 19",
+        "cooling_season_end": "Dec 10",
+        "snowmelt": "no snowmelt: use fallback (last_frost)",
+        "leaf_drop": "no regular frost: use fallback"
+      }
+    },
+    "Miami": {
+      "country": "US",
+      "station": "MIAMI INTL AP, FL (NCEI USW00012839, 8.8 m)",
+      "hard_freeze": {
+        "value": "0.0% of years reach 28 °F (1991–2020)",
+        "applies": false,
+        "status": "ok"
+      },
+      "heavy_snow": {
+        "value": "0.0 in = 0.0 cm/yr (1991–2020)",
+        "applies": false,
+        "status": "ok"
+      },
+      "freeze_thaw": {
+        "value": "0.0 days/yr (1991–2020)",
+        "applies": false,
+        "status": "ok"
+      },
+      "ice_dam_risk": {
+        "value": "heavy_snow and freeze_thaw",
+        "applies": false,
+        "status": "ok"
+      },
+      "heavy_rain": {
+        "value": "20.6 days/yr ≥ 1.00 in (1991–2020)",
+        "applies": true,
+        "status": "ok"
+      },
+      "high_humidity": {
+        "value": "humidex days not in NCEI normals; warmest-month normal dew point 74.4 °F (23.6 °C, Aug)",
+        "applies": null,
+        "status": "not computed: needs hourly data"
+      },
+      "extreme_heat": {
+        "value": "91.4 days/yr ≥ 90 °F (1991–2020; lower bound for ≥ 30 °C)",
+        "applies": true,
+        "status": "lower bound for 30 °C, so yes is certain"
+      },
+      "high_wind": {
+        "value": "not in NCEI normals",
+        "applies": null,
+        "status": "not computed: needs hourly data or FEMA NRI"
+      },
+      "dates": {
+        "last_frost": "frost in only 0.0% of years: use fallback",
+        "first_frost": "frost in only 0.0% of years: use fallback",
+        "heating_season_start": "never below 10 °C: use fallback",
+        "heating_season_end": "never below 10 °C: use fallback",
+        "cooling_season_start": "max at or above 20 °C all year: use fallback",
+        "cooling_season_end": "max at or above 20 °C all year: use fallback",
+        "snowmelt": "no snowmelt: use fallback (last_frost)",
+        "leaf_drop": "no regular frost: use fallback"
+      }
+    },
+    "Denver": {
+      "country": "US",
+      "station": "DENVER INTL AP, CO (NCEI USW00003017, 1650.2 m)",
+      "hard_freeze": {
+        "value": "100.0% of years reach 28 °F (1991–2020)",
+        "applies": true,
+        "status": "ok"
+      },
+      "heavy_snow": {
+        "value": "not available at this station",
+        "applies": null,
+        "status": "missing"
+      },
+      "freeze_thaw": {
+        "value": "134.0 days/yr (1991–2020)",
+        "applies": true,
+        "status": "ok"
+      },
+      "ice_dam_risk": {
+        "value": "heavy_snow and freeze_thaw",
+        "applies": null,
+        "status": "missing (heavy_snow unknown)"
+      },
+      "heavy_rain": {
+        "value": "2.0 days/yr ≥ 1.00 in (1991–2020)",
+        "applies": false,
+        "status": "ok"
+      },
+      "high_humidity": {
+        "value": "humidex days not in NCEI normals; warmest-month normal dew point 48.6 °F (9.2 °C, Jul)",
+        "applies": null,
+        "status": "not computed: needs hourly data"
+      },
+      "extreme_heat": {
+        "value": "46.2 days/yr ≥ 90 °F (1991–2020; lower bound for ≥ 30 °C)",
+        "applies": true,
+        "status": "lower bound for 30 °C, so yes is certain"
+      },
+      "high_wind": {
+        "value": "not in NCEI normals",
+        "applies": null,
+        "status": "not computed: needs hourly data or FEMA NRI"
+      },
+      "dates": {
+        "last_frost": "May 05 (50%, 32 °F)",
+        "first_frost": "Oct 09 (50%, 32 °F)",
+        "heating_season_start": "Oct 18",
+        "heating_season_end": "Apr 22",
+        "cooling_season_start": "May 05",
+        "cooling_season_end": "Oct 09",
+        "snowmelt": "not available: station has no snowfall normals (match a nearby station for this element)",
+        "leaf_drop": "Oct 30"
+      }
+    },
+    "Minneapolis": {
+      "country": "US",
+      "station": "MINNEAPOLIS/ST PAUL AP, MN (NCEI USW00014922, 265.8 m)",
+      "hard_freeze": {
+        "value": "100.0% of years reach 28 °F (1991–2020)",
+        "applies": true,
+        "status": "ok"
+      },
+      "heavy_snow": {
+        "value": "51.2 in = 130.0 cm/yr (1991–2020)",
+        "applies": true,
+        "status": "ok"
+      },
+      "freeze_thaw": {
+        "value": "75.0 days/yr (1991–2020)",
+        "applies": true,
+        "status": "ok"
+      },
+      "ice_dam_risk": {
+        "value": "heavy_snow and freeze_thaw",
+        "applies": true,
+        "status": "ok"
+      },
+      "heavy_rain": {
+        "value": "6.5 days/yr ≥ 1.00 in (1991–2020)",
+        "applies": true,
+        "status": "ok"
+      },
+      "high_humidity": {
+        "value": "humidex days not in NCEI normals; warmest-month normal dew point 60.8 °F (16.0 °C, Jul)",
+        "applies": null,
+        "status": "not computed: needs hourly data"
+      },
+      "extreme_heat": {
+        "value": "12.5 days/yr ≥ 90 °F (1991–2020; lower bound for ≥ 30 °C)",
+        "applies": true,
+        "status": "lower bound for 30 °C, so yes is certain"
+      },
+      "high_wind": {
+        "value": "not in NCEI normals",
+        "applies": null,
+        "status": "not computed: needs hourly data or FEMA NRI"
+      },
+      "dates": {
+        "last_frost": "Apr 23 (50%, 32 °F)",
+        "first_frost": "Oct 18 (50%, 32 °F)",
+        "heating_season_start": "Oct 14",
+        "heating_season_end": "Apr 22",
+        "cooling_season_start": "May 12",
+        "cooling_season_end": "Sep 25",
+        "snowmelt": "Mar 12",
+        "leaf_drop": "Nov 08"
+      }
+    },
+    "Houston": {
+      "country": "US",
+      "station": "HOUSTON INTERCONT AP, TX (NCEI USW00012960, 29.0 m)",
+      "hard_freeze": {
+        "value": "77.1% of years reach 28 °F (1991–2020)",
+        "applies": true,
+        "status": "ok"
+      },
+      "heavy_snow": {
+        "value": "0.1 in = 0.3 cm/yr (1991–2020)",
+        "applies": false,
+        "status": "ok"
+      },
+      "freeze_thaw": {
+        "value": "10.0 days/yr (1991–2020)",
+        "applies": false,
+        "status": "ok"
+      },
+      "ice_dam_risk": {
+        "value": "heavy_snow and freeze_thaw",
+        "applies": false,
+        "status": "ok"
+      },
+      "heavy_rain": {
+        "value": "15.5 days/yr ≥ 1.00 in (1991–2020)",
+        "applies": true,
+        "status": "ok"
+      },
+      "high_humidity": {
+        "value": "humidex days not in NCEI normals; warmest-month normal dew point 73.2 °F (22.9 °C, Jul)",
+        "applies": null,
+        "status": "not computed: needs hourly data"
+      },
+      "extreme_heat": {
+        "value": "111.3 days/yr ≥ 90 °F (1991–2020; lower bound for ≥ 30 °C)",
+        "applies": true,
+        "status": "lower bound for 30 °C, so yes is certain"
+      },
+      "high_wind": {
+        "value": "not in NCEI normals",
+        "applies": null,
+        "status": "not computed: needs hourly data or FEMA NRI"
+      },
+      "dates": {
+        "last_frost": "Feb 13 (50%, 32 °F)",
+        "first_frost": "Dec 09 (50%, 32 °F)",
+        "heating_season_start": "never below 10 °C: use fallback",
+        "heating_season_end": "never below 10 °C: use fallback",
+        "cooling_season_start": "Feb 16",
+        "cooling_season_end": "Dec 04",
+        "snowmelt": "no snowmelt: use fallback (last_frost)",
+        "leaf_drop": "Dec 30"
+      }
+    }
+  },
+  "gaps": [
+    {
+      "area": "Canadian threshold counts",
+      "country": "CA",
+      "problem": "The 1991–2020 ECCC normals pages show only monthly temperature, rain, snow, precipitation and snow depth. Frost dates, days above or below thresholds, humidex, humidity and wind are only on the 1981–2010 pages, so Canada and the US would be on different 30-year periods.",
+      "fallback": "Recommend computing the Canadian counts from ECCC daily and hourly data for 1991–2020 in the build. Until then, use 1981–2010 and label it."
+    },
+    {
+      "area": "Missing elements at a station",
+      "country": "both",
+      "problem": "Denver International and Phoenix Sky Harbor have no snowfall normals; Winnipeg Richardson has no wind-day rows; many smaller stations lack humidex and wind.",
+      "fallback": "Match each element separately to the nearest station that has it (see matching), never fill with a guess."
+    },
+    {
+      "area": "Humidity (US)",
+      "country": "US",
+      "problem": "NCEI normals have no humidex or humid-day count; only hourly dew point normals at first-order stations.",
+      "fallback": "Compute humidex days from NCEI hourly observations in the build. high_humidity only hides tasks as one option in an OR with heavy_rain (humid-season-humidity-check is safety), so treat unknown as applies for those two tasks."
+    },
+    {
+      "area": "High wind (US)",
+      "country": "US",
+      "problem": "NCEI normals have no wind-day counts. ASCE 7 design wind maps are not freely usable that I could find.",
+      "fallback": "Use FEMA NRI strong-wind rating, or count days from hourly observations. high_wind is boost-only except wind-warning-actions (requires high_wind OR hurricane_prone OR tornado_prone); treat unknown as applies for that task."
+    },
+    {
+      "area": "Flooding",
+      "country": "both",
+      "problem": "Flood zones are address-level. A ZIP or FSA mixes flood and non-flood streets. Canada has no national flood map; provinces and municipalities map different areas to different standards (FHIMP is still filling this in to 2028).",
+      "fallback": "Never set flood_prone to false from postal data. Ask the buyer at intake (\"Is your home in or near a mapped flood area, or has it flooded before?\"), and show flood-season-prep (safety) unless they say no. US: FEMA NRI riverine and coastal flood ratings can raise the default."
+    },
+    {
+      "area": "Termites",
+      "country": "both",
+      "problem": "No federal termite dataset in either country that I could open. The IRC termite map is part of a copyrighted model code and its figure numbering conflicts between editions in what I found. Canadian termite areas are set by provinces and municipalities.",
+      "fallback": "termite_zone requires 2 tasks (neither safety) and boosts 8. Proposal: leave it false until a source is chosen, and say so; or ask the buyer. Decision needed."
+    },
+    {
+      "area": "Hail (Canada)",
+      "country": "CA",
+      "problem": "No national Canadian hail dataset opened in this step. The old project used ECCC 1981–2010 \"days with hail\" (principal stations only), which I did not check.",
+      "fallback": "hail_prone requires 2 tasks (neither safety). Check the ECCC hail normals in the build; where missing, leave false."
+    },
+    {
+      "area": "Hurricanes (Canada)",
+      "country": "CA",
+      "problem": "The Canadian Hurricane Centre climatology pages from search results return \"page not found\".",
+      "fallback": "Use NHC HURDAT2 tracks, which cover Atlantic Canada. hurricane-season-prep (safety) requires hurricane_prone; where storm-track density is borderline, treat as applies."
+    },
+    {
+      "area": "Wildfire (Canada)",
+      "country": "CA",
+      "problem": "The CWFIS fire-weather normals pages now return 404; the catalogue lists Fire Weather Index data and fire-risk data, but I could not confirm a normals product, period or resolution.",
+      "fallback": "wildfire-defensible-space and wildfire-smoke-actions are safety and require wildfire_risk. Where data are unclear, treat as applies, and offer the buyer a yes/no at intake."
+    },
+    {
+      "area": "Radon",
+      "country": "both",
+      "problem": "EPA says its county map should not decide whether a home is tested, and elevated radon is found in all three zones. Health Canada found high-radon areas across the country; data are by Health Region, which does not line up with FSAs.",
+      "fallback": "radon_zone is boost-only (2 tasks, both safety). Proposal: set radon_zone true everywhere so radon testing always gets the higher priority, matching the locked flag note that both agencies recommend testing every home."
+    },
+    {
+      "area": "Postal geography",
+      "country": "both",
+      "problem": "FSA boundary files and ZCTA files give polygons or internal points but no elevation. ZCTAs do not cover PO-box-only or new ZIPs. Large rural FSAs (first letter of the FSA, second digit 0) cover huge areas with very different climates.",
+      "fallback": "Get a population-weighted point for each FSA and ZCTA (2021 dissemination blocks / 2020 census blocks), take elevation from a national elevation model (not yet researched), and map unmatched ZIPs to the nearest ZCTA with a \"low confidence\" mark that turns on the safety defaults above."
+    },
+    {
+      "area": "Frost-free and no-heating places",
+      "country": "US",
+      "problem": "last_frost and first_frost anchor 75 task timings; in places like Miami and Phoenix there is no regular frost, and the heating rule never triggers in Phoenix, Miami or Houston.",
+      "fallback": "Calendar fallbacks proposed in the dates section; decision needed. Tasks stay in the guide; only their dates move."
+    }
+  ],
+  "matching": [
+    "Point for each postal unit: Canada, the population-weighted centre of each 2021 Census forward sortation area; US, the 2024 Gazetteer internal point of each ZCTA (population-weighted if we use census-block populations). Rural FSAs with a \"0\" second character get split checks (see spot-checks).",
+    "Candidate stations: ECCC normals stations (1991–2020, plus 1981–2010 for elements only found there) and NCEI 1991–2020 normals stations. Coordinates and elevation come from the station pages and ghcnd-stations.txt.",
+    "Per element, not per place: for each element (frost dates, snowfall, humidex days, wind days, etc.) pick the nearest station that has that element with an acceptable completeness code (ECCC codes A–C; NCEI completeness flags).",
+    "Distance and elevation limits (proposal): nearest within 50 km and within 150 m of elevation of the postal point; widen to 100 km and 300 m if none. 150 m of height is roughly 1 °C of temperature at a standard lapse rate, so frost dates stay within about a week. No official agency limit found; decision needed.",
+    "Mountains and coasts: never cross a major ridge or move from coast to inland for temperature elements if a same-side station exists within the wider limit (flag by large elevation difference or by crossing a coastline distance threshold).",
+    "No good station: mark the place \"low confidence\". Any flag that a safety task requires (alone or as one option in an OR; see section 2) defaults to applies; other flags default to not applies. Dates use the nearest station beyond the limit, labelled as approximate.",
+    "Spot-checks: (1) the 10 places in this report must reproduce the station values above; (2) random sample of 50 FSAs and 50 ZCTAs per country, checked by hand against the station map; (3) every FSA/ZCTA where elevation difference > 300 m or distance > 100 km listed for review; (4) compare flag results across neighbouring FSAs/ZIPs and list any isolated \"island\" result; (5) check known cases: Banff vs Calgary (elevation), Whistler vs Vancouver, Denver vs Boulder foothills, Flagstaff vs Phoenix."
+  ],
+  "temperature_check": {
+    "finding": "No temperatures appear in any task title, why, how, how_short or condo_note text, or in any source claim, paraphrase or note (scan of all 170 tasks).",
+    "check": "Add to scripts/validate.mjs: find every number followed by °C or °F (also \"degrees Celsius/Fahrenheit\"). Each Celsius value must have a Fahrenheit value in the same sentence, and the reverse. For each pair, require |C − (F − 32) × 5/9| ≤ 1. Report the task id and field for any unpaired or mismatched value as an error. Where a source gives both values, the text must use the source's numbers.",
+    "examples": [
+      "\"−2 °C (28 °F)\" passes (28 °F = −2.2 °C)",
+      "\"30 °C (86 °F)\" passes",
+      "\"0 °C (30 °F)\" fails (30 °F = −1.1 °C, off by 1.1)",
+      "\"18 °C\" alone fails (no Fahrenheit value)"
+    ]
+  },
+  "decisions": [
+    "Canadian period: put Canada on 1991–2020 by computing threshold counts from ECCC daily/hourly data (recommended), or accept 1981–2010 normals for those counts?",
+    "hard_freeze: \"at least half of years reach −2 °C / 28 °F\" (recommended; makes Houston yes and Phoenix and Miami no), or the old January-minimum ≤ −5 °C rule (which would make Vancouver and Houston no and hide pipe-freeze-warning there)?",
+    "heavy_snow ≥ 100 cm (39 in) a year, freeze_thaw ≥ 60 days, heavy_rain ≥ 5 days of 25 mm (1 in), extreme_heat ≥ 10 days at 30 °C (86 °F), high_humidity ≥ 20 humidex-30 days: accept these numbers?",
+    "high_wind: Proposal A (ECCC wind-day normals, plus counts from US hourly data) or Proposal B (NBC design wind pressures in Canada, FEMA National Risk Index strong wind in the US)?",
+    "Fallback dates for frost-free and no-heating places (1 March, 1 December, 1 November, 1 April and 1 May as proposed), or another rule?",
+    "cooling_season_start: keep \"max reaches 20 °C\" everywhere (gives Phoenix January 19), or use a warmer threshold in hot places?",
+    "Station matching limits: 50 km and 150 m, widening to 100 km and 300 m?",
+    "flood_prone: ask the buyer at intake and default to showing flood-season-prep, as proposed?",
+    "radon_zone: true everywhere (proposed), or follow EPA zone 1 and Health Canada regions?",
+    "termite_zone: leave false until a source is chosen, or ask the buyer?"
+  ],
+  "download_note": "To read official values for the five US sample stations I opened their NCEI by-station files: the annual/seasonal CSVs (about 65–77 KB each) and the hourly-normals CSVs (about 6 MB each, 32 MB in total) to get dew point and wind. They were saved only in my scratch folder, never in the repo, and the hourly files are deleted. Nothing else was downloaded.",
+  "not_cited": [
+    "hazards.fema.gov NRI pages (did not open)",
+    "Statistics Canada catalogue pages (security check)",
+    "wildfirerisk.org (blocked)",
+    "CWFIS fire-weather normals pages (404)",
+    "Canadian Hurricane Centre climatology pages (404)",
+    "NRC Design Value Explorer story (security check)",
+    "NOAA AOML hurricane outlook (403)",
+    "climatedata.ca freeze-thaw definition (page content did not load)",
+    "NWS dew-point comfort bands (only in news articles)",
+    "old ECCC numeric warning criteria (archived; replaced by Impact Guides)"
+  ]
+}
