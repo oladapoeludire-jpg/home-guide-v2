@@ -1,0 +1,989 @@
+{
+  "category": "foundation_structure",
+  "tasks": [
+    {
+      "id": "foundation-crack-check",
+      "category": "foundation_structure",
+      "title": "Check the foundation for cracks and settling",
+      "why": "Small cracks are common, but new or widening ones, or doors that suddenly stick, can mean settling or water pressure that's cheaper to deal with early.",
+      "how": [
+        {
+          "text": "Walk around the outside of the foundation, and inside along any exposed basement or crawl space walls."
+        },
+        {
+          "text": "Mark the ends of each crack with a pencil and the date, and take a photo so you can tell next year if it has grown."
+        },
+        {
+          "text": "Note doors or windows that stick, or new cracks above door frames."
+        },
+        {
+          "text": "Call a structural engineer or foundation specialist if a crack is growing, wider than a coin's edge, letting water in, or one side is offset from the other."
+        }
+      ],
+      "how_short": [
+        "Walk the foundation inside and out; mark and photograph cracks.",
+        "Growing, leaking or offset cracks? Call a specialist."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "snowmelt",
+          "offset_days": 14,
+          "fallback": {
+            "anchor": "last_frost",
+            "offset_days": 14
+          }
+        }
+      ],
+      "conditions": [
+        "!home_type=condo"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "freeze_thaw",
+        "drought",
+        "heavy_rain"
+      ],
+      "priority": 3,
+      "safety": false,
+      "sources": [],
+      "condo_note": {
+        "covered_by": "condo-building-walkaround"
+      }
+    },
+    {
+      "id": "basement-moisture-check",
+      "category": "foundation_structure",
+      "title": "Check the basement for moisture and mould",
+      "why": "Damp basements grow mould, rot framing and ruin stored belongings. Finding the source early is far cheaper than drying out a finished room.",
+      "how": [
+        {
+          "text": "Look for damp spots, water stains, white powdery deposits (efflorescence) on walls, rust on nails, and musty smells."
+        },
+        {
+          "text": "To tell where moisture comes from, tape a square of foil to the wall for a couple of days: water under it means seepage, water on top means humid indoor air."
+        },
+        {
+          "text": "Check behind stored boxes, along the bottom of drywall, and at carpet edges on outside walls.",
+          "if": "foundation=finished_basement"
+        },
+        {
+          "text": "Keep stored items on shelves off the floor, and fix grading, gutters or leaks that feed the moisture."
+        }
+      ],
+      "how_short": [
+        "Look for damp spots, stains, white deposits and musty smells.",
+        "Tape foil to the wall to find the source, and store things off the floor."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "snowmelt",
+          "offset_days": 7,
+          "fallback": {
+            "anchor": "last_frost",
+            "offset_days": 7
+          }
+        }
+      ],
+      "conditions": [
+        "foundation=finished_basement,unfinished_basement"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "heavy_rain",
+        "high_humidity",
+        "flood_prone"
+      ],
+      "priority": 4,
+      "safety": true,
+      "sources": [
+        {
+          "org": "EPA",
+          "title": "A Brief Guide to Mold, Moisture, and Your Home"
+        }
+      ]
+    },
+    {
+      "id": "basement-after-heavy-rain",
+      "category": "foundation_structure",
+      "title": "Check the basement after heavy rain",
+      "why": "A big storm shows you exactly where water gets in, while it's still easy to trace.",
+      "how": [
+        {
+          "text": "Walk the basement or crawl space during or right after the storm and look for water on floors and at the base of walls."
+        },
+        {
+          "text": "Outside, check gutters aren't overflowing and downspouts are draining away from the house."
+        },
+        {
+          "text": "Dry wet areas within a day or two to prevent mould, and note where water came in."
+        }
+      ],
+      "how_short": [
+        "Look for water at the base of basement walls after a storm.",
+        "Dry it fast and note where it came in."
+      ],
+      "minutes": [
+        10,
+        20
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "as_needed",
+      "timing": {
+        "after": "heavy_rain"
+      },
+      "conditions": [
+        "foundation=finished_basement,unfinished_basement,crawlspace"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "heavy_rain",
+        "flood_prone"
+      ],
+      "priority": 4,
+      "safety": true,
+      "sources": [
+        {
+          "org": "EPA",
+          "title": "A Brief Guide to Mold, Moisture, and Your Home"
+        }
+      ],
+      "section": "after_storm"
+    },
+    {
+      "id": "window-wells-clear",
+      "category": "foundation_structure",
+      "title": "Clear out basement window wells",
+      "why": "Leaves and snow in a window well hold water against the window and foundation, and a clogged well can flood the basement.",
+      "how": [
+        {
+          "text": "Remove leaves, garbage and snow from each window well."
+        },
+        {
+          "text": "Check the gravel or drain at the bottom lets water through; pour in a bucket of water to test."
+        },
+        {
+          "text": "Check covers are secure and that wells serving bedrooms still open easily for escape."
+        }
+      ],
+      "how_short": [
+        "Clear leaves and snow out of each window well.",
+        "Pour in water to check the drain works."
+      ],
+      "minutes": [
+        15,
+        30
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          30,
+          150
+        ],
+        "CAD": [
+          40,
+          180
+        ],
+        "label": "per optional well cover",
+        "estimate": true
+      },
+      "frequency": "twice_yearly",
+      "timing": [
+        {
+          "anchor": "leaf_drop",
+          "offset_days": 7
+        },
+        {
+          "anchor": "snowmelt",
+          "offset_days": -7,
+          "fallback": {
+            "anchor": "last_frost",
+            "offset_days": 0
+          }
+        }
+      ],
+      "conditions": [
+        "has_window_wells"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "heavy_rain",
+        "heavy_snow"
+      ],
+      "priority": 3,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "grading-check",
+      "category": "foundation_structure",
+      "title": "Check the ground slopes away from the house",
+      "why": "Soil that settles toward the foundation sends rain and snowmelt straight to the walls, the most common cause of wet basements and crawl spaces.",
+      "how": [
+        {
+          "text": "After snowmelt or a rain, look for puddles or soggy soil next to the foundation."
+        },
+        {
+          "text": "Fill low spots with packed soil so the ground slopes away from the walls. Don't use mulch or sand for this."
+        },
+        {
+          "text": "Keep soil and mulch a few inches below siding and away from window frames."
+        },
+        {
+          "text": "On a slab, water at the walls has nowhere to go but in, so fix low spots first.",
+          "if": "foundation=slab"
+        }
+      ],
+      "how_short": [
+        "Look for puddles or soggy soil against the foundation.",
+        "Fill low spots so the ground slopes away from the walls."
+      ],
+      "minutes": [
+        30,
+        120
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          20,
+          150
+        ],
+        "CAD": [
+          25,
+          180
+        ],
+        "label": "for fill soil",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "snowmelt",
+          "offset_days": 14,
+          "fallback": {
+            "anchor": "last_frost",
+            "offset_days": 14
+          }
+        }
+      ],
+      "conditions": [
+        "!home_type=condo"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "heavy_rain",
+        "flood_prone",
+        "freeze_thaw"
+      ],
+      "priority": 4,
+      "safety": false,
+      "sources": [],
+      "condo_note": {
+        "covered_by": "condo-building-walkaround"
+      }
+    },
+    {
+      "id": "downspout-extensions",
+      "category": "foundation_structure",
+      "title": "Make sure downspouts drain away from the foundation",
+      "why": "A downspout that dumps beside the house can put a roof's worth of water against the foundation in one storm.",
+      "how": [
+        {
+          "text": "Check every downspout has an extension or splash block that carries water well away from the walls."
+        },
+        {
+          "text": "Reattach extensions knocked loose by mowing or snow clearing."
+        },
+        {
+          "text": "Make sure the water runs toward the yard or street, not toward a neighbour's house, a walkway that freezes, or a septic field."
+        }
+      ],
+      "how_short": [
+        "Check every downspout has an extension pointing away from the house.",
+        "Reattach loose ones; aim water away from paths and neighbours."
+      ],
+      "minutes": [
+        15,
+        20
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          10,
+          40
+        ],
+        "CAD": [
+          15,
+          50
+        ],
+        "label": "per extension",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "snowmelt",
+          "offset_days": -7,
+          "fallback": {
+            "anchor": "last_frost",
+            "offset_days": 0
+          }
+        }
+      ],
+      "conditions": [
+        "!home_type=condo"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "heavy_rain",
+        "flood_prone"
+      ],
+      "priority": 4,
+      "safety": false,
+      "sources": [],
+      "condo_note": {
+        "covered_by": "condo-building-walkaround"
+      }
+    },
+    {
+      "id": "french-drain-check",
+      "category": "foundation_structure",
+      "title": "Check the French drain outlet",
+      "why": "A French drain only works if its outlet is clear; a buried or clogged outlet backs water up toward the house.",
+      "how": [
+        {
+          "text": "Find where the drain exits (a pop-up emitter, daylight outlet or dry well) and clear soil, leaves and grass from it."
+        },
+        {
+          "text": "Run a garden hose into the cleanout or upper end and check water flows out at the outlet."
+        },
+        {
+          "text": "If it doesn't flow, have a drain company clear or camera the line."
+        }
+      ],
+      "how_short": [
+        "Clear the drain's outlet of soil and leaves.",
+        "Run a hose in and check water comes out the other end."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 14
+        }
+      ],
+      "conditions": [
+        "has_french_drain"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "heavy_rain",
+        "flood_prone"
+      ],
+      "priority": 3,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "crawlspace-inspect",
+      "category": "foundation_structure",
+      "title": "Inspect the crawl space",
+      "why": "Crawl spaces hide standing water, mould, pests and fallen insulation, and their damp air rises into the rest of the house.",
+      "how": [
+        {
+          "text": "With a good flashlight, check the vapour barrier on the ground is intact and covers the soil."
+        },
+        {
+          "text": "Look for standing water, mould, wet or sagging insulation, plumbing drips and droppings."
+        },
+        {
+          "text": "Check vents and access doors are screened and closed tight against animals."
+        },
+        {
+          "text": "Wear a mask and gloves; call a pro for mould or animal droppings over a small area."
+        }
+      ],
+      "how_short": [
+        "Check the vapour barrier, insulation and pipes with a flashlight.",
+        "Water, mould or droppings? Call a pro for anything beyond a small spot."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "snowmelt",
+          "offset_days": 30,
+          "fallback": {
+            "anchor": "last_frost",
+            "offset_days": 30
+          }
+        }
+      ],
+      "conditions": [
+        "foundation=crawlspace"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "high_humidity",
+        "heavy_rain",
+        "termite_zone"
+      ],
+      "priority": 4,
+      "safety": true,
+      "sources": [
+        {
+          "org": "EPA",
+          "title": "A Brief Guide to Mold, Moisture, and Your Home"
+        }
+      ]
+    },
+    {
+      "id": "sill-rim-joist-check",
+      "category": "foundation_structure",
+      "title": "Check sill plates and rim joists",
+      "why": "Where the house framing sits on the foundation, wood can rot, insects can enter and cold air leaks in.",
+      "how": [
+        {
+          "text": "From the unfinished basement or crawl space, look along the top of the foundation wall at the wooden sill and rim joist."
+        },
+        {
+          "text": "Poke suspicious spots with a screwdriver: soft, crumbly wood means rot."
+        },
+        {
+          "text": "Look for sawdust, mud tubes or droppings, and seal drafty gaps with caulk or spray foam."
+        }
+      ],
+      "how_short": [
+        "Check the wood along the top of the foundation for soft spots.",
+        "Look for pest signs and seal drafty gaps."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "flexible",
+          "offset_days": 0
+        }
+      ],
+      "conditions": [
+        "foundation=unfinished_basement,crawlspace"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "termite_zone",
+        "high_humidity"
+      ],
+      "priority": 2,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "attic-inspect",
+      "category": "foundation_structure",
+      "title": "Inspect the attic",
+      "why": "Leaks, blocked vents, missing insulation and pests in the attic go unnoticed for years and lead to rot, mould, ice dams and high heating bills.",
+      "how": [
+        {
+          "text": "With a flashlight, step only on joists and look for water stains, dark or frosty roof sheathing, mould and daylight where it shouldn't be."
+        },
+        {
+          "text": "Check insulation is evenly spread and not pushed into the eaves, and that soffit vents aren't blocked (baffles keep the air path open)."
+        },
+        {
+          "text": "Check bathroom and kitchen fans vent outside, not into the attic."
+        },
+        {
+          "text": "Look for droppings, nests and chewed wiring."
+        }
+      ],
+      "how_short": [
+        "Look for stains, mould, daylight and pests with a flashlight.",
+        "Check insulation is even and soffit vents aren't blocked."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "first_frost",
+          "offset_days": -30
+        }
+      ],
+      "conditions": [
+        "has_attic"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "ice_dam_risk",
+        "high_humidity",
+        "heavy_snow"
+      ],
+      "priority": 3,
+      "safety": false,
+      "sources": [
+        {
+          "org": "energy.gov",
+          "title": "Insulation"
+        },
+        {
+          "org": "energy.gov",
+          "title": "Ventilation"
+        }
+      ]
+    },
+    {
+      "id": "attic-insulation-level",
+      "category": "foundation_structure",
+      "title": "Compare attic insulation to recommended levels",
+      "why": "Many older homes have far less attic insulation than today's guidance. Topping it up is one of the most cost-effective energy upgrades and helps prevent ice dams.",
+      "how": [
+        {
+          "text": "Measure the insulation depth in a few spots with a ruler."
+        },
+        {
+          "text": "Compare it with the recommended level for your climate zone (energy.gov publishes these, and Canadian provinces list local levels)."
+        },
+        {
+          "text": "If it's well short, get quotes for air sealing plus added insulation, and check for local rebates."
+        }
+      ],
+      "how_short": [
+        "Measure attic insulation depth in a few spots.",
+        "Compare with your climate zone's recommendation and get quotes if short."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "once",
+      "timing": {
+        "rule": "next_anchor",
+        "anchor": "flexible"
+      },
+      "conditions": [
+        "has_attic",
+        "year_built=before_1950,1950_79,1980_99,not_sure"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "hard_freeze",
+        "ice_dam_risk",
+        "extreme_heat"
+      ],
+      "priority": 2,
+      "safety": false,
+      "sources": [
+        {
+          "org": "energy.gov",
+          "title": "Insulation"
+        }
+      ]
+    },
+    {
+      "id": "termite-inspection",
+      "category": "foundation_structure",
+      "title": "Book a termite inspection",
+      "why": "Subterranean termites eat wood from the inside and can do serious damage before you see anything. A trained inspector knows where to look.",
+      "how": [
+        {
+          "text": "Book a licensed pest control company for a termite inspection."
+        },
+        {
+          "text": "Ask for a written report, including any conditions that attract termites."
+        },
+        {
+          "text": "If treatment is recommended, ask about options and get more than one quote."
+        }
+      ],
+      "how_short": [
+        "Book a licensed termite inspection.",
+        "Get a written report and compare quotes for any treatment."
+      ],
+      "minutes": [
+        10,
+        10
+      ],
+      "who": "Pro",
+      "cost": {
+        "USD": [
+          0,
+          200
+        ],
+        "CAD": [
+          0,
+          250
+        ],
+        "label": "often free with a treatment plan",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 30
+        }
+      ],
+      "conditions": [
+        "!home_type=condo"
+      ],
+      "climate_requires": [
+        "termite_zone"
+      ],
+      "climate_boost": [],
+      "priority": 4,
+      "safety": false,
+      "sources": [
+        {
+          "org": "EPA",
+          "title": "Termites: How to Identify and Control Them"
+        }
+      ],
+      "condo_note": {
+        "reason": "The condo corporation arranges pest inspections for the building."
+      }
+    },
+    {
+      "id": "termite-prevention",
+      "category": "foundation_structure",
+      "title": "Look for termite signs and remove what attracts them",
+      "why": "Termites need contact between soil and wood, plus moisture. Removing both lowers the risk between inspections.",
+      "how": [
+        {
+          "text": "Look along the foundation, crawl space and garage for pencil-thin mud tubes, and for wings shed near windows in spring."
+        },
+        {
+          "text": "Keep firewood, lumber and mulch away from the foundation, and wood siding and trim off the soil."
+        },
+        {
+          "text": "Fix leaks and drainage problems that keep soil near the house wet."
+        }
+      ],
+      "how_short": [
+        "Look for mud tubes on the foundation and shed wings near windows.",
+        "Keep wood and mulch away from the house and fix wet spots."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 14
+        }
+      ],
+      "conditions": [
+        "!home_type=condo"
+      ],
+      "climate_requires": [
+        "termite_zone"
+      ],
+      "climate_boost": [
+        "high_humidity",
+        "heavy_rain"
+      ],
+      "priority": 3,
+      "safety": false,
+      "sources": [
+        {
+          "org": "EPA",
+          "title": "Termites: How to Identify and Control Them"
+        }
+      ],
+      "condo_note": {
+        "covered_by": "condo-building-walkaround"
+      }
+    },
+    {
+      "id": "carpenter-ant-check",
+      "category": "foundation_structure",
+      "title": "Check for carpenter ants",
+      "why": "Carpenter ants tunnel into damp or rotting wood. Large black ants indoors in spring often mean a nest in the house.",
+      "how": [
+        {
+          "text": "Watch for large black ants indoors, especially in spring, and small piles of fine sawdust near baseboards, window frames or the attic."
+        },
+        {
+          "text": "Trim tree branches that touch the roof or walls, and fix leaks that keep wood damp."
+        },
+        {
+          "text": "If you find signs of a nest, call a pest control company; the nest is often hidden in a wall."
+        },
+        {
+          "text": "In a condo, tell your property manager too; the nest may be in a shared wall.",
+          "if": "home_type=condo"
+        }
+      ],
+      "how_short": [
+        "Watch for big black ants and fine sawdust piles indoors.",
+        "Trim branches touching the house and fix damp wood."
+      ],
+      "minutes": [
+        15,
+        20
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 14
+        }
+      ],
+      "conditions": [],
+      "climate_requires": [],
+      "climate_boost": [
+        "high_humidity",
+        "heavy_rain"
+      ],
+      "priority": 2,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "rodent-proofing",
+      "category": "foundation_structure",
+      "title": "Seal gaps to keep mice and rats out",
+      "why": "Mice need only a tiny gap to get in as the weather cools. They chew wiring and insulation, and their droppings carry disease.",
+      "how": [
+        {
+          "text": "Look for gaps around pipes, cables, vents, garage doors and the foundation; check under sinks and behind appliances too."
+        },
+        {
+          "text": "Pack gaps with steel wool and seal with caulk; fit door sweeps where daylight shows."
+        },
+        {
+          "text": "If you find droppings, don't sweep or vacuum them dry. Wet them with disinfectant first and wear gloves, following Health Canada's cleanup advice."
+        }
+      ],
+      "how_short": [
+        "Seal gaps around pipes, vents and doors with steel wool and caulk.",
+        "Found droppings? Wet them with disinfectant before cleaning up."
+      ],
+      "minutes": [
+        30,
+        60
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          10,
+          40
+        ],
+        "CAD": [
+          15,
+          50
+        ],
+        "label": "for steel wool, caulk and door sweeps",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "first_frost",
+          "offset_days": -30
+        }
+      ],
+      "conditions": [],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 3,
+      "safety": true,
+      "sources": [
+        {
+          "org": "Health Canada",
+          "title": "Preventing and controlling mice and rats"
+        }
+      ]
+    },
+    {
+      "id": "mobile-home-level-anchors",
+      "category": "foundation_structure",
+      "title": "Check the home is level and the tie-downs are tight",
+      "why": "Manufactured homes settle on their piers over time, and loose tie-downs leave the home vulnerable in high winds.",
+      "how": [
+        {
+          "text": "Look for new gaps at doors and windows, or doors that swing open or shut on their own: signs the home has shifted."
+        },
+        {
+          "text": "Check tie-down straps and anchors for rust, slack or damage, and that piers sit firmly on their pads."
+        },
+        {
+          "text": "Have a licensed installer re-level the home or tension the straps if anything is off. Check again after any severe windstorm."
+        }
+      ],
+      "how_short": [
+        "Watch for sticking doors and gaps that mean the home has shifted.",
+        "Check tie-down straps and piers; call an installer to re-level or tighten."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY or Pro",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "snowmelt",
+          "offset_days": 30,
+          "fallback": {
+            "anchor": "last_frost",
+            "offset_days": 30
+          }
+        }
+      ],
+      "conditions": [
+        "home_type=mobile"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "high_wind",
+        "tornado_prone",
+        "hurricane_prone",
+        "freeze_thaw"
+      ],
+      "priority": 5,
+      "safety": true,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Manufactured home installation and owner's manual: anchoring and leveling"
+        }
+      ]
+    },
+    {
+      "id": "mobile-home-skirting",
+      "category": "foundation_structure",
+      "title": "Check the skirting and underbelly",
+      "why": "Damaged skirting lets in animals and cold air, and a torn underbelly barrier exposes pipes and insulation.",
+      "how": [
+        {
+          "text": "Walk around the skirting and repair holes, loose panels and gaps at the ground."
+        },
+        {
+          "text": "Make sure skirting vents are open and screened."
+        },
+        {
+          "text": "Look underneath for torn or sagging underbelly fabric, wet insulation or drips, and patch tears with the right tape or have them repaired."
+        }
+      ],
+      "how_short": [
+        "Repair holes and loose panels in the skirting.",
+        "Look underneath for torn underbelly fabric or drips."
+      ],
+      "minutes": [
+        20,
+        40
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "first_frost",
+          "offset_days": -30
+        }
+      ],
+      "conditions": [
+        "home_type=mobile"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "hard_freeze"
+      ],
+      "priority": 3,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "basement-egress-check",
+      "category": "foundation_structure",
+      "title": "Check basement bedroom windows open for escape",
+      "why": "A basement bedroom needs a second way out in a fire. Painted-shut windows, bars or blocked window wells can trap people.",
+      "how": [
+        {
+          "text": "Open each basement bedroom window fully and check it's easy to open without tools or a key."
+        },
+        {
+          "text": "Make sure the window well or ground outside is clear so someone can climb out, and that any bars have a quick-release."
+        },
+        {
+          "text": "Include the route in your home fire escape plan."
+        }
+      ],
+      "how_short": [
+        "Open each basement bedroom window fully, without tools.",
+        "Keep the window well clear and add it to your escape plan."
+      ],
+      "minutes": [
+        10,
+        15
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "flexible",
+          "offset_days": 0
+        }
+      ],
+      "conditions": [
+        "foundation=finished_basement"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "heavy_snow"
+      ],
+      "priority": 4,
+      "safety": true,
+      "sources": [
+        {
+          "org": "NFPA",
+          "title": "Home fire escape planning"
+        }
+      ]
+    }
+  ]
+}

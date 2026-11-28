@@ -1,0 +1,391 @@
+{
+  "_about": "Every condition a task may use. Condition syntax: 'flag', 'key=value', 'key=a,b' (any of), 'term|term' (OR), '!term' (NOT). All items in a task's conditions list must be true. 'from' says where the value comes from: an intake question, or derived in code. 'new' = needs an intake question that doesn't exist yet. Climate flags are NOT conditions; they live in climate_flags.json and go in a task's climate_requires / climate_boost.",
+  "keys": {
+    "home_type": {
+      "values": [
+        "detached",
+        "townhouse",
+        "condo",
+        "mobile"
+      ],
+      "from": "Q3"
+    },
+    "heating_type": {
+      "values": [
+        "gas_furnace",
+        "oil_furnace",
+        "electric_furnace",
+        "boiler",
+        "heat_pump",
+        "mini_split",
+        "electric_baseboard",
+        "radiant_floor",
+        "wood_stove",
+        "other",
+        "not_sure"
+      ],
+      "from": "Q4",
+      "new": "adds electric_furnace, mini_split, radiant_floor, wood_stove; gas_furnace covers propane"
+    },
+    "boiler_fuel": {
+      "values": [
+        "gas",
+        "oil",
+        "electric",
+        "not_sure"
+      ],
+      "from": "Q4 follow-up",
+      "new": true
+    },
+    "cooling_type": {
+      "values": [
+        "central_ac",
+        "heat_pump",
+        "mini_split",
+        "window",
+        "evaporative",
+        "none",
+        "not_sure"
+      ],
+      "from": "Q5",
+      "new": "adds evaporative"
+    },
+    "ventilation": {
+      "values": [
+        "hrv",
+        "erv",
+        "none",
+        "not_sure"
+      ],
+      "from": "Q12",
+      "new": "Q12 widened from HRV yes/no to HRV/ERV"
+    },
+    "year_built": {
+      "values": [
+        "before_1950",
+        "1950_79",
+        "1980_99",
+        "2000_14",
+        "2015_plus",
+        "not_sure"
+      ],
+      "from": "Q2"
+    },
+    "water_heater_type": {
+      "values": [
+        "tank_gas",
+        "tank_electric",
+        "tankless_gas",
+        "tankless_electric",
+        "heat_pump",
+        "not_sure"
+      ],
+      "from": "Q6",
+      "new": "splits tankless into gas and electric"
+    },
+    "water_source": {
+      "values": [
+        "city",
+        "well"
+      ],
+      "from": "Q9"
+    },
+    "sewer": {
+      "values": [
+        "city",
+        "septic"
+      ],
+      "from": "Q9"
+    },
+    "foundation": {
+      "values": [
+        "finished_basement",
+        "unfinished_basement",
+        "crawlspace",
+        "slab",
+        "not_sure"
+      ],
+      "from": "Q8"
+    },
+    "roof_material": {
+      "values": [
+        "asphalt_shingle",
+        "metal",
+        "tile_slate",
+        "wood_shake",
+        "flat",
+        "not_sure"
+      ],
+      "from": "Q7"
+    },
+    "roof_age": {
+      "values": [
+        "under_5",
+        "5_10",
+        "10_15",
+        "over_15",
+        "not_sure"
+      ],
+      "from": "Q7"
+    },
+    "siding_material": {
+      "values": [
+        "vinyl",
+        "aluminum",
+        "wood",
+        "brick",
+        "stucco",
+        "fibre_cement",
+        "stone",
+        "not_sure"
+      ],
+      "from": "new question",
+      "new": true
+    },
+    "deck_material": {
+      "values": [
+        "wood",
+        "composite",
+        "not_sure"
+      ],
+      "from": "Q10 follow-up",
+      "new": true
+    },
+    "patio_material": {
+      "values": [
+        "concrete",
+        "pavers",
+        "stone",
+        "not_sure"
+      ],
+      "from": "Q10 follow-up",
+      "new": true
+    },
+    "driveway_material": {
+      "values": [
+        "asphalt",
+        "concrete",
+        "gravel",
+        "pavers",
+        "none",
+        "not_sure"
+      ],
+      "from": "new question",
+      "new": true
+    },
+    "province": {
+      "values": [
+        "AB",
+        "BC",
+        "MB",
+        "NB",
+        "NL",
+        "NS",
+        "NT",
+        "NU",
+        "ON",
+        "PE",
+        "QC",
+        "SK",
+        "YT",
+        "none"
+      ],
+      "from": "derived from postal code (none for US)"
+    }
+  },
+  "flags": {
+    "has_forced_air": {
+      "from": "derived",
+      "desc": "heating_type is a furnace or ducted heat pump"
+    },
+    "fuel_burning_heat": {
+      "from": "derived",
+      "desc": "gas/oil furnace, gas/oil boiler or wood stove as main heat"
+    },
+    "has_wood_fireplace": {
+      "from": "Q10 features",
+      "new": true
+    },
+    "has_gas_fireplace": {
+      "from": "Q10 features",
+      "new": true
+    },
+    "has_wood_stove": {
+      "from": "Q10 features or heating_type=wood_stove",
+      "new": true
+    },
+    "has_humidifier": {
+      "from": "Q10 features",
+      "new": true,
+      "desc": "whole-house humidifier on the furnace"
+    },
+    "has_dehumidifier": {
+      "from": "Q10 features",
+      "new": true
+    },
+    "has_outdoor_tap": {
+      "from": "derived",
+      "desc": "any home type except condo"
+    },
+    "has_sump_pump": {
+      "from": "Q8 follow-up"
+    },
+    "has_backwater_valve": {
+      "from": "Q8 follow-up",
+      "new": true
+    },
+    "has_softener": {
+      "from": "Q9 follow-up",
+      "new": true
+    },
+    "has_water_filter": {
+      "from": "Q9 follow-up",
+      "new": true,
+      "desc": "whole-house, under-sink or reverse-osmosis filter"
+    },
+    "has_leak_sensors": {
+      "from": "Q10 features",
+      "new": true
+    },
+    "has_attic": {
+      "from": "derived",
+      "desc": "detached or townhouse home without a flat roof"
+    },
+    "has_window_wells": {
+      "from": "Q8 follow-up",
+      "new": true
+    },
+    "has_french_drain": {
+      "from": "Q8 follow-up",
+      "new": true,
+      "desc": "French drain or perimeter yard drain with an outlet you can reach"
+    },
+    "has_gutters": {
+      "from": "Q10 features"
+    },
+    "has_skylights": {
+      "from": "Q10 features",
+      "new": true
+    },
+    "has_chimney": {
+      "from": "Q10 features (chimney/fireplace), or derived from wood fireplace/stove",
+      "desc": "any masonry or metal chimney above the roof"
+    },
+    "has_garage": {
+      "from": "Q10 features",
+      "desc": "attached garage"
+    },
+    "has_deck": {
+      "from": "Q10 features",
+      "new": true,
+      "desc": "deck"
+    },
+    "has_porch": {
+      "from": "Q10 features",
+      "new": true,
+      "desc": "covered porch"
+    },
+    "has_balcony": {
+      "from": "Q10 features",
+      "new": true,
+      "desc": "balcony"
+    },
+    "has_fence": {
+      "from": "Q10 features",
+      "new": true,
+      "desc": "fence"
+    },
+    "has_pergola": {
+      "from": "Q10 features",
+      "new": true,
+      "desc": "pergola or gazebo"
+    },
+    "has_patio": {
+      "from": "Q10 features",
+      "new": true,
+      "desc": "patio"
+    },
+    "has_grill": {
+      "from": "Q10 features",
+      "new": true,
+      "desc": "gas or propane grill"
+    },
+    "has_lawn": {
+      "from": "Q10 features",
+      "new": true,
+      "desc": "lawn or garden beds"
+    },
+    "has_trees_near_house": {
+      "from": "new question",
+      "new": true,
+      "desc": "trees tall enough to reach the house or wires"
+    },
+    "has_sprinklers": {
+      "from": "Q10 features",
+      "new": true,
+      "desc": "in-ground sprinkler or drip system"
+    },
+    "has_shed": {
+      "from": "Q10 features",
+      "new": true,
+      "desc": "shed or detached outbuilding"
+    },
+    "has_pool": {
+      "from": "Q10 features (pool split from hot tub)",
+      "new": true,
+      "desc": "swimming pool"
+    },
+    "has_hot_tub": {
+      "from": "Q10 features (split from pool)",
+      "new": true,
+      "desc": "hot tub or spa"
+    },
+    "has_retaining_wall": {
+      "from": "Q10 features",
+      "new": true,
+      "desc": "retaining wall holding back soil"
+    },
+    "has_co_source": {
+      "from": "derived",
+      "desc": "fuel-burning heat, gas water heater, gas fireplace, wood stove or attached garage"
+    },
+    "has_radon_system": {
+      "from": "new question",
+      "new": true,
+      "desc": "radon mitigation (sub-slab depressurization) system"
+    },
+    "has_generator": {
+      "from": "Q10 features",
+      "desc": "portable or standby generator"
+    },
+    "has_dishwasher": {
+      "from": "new question (appliances)",
+      "new": true,
+      "desc": "dishwasher"
+    },
+    "has_disposal": {
+      "from": "new question (appliances)",
+      "new": true,
+      "desc": "garbage disposal"
+    },
+    "has_gas_range": {
+      "from": "new question (appliances)",
+      "new": true,
+      "desc": "gas stove or oven"
+    },
+    "has_dryer": {
+      "from": "new question (appliances)",
+      "new": true,
+      "desc": "clothes dryer in the home"
+    },
+    "hrv_not_sure": {
+      "from": "derived",
+      "desc": "ventilation is not_sure or Stage 2 not yet answered"
+    },
+    "home_age_lt_5": {
+      "from": "derived",
+      "desc": "build year within the last 5 years"
+    }
+  },
+  "_safe_defaults": "Applied in homeguide/intake.py: home_type not_sure -> detached; ownership not_sure -> 1_5; Stage 2 unanswered -> roof/siding/driveway not_sure, no water treatment, ventilation not_sure (sets hrv_not_sure); boiler fuel not_sure counts as fuel-burning; year_built not_sure satisfies conditions that target pre-2000 homes, so age-of-home checks are included."
+}

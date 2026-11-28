@@ -1,0 +1,858 @@
+{
+  "category": "exterior",
+  "tasks": [
+    {
+      "id": "vinyl-siding-wash",
+      "category": "exterior",
+      "title": "Wash and check vinyl or aluminum siding",
+      "why": "Dirt and mildew stain siding and hide cracked or loose panels that let water in behind.",
+      "how": [
+        {
+          "text": "Wash from the bottom up with a soft brush on a pole, a garden hose and a mild siding cleaner, then rinse from the top down."
+        },
+        {
+          "text": "If you use a pressure washer, keep it on low and spray level or downward so water doesn't get pushed behind the panels."
+        },
+        {
+          "text": "Look for cracked, warped or loose panels and gaps at corners and trim, and have them replaced or re-hung."
+        }
+      ],
+      "how_short": [
+        "Wash with a soft brush and hose, rinsing top down.",
+        "Look for cracked or loose panels and gaps at corners."
+      ],
+      "minutes": [
+        90,
+        180
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          10,
+          30
+        ],
+        "CAD": [
+          12,
+          35
+        ],
+        "label": "for siding cleaner",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 45
+        }
+      ],
+      "conditions": [
+        "siding_material=vinyl,aluminum",
+        "!home_type=condo"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "high_humidity",
+        "heavy_rain"
+      ],
+      "priority": 2,
+      "safety": false,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Vinyl siding manufacturer cleaning guidance"
+        }
+      ],
+      "condo_note": {
+        "covered_by": "condo-building-walkaround"
+      }
+    },
+    {
+      "id": "wood-siding-rot-check",
+      "category": "exterior",
+      "title": "Check wood siding for rot and peeling paint",
+      "why": "Once paint fails, wood soaks up water and rots, especially near the ground, under windows and behind gutters. Small repairs now prevent replacing whole walls.",
+      "how": [
+        {
+          "text": "Walk around and look for peeling or blistered paint, dark stains, cracks, gaps and boards pulling away."
+        },
+        {
+          "text": "Press suspicious spots, especially low on walls and under windows, with a screwdriver; soft wood means rot."
+        },
+        {
+          "text": "Keep plants trimmed back and soil and mulch well below the bottom of the siding."
+        },
+        {
+          "text": "Scrape, prime and touch up small areas; have rotten boards replaced."
+        }
+      ],
+      "how_short": [
+        "Look for peeling paint and probe low spots with a screwdriver.",
+        "Touch up small areas and replace soft, rotten boards."
+      ],
+      "minutes": [
+        30,
+        45
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 30
+        }
+      ],
+      "conditions": [
+        "siding_material=wood",
+        "!home_type=condo"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "heavy_rain",
+        "high_humidity",
+        "termite_zone"
+      ],
+      "priority": 3,
+      "safety": false,
+      "sources": [],
+      "condo_note": {
+        "covered_by": "condo-building-walkaround"
+      }
+    },
+    {
+      "id": "wood-siding-repaint",
+      "category": "exterior",
+      "title": "Repaint or re-stain wood siding",
+      "why": "Paint and stain are what protect wood from water and sun. Recoating before they fail is much cheaper than replacing rotten siding.",
+      "how": [
+        {
+          "text": "Get quotes in winter or early spring so the work can be booked for dry, mild weather."
+        },
+        {
+          "text": "Make sure the job includes washing, scraping, repairing rot and priming bare wood before the top coats."
+        },
+        {
+          "text": "If the home was built before 1980, the painter must use lead-safe work practices."
+        }
+      ],
+      "how_short": [
+        "Get quotes early for dry-weather painting.",
+        "Include prep and rot repair; pre-1980 homes need lead-safe practices."
+      ],
+      "minutes": [
+        30,
+        60
+      ],
+      "who": "Pro",
+      "cost": {
+        "USD": [
+          3000,
+          10000
+        ],
+        "CAD": [
+          4000,
+          12000
+        ],
+        "label": "whole house, hired; varies widely with size",
+        "estimate": true
+      },
+      "frequency": "every_n_years",
+      "every_years": 6,
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 60
+        }
+      ],
+      "conditions": [
+        "siding_material=wood",
+        "!home_type=condo"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "extreme_heat",
+        "heavy_rain",
+        "high_humidity"
+      ],
+      "priority": 2,
+      "safety": false,
+      "sources": [],
+      "condo_note": {
+        "reason": "Repainting the building is a condo corporation project."
+      }
+    },
+    {
+      "id": "brick-mortar-check",
+      "category": "exterior",
+      "title": "Check brick and mortar",
+      "why": "Cracked mortar and flaking brick let water in, and freeze-thaw cycles widen the damage every winter.",
+      "how": [
+        {
+          "text": "Look for cracked or missing mortar, bricks with flaking faces (spalling), stair-step cracks and white powdery deposits."
+        },
+        {
+          "text": "Check the small weep holes along the bottom of brick walls and above windows are open, not filled with mortar or caulk."
+        },
+        {
+          "text": "Have a mason repoint failing joints with a mortar matched to the brick; don't seal brick with paint or waterproofer without advice."
+        }
+      ],
+      "how_short": [
+        "Look for cracked mortar, flaking bricks and stair-step cracks.",
+        "Keep weep holes open; have a mason repoint bad joints."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "snowmelt",
+          "offset_days": 30,
+          "fallback": {
+            "anchor": "last_frost",
+            "offset_days": 30
+          }
+        }
+      ],
+      "conditions": [
+        "siding_material=brick",
+        "!home_type=condo"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "freeze_thaw",
+        "heavy_rain"
+      ],
+      "priority": 2,
+      "safety": false,
+      "sources": [],
+      "condo_note": {
+        "covered_by": "condo-building-walkaround"
+      }
+    },
+    {
+      "id": "stucco-check",
+      "category": "exterior",
+      "title": "Check stucco for cracks and water stains",
+      "why": "Water that gets behind stucco is trapped there and can rot the wall framing out of sight. Cracks and stains are the early warning.",
+      "how": [
+        {
+          "text": "Look for cracks, bulges, crumbling patches and dark streaks, especially below window corners and where the roof meets the wall."
+        },
+        {
+          "text": "Check the sealant where stucco meets windows, doors and trim is intact."
+        },
+        {
+          "text": "Have hairline cracks sealed with a stucco-compatible product, and call a stucco contractor about wider cracks, bulges or stains."
+        }
+      ],
+      "how_short": [
+        "Look for cracks, bulges and stains, especially below windows.",
+        "Seal hairline cracks; call a pro about bulges or stains."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 30
+        }
+      ],
+      "conditions": [
+        "siding_material=stucco",
+        "!home_type=condo"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "heavy_rain",
+        "high_humidity",
+        "freeze_thaw"
+      ],
+      "priority": 3,
+      "safety": false,
+      "sources": [],
+      "condo_note": {
+        "covered_by": "condo-building-walkaround"
+      }
+    },
+    {
+      "id": "fibre-cement-check",
+      "category": "exterior",
+      "title": "Check fibre cement siding joints and paint",
+      "why": "Fibre cement is durable, but its painted surface and the caulked joints at trim and butt joints are where water gets in.",
+      "how": [
+        {
+          "text": "Look for cracked or missing caulk at trim, windows and board ends, and for chipped or faded paint."
+        },
+        {
+          "text": "Check boards near the ground and roof lines aren't sitting in soil or wet debris."
+        },
+        {
+          "text": "Re-caulk with a sealant the siding maker recommends and touch up bare spots."
+        }
+      ],
+      "how_short": [
+        "Check caulk at trim and board ends, and chipped paint.",
+        "Re-caulk and touch up bare spots."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 30
+        }
+      ],
+      "conditions": [
+        "siding_material=fibre_cement",
+        "!home_type=condo"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "heavy_rain",
+        "extreme_heat"
+      ],
+      "priority": 2,
+      "safety": false,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Fibre cement siding care and maintenance guide"
+        }
+      ],
+      "condo_note": {
+        "covered_by": "condo-building-walkaround"
+      }
+    },
+    {
+      "id": "exterior-caulking",
+      "category": "exterior",
+      "title": "Re-caulk gaps around windows, doors and wall openings",
+      "why": "Gaps where windows, doors, pipes, vents and wires pass through walls let in rain, drafts and insects. They're cheap to seal and costly to ignore.",
+      "how": [
+        {
+          "text": "Walk around and check caulk where windows, doors, trim, vents, pipes and wires meet the siding."
+        },
+        {
+          "text": "On a dry day within the caulk's temperature range, cut out cracked caulk and fill gaps with exterior-grade sealant."
+        },
+        {
+          "text": "Don't caulk weep holes or the bottom edge of windows meant to drain."
+        }
+      ],
+      "how_short": [
+        "Check caulk around windows, doors, vents and pipes.",
+        "Replace cracked caulk on a dry day; leave drain holes open."
+      ],
+      "minutes": [
+        45,
+        90
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          10,
+          40
+        ],
+        "CAD": [
+          12,
+          50
+        ],
+        "label": "for caulk and a gun",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 30
+        }
+      ],
+      "conditions": [
+        "!home_type=condo"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "heavy_rain",
+        "high_wind",
+        "freeze_thaw"
+      ],
+      "priority": 3,
+      "safety": false,
+      "sources": [
+        {
+          "org": "energy.gov",
+          "title": "Caulking"
+        }
+      ],
+      "condo_note": {
+        "covered_by": "condo-building-walkaround"
+      }
+    },
+    {
+      "id": "trim-paint-touchup",
+      "category": "exterior",
+      "title": "Touch up paint on trim, sills and door frames",
+      "why": "Window sills, trim and door frames take the most sun and water. Peeling paint there leads to rot within a few seasons.",
+      "how": [
+        {
+          "text": "Look for peeling, cracked or chalky paint on trim, sills and frames, and probe for soft wood."
+        },
+        {
+          "text": "Scrape loose paint, prime bare wood and repaint with exterior paint on a dry day."
+        },
+        {
+          "text": "If the home was built before 1980, test for lead before scraping or sanding."
+        }
+      ],
+      "how_short": [
+        "Look for peeling paint on sills, trim and frames.",
+        "Scrape, prime and repaint; test for lead first in pre-1980 homes."
+      ],
+      "minutes": [
+        60,
+        180
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          30,
+          100
+        ],
+        "CAD": [
+          40,
+          120
+        ],
+        "label": "for paint and supplies",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 45
+        }
+      ],
+      "conditions": [
+        "!home_type=condo"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "heavy_rain",
+        "high_humidity",
+        "extreme_heat"
+      ],
+      "priority": 2,
+      "safety": false,
+      "sources": [],
+      "condo_note": {
+        "covered_by": "condo-building-walkaround"
+      }
+    },
+    {
+      "id": "lead-paint-check",
+      "category": "exterior",
+      "title": "Test for lead paint before scraping or sanding",
+      "why": "Homes built before 1980 may have lead-based paint. Scraping, sanding or heat-stripping it creates dust that's especially dangerous for children and during pregnancy.",
+      "how": [
+        {
+          "text": "Before any scraping, sanding or demolition, test painted surfaces with an approved test kit or hire a certified inspector."
+        },
+        {
+          "text": "If lead is present, hire a contractor certified in lead-safe work practices, or follow official lead-safe guidance closely."
+        },
+        {
+          "text": "Keep children and pregnant people away from the work area, and never dry-sand or use an open flame on old paint."
+        }
+      ],
+      "how_short": [
+        "Test old paint for lead before scraping or sanding.",
+        "If positive, use a lead-safe certified contractor."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY or Pro",
+      "cost": {
+        "USD": [
+          10,
+          50
+        ],
+        "CAD": [
+          15,
+          60
+        ],
+        "label": "for a test kit (more for an inspector)",
+        "estimate": true
+      },
+      "frequency": "once",
+      "timing": {
+        "rule": "next_anchor",
+        "anchor": "flexible"
+      },
+      "conditions": [
+        "year_built=before_1950,1950_79"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 4,
+      "safety": true,
+      "sources": [
+        {
+          "org": "EPA",
+          "title": "Protect Your Family from Lead in Your Home"
+        },
+        {
+          "org": "Health Canada",
+          "title": "Lead-based paint"
+        }
+      ]
+    },
+    {
+      "id": "window-check",
+      "category": "exterior",
+      "title": "Check every window opens, closes and seals",
+      "why": "Windows that stick, don't lock or have failed seals waste energy, let in water, and may not open in an emergency.",
+      "how": [
+        {
+          "text": "Open, close and lock each window; clean and lubricate stiff tracks and hinges."
+        },
+        {
+          "text": "Look for fog between double panes (a failed seal), cracked glass, rotten sills and gaps where the frame meets the wall."
+        },
+        {
+          "text": "Make sure at least one window in each bedroom opens easily for escape, and that window guards or stops on upper floors have a quick release."
+        }
+      ],
+      "how_short": [
+        "Open, close and lock every window; lubricate stiff ones.",
+        "Look for fogged panes, cracked glass and rotten sills."
+      ],
+      "minutes": [
+        30,
+        45
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "first_frost",
+          "offset_days": -30
+        }
+      ],
+      "conditions": [],
+      "climate_requires": [],
+      "climate_boost": [
+        "hard_freeze",
+        "high_wind"
+      ],
+      "priority": 3,
+      "safety": false,
+      "sources": [
+        {
+          "org": "energy.gov",
+          "title": "Update or Replace Windows"
+        }
+      ]
+    },
+    {
+      "id": "window-tracks-weep-holes",
+      "category": "exterior",
+      "title": "Clean window and sliding-door tracks and weep holes",
+      "why": "Weep holes are small drain slots at the bottom of window and patio-door frames. If they clog, water collects in the frame and can leak inside.",
+      "how": [
+        {
+          "text": "Vacuum window and sliding-door tracks."
+        },
+        {
+          "text": "Clear the small slots on the outside bottom of the frames with a pipe cleaner, then pour a little water in the track to check it drains outside."
+        },
+        {
+          "text": "Check screens for tears while you're there."
+        }
+      ],
+      "how_short": [
+        "Vacuum window and sliding-door tracks.",
+        "Clear the drain slots and check water drains outside."
+      ],
+      "minutes": [
+        30,
+        45
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 30
+        }
+      ],
+      "conditions": [],
+      "climate_requires": [],
+      "climate_boost": [
+        "heavy_rain"
+      ],
+      "priority": 2,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "door-weatherstripping",
+      "category": "exterior",
+      "title": "Check door weatherstripping and sweeps",
+      "why": "Worn seals let in drafts, water and insects. The seal on a garage-to-house door also helps keep car exhaust out of your home.",
+      "how": [
+        {
+          "text": "Close each exterior door on a strip of paper; if it slides out easily, the seal is worn."
+        },
+        {
+          "text": "Look for daylight under doors and replace worn sweeps and threshold seals."
+        },
+        {
+          "text": "Check the garage-to-house door seals all round and closes and latches on its own.",
+          "if": "has_garage"
+        }
+      ],
+      "how_short": [
+        "Close each door on a strip of paper: if it slides out, replace the seal.",
+        "Replace worn door sweeps; check the garage door to the house self-closes."
+      ],
+      "minutes": [
+        20,
+        45
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          10,
+          60
+        ],
+        "CAD": [
+          12,
+          70
+        ],
+        "label": "for weatherstripping and sweeps",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "heating_season_start",
+          "offset_days": -30
+        }
+      ],
+      "conditions": [],
+      "climate_requires": [],
+      "climate_boost": [
+        "hard_freeze",
+        "high_wind",
+        "extreme_heat"
+      ],
+      "priority": 3,
+      "safety": false,
+      "sources": [
+        {
+          "org": "energy.gov",
+          "title": "Weatherstripping"
+        }
+      ]
+    },
+    {
+      "id": "door-hardware",
+      "category": "exterior",
+      "title": "Tune up exterior door locks and hinges",
+      "why": "Sticking locks and sagging doors wear out seals and can leave the door unable to lock properly.",
+      "how": [
+        {
+          "text": "Lubricate hinges and locks with a lock-safe lubricant (graphite or dry lube for keyholes)."
+        },
+        {
+          "text": "Tighten loose hinge and strike-plate screws; longer screws into the frame make doors more secure."
+        },
+        {
+          "text": "Check deadbolts throw fully, and refinish wood doors where the finish is worn."
+        }
+      ],
+      "how_short": [
+        "Lubricate hinges and locks; tighten loose screws.",
+        "Check deadbolts lock fully."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "flexible",
+          "offset_days": 0
+        }
+      ],
+      "conditions": [],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 1,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "exterior-vent-hoods",
+      "category": "exterior",
+      "title": "Check outside vent hoods and wall openings",
+      "why": "Stuck flaps, missing screens and nests in bathroom, kitchen and other exhaust hoods block airflow and let animals into the walls.",
+      "how": [
+        {
+          "text": "Walk around and find each vent hood (bathroom, kitchen, HRV and others) on the outside walls."
+        },
+        {
+          "text": "Check flaps open when the fan runs and close when it stops, and screens or guards are intact."
+        },
+        {
+          "text": "Remove nests (outside nesting season where required), and seal gaps around the hood with exterior caulk."
+        }
+      ],
+      "how_short": [
+        "Check each outside vent flap opens with the fan and closes after.",
+        "Clear nests and seal gaps around the hood."
+      ],
+      "minutes": [
+        15,
+        20
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "first_frost",
+          "offset_days": -30
+        }
+      ],
+      "conditions": [
+        "!home_type=condo"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "high_wind"
+      ],
+      "priority": 2,
+      "safety": false,
+      "sources": [],
+      "condo_note": {
+        "covered_by": "condo-building-walkaround"
+      }
+    },
+    {
+      "id": "condo-building-walkaround",
+      "category": "exterior",
+      "title": "Walk around your building and report problems to the condo board",
+      "why": "The condo corporation maintains the roof, walls and grounds, but owners are often first to notice damage. Reporting early keeps repairs small and your special assessments lower.",
+      "how": [
+        {
+          "text": "From the ground, look at the roof edge, gutters and downspouts near your unit: missing shingles, sagging or overflowing gutters, downspouts dumping water against the wall, moss."
+        },
+        {
+          "text": "Look at the walls and trim around your unit: cracked or loose siding, crumbling mortar, stucco cracks or stains, peeling paint, soft or rotten wood."
+        },
+        {
+          "text": "Check the caulking around your windows, doors and vent hoods, and whether your vent flaps close. Your bylaws say whether these are yours to fix or the corporation's."
+        },
+        {
+          "text": "Look at the foundation and ground near your unit: new cracks, puddles against the wall after rain, mud tubes (a termite sign)."
+        },
+        {
+          "text": "Take dated photos and send a short written report to your property manager or board; keep a copy in your tracker."
+        }
+      ],
+      "how_short": [
+        "Walk around your unit's part of the building and photograph damage.",
+        "Send a written report to your property manager and keep a copy."
+      ],
+      "minutes": [
+        30,
+        45
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 30
+        }
+      ],
+      "conditions": [
+        "home_type=condo"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "heavy_rain",
+        "hail_prone",
+        "high_wind",
+        "freeze_thaw"
+      ],
+      "priority": 3,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "condo-reserve-fund-review",
+      "category": "exterior",
+      "title": "Read your condo's reserve fund study",
+      "why": "The reserve fund study lists when the roof, windows and other big building parts are due for replacement and whether there's money set aside, so you can see special assessments coming.",
+      "how": [
+        {
+          "text": "Ask your property manager for the latest reserve fund study (or depreciation report) and recent board minutes."
+        },
+        {
+          "text": "Note the planned dates for roof, window, siding and parking repairs, and whether the fund looks underfunded."
+        },
+        {
+          "text": "Ask the board about anything you reported in your walk-around, and record the answers in your tracker."
+        }
+      ],
+      "how_short": [
+        "Ask your property manager for the reserve fund study.",
+        "Note when big repairs are planned and whether money is set aside."
+      ],
+      "minutes": [
+        45,
+        60
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "once",
+      "timing": {
+        "rule": "next_anchor",
+        "anchor": "flexible"
+      },
+      "conditions": [
+        "home_type=condo"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 2,
+      "safety": false,
+      "sources": []
+    }
+  ]
+}

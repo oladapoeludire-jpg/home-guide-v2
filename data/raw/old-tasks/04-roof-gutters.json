@@ -1,0 +1,620 @@
+{
+  "category": "roof_gutters",
+  "tasks": [
+    {
+      "id": "roof-ground-inspection",
+      "category": "roof_gutters",
+      "title": "Inspect the roof from the ground",
+      "why": "A lifted shingle or cracked vent boot is a cheap fix. Found later as a ceiling stain, it means rotten sheathing and wet insulation.",
+      "how": [
+        {
+          "text": "Use binoculars from the yard or street. Don't climb onto the roof."
+        },
+        {
+          "text": "Look for missing, curled, cracked or lifted shingles, and piles of granules at downspout outlets.",
+          "if": "roof_material=asphalt_shingle"
+        },
+        {
+          "text": "Look for loose or missing screws, rust spots, and lifted panels or trim.",
+          "if": "roof_material=metal"
+        },
+        {
+          "text": "Look for cracked, slipped or missing tiles.",
+          "if": "roof_material=tile_slate"
+        },
+        {
+          "text": "Look for split, curled or missing shakes and heavy moss.",
+          "if": "roof_material=wood_shake"
+        },
+        {
+          "text": "Check flashing around chimneys, vents and walls, cracked rubber boots on plumbing vents, and debris piled in valleys."
+        },
+        {
+          "text": "If your condo corporation looks after the roof, report problems to them rather than repairing them yourself.",
+          "if": "home_type=townhouse"
+        }
+      ],
+      "how_short": [
+        "Scan the roof with binoculars from the ground.",
+        "Look for missing pieces, flashing gaps and debris in valleys."
+      ],
+      "minutes": [
+        15,
+        20
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "snowmelt",
+          "offset_days": 30,
+          "fallback": {
+            "anchor": "last_frost",
+            "offset_days": 30
+          }
+        }
+      ],
+      "conditions": [
+        "!home_type=condo",
+        "!roof_material=flat"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "hail_prone",
+        "high_wind",
+        "heavy_snow",
+        "ice_dam_risk"
+      ],
+      "priority": 4,
+      "safety": false,
+      "sources": [],
+      "condo_note": {
+        "covered_by": "condo-building-walkaround"
+      }
+    },
+    {
+      "id": "roof-pro-inspection",
+      "category": "roof_gutters",
+      "title": "Have a roofer inspect the roof",
+      "why": "A roofer can safely check flashing, sealants and decking up close and spot wear you can't see from the ground, before it becomes a leak.",
+      "how": [
+        {
+          "text": "Book a licensed roofer for an inspection (not a sales visit). Ask for photos and a written condition report."
+        },
+        {
+          "text": "Ask them to reseal flashing and vent boots as needed and clear valleys."
+        },
+        {
+          "text": "Note the roof's estimated remaining life in your tracker."
+        }
+      ],
+      "how_short": [
+        "Book a licensed roofer for an inspection with photos.",
+        "Have flashing and vent boots resealed as needed."
+      ],
+      "minutes": [
+        15,
+        15
+      ],
+      "who": "Pro",
+      "cost": {
+        "USD": [
+          150,
+          400
+        ],
+        "CAD": [
+          150,
+          450
+        ],
+        "label": "inspection",
+        "estimate": true
+      },
+      "frequency": "every_n_years",
+      "every_years": 3,
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 30
+        }
+      ],
+      "conditions": [
+        "!home_type=condo"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "hail_prone",
+        "high_wind",
+        "hurricane_prone"
+      ],
+      "priority": 2,
+      "safety": false,
+      "sources": [],
+      "condo_note": {
+        "reason": "The condo corporation arranges roof inspections."
+      }
+    },
+    {
+      "id": "flat-roof-inspect",
+      "category": "roof_gutters",
+      "title": "Check the flat roof and its drains",
+      "why": "Flat roofs depend on drains and scuppers. Leaves or a clogged drain let water pond, which ages the membrane and finds every weak seam.",
+      "how": [
+        {
+          "text": "Only go up if there's safe access (a roof hatch or fixed ladder) and the roof is dry; otherwise hire a roofer."
+        },
+        {
+          "text": "Clear leaves and debris from the surface, drains, scuppers and gutters."
+        },
+        {
+          "text": "Look for ponding, blisters, cracks, open seams and damaged flashing at walls and penetrations."
+        },
+        {
+          "text": "Have a roofer repair any damage before the next rainy or snowy season."
+        }
+      ],
+      "how_short": [
+        "Clear debris from flat-roof drains and scuppers.",
+        "Look for ponding, blisters and open seams."
+      ],
+      "minutes": [
+        30,
+        45
+      ],
+      "who": "DIY or Pro",
+      "cost": null,
+      "frequency": "twice_yearly",
+      "timing": [
+        {
+          "anchor": "leaf_drop",
+          "offset_days": 7
+        },
+        {
+          "anchor": "snowmelt",
+          "offset_days": 14,
+          "fallback": {
+            "anchor": "last_frost",
+            "offset_days": 14
+          }
+        }
+      ],
+      "conditions": [
+        "roof_material=flat",
+        "!home_type=condo"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "heavy_rain",
+        "heavy_snow",
+        "extreme_heat"
+      ],
+      "priority": 4,
+      "safety": false,
+      "sources": [],
+      "condo_note": {
+        "reason": "Condo owners don't have roof access; drains are the corporation's job."
+      }
+    },
+    {
+      "id": "roof-moss-control",
+      "category": "roof_gutters",
+      "title": "Remove moss from the roof",
+      "why": "Moss holds water against shingles and shakes, lifts their edges and shortens the roof's life.",
+      "how": [
+        {
+          "text": "On a cool, overcast day, brush moss off gently from the top down with a soft brush, or hire a roofer for steep roofs."
+        },
+        {
+          "text": "Don't pressure-wash; it strips granules and can void shingle warranties."
+        },
+        {
+          "text": "Use a moss treatment the shingle manufacturer allows, and consider zinc or copper strips along the ridge."
+        },
+        {
+          "text": "Trim branches that keep the roof shaded and damp."
+        }
+      ],
+      "how_short": [
+        "Brush moss off gently from the top down; never pressure-wash.",
+        "Use an approved moss treatment and trim shading branches."
+      ],
+      "minutes": [
+        60,
+        180
+      ],
+      "who": "DIY or Pro",
+      "cost": {
+        "USD": [
+          200,
+          600
+        ],
+        "CAD": [
+          250,
+          700
+        ],
+        "label": "if hired",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 30
+        }
+      ],
+      "conditions": [
+        "roof_material=asphalt_shingle,wood_shake",
+        "!home_type=condo"
+      ],
+      "climate_requires": [
+        "high_humidity|heavy_rain"
+      ],
+      "climate_boost": [],
+      "priority": 3,
+      "safety": false,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Asphalt shingle manufacturer care guidance: moss and algae"
+        }
+      ],
+      "condo_note": {
+        "reason": "Moss removal is the corporation's job; owners can report moss during the walk-around."
+      }
+    },
+    {
+      "id": "wood-shake-treat",
+      "category": "roof_gutters",
+      "title": "Treat the wood shake roof",
+      "why": "Cedar shakes dry out, crack and grow moss without periodic cleaning and preservative. Some treatments also improve fire resistance.",
+      "how": [
+        {
+          "text": "Hire a roofer experienced with wood shakes to clean the roof and replace split or missing shakes."
+        },
+        {
+          "text": "Have a preservative applied as the shake manufacturer recommends; ask about fire-retardant options if you're in a wildfire area."
+        }
+      ],
+      "how_short": [
+        "Have a shake roofer clean and repair the roof.",
+        "Apply preservative (fire-retardant in wildfire areas)."
+      ],
+      "minutes": [
+        15,
+        15
+      ],
+      "who": "Pro",
+      "cost": {
+        "USD": [
+          800,
+          3000
+        ],
+        "CAD": [
+          1000,
+          3500
+        ],
+        "label": "clean and treat",
+        "estimate": true
+      },
+      "frequency": "every_n_years",
+      "every_years": 4,
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 45
+        }
+      ],
+      "conditions": [
+        "roof_material=wood_shake",
+        "!home_type=condo"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "wildfire_risk",
+        "high_humidity",
+        "extreme_heat"
+      ],
+      "priority": 3,
+      "safety": false,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Wood shake roofing care and treatment guidance"
+        }
+      ],
+      "condo_note": {
+        "reason": "Roof treatment is decided and paid for by the condo corporation."
+      }
+    },
+    {
+      "id": "gutter-clean",
+      "category": "roof_gutters",
+      "title": "Clean and check the gutters",
+      "why": "Clogged gutters overflow at the walls and foundation, rot fascia boards, and in winter feed ice dams. Dry leaves in gutters can also catch wind-blown embers.",
+      "how": [
+        {
+          "text": "Use a sturdy ladder on firm, level ground, follow its label, and have someone steady it. Hire a pro for second-storey gutters if you're not comfortable."
+        },
+        {
+          "text": "Scoop out leaves and debris, then flush each gutter and downspout with a hose."
+        },
+        {
+          "text": "While you're up there, look for sagging sections, loose hangers, leaking seams and spots where water runs behind the gutter."
+        },
+        {
+          "text": "Reattach hangers and reseal leaky seams with gutter sealant."
+        }
+      ],
+      "how_short": [
+        "Scoop out debris and flush gutters and downspouts with a hose.",
+        "Fix sagging sections and leaky seams; use a ladder safely or hire out."
+      ],
+      "minutes": [
+        60,
+        120
+      ],
+      "who": "DIY or Pro",
+      "cost": {
+        "USD": [
+          100,
+          300
+        ],
+        "CAD": [
+          120,
+          350
+        ],
+        "label": "if hired",
+        "estimate": true
+      },
+      "frequency": "twice_yearly",
+      "timing": [
+        {
+          "anchor": "leaf_drop",
+          "offset_days": 7
+        },
+        {
+          "anchor": "last_frost",
+          "offset_days": 14
+        }
+      ],
+      "conditions": [
+        "has_gutters",
+        "!home_type=condo"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "heavy_rain",
+        "ice_dam_risk",
+        "wildfire_risk"
+      ],
+      "priority": 4,
+      "safety": true,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Ladder manufacturer safety labels and instructions"
+        }
+      ],
+      "condo_note": {
+        "covered_by": "condo-building-walkaround"
+      }
+    },
+    {
+      "id": "skylight-check",
+      "category": "roof_gutters",
+      "title": "Check skylights for leaks",
+      "why": "Skylights are a common leak point. Failed seals and flashing let water in slowly, staining ceilings and rotting the frame.",
+      "how": [
+        {
+          "text": "From inside, look for stains, peeling paint, drips or mould around the skylight well, and fog between glass panes."
+        },
+        {
+          "text": "From the ground or a safe vantage point, check flashing and debris around the skylight on the roof."
+        },
+        {
+          "text": "Clean the interior glass, and call a roofer or the skylight installer about any leak or failed seal."
+        }
+      ],
+      "how_short": [
+        "Look for stains or drips around each skylight inside.",
+        "Check the outside flashing and call a pro about leaks."
+      ],
+      "minutes": [
+        10,
+        15
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "snowmelt",
+          "offset_days": 30,
+          "fallback": {
+            "anchor": "last_frost",
+            "offset_days": 30
+          }
+        }
+      ],
+      "conditions": [
+        "has_skylights"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "heavy_rain",
+        "hail_prone",
+        "ice_dam_risk"
+      ],
+      "priority": 3,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "chimney-exterior-check",
+      "category": "roof_gutters",
+      "title": "Check the chimney cap, crown and flashing",
+      "why": "A missing cap lets in rain, animals and debris, and a spark arrestor screen stops embers from landing on your roof. Cracked crowns and failed flashing let water into the chimney and roof.",
+      "how": [
+        {
+          "text": "From the ground with binoculars, check the cap and spark arrestor screen are in place and undamaged."
+        },
+        {
+          "text": "Look for cracks in the concrete crown, crumbling mortar, loose bricks or rust on metal chimneys."
+        },
+        {
+          "text": "Check the flashing where the chimney meets the roof, and inside look for water stains near the chimney."
+        },
+        {
+          "text": "Have a chimney professional or roofer repair any damage."
+        }
+      ],
+      "how_short": [
+        "Check the chimney cap and spark screen with binoculars.",
+        "Look for cracked crowns, loose bricks and flashing gaps."
+      ],
+      "minutes": [
+        10,
+        15
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          100,
+          400
+        ],
+        "CAD": [
+          120,
+          450
+        ],
+        "label": "for a new cap, if needed",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "snowmelt",
+          "offset_days": 30,
+          "fallback": {
+            "anchor": "last_frost",
+            "offset_days": 30
+          }
+        }
+      ],
+      "conditions": [
+        "has_chimney",
+        "!home_type=condo"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "heavy_rain",
+        "wildfire_risk",
+        "high_wind",
+        "freeze_thaw"
+      ],
+      "priority": 3,
+      "safety": true,
+      "sources": [
+        {
+          "org": "NFPA",
+          "title": "NFPA 211: Standard for Chimneys, Fireplaces, Vents, and Solid Fuel-Burning Appliances"
+        }
+      ],
+      "condo_note": {
+        "covered_by": "condo-building-walkaround"
+      }
+    },
+    {
+      "id": "soffit-fascia-check",
+      "category": "roof_gutters",
+      "title": "Check soffits and fascia boards",
+      "why": "Overflowing gutters and roof leaks rot the boards along the roof edge, and gaps there let birds, bats and insects into the attic.",
+      "how": [
+        {
+          "text": "Walk around the house and look along the roof edge for peeling paint, dark stains, soft or sagging fascia boards and missing soffit panels."
+        },
+        {
+          "text": "Press suspicious wood with a screwdriver from a ladder if it's safe to reach; soft wood is rot."
+        },
+        {
+          "text": "Look for nests, droppings or holes, and have damaged sections repaired before the next rainy season."
+        }
+      ],
+      "how_short": [
+        "Look along the roof edge for stains, soft boards and missing soffits.",
+        "Repair rot and seal holes that let animals into the attic."
+      ],
+      "minutes": [
+        15,
+        20
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 30
+        }
+      ],
+      "conditions": [
+        "!home_type=condo"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "heavy_rain",
+        "high_humidity",
+        "ice_dam_risk"
+      ],
+      "priority": 2,
+      "safety": false,
+      "sources": [],
+      "condo_note": {
+        "covered_by": "condo-building-walkaround"
+      }
+    },
+    {
+      "id": "roof-age-find",
+      "category": "roof_gutters",
+      "title": "Find out how old your roof is",
+      "why": "The roof is usually the biggest replacement cost in a home. Knowing its age and warranty lets you budget instead of being surprised.",
+      "how": [
+        {
+          "text": "Check your home inspection report, purchase documents or any roofing warranty paperwork."
+        },
+        {
+          "text": "Ask your city or county about re-roofing permits on the address, or ask a roofer to estimate during an inspection."
+        },
+        {
+          "text": "Record the year and any warranty in your tracker's My home tab."
+        }
+      ],
+      "how_short": [
+        "Check inspection reports, permits or warranty papers for the roof's age.",
+        "Record the year in your tracker."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "once",
+      "timing": {
+        "rule": "next_anchor",
+        "anchor": "flexible"
+      },
+      "conditions": [
+        "roof_age=not_sure",
+        "!home_type=condo"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 2,
+      "safety": false,
+      "sources": [],
+      "condo_note": {
+        "covered_by": "condo-reserve-fund-review"
+      }
+    }
+  ]
+}

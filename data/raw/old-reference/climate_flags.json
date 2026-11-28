@@ -1,0 +1,69 @@
+{
+  "_about": "Locked climate flag vocabulary. Tasks may only use these flags, in 'climate_requires' (task appears only where the flag applies) or 'climate_boost' (task appears anyway, priority raised where the flag applies). Regions are assigned flags from the data listed. Thresholds are set when each region is added and recorded in regions.json; none are calibrated yet beyond the Calgary prototype, which was assigned by hand. Thresholds used to assign flags from climate normals are defined in scripts/region_climate_eccc.py (RULES) and recorded per region under climate_flag_evidence.",
+  "flags": {
+    "hard_freeze": {
+      "description": "Winters bring regular hard freezes that can burst exposed pipes.",
+      "assigned_from": "Climate normals (Environment and Climate Change Canada; NOAA U.S. Climate Normals): typical winter minimum temperatures and frost dates."
+    },
+    "heavy_snow": {
+      "description": "Enough snow to bury vents, load roofs and need regular clearing.",
+      "assigned_from": "Climate normals: average annual snowfall and snow-on-ground days."
+    },
+    "freeze_thaw": {
+      "description": "Frequent swings above and below freezing that crack concrete and open gaps.",
+      "assigned_from": "Climate normals: count of days crossing freezing (daily max above, min below)."
+    },
+    "ice_dam_risk": {
+      "description": "Snow on roofs plus freeze-thaw swings, so meltwater can refreeze at the eaves.",
+      "assigned_from": "Derived: heavy_snow and freeze_thaw both apply."
+    },
+    "heavy_rain": {
+      "description": "High rainfall or frequent downpours that test roofs, gutters and drainage.",
+      "assigned_from": "Climate normals: annual precipitation and heavy-precipitation days."
+    },
+    "high_humidity": {
+      "description": "Humid months where indoor moisture, mould and condensation build up.",
+      "assigned_from": "Climate normals: average summer dew point or relative humidity."
+    },
+    "flood_prone": {
+      "description": "Property is in or near a mapped flood area, or the area has spring-melt or overland flooding.",
+      "assigned_from": "FEMA Flood Insurance Rate Maps (US); provincial and municipal flood maps (Canada). Address-level, so the intake may need to ask."
+    },
+    "hail_prone": {
+      "description": "Regular damaging hailstorms in summer.",
+      "assigned_from": "NOAA Storm Prediction Center severe weather reports (US); Environment and Climate Change Canada severe weather records."
+    },
+    "hurricane_prone": {
+      "description": "Exposed to hurricanes or post-tropical storms.",
+      "assigned_from": "NOAA National Hurricane Center historical tracks; Canadian Hurricane Centre for Atlantic Canada."
+    },
+    "high_wind": {
+      "description": "Strong regular winds (coastal, plains or downslope winds) that lift shingles and siding.",
+      "assigned_from": "Design wind speed maps: ASCE 7 (US) and the National Building Code of Canada wind loads."
+    },
+    "tornado_prone": {
+      "description": "Area with regular tornado activity.",
+      "assigned_from": "NOAA Storm Prediction Center tornado climatology; Environment and Climate Change Canada tornado records."
+    },
+    "extreme_heat": {
+      "description": "Long hot spells where cooling equipment runs hard and heat is a health risk.",
+      "assigned_from": "Climate normals: days above a high-temperature threshold."
+    },
+    "drought": {
+      "description": "Recurring dry periods with watering limits and shrinking soil around foundations.",
+      "assigned_from": "U.S. Drought Monitor history; Agriculture and Agri-Food Canada Canadian Drought Monitor."
+    },
+    "wildfire_risk": {
+      "description": "Wildfire risk near the home or regular wildfire smoke.",
+      "assigned_from": "USDA Forest Service Wildfire Risk to Communities (US); Natural Resources Canada Canadian Wildland Fire Information System."
+    },
+    "termite_zone": {
+      "description": "Subterranean termites are active in the area.",
+      "assigned_from": "International Residential Code termite infestation probability map (US); provincial or municipal termite-management areas (Canada)."
+    },
+    "radon_zone": {
+      "description": "Area where elevated indoor radon is common. (Health Canada and EPA recommend testing every home regardless.)",
+      "assigned_from": "EPA Map of Radon Zones (US); Health Canada Cross-Canada Survey of Radon Concentrations in Homes."
+    }
+  }
+}

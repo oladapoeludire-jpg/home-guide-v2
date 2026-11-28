@@ -1,0 +1,1612 @@
+{
+  "category": "water_plumbing",
+  "tasks": [
+    {
+      "id": "wh-tank-flush",
+      "category": "water_plumbing",
+      "title": "Flush the water heater tank",
+      "why": "Sediment settles at the bottom of the tank, which wastes energy, makes rumbling noises and shortens the tank's life.",
+      "how": [
+        {
+          "text": "Switch the water heater off at the breaker first. Heating elements burn out if they run dry.",
+          "if": "water_heater_type=tank_electric"
+        },
+        {
+          "text": "Turn the gas control to Pilot or Vacation first.",
+          "if": "water_heater_type=tank_gas"
+        },
+        {
+          "text": "Close the cold-water inlet valve, attach a garden hose to the drain valve and run it to a floor drain or outside."
+        },
+        {
+          "text": "Open a hot tap upstairs, then open the drain valve and let it run until the water comes out clear."
+        },
+        {
+          "text": "Close the drain, open the cold inlet and let the tank fill completely (until the hot tap runs steadily) before turning the heater back on."
+        }
+      ],
+      "how_short": [
+        "Turn the heater off, then drain through a hose until the water runs clear.",
+        "Refill completely before turning it back on."
+      ],
+      "minutes": [
+        45,
+        60
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "flexible",
+          "offset_days": 0
+        }
+      ],
+      "conditions": [
+        "water_heater_type=tank_gas,tank_electric"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 3,
+      "safety": false,
+      "sources": [
+        {
+          "org": "energy.gov",
+          "title": "Storage Water Heaters"
+        },
+        {
+          "org": "Manufacturer guidance",
+          "title": "Water heater owner's manual: draining and flushing"
+        }
+      ]
+    },
+    {
+      "id": "wh-relief-valve-test",
+      "category": "water_plumbing",
+      "title": "Test the water heater's relief valve",
+      "why": "The temperature and pressure relief valve stops pressure from building up to a dangerous level. A stuck valve is a serious safety hazard.",
+      "how": [
+        {
+          "text": "Put a bucket under the discharge pipe and stand clear; the water is scalding."
+        },
+        {
+          "text": "Lift the valve's lever briefly. Water should rush out, then stop when you let go."
+        },
+        {
+          "text": "If nothing comes out, or it keeps dripping afterwards, call a plumber to replace the valve."
+        }
+      ],
+      "how_short": [
+        "Put a bucket under the pipe and lift the relief valve lever briefly.",
+        "No flow, or dripping after? Call a plumber."
+      ],
+      "minutes": [
+        5,
+        10
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "flexible",
+          "offset_days": 0
+        }
+      ],
+      "conditions": [],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 4,
+      "safety": true,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Water heater owner's manual: temperature and pressure relief valve"
+        }
+      ]
+    },
+    {
+      "id": "wh-anode-check",
+      "category": "water_plumbing",
+      "title": "Check the water heater's anode rod",
+      "why": "The anode rod corrodes in place of the steel tank. Replacing a worn rod is the cheapest way to make a tank last longer.",
+      "how": [
+        {
+          "text": "With the heater off and some water drained, unscrew the anode from the top of the tank with a socket wrench."
+        },
+        {
+          "text": "Replace it if it's worn down to the core wire or heavily pitted."
+        },
+        {
+          "text": "Hire a plumber if the rod is seized or there isn't enough headroom to pull it out."
+        }
+      ],
+      "how_short": [
+        "With the heater off, unscrew the anode from the top of the tank.",
+        "Replace it if it's down to the core wire."
+      ],
+      "minutes": [
+        45,
+        60
+      ],
+      "who": "DIY or Pro",
+      "cost": {
+        "USD": [
+          30,
+          80
+        ],
+        "CAD": [
+          40,
+          100
+        ],
+        "label": "for the part (more if hired)",
+        "estimate": true
+      },
+      "frequency": "every_n_years",
+      "every_years": 3,
+      "timing": [
+        {
+          "anchor": "flexible",
+          "offset_days": 0
+        }
+      ],
+      "conditions": [
+        "water_heater_type=tank_gas,tank_electric"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 3,
+      "safety": false,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Water heater owner's manual: anode inspection"
+        }
+      ]
+    },
+    {
+      "id": "wh-gas-vent-check",
+      "category": "water_plumbing",
+      "title": "Check the gas water heater's vent",
+      "why": "A disconnected, rusted or blocked vent can spill carbon monoxide into your home.",
+      "how": [
+        {
+          "text": "Look at the vent pipe from the water heater to the chimney or wall: every joint should be connected and sloping upward."
+        },
+        {
+          "text": "Look for rust, soot or scorch marks around the draft hood or burner area."
+        },
+        {
+          "text": "Call a licensed gas technician if anything is loose, rusted or sooty, and make sure a CO alarm is nearby."
+        }
+      ],
+      "how_short": [
+        "Check the vent pipe is connected at every joint.",
+        "Rust, soot or scorch marks? Call a gas technician."
+      ],
+      "minutes": [
+        10,
+        10
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "heating_season_start",
+          "offset_days": -30
+        }
+      ],
+      "conditions": [
+        "water_heater_type=tank_gas,tankless_gas"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 5,
+      "safety": true,
+      "sources": [
+        {
+          "org": "Health Canada",
+          "title": "Carbon monoxide (consumer safety guidance)"
+        },
+        {
+          "org": "Manufacturer guidance",
+          "title": "Gas water heater owner's manual: venting"
+        }
+      ]
+    },
+    {
+      "id": "tankless-descale",
+      "category": "water_plumbing",
+      "title": "Descale the tankless water heater",
+      "why": "Mineral scale builds up inside the heat exchanger, cutting hot water flow and efficiency and leading to error codes.",
+      "how": [
+        {
+          "text": "Turn the unit off and close its water valves."
+        },
+        {
+          "text": "Connect a small pump and hoses to the service valves and circulate a descaling solution as the manual describes."
+        },
+        {
+          "text": "Flush with clean water, clean the inlet screen filter, then reopen the valves and turn it back on."
+        }
+      ],
+      "how_short": [
+        "Turn it off and circulate descaler through the service valves.",
+        "Flush, clean the inlet screen and turn it back on."
+      ],
+      "minutes": [
+        60,
+        90
+      ],
+      "who": "DIY or Pro",
+      "cost": {
+        "USD": [
+          20,
+          60
+        ],
+        "CAD": [
+          25,
+          75
+        ],
+        "label": "for a descaling kit (more if hired)",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "flexible",
+          "offset_days": 0
+        }
+      ],
+      "conditions": [
+        "water_heater_type=tankless_gas,tankless_electric"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 3,
+      "safety": false,
+      "sources": [
+        {
+          "org": "energy.gov",
+          "title": "Tankless or Demand-Type Water Heaters"
+        },
+        {
+          "org": "Manufacturer guidance",
+          "title": "Tankless water heater manual: descaling"
+        }
+      ]
+    },
+    {
+      "id": "hpwh-filter-clean",
+      "category": "water_plumbing",
+      "title": "Clean the heat pump water heater's air filter",
+      "why": "A heat pump water heater pulls heat from the air around it. A clogged filter makes it fall back on slower, costlier electric heating.",
+      "how": [
+        {
+          "text": "Remove the air filter from the top of the unit and rinse or vacuum it."
+        },
+        {
+          "text": "Check the condensate drain line is clear and draining."
+        }
+      ],
+      "how_short": [
+        "Rinse or vacuum the air filter on top of the unit.",
+        "Check the condensate drain is clear."
+      ],
+      "minutes": [
+        10,
+        15
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "twice_yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 0
+        },
+        {
+          "anchor": "first_frost",
+          "offset_days": 0
+        }
+      ],
+      "conditions": [
+        "water_heater_type=heat_pump"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 2,
+      "safety": false,
+      "sources": [
+        {
+          "org": "energy.gov",
+          "title": "Heat Pump Water Heaters"
+        }
+      ]
+    },
+    {
+      "id": "well-water-test",
+      "category": "water_plumbing",
+      "title": "Test your well water",
+      "why": "You can't see or taste most contaminants. Private well owners are responsible for their own water safety, and a yearly test catches problems early.",
+      "how": [
+        {
+          "text": "Get sample bottles from an accredited lab or your local health unit."
+        },
+        {
+          "text": "Ask for at least bacteria (total coliform and E. coli) and nitrate, plus anything local health officials recommend for your area."
+        },
+        {
+          "text": "Follow the sampling instructions exactly and get the bottles to the lab within the time they give."
+        },
+        {
+          "text": "Keep results in your tracker so you can spot changes."
+        }
+      ],
+      "how_short": [
+        "Get sample bottles from an accredited lab or health unit.",
+        "Test for bacteria and nitrate, and keep the results."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          50,
+          200
+        ],
+        "CAD": [
+          50,
+          200
+        ],
+        "label": "lab fees, depending on tests",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 30
+        }
+      ],
+      "conditions": [
+        "water_source=well"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "flood_prone",
+        "heavy_rain"
+      ],
+      "priority": 5,
+      "safety": true,
+      "sources": [
+        {
+          "org": "EPA",
+          "title": "Private Drinking Water Wells"
+        }
+      ]
+    },
+    {
+      "id": "well-test-after-flood",
+      "category": "water_plumbing",
+      "title": "Test the well after flooding",
+      "why": "Floodwater can carry sewage and chemicals into a well. Don't drink the water until a test shows it's safe.",
+      "how": [
+        {
+          "text": "Use bottled or boiled water until you have results."
+        },
+        {
+          "text": "If the wellhead was under water, have the well disinfected (shock chlorinated) by a professional or as your health unit advises."
+        },
+        {
+          "text": "Test for bacteria after disinfection, and again a few weeks later."
+        }
+      ],
+      "how_short": [
+        "Drink bottled or boiled water until tested.",
+        "Disinfect the well if it was flooded, then test for bacteria."
+      ],
+      "minutes": [
+        30,
+        60
+      ],
+      "who": "DIY or Pro",
+      "cost": {
+        "USD": [
+          50,
+          200
+        ],
+        "CAD": [
+          50,
+          200
+        ],
+        "label": "per lab test",
+        "estimate": true
+      },
+      "frequency": "as_needed",
+      "timing": {
+        "after": "flood"
+      },
+      "conditions": [
+        "water_source=well"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "flood_prone"
+      ],
+      "priority": 5,
+      "safety": true,
+      "sources": [
+        {
+          "org": "EPA",
+          "title": "Private Drinking Water Wells"
+        }
+      ],
+      "section": "after_storm"
+    },
+    {
+      "id": "well-cap-inspect",
+      "category": "water_plumbing",
+      "title": "Inspect the wellhead and cap",
+      "why": "A cracked casing or loose cap lets surface water, insects and animals into your drinking water.",
+      "how": [
+        {
+          "text": "Check the cap is secure, vented and screened, and the casing sticks up above the ground without cracks."
+        },
+        {
+          "text": "Make sure ground slopes away from the well so water doesn't pool around it."
+        },
+        {
+          "text": "Keep fuel, fertilizer, pesticides and pet waste well away from it."
+        }
+      ],
+      "how_short": [
+        "Check the well cap is tight and the casing isn't cracked.",
+        "Make sure water drains away and chemicals are stored far from it."
+      ],
+      "minutes": [
+        10,
+        15
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 30
+        }
+      ],
+      "conditions": [
+        "water_source=well"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "flood_prone"
+      ],
+      "priority": 4,
+      "safety": true,
+      "sources": [
+        {
+          "org": "EPA",
+          "title": "Private Drinking Water Wells"
+        }
+      ]
+    },
+    {
+      "id": "well-pressure-tank-check",
+      "category": "water_plumbing",
+      "title": "Check the well pressure tank and pump",
+      "why": "A waterlogged pressure tank makes the pump switch on and off constantly, which wears it out early.",
+      "how": [
+        {
+          "text": "Watch the pressure gauge while running a tap: the pump should run steadily, not click on and off every few seconds."
+        },
+        {
+          "text": "Look for leaks or rust at the tank and fittings."
+        },
+        {
+          "text": "If it short-cycles, have a well technician check the tank's air charge and pressure switch."
+        }
+      ],
+      "how_short": [
+        "Run a tap and watch the pump: it shouldn't click on and off quickly.",
+        "Short-cycling or leaks? Call a well technician."
+      ],
+      "minutes": [
+        10,
+        15
+      ],
+      "who": "DIY or Pro",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "flexible",
+          "offset_days": 0
+        }
+      ],
+      "conditions": [
+        "water_source=well"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 3,
+      "safety": false,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Well pressure tank manual"
+        }
+      ]
+    },
+    {
+      "id": "softener-salt",
+      "category": "water_plumbing",
+      "title": "Top up the water softener salt",
+      "why": "Without salt, the softener stops working and hard water starts scaling your water heater and fixtures.",
+      "how": [
+        {
+          "text": "Lift the brine tank lid and check the salt level."
+        },
+        {
+          "text": "Top it up if it's low, and break up any hard crust (salt bridge) with a broom handle."
+        }
+      ],
+      "how_short": [
+        "Check the salt level in the brine tank.",
+        "Top up and break up any hard crust."
+      ],
+      "minutes": [
+        5,
+        10
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          5,
+          15
+        ],
+        "CAD": [
+          6,
+          18
+        ],
+        "label": "per bag of salt",
+        "estimate": true
+      },
+      "frequency": "monthly",
+      "timing": {
+        "season": "year"
+      },
+      "conditions": [
+        "has_softener"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 2,
+      "safety": false,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Water softener owner's manual"
+        }
+      ]
+    },
+    {
+      "id": "softener-clean",
+      "category": "water_plumbing",
+      "title": "Clean the softener resin and brine tank",
+      "why": "Iron and sludge build up over time and make the softener less effective.",
+      "how": [
+        {
+          "text": "Add a resin cleaner as the product label says and run a manual regeneration."
+        },
+        {
+          "text": "When salt is low, scoop out old sludge from the bottom of the brine tank and rinse it."
+        }
+      ],
+      "how_short": [
+        "Add resin cleaner and run a manual regeneration.",
+        "Scoop sludge from the brine tank when the salt is low."
+      ],
+      "minutes": [
+        30,
+        45
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          10,
+          25
+        ],
+        "CAD": [
+          12,
+          30
+        ],
+        "label": "for resin cleaner",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "flexible",
+          "offset_days": 0
+        }
+      ],
+      "conditions": [
+        "has_softener"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 1,
+      "safety": false,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Water softener owner's manual"
+        }
+      ]
+    },
+    {
+      "id": "water-filter-replace",
+      "category": "water_plumbing",
+      "title": "Replace water filter cartridges",
+      "why": "Old cartridges stop filtering and can grow bacteria. Your filter only works if it's changed on time.",
+      "how": [
+        {
+          "text": "Check the filter's manual for its replacement interval; some need changing more often than twice a year."
+        },
+        {
+          "text": "Turn off the water to the filter, relieve pressure and swap the cartridges."
+        },
+        {
+          "text": "Flush the new filter as the manual says and write the date on the housing."
+        }
+      ],
+      "how_short": [
+        "Turn off the water and swap in new cartridges.",
+        "Flush as directed and write the date on the housing."
+      ],
+      "minutes": [
+        15,
+        30
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          20,
+          120
+        ],
+        "CAD": [
+          25,
+          150
+        ],
+        "label": "per cartridge set",
+        "estimate": true
+      },
+      "frequency": "twice_yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 0
+        },
+        {
+          "anchor": "first_frost",
+          "offset_days": 0
+        }
+      ],
+      "conditions": [
+        "has_water_filter"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 3,
+      "safety": false,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Water filter manual: cartridge replacement"
+        }
+      ]
+    },
+    {
+      "id": "septic-pump-inspect",
+      "category": "water_plumbing",
+      "title": "Have the septic tank inspected and pumped",
+      "why": "Solids build up in the tank. If it isn't pumped, they flow into the drain field and can ruin it, which is far more expensive than pumping.",
+      "how": [
+        {
+          "text": "Book a licensed septic service provider to inspect the system and measure the sludge and scum layers."
+        },
+        {
+          "text": "Have the tank pumped when they recommend, and the effluent filter cleaned if you have one."
+        },
+        {
+          "text": "Keep the report and a sketch of where the tank lid is in your tracker."
+        }
+      ],
+      "how_short": [
+        "Book a licensed septic service to inspect the tank.",
+        "Pump when they recommend, and keep the report."
+      ],
+      "minutes": [
+        15,
+        15
+      ],
+      "who": "Pro",
+      "cost": {
+        "USD": [
+          300,
+          600
+        ],
+        "CAD": [
+          300,
+          700
+        ],
+        "label": "inspection and pumping",
+        "estimate": true
+      },
+      "frequency": "every_n_years",
+      "every_years": 3,
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 30
+        }
+      ],
+      "conditions": [
+        "sewer=septic"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 5,
+      "safety": true,
+      "sources": [
+        {
+          "org": "EPA",
+          "title": "SepticSmart: How to Care for Your Septic System"
+        }
+      ]
+    },
+    {
+      "id": "septic-drainfield-care",
+      "category": "water_plumbing",
+      "title": "Walk the septic drain field",
+      "why": "Soggy ground, odours or lush green strips over the drain field are early signs of failure, and failing systems can contaminate water.",
+      "how": [
+        {
+          "text": "Walk over the tank and drain field looking for soggy spots, standing water, odours or unusually green grass."
+        },
+        {
+          "text": "Keep cars, sheds and deep-rooted trees off the area, and point downspouts and sump discharge away from it."
+        },
+        {
+          "text": "Call a septic professional if you see warning signs or drains are slow."
+        }
+      ],
+      "how_short": [
+        "Look for soggy spots or odours over the drain field.",
+        "Keep cars and downspout water off it."
+      ],
+      "minutes": [
+        10,
+        15
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "snowmelt",
+          "offset_days": 14,
+          "fallback": {
+            "anchor": "last_frost",
+            "offset_days": 14
+          }
+        }
+      ],
+      "conditions": [
+        "sewer=septic"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "heavy_rain",
+        "flood_prone"
+      ],
+      "priority": 3,
+      "safety": true,
+      "sources": [
+        {
+          "org": "EPA",
+          "title": "SepticSmart: How to Care for Your Septic System"
+        }
+      ]
+    },
+    {
+      "id": "sewer-line-scope",
+      "category": "water_plumbing",
+      "title": "Have the main sewer line camera-inspected",
+      "why": "Older clay or cast-iron sewer lines crack and fill with tree roots. A camera check finds problems before a sewage backup.",
+      "how": [
+        {
+          "text": "Book a plumber or drain company for a camera inspection from the cleanout."
+        },
+        {
+          "text": "Ask for the video and a note of the pipe material and condition."
+        },
+        {
+          "text": "Do it sooner if drains gurgle or several fixtures back up at once."
+        }
+      ],
+      "how_short": [
+        "Book a camera inspection of the main sewer line.",
+        "Keep the video and notes on pipe condition."
+      ],
+      "minutes": [
+        15,
+        15
+      ],
+      "who": "Pro",
+      "cost": {
+        "USD": [
+          125,
+          400
+        ],
+        "CAD": [
+          150,
+          450
+        ],
+        "label": "camera inspection",
+        "estimate": true
+      },
+      "frequency": "once",
+      "timing": {
+        "rule": "next_anchor",
+        "anchor": "flexible"
+      },
+      "conditions": [
+        "sewer=city",
+        "year_built=before_1950,1950_79"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 3,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "backwater-valve-check",
+      "category": "water_plumbing",
+      "title": "Check the backwater valve",
+      "why": "A backwater valve stops sewage backing up into your basement when city sewers overload in heavy rain. It only works if the flap moves freely.",
+      "how": [
+        {
+          "text": "Open the access cap on the valve in your basement floor."
+        },
+        {
+          "text": "Check the flap moves freely and clear any debris from around it."
+        },
+        {
+          "text": "Check the O-ring seal, then close the cap tightly."
+        }
+      ],
+      "how_short": [
+        "Open the backwater valve cap and check the flap moves freely.",
+        "Clear debris and reseal the cap."
+      ],
+      "minutes": [
+        15,
+        20
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "snowmelt",
+          "offset_days": -14,
+          "fallback": {
+            "anchor": "last_frost",
+            "offset_days": 0
+          }
+        }
+      ],
+      "conditions": [
+        "has_backwater_valve"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "heavy_rain",
+        "flood_prone"
+      ],
+      "priority": 4,
+      "safety": true,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Backwater valve installation and maintenance guide"
+        }
+      ]
+    },
+    {
+      "id": "floor-drain-refill",
+      "category": "water_plumbing",
+      "title": "Pour water into basement floor drains",
+      "why": "Floor drains have a water-filled trap that blocks sewer gas. If it dries out, odours come into the basement.",
+      "how": [
+        {
+          "text": "Pour a few litres of water into each floor drain to refill the trap."
+        },
+        {
+          "text": "Lift the grate and clear any debris you can reach."
+        }
+      ],
+      "how_short": [
+        "Pour water into each floor drain.",
+        "Lift the grate and clear any debris."
+      ],
+      "minutes": [
+        5,
+        10
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "twice_yearly",
+      "timing": [
+        {
+          "anchor": "heating_season_start",
+          "offset_days": 0
+        },
+        {
+          "anchor": "cooling_season_start",
+          "offset_days": 0
+        }
+      ],
+      "conditions": [
+        "foundation=finished_basement,unfinished_basement"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 2,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "shutoffs-test",
+      "category": "water_plumbing",
+      "title": "Test the main and fixture water shut-offs",
+      "why": "In a burst pipe, every minute counts. Valves that haven't been turned in years can seize or leak when you need them most.",
+      "how": [
+        {
+          "text": "Turn the main water shut-off off and back on. Make sure everyone in the home knows where it is."
+        },
+        {
+          "text": "Turn each valve under sinks and behind toilets off and on."
+        },
+        {
+          "text": "Note any valve that's stiff, won't close fully or drips afterwards, and have a plumber replace it."
+        }
+      ],
+      "how_short": [
+        "Turn the main shut-off and each fixture valve off and on.",
+        "Get stiff or leaky valves replaced."
+      ],
+      "minutes": [
+        15,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "flexible",
+          "offset_days": 0
+        }
+      ],
+      "conditions": [],
+      "climate_requires": [],
+      "climate_boost": [
+        "hard_freeze"
+      ],
+      "priority": 4,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "appliance-supply-lines",
+      "category": "water_plumbing",
+      "title": "Check washer, fridge and dishwasher water lines",
+      "why": "A burst supply hose can release a lot of water quickly, often while no one is home.",
+      "how": [
+        {
+          "text": "Pull the washer out and look for bulges, cracks, rust or drips on both hoses."
+        },
+        {
+          "text": "Check the fridge water line and the dishwasher supply under the sink, if you have them."
+        },
+        {
+          "text": "Replace rubber washer hoses with braided stainless ones, and replace any line that's damaged."
+        }
+      ],
+      "how_short": [
+        "Look for bulges, cracks or drips on washer, fridge and dishwasher lines.",
+        "Swap rubber washer hoses for braided ones."
+      ],
+      "minutes": [
+        15,
+        20
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          15,
+          40
+        ],
+        "CAD": [
+          20,
+          50
+        ],
+        "label": "per braided hose",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "flexible",
+          "offset_days": 0
+        }
+      ],
+      "conditions": [],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 4,
+      "safety": false,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Washer and refrigerator manuals: inlet hose inspection"
+        }
+      ]
+    },
+    {
+      "id": "fixture-leak-check",
+      "category": "water_plumbing",
+      "title": "Check for leaks at sinks and toilets",
+      "why": "Small drips and running toilets waste water and can rot cabinets and subfloors without you noticing.",
+      "how": [
+        {
+          "text": "Look under every sink for drips, stains or warped cabinet floors."
+        },
+        {
+          "text": "Put a few drops of food colouring in each toilet tank and wait without flushing. If colour shows up in the bowl, the flapper leaks and should be replaced."
+        },
+        {
+          "text": "Rock each toilet gently; if it moves or the base is stained, have the wax seal replaced."
+        }
+      ],
+      "how_short": [
+        "Look under sinks for drips and stains.",
+        "Dye-test each toilet tank for a leaky flapper."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "flexible",
+          "offset_days": 0
+        }
+      ],
+      "conditions": [],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 3,
+      "safety": false,
+      "sources": [
+        {
+          "org": "EPA",
+          "title": "WaterSense: Fix a Leak Week"
+        }
+      ]
+    },
+    {
+      "id": "wet-area-caulking",
+      "category": "water_plumbing",
+      "title": "Check bathroom and kitchen caulking",
+      "why": "Gaps around tubs, showers and sinks let water seep behind tile and into the floor, where it causes damage and mould you can't see.",
+      "how": [
+        {
+          "text": "Look for cracked, peeling or mouldy caulk and loose grout."
+        },
+        {
+          "text": "Cut out bad sections, clean and dry the joint, and re-caulk with kitchen and bath silicone."
+        }
+      ],
+      "how_short": [
+        "Look for cracked or mouldy caulk at tubs, showers and sinks.",
+        "Cut out bad spots and re-caulk."
+      ],
+      "minutes": [
+        20,
+        60
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          10,
+          25
+        ],
+        "CAD": [
+          12,
+          30
+        ],
+        "label": "for caulk and a tool",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "flexible",
+          "offset_days": 0
+        }
+      ],
+      "conditions": [],
+      "climate_requires": [],
+      "climate_boost": [
+        "high_humidity"
+      ],
+      "priority": 3,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "water-meter-leak-test",
+      "category": "water_plumbing",
+      "title": "Do a water meter leak test",
+      "why": "A hidden leak under a slab or inside a wall shows up on the meter before it shows up on your ceiling or your bill.",
+      "how": [
+        {
+          "text": "Make sure no one is using water and nothing is running (dishwasher, washer, ice maker, irrigation)."
+        },
+        {
+          "text": "Note the meter reading or watch its small leak indicator dial."
+        },
+        {
+          "text": "Wait an hour without using water. If the reading changed or the indicator moved, you have a leak somewhere."
+        }
+      ],
+      "how_short": [
+        "Turn everything off and note the meter reading.",
+        "Check again in an hour: any change means a leak."
+      ],
+      "minutes": [
+        10,
+        70
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "flexible",
+          "offset_days": 0
+        }
+      ],
+      "conditions": [
+        "water_source=city"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 2,
+      "safety": false,
+      "sources": [
+        {
+          "org": "EPA",
+          "title": "WaterSense: Fix a Leak Week"
+        }
+      ]
+    },
+    {
+      "id": "outdoor-tap-winterize",
+      "category": "water_plumbing",
+      "title": "Shut off and drain outdoor taps",
+      "why": "Water left in an outdoor tap line can freeze and split the pipe inside your wall, and you won't know until spring.",
+      "how": [
+        {
+          "text": "Disconnect and drain all garden hoses."
+        },
+        {
+          "text": "Close the indoor shut-off for each outdoor tap, then open the outdoor tap to let the line drain."
+        },
+        {
+          "text": "Leave the outdoor tap open over winter. Frost-free taps still need the hose disconnected."
+        }
+      ],
+      "how_short": [
+        "Disconnect hoses and close each tap's indoor shut-off.",
+        "Open the outdoor tap so the line drains."
+      ],
+      "minutes": [
+        15,
+        20
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "first_frost",
+          "offset_days": -14
+        }
+      ],
+      "conditions": [
+        "has_outdoor_tap"
+      ],
+      "climate_requires": [
+        "hard_freeze"
+      ],
+      "climate_boost": [],
+      "priority": 5,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "outdoor-tap-reopen",
+      "category": "water_plumbing",
+      "title": "Turn outdoor taps back on and check for leaks",
+      "why": "Checking right away catches a pipe that split over winter before it leaks inside the wall.",
+      "how": [
+        {
+          "text": "Wait until hard frost is no longer expected."
+        },
+        {
+          "text": "Close the outdoor tap, open its indoor shut-off, then run the tap."
+        },
+        {
+          "text": "Check inside, where the pipe comes through the wall, for drips or damp drywall."
+        }
+      ],
+      "how_short": [
+        "Open the indoor shut-off and run the outdoor tap.",
+        "Check inside the wall area for drips."
+      ],
+      "minutes": [
+        10,
+        10
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 7
+        }
+      ],
+      "conditions": [
+        "has_outdoor_tap"
+      ],
+      "climate_requires": [
+        "hard_freeze"
+      ],
+      "climate_boost": [],
+      "priority": 3,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "pipe-insulate",
+      "category": "water_plumbing",
+      "title": "Insulate pipes in cold spots",
+      "why": "Pipes in garages, crawl spaces, unheated rooms and outside walls are the first to freeze and burst.",
+      "how": [
+        {
+          "text": "Look for exposed water pipes in the garage, crawl space, attic, under sinks on outside walls and near vents to the outdoors."
+        },
+        {
+          "text": "Fit foam pipe insulation and seal drafts near the pipes."
+        },
+        {
+          "text": "For pipes that froze before, ask a plumber about heat cable or rerouting."
+        }
+      ],
+      "how_short": [
+        "Find exposed pipes in cold spots like the garage or crawl space.",
+        "Fit foam pipe insulation and seal nearby drafts."
+      ],
+      "minutes": [
+        30,
+        90
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          10,
+          50
+        ],
+        "CAD": [
+          15,
+          60
+        ],
+        "label": "for foam insulation",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "first_frost",
+          "offset_days": -30
+        }
+      ],
+      "conditions": [],
+      "climate_requires": [
+        "hard_freeze"
+      ],
+      "climate_boost": [],
+      "priority": 3,
+      "safety": false,
+      "sources": [
+        {
+          "org": "energy.gov",
+          "title": "Insulation"
+        }
+      ]
+    },
+    {
+      "id": "pipe-freeze-warning",
+      "category": "water_plumbing",
+      "title": "Protect pipes when a deep freeze is forecast",
+      "why": "During extreme cold, pipes in outside walls can freeze even in a heated home.",
+      "how": [
+        {
+          "text": "Open cabinet doors under sinks on outside walls to let warm air in."
+        },
+        {
+          "text": "Let a cold tap drip slightly at the faucet farthest from where water enters the house."
+        },
+        {
+          "text": "Keep the heat on and set no lower than usual, even if you're away."
+        },
+        {
+          "text": "If a pipe freezes, shut off the main water and thaw it gently with warm air. Never use an open flame."
+        }
+      ],
+      "how_short": [
+        "Open sink cabinets on outside walls and let a tap drip.",
+        "Keep the heat on; never thaw pipes with a flame."
+      ],
+      "minutes": [
+        10,
+        10
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "as_needed",
+      "timing": {
+        "after": "freeze_warning"
+      },
+      "conditions": [],
+      "climate_requires": [
+        "hard_freeze"
+      ],
+      "climate_boost": [],
+      "priority": 4,
+      "safety": false,
+      "sources": [],
+      "section": "after_storm"
+    },
+    {
+      "id": "sump-pump-test",
+      "category": "water_plumbing",
+      "title": "Test the sump pump",
+      "why": "A sump pump only matters during a storm or melt, so a failure usually isn't found until the basement floods.",
+      "how": [
+        {
+          "text": "Slowly pour a bucket of water into the pit until the float rises; the pump should start and empty it."
+        },
+        {
+          "text": "Clear debris from the pit and check the check valve isn't leaking back."
+        },
+        {
+          "text": "Outside, check the discharge pipe is clear, not frozen, and empties well away from the house."
+        },
+        {
+          "text": "If you have a battery backup, test it by unplugging the main pump, and check the battery's age."
+        }
+      ],
+      "how_short": [
+        "Pour water into the pit and check the pump starts and empties it.",
+        "Check the outside discharge is clear and away from the house."
+      ],
+      "minutes": [
+        15,
+        20
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "twice_yearly",
+      "timing": [
+        {
+          "anchor": "snowmelt",
+          "offset_days": -14,
+          "fallback": {
+            "anchor": "last_frost",
+            "offset_days": 0
+          }
+        },
+        {
+          "anchor": "first_frost",
+          "offset_days": -14
+        }
+      ],
+      "conditions": [
+        "has_sump_pump"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "heavy_rain",
+        "flood_prone"
+      ],
+      "priority": 5,
+      "safety": false,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Sump pump owner's manual"
+        }
+      ]
+    },
+    {
+      "id": "leak-sensors-test",
+      "category": "water_plumbing",
+      "title": "Test water leak sensors",
+      "why": "Leak sensors only help if their batteries and alerts still work.",
+      "how": [
+        {
+          "text": "Touch each sensor's contacts with a damp cloth and confirm the alarm or phone alert goes off."
+        },
+        {
+          "text": "Replace batteries as needed and check sensors sit flat near the water heater, washer, sinks and sump."
+        }
+      ],
+      "how_short": [
+        "Touch each sensor with a damp cloth to trigger it.",
+        "Replace weak batteries and check placement."
+      ],
+      "minutes": [
+        10,
+        15
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "flexible",
+          "offset_days": 0
+        }
+      ],
+      "conditions": [
+        "has_leak_sensors"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 2,
+      "safety": false,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Leak sensor manual"
+        }
+      ]
+    },
+    {
+      "id": "supply-pipe-material",
+      "category": "water_plumbing",
+      "title": "Find out what your water pipes are made of",
+      "why": "Some older pipe types, like polybutylene (common in the 1980s and 90s) and galvanized steel, are known to fail. Knowing early lets you plan replacement instead of reacting to a leak.",
+      "how": [
+        {
+          "text": "Look at exposed pipes near the water heater, main shut-off and under sinks. Grey or blue flexible plastic stamped PB is polybutylene; dull grey threaded metal is likely galvanized steel."
+        },
+        {
+          "text": "If you're unsure, ask a plumber or home inspector to identify it."
+        },
+        {
+          "text": "Note the material in your tracker and ask a plumber about replacement priorities."
+        }
+      ],
+      "how_short": [
+        "Check exposed pipes near the water heater and under sinks.",
+        "Unsure? Have a plumber identify the material."
+      ],
+      "minutes": [
+        15,
+        20
+      ],
+      "who": "DIY or Pro",
+      "cost": null,
+      "frequency": "once",
+      "timing": {
+        "rule": "next_anchor",
+        "anchor": "flexible"
+      },
+      "conditions": [
+        "year_built=before_1950,1950_79,1980_99"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 3,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "lead-service-line",
+      "category": "water_plumbing",
+      "title": "Check for a lead water service line",
+      "why": "Older homes may have a lead pipe bringing water in from the street, or lead solder. Lead in drinking water is a health risk, especially for children and during pregnancy.",
+      "how": [
+        {
+          "text": "Look at the pipe where water enters the house, before the meter. Lead is dull grey, soft, and shows a shiny silver scratch when scraped gently with a key."
+        },
+        {
+          "text": "Ask your water utility whether your service line is lead; many keep records and offer free or low-cost testing."
+        },
+        {
+          "text": "Until you know, run the cold tap until it feels colder before drinking, and use only cold water for cooking and drinking."
+        }
+      ],
+      "how_short": [
+        "Check the incoming pipe and ask your utility if it's lead.",
+        "Until you know, flush the cold tap and use only cold water for drinking."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          0,
+          100
+        ],
+        "CAD": [
+          0,
+          100
+        ],
+        "label": "for a lab test (often free from your utility)",
+        "estimate": true
+      },
+      "frequency": "once",
+      "timing": {
+        "rule": "next_anchor",
+        "anchor": "flexible"
+      },
+      "conditions": [
+        "year_built=before_1950,1950_79,1980_99"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 4,
+      "safety": true,
+      "sources": [
+        {
+          "org": "EPA",
+          "title": "Basic Information about Lead in Drinking Water"
+        },
+        {
+          "org": "Health Canada",
+          "title": "Lead in drinking water"
+        }
+      ]
+    }
+  ]
+}

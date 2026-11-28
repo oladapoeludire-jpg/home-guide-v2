@@ -1,0 +1,1796 @@
+{
+  "category": "heating_cooling",
+  "tasks": [
+    {
+      "id": "hvac-filter-check",
+      "category": "heating_cooling",
+      "title": "Check the furnace or air handler filter",
+      "why": "A clogged filter makes the system work harder, wastes energy and can shorten the life of the blower and heat exchanger.",
+      "how": [
+        {
+          "text": "Turn the system off at the thermostat."
+        },
+        {
+          "text": "Slide the filter out and hold it up to a light."
+        },
+        {
+          "text": "If you can't see light through it, replace it with the same size and type. Follow the interval on the filter's packaging."
+        },
+        {
+          "text": "Make sure the airflow arrow on the new filter points toward the blower."
+        }
+      ],
+      "how_short": [
+        "Hold the filter up to a light.",
+        "No light through it? Swap in the same size, arrow toward the blower."
+      ],
+      "minutes": [
+        5,
+        5
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          5,
+          40
+        ],
+        "CAD": [
+          8,
+          50
+        ],
+        "label": "per filter",
+        "estimate": true
+      },
+      "frequency": "monthly",
+      "timing": {
+        "season": "heating"
+      },
+      "conditions": [
+        "has_forced_air"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 4,
+      "safety": false,
+      "sources": [
+        {
+          "org": "energy.gov",
+          "title": "Furnaces and Boilers"
+        }
+      ]
+    },
+    {
+      "id": "hvac-filter-check-cooling",
+      "category": "heating_cooling",
+      "title": "Check the filter during cooling season",
+      "why": "Central AC and ducted heat pumps pull air through the same filter, so a dirty one hurts cooling and can freeze the indoor coil.",
+      "how": [
+        {
+          "text": "Same check as winter: hold the filter up to a light."
+        },
+        {
+          "text": "Replace it if light doesn't come through, or at the interval on the packaging."
+        }
+      ],
+      "how_short": [
+        "Hold the filter up to a light.",
+        "Replace it if no light comes through."
+      ],
+      "minutes": [
+        5,
+        5
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          5,
+          40
+        ],
+        "CAD": [
+          8,
+          50
+        ],
+        "label": "per filter",
+        "estimate": true
+      },
+      "frequency": "monthly",
+      "timing": {
+        "season": "cooling"
+      },
+      "conditions": [
+        "has_forced_air",
+        "cooling_type=central_ac,heat_pump"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "extreme_heat",
+        "wildfire_risk"
+      ],
+      "priority": 3,
+      "safety": false,
+      "sources": [
+        {
+          "org": "energy.gov",
+          "title": "Maintaining Your Air Conditioner"
+        }
+      ]
+    },
+    {
+      "id": "fuel-furnace-service",
+      "category": "heating_cooling",
+      "title": "Book a yearly furnace service",
+      "why": "A technician checks the burner, heat exchanger, venting and safety controls. A cracked heat exchanger or blocked vent can leak carbon monoxide.",
+      "how": [
+        {
+          "text": "Call a licensed heating contractor a few weeks before the heating season, before the fall rush."
+        },
+        {
+          "text": "Ask for a combustion and safety check, not just a cleaning."
+        },
+        {
+          "text": "If you have central AC, ask them to look at it on the same visit.",
+          "if": "cooling_type=central_ac"
+        },
+        {
+          "text": "Write the date and any findings in your service log."
+        }
+      ],
+      "how_short": [
+        "Book a licensed heating tech before the fall rush.",
+        "Ask for a combustion and safety check, and log the visit."
+      ],
+      "minutes": [
+        10,
+        10
+      ],
+      "who": "Pro",
+      "cost": {
+        "USD": [
+          100,
+          250
+        ],
+        "CAD": [
+          120,
+          280
+        ],
+        "label": "per visit",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "heating_season_start",
+          "offset_days": -30
+        }
+      ],
+      "conditions": [
+        "heating_type=gas_furnace,oil_furnace"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "hard_freeze"
+      ],
+      "priority": 5,
+      "safety": true,
+      "sources": [
+        {
+          "org": "Health Canada",
+          "title": "Carbon monoxide (consumer safety guidance)"
+        },
+        {
+          "org": "Manufacturer guidance",
+          "title": "Furnace owner's manual: annual maintenance"
+        }
+      ]
+    },
+    {
+      "id": "oil-tank-inspect",
+      "category": "heating_cooling",
+      "title": "Inspect the heating oil tank",
+      "why": "A rusting or leaking oil tank can contaminate soil and water, and cleanup is expensive. Most insurers ask about tank condition.",
+      "how": [
+        {
+          "text": "Look over the tank, legs and lines for rust, wet spots, drips or a fuel smell."
+        },
+        {
+          "text": "Check the vent and fill pipes outside are capped and not blocked by snow or plants."
+        },
+        {
+          "text": "Make sure the gauge works and the filter housing isn't weeping."
+        },
+        {
+          "text": "Call your oil supplier or a tank inspector right away if you see a leak."
+        }
+      ],
+      "how_short": [
+        "Look for rust, drips or a fuel smell around the tank and lines.",
+        "Check the outside vent and fill caps; call your supplier about any leak."
+      ],
+      "minutes": [
+        15,
+        15
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "heating_season_start",
+          "offset_days": -30
+        }
+      ],
+      "conditions": [
+        "heating_type=oil_furnace|boiler_fuel=oil"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "flood_prone"
+      ],
+      "priority": 4,
+      "safety": true,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Oil tank and heating-oil supplier inspection guidance"
+        }
+      ]
+    },
+    {
+      "id": "heating-vents-clear",
+      "category": "heating_cooling",
+      "title": "Keep outside furnace and boiler vents clear",
+      "why": "High-efficiency furnaces and boilers often vent through the wall. If snow, ice or leaves block the pipes, the system can shut down or exhaust can back up inside.",
+      "how": [
+        {
+          "text": "Find the vent pipes on the outside wall (often two white plastic pipes) and any chimney or vent cap."
+        },
+        {
+          "text": "Clear snow, ice, leaves and nests from around them. Don't pile shovelled snow nearby."
+        },
+        {
+          "text": "Check again after every heavy snowfall or drifting storm."
+        }
+      ],
+      "how_short": [
+        "Find the furnace vent pipes outside.",
+        "Brush them clear, and check again after every big snowfall."
+      ],
+      "minutes": [
+        5,
+        10
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "first_frost",
+          "offset_days": 0
+        }
+      ],
+      "conditions": [
+        "fuel_burning_heat"
+      ],
+      "climate_requires": [
+        "heavy_snow"
+      ],
+      "climate_boost": [
+        "high_wind"
+      ],
+      "priority": 5,
+      "safety": true,
+      "sources": [
+        {
+          "org": "Health Canada",
+          "title": "Carbon monoxide (consumer safety guidance)"
+        },
+        {
+          "org": "Manufacturer guidance",
+          "title": "Furnace and boiler installation manuals: vent terminal clearances"
+        }
+      ]
+    },
+    {
+      "id": "heating-vents-after-snow",
+      "category": "heating_cooling",
+      "title": "Clear heating vents after heavy snow",
+      "why": "Drifts can bury wall vents overnight, and a blocked vent can shut the heat off or push exhaust inside.",
+      "how": [
+        {
+          "text": "After the storm, brush snow and ice away from furnace, boiler and dryer vents."
+        },
+        {
+          "text": "If the furnace has shut off, clear the vents and then check the furnace display or restart it as the manual describes."
+        }
+      ],
+      "how_short": [
+        "Brush snow away from every wall vent.",
+        "If the heat stopped, restart it as the manual says."
+      ],
+      "minutes": [
+        5,
+        10
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "as_needed",
+      "timing": {
+        "after": "heavy_snow"
+      },
+      "conditions": [
+        "fuel_burning_heat"
+      ],
+      "climate_requires": [
+        "heavy_snow"
+      ],
+      "climate_boost": [],
+      "priority": 5,
+      "safety": true,
+      "sources": [
+        {
+          "org": "Health Canada",
+          "title": "Carbon monoxide (consumer safety guidance)"
+        }
+      ],
+      "section": "after_storm"
+    },
+    {
+      "id": "heating-clearance",
+      "category": "heating_cooling",
+      "title": "Clear space around the furnace or boiler",
+      "why": "Boxes, paint and laundry stored against heating equipment are a fire risk and block the air it needs to burn safely.",
+      "how": [
+        {
+          "text": "Move anything that can burn away from the furnace, boiler and water heater. Follow the clearances on the equipment label."
+        },
+        {
+          "text": "Don't store paint, gasoline or solvents in the same room."
+        },
+        {
+          "text": "Keep the area clear for service access."
+        }
+      ],
+      "how_short": [
+        "Move anything that can burn away from the furnace.",
+        "Keep paint, fuel and solvents out of the furnace room."
+      ],
+      "minutes": [
+        15,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "heating_season_start",
+          "offset_days": -14
+        }
+      ],
+      "conditions": [
+        "fuel_burning_heat"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 4,
+      "safety": true,
+      "sources": [
+        {
+          "org": "NFPA",
+          "title": "Heating safety tips"
+        }
+      ]
+    },
+    {
+      "id": "condensate-line-flush",
+      "category": "heating_cooling",
+      "title": "Flush the condensate drain line",
+      "why": "AC coils and high-efficiency furnaces make water that drains through a small line. If it clogs, water can overflow, damage floors or shut the system off.",
+      "how": [
+        {
+          "text": "Find the plastic drain line coming out of the furnace or air handler."
+        },
+        {
+          "text": "Check the trap and line for algae or blockage."
+        },
+        {
+          "text": "Pour a cup of plain water or diluted vinegar through the access cap, and check it drains freely."
+        }
+      ],
+      "how_short": [
+        "Find the small drain line at the furnace or air handler.",
+        "Pour water through it and check it drains freely."
+      ],
+      "minutes": [
+        10,
+        15
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "cooling_season_start",
+          "offset_days": -14
+        }
+      ],
+      "conditions": [
+        "has_forced_air|cooling_type=central_ac"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "high_humidity",
+        "extreme_heat"
+      ],
+      "priority": 2,
+      "safety": false,
+      "sources": [
+        {
+          "org": "energy.gov",
+          "title": "Maintaining Your Air Conditioner"
+        }
+      ]
+    },
+    {
+      "id": "boiler-service",
+      "category": "heating_cooling",
+      "title": "Book a yearly boiler service",
+      "why": "A technician checks the burner, venting, pressure relief valve and expansion tank. Fuel-burning boilers can leak carbon monoxide if venting or combustion is off.",
+      "how": [
+        {
+          "text": "Book a licensed heating contractor before the heating season."
+        },
+        {
+          "text": "Ask them to check combustion, venting, the relief valve and the expansion tank."
+        },
+        {
+          "text": "Log the visit and any findings."
+        }
+      ],
+      "how_short": [
+        "Book a licensed heating tech before the season.",
+        "Ask for combustion, venting and relief-valve checks."
+      ],
+      "minutes": [
+        10,
+        10
+      ],
+      "who": "Pro",
+      "cost": {
+        "USD": [
+          150,
+          350
+        ],
+        "CAD": [
+          150,
+          350
+        ],
+        "label": "per visit",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "heating_season_start",
+          "offset_days": -30
+        }
+      ],
+      "conditions": [
+        "heating_type=boiler",
+        "boiler_fuel=gas,oil"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "hard_freeze"
+      ],
+      "priority": 5,
+      "safety": true,
+      "sources": [
+        {
+          "org": "Health Canada",
+          "title": "Carbon monoxide (consumer safety guidance)"
+        },
+        {
+          "org": "energy.gov",
+          "title": "Furnaces and Boilers"
+        }
+      ]
+    },
+    {
+      "id": "radiator-bleed",
+      "category": "heating_cooling",
+      "title": "Bleed radiators and check boiler pressure",
+      "why": "Trapped air makes radiators heat unevenly and the boiler work harder.",
+      "how": [
+        {
+          "text": "With the heat on, hold a rag under each radiator's bleed valve and open it with a radiator key."
+        },
+        {
+          "text": "Close it as soon as water, not air, comes out. Start at the radiator closest to the boiler."
+        },
+        {
+          "text": "Check the boiler pressure gauge against the range on its label. Call a technician if it stays outside it."
+        }
+      ],
+      "how_short": [
+        "Open each radiator's bleed valve until water appears.",
+        "Check the boiler pressure gauge is in its normal range."
+      ],
+      "minutes": [
+        20,
+        40
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          5,
+          15
+        ],
+        "CAD": [
+          5,
+          15
+        ],
+        "label": "for a radiator key",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "heating_season_start",
+          "offset_days": 0
+        }
+      ],
+      "conditions": [
+        "heating_type=boiler"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 3,
+      "safety": false,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Boiler owner's manual: system pressure"
+        }
+      ]
+    },
+    {
+      "id": "radiant-floor-check",
+      "category": "heating_cooling",
+      "title": "Check the in-floor heating manifold",
+      "why": "Hydronic floor heating runs for decades, but a small leak or a pressure drop at the manifold is easier to fix early.",
+      "how": [
+        {
+          "text": "Look at the manifold and pump for drips, crusty white deposits or rust."
+        },
+        {
+          "text": "Check the system pressure gauge is in the range the installer noted."
+        },
+        {
+          "text": "Listen for gurgling that suggests trapped air, and call your installer if you hear it."
+        }
+      ],
+      "how_short": [
+        "Look for drips or crust at the floor-heating manifold.",
+        "Check the pressure gauge is in its normal range."
+      ],
+      "minutes": [
+        10,
+        15
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "heating_season_start",
+          "offset_days": 0
+        }
+      ],
+      "conditions": [
+        "heating_type=radiant_floor"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 2,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "baseboard-heater-clean",
+      "category": "heating_cooling",
+      "title": "Vacuum and clear electric baseboard heaters",
+      "why": "Dust burns off with a smell, and curtains or furniture touching a heater are a fire risk.",
+      "how": [
+        {
+          "text": "Turn the heaters off at the thermostat and let them cool."
+        },
+        {
+          "text": "Vacuum the fins with a brush attachment."
+        },
+        {
+          "text": "Move curtains, furniture and bedding away from each heater. Follow the clearances in the manual."
+        }
+      ],
+      "how_short": [
+        "Turn heaters off and vacuum the fins.",
+        "Keep curtains and furniture away from them."
+      ],
+      "minutes": [
+        20,
+        40
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "heating_season_start",
+          "offset_days": -14
+        }
+      ],
+      "conditions": [
+        "heating_type=electric_baseboard"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 3,
+      "safety": true,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Baseboard heater manuals: clearances and cleaning"
+        },
+        {
+          "org": "energy.gov",
+          "title": "Electric Resistance Heating"
+        }
+      ]
+    },
+    {
+      "id": "heat-pump-outdoor-clear",
+      "category": "heating_cooling",
+      "title": "Keep the heat pump's outdoor unit clear",
+      "why": "The outdoor unit needs free airflow. Snow, ice, leaves or plants around it cut efficiency and can damage the fan or coil.",
+      "how": [
+        {
+          "text": "Clear leaves, plants and debris from around the outdoor unit."
+        },
+        {
+          "text": "Through winter, keep snow away from the sides and top. Don't chip ice off the coil; let the unit's defrost cycle melt it."
+        },
+        {
+          "text": "If ice stays on the coil for hours, call a technician."
+        }
+      ],
+      "how_short": [
+        "Clear leaves and snow from around the outdoor unit.",
+        "Let defrost melt ice; call a tech if it stays iced up."
+      ],
+      "minutes": [
+        10,
+        15
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "first_frost",
+          "offset_days": -7
+        }
+      ],
+      "conditions": [
+        "heating_type=heat_pump,mini_split"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "heavy_snow",
+        "hard_freeze"
+      ],
+      "priority": 3,
+      "safety": false,
+      "sources": [
+        {
+          "org": "energy.gov",
+          "title": "Heat Pump Systems"
+        }
+      ]
+    },
+    {
+      "id": "heat-pump-service",
+      "category": "heating_cooling",
+      "title": "Book a heat pump service",
+      "why": "A technician checks refrigerant, electrical connections, defrost controls and airflow, which homeowners can't check themselves.",
+      "how": [
+        {
+          "text": "Book a licensed HVAC technician before the heating season."
+        },
+        {
+          "text": "Ask them to check refrigerant charge, defrost operation, electrical connections and airflow."
+        },
+        {
+          "text": "Log the visit."
+        }
+      ],
+      "how_short": [
+        "Book a licensed HVAC tech before the heating season.",
+        "Ask for refrigerant, defrost and airflow checks."
+      ],
+      "minutes": [
+        10,
+        10
+      ],
+      "who": "Pro",
+      "cost": {
+        "USD": [
+          100,
+          250
+        ],
+        "CAD": [
+          120,
+          280
+        ],
+        "label": "per visit",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "heating_season_start",
+          "offset_days": -30
+        }
+      ],
+      "conditions": [
+        "heating_type=heat_pump,mini_split"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "hard_freeze",
+        "extreme_heat"
+      ],
+      "priority": 4,
+      "safety": false,
+      "sources": [
+        {
+          "org": "energy.gov",
+          "title": "Heat Pump Systems"
+        }
+      ]
+    },
+    {
+      "id": "ac-spring-startup",
+      "category": "heating_cooling",
+      "title": "Get the central AC ready for summer",
+      "why": "Dirty coils and blocked airflow make the AC work harder and cool less.",
+      "how": [
+        {
+          "text": "Turn off power to the outdoor unit at its disconnect switch."
+        },
+        {
+          "text": "Remove any cover, then clear leaves and debris from around it."
+        },
+        {
+          "text": "Gently rinse the fins with a garden hose. Don't use a pressure washer."
+        },
+        {
+          "text": "Turn power back on and test it on a warm day."
+        }
+      ],
+      "how_short": [
+        "Power off, clear debris and gently hose the outdoor fins.",
+        "Turn power back on and test it on a warm day."
+      ],
+      "minutes": [
+        30,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "cooling_season_start",
+          "offset_days": -14
+        }
+      ],
+      "conditions": [
+        "cooling_type=central_ac,heat_pump"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "extreme_heat"
+      ],
+      "priority": 3,
+      "safety": false,
+      "sources": [
+        {
+          "org": "energy.gov",
+          "title": "Maintaining Your Air Conditioner"
+        }
+      ]
+    },
+    {
+      "id": "ac-fall-shutdown",
+      "category": "heating_cooling",
+      "title": "Put the central AC away for winter",
+      "why": "Keeping leaves and ice off the outdoor unit protects the fins and fan through winter.",
+      "how": [
+        {
+          "text": "Clear leaves from around the outdoor unit."
+        },
+        {
+          "text": "If you use a cover, cover the top only with a breathable cover. Don't wrap the whole unit, because that traps moisture."
+        }
+      ],
+      "how_short": [
+        "Clear leaves from around the outdoor unit.",
+        "Cover the top only, never the whole unit."
+      ],
+      "minutes": [
+        15,
+        15
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          20,
+          60
+        ],
+        "CAD": [
+          25,
+          75
+        ],
+        "label": "for an optional top cover",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "cooling_season_end",
+          "offset_days": 14
+        }
+      ],
+      "conditions": [
+        "cooling_type=central_ac"
+      ],
+      "climate_requires": [
+        "hard_freeze"
+      ],
+      "climate_boost": [
+        "heavy_snow"
+      ],
+      "priority": 2,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "ac-service",
+      "category": "heating_cooling",
+      "title": "Book a central AC tune-up",
+      "why": "A technician checks refrigerant, electrical parts and the indoor coil. Homes without a yearly furnace visit don't get this check otherwise.",
+      "how": [
+        {
+          "text": "Book a licensed HVAC technician before the cooling season."
+        },
+        {
+          "text": "Ask them to check refrigerant charge, electrical connections and the indoor coil."
+        }
+      ],
+      "how_short": [
+        "Book a licensed HVAC tech before summer.",
+        "Ask for refrigerant, electrical and coil checks."
+      ],
+      "minutes": [
+        10,
+        10
+      ],
+      "who": "Pro",
+      "cost": {
+        "USD": [
+          100,
+          200
+        ],
+        "CAD": [
+          120,
+          220
+        ],
+        "label": "per visit",
+        "estimate": true
+      },
+      "frequency": "every_n_years",
+      "every_years": 2,
+      "timing": [
+        {
+          "anchor": "cooling_season_start",
+          "offset_days": -30
+        }
+      ],
+      "conditions": [
+        "cooling_type=central_ac",
+        "!heating_type=gas_furnace,oil_furnace"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "extreme_heat"
+      ],
+      "priority": 2,
+      "safety": false,
+      "sources": [
+        {
+          "org": "energy.gov",
+          "title": "Maintaining Your Air Conditioner"
+        }
+      ]
+    },
+    {
+      "id": "mini-split-filters",
+      "category": "heating_cooling",
+      "title": "Clean the mini-split filters",
+      "why": "Indoor heads have washable filters that clog quickly, cutting airflow and efficiency.",
+      "how": [
+        {
+          "text": "Turn the unit off and lift the front panel of each indoor head."
+        },
+        {
+          "text": "Slide out the mesh filters, rinse them in lukewarm water and let them dry fully."
+        },
+        {
+          "text": "Put them back and close the panel. Follow your manual's cleaning interval if it's shorter."
+        }
+      ],
+      "how_short": [
+        "Lift the front panel and slide out the mesh filters.",
+        "Rinse, dry fully and put them back."
+      ],
+      "minutes": [
+        10,
+        20
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "monthly",
+      "timing": {
+        "season": "cooling"
+      },
+      "conditions": [
+        "cooling_type=mini_split|heating_type=mini_split"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "extreme_heat",
+        "wildfire_risk"
+      ],
+      "priority": 3,
+      "safety": false,
+      "sources": [
+        {
+          "org": "energy.gov",
+          "title": "Ductless Mini-Split Heat Pumps"
+        },
+        {
+          "org": "Manufacturer guidance",
+          "title": "Mini-split owner's manual: filter cleaning"
+        }
+      ]
+    },
+    {
+      "id": "mini-split-deep-clean",
+      "category": "heating_cooling",
+      "title": "Book a mini-split coil cleaning",
+      "why": "Indoor coils and blower wheels collect dust and mould that filters miss, which causes smells and lower output.",
+      "how": [
+        {
+          "text": "Book an HVAC technician to clean the indoor coils, blower wheels and drain pans."
+        },
+        {
+          "text": "Ask them to check the outdoor unit and refrigerant at the same visit."
+        }
+      ],
+      "how_short": [
+        "Book a tech to clean the indoor coils and blower wheels.",
+        "Have them check the outdoor unit too."
+      ],
+      "minutes": [
+        10,
+        10
+      ],
+      "who": "Pro",
+      "cost": {
+        "USD": [
+          150,
+          350
+        ],
+        "CAD": [
+          150,
+          400
+        ],
+        "label": "per visit",
+        "estimate": true
+      },
+      "frequency": "every_n_years",
+      "every_years": 2,
+      "timing": [
+        {
+          "anchor": "cooling_season_start",
+          "offset_days": -30
+        }
+      ],
+      "conditions": [
+        "cooling_type=mini_split|heating_type=mini_split"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "high_humidity"
+      ],
+      "priority": 2,
+      "safety": false,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Mini-split owner's manual: professional maintenance"
+        }
+      ]
+    },
+    {
+      "id": "window-ac-seasonal",
+      "category": "heating_cooling",
+      "title": "Install or remove window AC units",
+      "why": "A clean, securely mounted unit cools better and won't fall. Removing or covering it for winter stops drafts and water damage.",
+      "how": [
+        {
+          "text": "In spring: wash the filter, check the cord for damage, and install the unit with its brackets and side panels secured."
+        },
+        {
+          "text": "In fall: unplug it, take it out (or fit a fitted insulated cover), and store it upright."
+        }
+      ],
+      "how_short": [
+        "Spring: wash the filter and install with brackets secured.",
+        "Fall: remove it or fit an insulated cover."
+      ],
+      "minutes": [
+        30,
+        45
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "twice_yearly",
+      "timing": [
+        {
+          "anchor": "cooling_season_start",
+          "offset_days": -7
+        },
+        {
+          "anchor": "cooling_season_end",
+          "offset_days": 7
+        }
+      ],
+      "conditions": [
+        "cooling_type=window"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "extreme_heat"
+      ],
+      "priority": 2,
+      "safety": false,
+      "sources": [
+        {
+          "org": "energy.gov",
+          "title": "Room Air Conditioners"
+        }
+      ]
+    },
+    {
+      "id": "hrv-erv-filters",
+      "category": "heating_cooling",
+      "title": "Clean the HRV or ERV filters",
+      "why": "Your ventilator brings in fresh air and helps control indoor humidity. Clogged filters cut the airflow.",
+      "how": [
+        {
+          "text": "Turn the unit off and unplug it."
+        },
+        {
+          "text": "Open the door and slide out the filters."
+        },
+        {
+          "text": "Vacuum or rinse them as the manual says, and let them dry before reinstalling."
+        }
+      ],
+      "how_short": [
+        "Unplug the unit and slide out the filters.",
+        "Vacuum or rinse them, then let them dry before reinstalling."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          20,
+          60
+        ],
+        "CAD": [
+          25,
+          70
+        ],
+        "label": "if filters need replacing",
+        "estimate": true
+      },
+      "frequency": "twice_yearly",
+      "timing": [
+        {
+          "anchor": "heating_season_start",
+          "offset_days": -14
+        },
+        {
+          "anchor": "heating_season_end",
+          "offset_days": 14
+        }
+      ],
+      "conditions": [
+        "ventilation=hrv,erv"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "wildfire_risk"
+      ],
+      "priority": 3,
+      "safety": false,
+      "sources": [
+        {
+          "org": "CMHC",
+          "title": "Maintaining Your Heat Recovery Ventilator (HRV)"
+        }
+      ]
+    },
+    {
+      "id": "hrv-erv-core-hoods",
+      "category": "heating_cooling",
+      "title": "Clean the HRV or ERV core and outside hoods",
+      "why": "A dirty core or blocked outdoor hood stops fresh air from coming in, even with clean filters.",
+      "how": [
+        {
+          "text": "With the unit unplugged, remove the core and clean it as the manual says. Some cores can be washed, others only vacuumed."
+        },
+        {
+          "text": "Outside, clear leaves, snow, lint and insect nests from the intake and exhaust hoods."
+        },
+        {
+          "text": "Check the condensate drain (if any) is clear."
+        }
+      ],
+      "how_short": [
+        "Remove and clean the core the way the manual says.",
+        "Clear the outside intake and exhaust hoods."
+      ],
+      "minutes": [
+        30,
+        45
+      ],
+      "who": "DIY or Pro",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "heating_season_start",
+          "offset_days": -14
+        }
+      ],
+      "conditions": [
+        "ventilation=hrv,erv"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "heavy_snow"
+      ],
+      "priority": 2,
+      "safety": false,
+      "sources": [
+        {
+          "org": "CMHC",
+          "title": "Maintaining Your Heat Recovery Ventilator (HRV)"
+        }
+      ]
+    },
+    {
+      "id": "humidifier-startup",
+      "category": "heating_cooling",
+      "title": "Service the furnace humidifier for winter",
+      "why": "Pads and trays left damp all summer can grow mould and bacteria that blow through the house.",
+      "how": [
+        {
+          "text": "Turn off the water and power to the humidifier."
+        },
+        {
+          "text": "Replace the evaporator pad and clean the tray or housing following the manual."
+        },
+        {
+          "text": "Open the bypass damper if it has one, turn the water back on and set the humidistat."
+        }
+      ],
+      "how_short": [
+        "Turn off water and power, then replace the pad.",
+        "Open the bypass damper and turn it back on."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          15,
+          40
+        ],
+        "CAD": [
+          20,
+          50
+        ],
+        "label": "for a new pad",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "heating_season_start",
+          "offset_days": 0
+        }
+      ],
+      "conditions": [
+        "has_humidifier"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 2,
+      "safety": true,
+      "sources": [
+        {
+          "org": "EPA",
+          "title": "Use and Care of Home Humidifiers"
+        },
+        {
+          "org": "Manufacturer guidance",
+          "title": "Whole-house humidifier manual"
+        }
+      ]
+    },
+    {
+      "id": "humidifier-shutdown",
+      "category": "heating_cooling",
+      "title": "Shut off the furnace humidifier for summer",
+      "why": "Running a humidifier with the AC adds moisture you don't want, and standing water grows mould.",
+      "how": [
+        {
+          "text": "Turn off the water supply valve and set the humidistat to off."
+        },
+        {
+          "text": "Close the bypass damper if it has one."
+        },
+        {
+          "text": "Let the pad dry out."
+        }
+      ],
+      "how_short": [
+        "Turn off the humidifier's water and set it to off.",
+        "Close the bypass damper and let the pad dry."
+      ],
+      "minutes": [
+        10,
+        10
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "heating_season_end",
+          "offset_days": 0
+        }
+      ],
+      "conditions": [
+        "has_humidifier"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 2,
+      "safety": false,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Whole-house humidifier manual"
+        }
+      ]
+    },
+    {
+      "id": "dehumidifier-maintain",
+      "category": "heating_cooling",
+      "title": "Empty and clean the dehumidifier",
+      "why": "Keeping indoor humidity in check prevents mould, but a dirty bucket or filter can grow it too.",
+      "how": [
+        {
+          "text": "Empty and wipe out the bucket, or check the drain hose runs freely."
+        },
+        {
+          "text": "Wash or vacuum the filter."
+        },
+        {
+          "text": "Set it to keep humidity in the range EPA recommends, and check the reading with a cheap hygrometer."
+        }
+      ],
+      "how_short": [
+        "Empty and wipe the bucket, or check the drain hose.",
+        "Clean the filter and check the humidity setting."
+      ],
+      "minutes": [
+        10,
+        10
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "monthly",
+      "timing": {
+        "season": "humid"
+      },
+      "conditions": [
+        "has_dehumidifier"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "high_humidity",
+        "heavy_rain"
+      ],
+      "priority": 3,
+      "safety": true,
+      "sources": [
+        {
+          "org": "EPA",
+          "title": "A Brief Guide to Mold, Moisture, and Your Home"
+        }
+      ]
+    },
+    {
+      "id": "winter-humidity-check",
+      "category": "heating_cooling",
+      "title": "Check for window condensation in winter",
+      "why": "On very cold days, too much indoor humidity shows up as water or frost on the inside of windows, which damages frames and grows mould.",
+      "how": [
+        {
+          "text": "Look at window bottoms on a cold morning."
+        },
+        {
+          "text": "If they're wet or frosty, run bathroom and kitchen fans longer and lower any humidifier setting."
+        },
+        {
+          "text": "If you have an HRV or ERV, check it's running and its filters are clean.",
+          "if": "ventilation=hrv,erv"
+        }
+      ],
+      "how_short": [
+        "Check window bottoms on a cold morning.",
+        "Wet or frosty? Run fans longer and lower the humidifier."
+      ],
+      "minutes": [
+        5,
+        5
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "first_frost",
+          "offset_days": 60
+        }
+      ],
+      "conditions": [],
+      "climate_requires": [
+        "hard_freeze"
+      ],
+      "climate_boost": [],
+      "priority": 2,
+      "safety": false,
+      "sources": [
+        {
+          "org": "CMHC",
+          "title": "Moisture and air: condensation on windows"
+        }
+      ]
+    },
+    {
+      "id": "humid-season-humidity-check",
+      "category": "heating_cooling",
+      "title": "Keep indoor humidity in check during humid months",
+      "why": "In humid weather, damp air indoors lets mould grow on walls, closets and basements and can trigger allergies and asthma.",
+      "how": [
+        {
+          "text": "Put an inexpensive hygrometer in the basement or lowest floor and one main room."
+        },
+        {
+          "text": "If readings stay above the range EPA recommends, run the AC or a dehumidifier, and use bathroom and kitchen fans."
+        },
+        {
+          "text": "Look in closets, behind furniture on outside walls and in the basement for musty smells or spots of mould."
+        },
+        {
+          "text": "Fix leaks and dry wet areas quickly; clean small mould spots following EPA guidance."
+        }
+      ],
+      "how_short": [
+        "Check a hygrometer in the basement and a main room.",
+        "Too high? Run the AC or a dehumidifier and look for musty spots."
+      ],
+      "minutes": [
+        15,
+        20
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          10,
+          30
+        ],
+        "CAD": [
+          15,
+          40
+        ],
+        "label": "for a hygrometer",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "humid_season_start",
+          "offset_days": 0
+        }
+      ],
+      "conditions": [],
+      "climate_requires": [
+        "high_humidity|heavy_rain"
+      ],
+      "climate_boost": [
+        "flood_prone"
+      ],
+      "priority": 3,
+      "safety": true,
+      "sources": [
+        {
+          "org": "EPA",
+          "title": "A Brief Guide to Mold, Moisture, and Your Home"
+        }
+      ]
+    },
+    {
+      "id": "chimney-inspect-sweep",
+      "category": "heating_cooling",
+      "title": "Have the chimney inspected and swept",
+      "why": "Creosote builds up inside chimneys and flues from wood burning and can cause a chimney fire. Cracks or blockages can also let smoke and carbon monoxide inside.",
+      "how": [
+        {
+          "text": "Book a certified chimney sweep before you start burning for the season."
+        },
+        {
+          "text": "Ask for an inspection of the flue, liner, cap and damper as well as a sweep."
+        },
+        {
+          "text": "Keep the report in your service log."
+        }
+      ],
+      "how_short": [
+        "Book a certified chimney sweep before burning season.",
+        "Ask for an inspection as well as a sweep."
+      ],
+      "minutes": [
+        10,
+        10
+      ],
+      "who": "Pro",
+      "cost": {
+        "USD": [
+          150,
+          350
+        ],
+        "CAD": [
+          150,
+          350
+        ],
+        "label": "inspection and sweep",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "heating_season_start",
+          "offset_days": -45
+        }
+      ],
+      "conditions": [
+        "has_wood_fireplace|has_wood_stove"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "wildfire_risk"
+      ],
+      "priority": 5,
+      "safety": true,
+      "sources": [
+        {
+          "org": "NFPA",
+          "title": "NFPA 211: Standard for Chimneys, Fireplaces, Vents, and Solid Fuel-Burning Appliances"
+        },
+        {
+          "org": "EPA",
+          "title": "Burn Wise"
+        }
+      ]
+    },
+    {
+      "id": "wood-burning-ash-check",
+      "category": "heating_cooling",
+      "title": "Empty ashes safely and check the stove or fireplace",
+      "why": "Hot coals can stay hot for days, and ashes put in the wrong container start house fires. Worn door gaskets let smoke into the room.",
+      "how": [
+        {
+          "text": "Scoop cold ashes into a metal can with a tight lid, and store it outside away from the house and anything that can burn."
+        },
+        {
+          "text": "Check the stove door gasket closes tightly and the glass isn't cracked.",
+          "if": "has_wood_stove"
+        },
+        {
+          "text": "Check the fireplace damper opens and closes fully and the screen or doors are in place.",
+          "if": "has_wood_fireplace"
+        }
+      ],
+      "how_short": [
+        "Put cold ashes in a lidded metal can stored outside.",
+        "Check door gaskets, glass and the damper."
+      ],
+      "minutes": [
+        10,
+        15
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          30,
+          60
+        ],
+        "CAD": [
+          35,
+          75
+        ],
+        "label": "for a metal ash can",
+        "estimate": true
+      },
+      "frequency": "monthly",
+      "timing": {
+        "season": "heating"
+      },
+      "conditions": [
+        "has_wood_fireplace|has_wood_stove"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "wildfire_risk",
+        "drought"
+      ],
+      "priority": 4,
+      "safety": true,
+      "sources": [
+        {
+          "org": "NFPA",
+          "title": "Heating safety tips"
+        }
+      ]
+    },
+    {
+      "id": "firewood-prepare",
+      "category": "heating_cooling",
+      "title": "Stack firewood to dry for next winter",
+      "why": "Wet wood smokes more, burns less heat and builds creosote faster. Wood stacked against the house invites insects and carries fire to the walls.",
+      "how": [
+        {
+          "text": "Buy or split wood early so it can dry through the summer."
+        },
+        {
+          "text": "Stack it off the ground, away from the house, with the top covered and the sides open to air."
+        },
+        {
+          "text": "Burn only dry, seasoned wood. A moisture meter is a cheap way to check."
+        }
+      ],
+      "how_short": [
+        "Stack wood off the ground and away from the house.",
+        "Cover the top, leave the sides open, burn only dry wood."
+      ],
+      "minutes": [
+        60,
+        180
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 30
+        }
+      ],
+      "conditions": [
+        "has_wood_fireplace|has_wood_stove"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "wildfire_risk",
+        "termite_zone"
+      ],
+      "priority": 2,
+      "safety": false,
+      "sources": [
+        {
+          "org": "EPA",
+          "title": "Burn Wise"
+        }
+      ]
+    },
+    {
+      "id": "gas-fireplace-service",
+      "category": "heating_cooling",
+      "title": "Have the gas fireplace serviced",
+      "why": "A technician cleans the burner and logs, checks the pilot and venting, and confirms the glass seal. Poor venting can leak carbon monoxide.",
+      "how": [
+        {
+          "text": "Book a licensed gas technician before the heating season."
+        },
+        {
+          "text": "Ask for a burner, pilot, venting and glass gasket check."
+        },
+        {
+          "text": "If you have small children, ask about a safety screen; the glass gets very hot."
+        }
+      ],
+      "how_short": [
+        "Book a licensed gas tech before the heating season.",
+        "Ask for burner, pilot, venting and glass checks."
+      ],
+      "minutes": [
+        10,
+        10
+      ],
+      "who": "Pro",
+      "cost": {
+        "USD": [
+          100,
+          250
+        ],
+        "CAD": [
+          120,
+          250
+        ],
+        "label": "per visit",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "heating_season_start",
+          "offset_days": -30
+        }
+      ],
+      "conditions": [
+        "has_gas_fireplace"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 4,
+      "safety": true,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Gas fireplace owner's manual: annual service"
+        },
+        {
+          "org": "Health Canada",
+          "title": "Carbon monoxide (consumer safety guidance)"
+        }
+      ]
+    },
+    {
+      "id": "thermostat-check",
+      "category": "heating_cooling",
+      "title": "Check the thermostat before heating season",
+      "why": "Dead batteries can leave you without heat, and an old schedule wastes energy.",
+      "how": [
+        {
+          "text": "Replace the batteries if your thermostat uses them."
+        },
+        {
+          "text": "Check the heating schedule still fits your routine; set back the temperature when you're asleep or away."
+        },
+        {
+          "text": "Switch it to heat and confirm the system starts."
+        }
+      ],
+      "how_short": [
+        "Replace thermostat batteries if it has them.",
+        "Update the schedule and confirm the heat starts."
+      ],
+      "minutes": [
+        10,
+        10
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "heating_season_start",
+          "offset_days": -7
+        }
+      ],
+      "conditions": [
+        "!heating_type=wood_stove"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 1,
+      "safety": false,
+      "sources": [
+        {
+          "org": "energy.gov",
+          "title": "Programmable Thermostats"
+        }
+      ]
+    },
+    {
+      "id": "registers-returns-clear",
+      "category": "heating_cooling",
+      "title": "Vacuum vents and keep return grilles clear",
+      "why": "Blocked supply vents and return grilles starve the system of air, which makes rooms uneven and the blower work harder.",
+      "how": [
+        {
+          "text": "Vacuum supply registers and return grilles."
+        },
+        {
+          "text": "Move rugs and furniture that cover them."
+        },
+        {
+          "text": "Keep most registers open; closing many can strain the system."
+        }
+      ],
+      "how_short": [
+        "Vacuum vents and return grilles.",
+        "Move rugs and furniture that cover them."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "flexible",
+          "offset_days": 0
+        }
+      ],
+      "conditions": [
+        "has_forced_air"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 1,
+      "safety": false,
+      "sources": [
+        {
+          "org": "energy.gov",
+          "title": "Furnaces and Boilers"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,766 @@
+{
+  "category": "climate_risks",
+  "tasks": [
+    {
+      "id": "after-heavy-snow-roof",
+      "category": "climate_risks",
+      "title": "Check the roof for ice dams and heavy snow",
+      "why": "Ice dams at the eaves back meltwater under shingles and into walls and ceilings, and very heavy snow can overload roofs, decks and carports.",
+      "how": [
+        {
+          "text": "From the ground, look for thick ice ridges along the eaves and large icicles; inside, check top-floor ceilings and the attic for drips or stains."
+        },
+        {
+          "text": "Pull snow off the lower edge of the roof with a roof rake from the ground. Don't climb on a snowy roof or chip at ice; it damages shingles."
+        },
+        {
+          "text": "Watch for warning signs of overload: sagging ceilings, new cracks, creaking, or interior doors that suddenly stick. If you see them, leave that area and call a contractor."
+        },
+        {
+          "text": "Have a roofer steam ice dams that are leaking, and note them; they usually point to attic air leaks or low insulation."
+        }
+      ],
+      "how_short": [
+        "Look for ice ridges at the eaves and drips inside.",
+        "Rake snow off the roof edge from the ground; never climb up."
+      ],
+      "minutes": [
+        20,
+        45
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          40,
+          100
+        ],
+        "CAD": [
+          50,
+          120
+        ],
+        "label": "for a roof rake",
+        "estimate": true
+      },
+      "frequency": "as_needed",
+      "section": "after_storm",
+      "timing": {
+        "after": "heavy_snow"
+      },
+      "conditions": [
+        "has_attic|roof_material=flat"
+      ],
+      "climate_requires": [
+        "heavy_snow"
+      ],
+      "climate_boost": [
+        "ice_dam_risk"
+      ],
+      "priority": 4,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "winter-supplies",
+      "category": "climate_risks",
+      "title": "Stock winter supplies",
+      "why": "Being ready before the first big snow is easier than hunting for supplies during it.",
+      "how": [
+        {
+          "text": "Get a de-icer that's safe for concrete, and sand for traction."
+        },
+        {
+          "text": "Check shovels, the snow blower (oil and fuel) and the roof rake."
+        },
+        {
+          "text": "Buy spare furnace filters in your size and batteries for flashlights.",
+          "if": "has_forced_air"
+        }
+      ],
+      "how_short": [
+        "Get concrete-safe de-icer and check your shovels.",
+        "Stock spare furnace filters and flashlight batteries."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          20,
+          60
+        ],
+        "CAD": [
+          25,
+          75
+        ],
+        "label": "for de-icer and supplies",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "first_frost",
+          "offset_days": -14
+        }
+      ],
+      "conditions": [],
+      "climate_requires": [
+        "heavy_snow"
+      ],
+      "climate_boost": [],
+      "priority": 2,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "spring-melt-prep",
+      "category": "climate_risks",
+      "title": "Get ready for the spring melt",
+      "why": "A fast melt sends a winter's worth of snow toward your foundation at once. Clear paths for it before it starts.",
+      "how": [
+        {
+          "text": "Shovel snow back a few feet from the foundation, window wells and basement doors."
+        },
+        {
+          "text": "Clear ice and snow from downspout outlets and extensions, and from the street drain in front of your home."
+        },
+        {
+          "text": "Check the sump pump runs and its discharge line is clear and not frozen.",
+          "if": "has_sump_pump"
+        }
+      ],
+      "how_short": [
+        "Shovel snow away from the foundation and window wells.",
+        "Clear downspout outlets and the street drain."
+      ],
+      "minutes": [
+        30,
+        60
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "snowmelt",
+          "offset_days": -7,
+          "fallback": {
+            "anchor": "last_frost",
+            "offset_days": 0
+          }
+        }
+      ],
+      "conditions": [
+        "!home_type=condo"
+      ],
+      "climate_requires": [
+        "heavy_snow"
+      ],
+      "climate_boost": [
+        "flood_prone",
+        "freeze_thaw"
+      ],
+      "priority": 3,
+      "safety": false,
+      "sources": [],
+      "condo_note": {
+        "covered_by": "spring-melt-condo-check"
+      }
+    },
+    {
+      "id": "spring-melt-condo-check",
+      "category": "climate_risks",
+      "title": "Check around your unit for meltwater and report problems",
+      "why": "A fast melt sends water toward the building. Owners are often first to notice pooling or a downspout pointed the wrong way, and early reports keep repairs small.",
+      "how": [
+        {
+          "text": "Walk around your unit and the nearby ground floor during the melt. Look for water pooling against the walls, at doorways or near window wells."
+        },
+        {
+          "text": "Check that downspouts near your unit discharge away from the building, not onto walkways or against the foundation."
+        },
+        {
+          "text": "Take dated photos of anything you find."
+        },
+        {
+          "text": "Report it to your condo board or property manager in writing, and keep a copy in your tracker."
+        }
+      ],
+      "how_short": [
+        "Look for pooling water and downspouts aimed at the building near your unit.",
+        "Photograph it and report it to your condo board in writing."
+      ],
+      "minutes": [
+        15,
+        20
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "snowmelt",
+          "offset_days": 7,
+          "fallback": {
+            "anchor": "last_frost",
+            "offset_days": 7
+          }
+        }
+      ],
+      "conditions": [
+        "home_type=condo"
+      ],
+      "climate_requires": [
+        "heavy_snow"
+      ],
+      "climate_boost": [
+        "flood_prone",
+        "freeze_thaw"
+      ],
+      "priority": 3,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "hail-season-prep",
+      "category": "climate_risks",
+      "title": "Get ready for hail season",
+      "why": "Dated \"before\" photos and knowing your coverage make a hail claim much easier and faster.",
+      "how": [
+        {
+          "text": "Take dated photos of the roof (from the ground), siding, windows, skylights and the AC unit."
+        },
+        {
+          "text": "Check your insurance deductible and whether you, your insurer or your condo corporation covers roof and siding damage."
+        },
+        {
+          "text": "Know where you can park cars under cover when hail is forecast."
+        }
+      ],
+      "how_short": [
+        "Take dated photos of the roof, siding, windows and AC.",
+        "Check your deductible and who covers roof and siding."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "hail_season_start",
+          "offset_days": -14
+        }
+      ],
+      "conditions": [],
+      "climate_requires": [
+        "hail_prone"
+      ],
+      "climate_boost": [],
+      "priority": 3,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "after-hailstorm",
+      "category": "climate_risks",
+      "title": "Check for hail damage",
+      "why": "Hail damage isn't always obvious from the ground, and insurers set time limits for claims.",
+      "how": [
+        {
+          "text": "From the ground, look for dents in gutters, downspouts, siding and the AC fins, cracked windows or skylights, and shingle granules washed out of downspouts."
+        },
+        {
+          "text": "Photograph everything with the date, and compare with your pre-season photos."
+        },
+        {
+          "text": "Call your insurer (or condo board) promptly. Be wary of door-to-door roofers after storms; get your own quotes."
+        }
+      ],
+      "how_short": [
+        "Look for dents, cracked glass and granules in downspouts.",
+        "Photograph damage and call your insurer or condo board soon."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "as_needed",
+      "section": "after_storm",
+      "timing": {
+        "after": "hailstorm"
+      },
+      "conditions": [],
+      "climate_requires": [
+        "hail_prone"
+      ],
+      "climate_boost": [],
+      "priority": 4,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "hurricane-season-prep",
+      "category": "climate_risks",
+      "title": "Get the house ready for hurricane season",
+      "why": "Wind and flying debris break windows and doors, and once the wind gets inside it can lift the roof. Preparing before the season starts avoids the last-minute rush.",
+      "how": [
+        {
+          "text": "Check storm shutters work, or have pre-cut, labelled plywood and hardware ready for windows and glass doors."
+        },
+        {
+          "text": "Have trees near the house trimmed, and plan where you'll bring in outdoor furniture, grills and planters."
+        },
+        {
+          "text": "Review your insurance, including flood coverage, and photograph your home and belongings."
+        },
+        {
+          "text": "Know your evacuation zone and route, and keep an emergency kit ready."
+        }
+      ],
+      "how_short": [
+        "Test shutters or ready pre-cut plywood for windows.",
+        "Review insurance and know your evacuation route."
+      ],
+      "minutes": [
+        60,
+        180
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "hurricane_season_start",
+          "offset_days": -30
+        }
+      ],
+      "conditions": [],
+      "climate_requires": [
+        "hurricane_prone"
+      ],
+      "climate_boost": [
+        "flood_prone"
+      ],
+      "priority": 5,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "wind-warning-actions",
+      "category": "climate_risks",
+      "title": "When a wind or hurricane warning is issued",
+      "why": "Loose items become projectiles, and the hours before a storm are your last chance to protect windows and doors. Afterwards, downed lines and damaged trees are the biggest hazards.",
+      "how": [
+        {
+          "text": "Before: bring in or tie down outdoor furniture, bins and decorations; close shutters or board windows; park cars away from trees."
+        },
+        {
+          "text": "After: stay away from downed power lines and report them to your utility."
+        },
+        {
+          "text": "When it's safe, walk around and look for missing shingles, damaged siding, broken windows and hanging branches. Photograph damage and call your insurer or condo board."
+        }
+      ],
+      "how_short": [
+        "Before: bring in loose items and close shutters.",
+        "After: avoid downed lines, then photograph damage for your insurer."
+      ],
+      "minutes": [
+        30,
+        60
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "as_needed",
+      "section": "after_storm",
+      "timing": {
+        "after": "high_wind"
+      },
+      "conditions": [],
+      "climate_requires": [
+        "high_wind|hurricane_prone|tornado_prone"
+      ],
+      "climate_boost": [
+        "hurricane_prone"
+      ],
+      "priority": 4,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "tornado-shelter-plan",
+      "category": "climate_risks",
+      "title": "Pick and practise your tornado shelter spot",
+      "why": "A tornado warning can give very little notice. Knowing exactly where to go saves the seconds that matter.",
+      "how": [
+        {
+          "text": "Choose the safest spot: a basement or storm shelter, or else a small interior room on the lowest floor with no windows."
+        },
+        {
+          "text": "Keep shoes, a flashlight, a battery or crank radio and helmets for children there if you can."
+        },
+        {
+          "text": "Practise getting there with everyone, and set up phone alerts for warnings."
+        },
+        {
+          "text": "Mobile homes don't offer safe shelter from tornadoes. Plan where you'll go instead.",
+          "if": "home_type=mobile"
+        }
+      ],
+      "how_short": [
+        "Pick the lowest, most interior room with no windows.",
+        "Stock it with a flashlight and radio and practise getting there."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": -14
+        }
+      ],
+      "conditions": [],
+      "climate_requires": [
+        "tornado_prone"
+      ],
+      "climate_boost": [],
+      "priority": 4,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "flood-season-prep",
+      "category": "climate_risks",
+      "title": "Flood-proof the basement before the wet season",
+      "why": "In flood-prone areas, a little preparation before the wet season limits what floodwater can ruin and speeds up claims.",
+      "how": [
+        {
+          "text": "Move valuables, documents and electronics off the basement floor onto shelves or upstairs."
+        },
+        {
+          "text": "Check your insurance covers overland flooding and sewer backup; many policies don't by default."
+        },
+        {
+          "text": "Know how to shut off the main power and water, and keep the area around the electrical panel clear."
+        },
+        {
+          "text": "Test the sump pump and backup, and check the backwater valve.",
+          "if": "has_sump_pump|has_backwater_valve"
+        }
+      ],
+      "how_short": [
+        "Move valuables off the basement floor.",
+        "Check your insurance covers overland flooding and sewer backup."
+      ],
+      "minutes": [
+        30,
+        60
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "snowmelt",
+          "offset_days": -21,
+          "fallback": {
+            "anchor": "last_frost",
+            "offset_days": 0
+          }
+        }
+      ],
+      "conditions": [],
+      "climate_requires": [
+        "flood_prone"
+      ],
+      "climate_boost": [
+        "heavy_rain"
+      ],
+      "priority": 4,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "after-flood",
+      "category": "climate_risks",
+      "title": "Clean up safely after a flood",
+      "why": "Floodwater can be electrified or contaminated, and anything left wet for more than a day or two can start growing mould.",
+      "how": [
+        {
+          "text": "Don't enter a flooded basement until the power is off; if you can't reach the panel safely, call your utility or an electrician."
+        },
+        {
+          "text": "Photograph the damage before cleaning, and call your insurer."
+        },
+        {
+          "text": "Wear boots, gloves and a mask. Remove water and dry the area within 24 to 48 hours, as EPA advises, using fans and dehumidifiers."
+        },
+        {
+          "text": "Throw out soaked drywall, insulation and carpet that can't be dried, and have gas appliances that were under water checked before use."
+        }
+      ],
+      "how_short": [
+        "Stay out of flooded areas until the power is off.",
+        "Photograph damage, then dry everything within a day or two."
+      ],
+      "minutes": [
+        120,
+        480
+      ],
+      "who": "DIY or Pro",
+      "cost": null,
+      "frequency": "as_needed",
+      "section": "after_storm",
+      "timing": {
+        "after": "flood"
+      },
+      "conditions": [],
+      "climate_requires": [
+        "flood_prone|heavy_rain"
+      ],
+      "climate_boost": [],
+      "priority": 5,
+      "safety": true,
+      "sources": [
+        {
+          "org": "EPA",
+          "title": "A Brief Guide to Mold, Moisture, and Your Home"
+        }
+      ]
+    },
+    {
+      "id": "extreme-heat-prep",
+      "category": "climate_risks",
+      "title": "Get ready for extreme heat",
+      "why": "Long heat waves are a health risk, especially for older adults, young children and people with health conditions, and they test cooling systems.",
+      "how": [
+        {
+          "text": "Make sure your AC or fans work before the first heat wave.",
+          "if": "!cooling_type=none"
+        },
+        {
+          "text": "Fit blinds, curtains or exterior shades on sun-facing windows and keep them closed during the day."
+        },
+        {
+          "text": "Know where you can go to cool off (a cooling centre, library or friend's home) if your home gets too hot."
+        },
+        {
+          "text": "Plan to check on neighbours or family who live alone."
+        }
+      ],
+      "how_short": [
+        "Check AC or fans and shade sun-facing windows.",
+        "Know where to cool off and plan to check on others."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "cooling_season_start",
+          "offset_days": -14
+        }
+      ],
+      "conditions": [],
+      "climate_requires": [
+        "extreme_heat"
+      ],
+      "climate_boost": [],
+      "priority": 4,
+      "safety": true,
+      "sources": [
+        {
+          "org": "Health Canada",
+          "title": "Extreme heat events: how to protect yourself"
+        }
+      ]
+    },
+    {
+      "id": "drought-care",
+      "category": "climate_risks",
+      "title": "Care for the yard and foundation during drought",
+      "why": "Dry, shrinking soil can pull away from foundations and open cracks, and watering restrictions mean every drop needs to count.",
+      "how": [
+        {
+          "text": "Follow local watering restrictions; water deeply and less often, early in the morning."
+        },
+        {
+          "text": "Mulch garden beds to hold moisture, keeping mulch away from the siding."
+        },
+        {
+          "text": "Watch for new gaps between the soil and the foundation, and new cracks inside, and note them for your foundation check."
+        }
+      ],
+      "how_short": [
+        "Follow watering rules; water deeply, early, less often.",
+        "Watch for soil pulling away from the foundation."
+      ],
+      "minutes": [
+        15,
+        20
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "cooling_season_start",
+          "offset_days": 30
+        }
+      ],
+      "conditions": [
+        "!home_type=condo"
+      ],
+      "condo_note": {
+        "reason": "Landscaping and foundations are managed by the condo corporation."
+      },
+      "climate_requires": [
+        "drought"
+      ],
+      "climate_boost": [],
+      "priority": 2,
+      "safety": false,
+      "sources": [
+        {
+          "org": "EPA",
+          "title": "WaterSense: outdoor water use"
+        }
+      ]
+    },
+    {
+      "id": "wildfire-defensible-space",
+      "category": "climate_risks",
+      "title": "Clear the area closest to your home before wildfire season",
+      "why": "Most homes lost to wildfire are ignited by embers landing on or near them. Removing fuel from right around the house gives embers nothing to catch.",
+      "how": [
+        {
+          "text": "Clear dead leaves, needles and debris from the roof, gutters, deck and the ground right next to the house."
+        },
+        {
+          "text": "Move firewood, propane tanks and other combustibles away from the walls and out from under the deck."
+        },
+        {
+          "text": "Replace bark mulch next to the house with gravel or another non-combustible cover, and trim branches back from the roof."
+        },
+        {
+          "text": "Check vents have fine metal mesh screens to keep embers out."
+        },
+        {
+          "text": "On a balcony, keep cushions, planters and storage to a minimum during fire season.",
+          "if": "has_balcony"
+        }
+      ],
+      "how_short": [
+        "Clear leaves and debris from the roof, gutters and around the house.",
+        "Move firewood and combustibles away from the walls."
+      ],
+      "minutes": [
+        60,
+        240
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "wildfire_season_start",
+          "offset_days": -30
+        }
+      ],
+      "conditions": [],
+      "climate_requires": [
+        "wildfire_risk"
+      ],
+      "climate_boost": [
+        "drought"
+      ],
+      "priority": 5,
+      "safety": true,
+      "sources": [
+        {
+          "org": "NFPA",
+          "title": "Firewise USA: preparing homes for wildfire"
+        }
+      ]
+    },
+    {
+      "id": "wildfire-smoke-actions",
+      "category": "climate_risks",
+      "title": "Keep wildfire smoke out of your home",
+      "why": "Fine particles in wildfire smoke are harmful to breathe, and they get indoors through open windows, gaps and ventilation systems.",
+      "how": [
+        {
+          "text": "Close windows and doors, and set the furnace or AC fan to recirculate."
+        },
+        {
+          "text": "Switch an HRV or ERV to recirculate or off, as its manual advises for smoke.",
+          "if": "ventilation=hrv,erv"
+        },
+        {
+          "text": "Use the highest-rated filter your system can handle, and run a portable air cleaner in the room where you sleep."
+        },
+        {
+          "text": "Avoid adding indoor pollution: no candles, frying or vacuuming without a HEPA filter."
+        }
+      ],
+      "how_short": [
+        "Close windows and set the fan to recirculate.",
+        "Use a better filter and run an air cleaner where you sleep."
+      ],
+      "minutes": [
+        10,
+        20
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          20,
+          300
+        ],
+        "CAD": [
+          25,
+          350
+        ],
+        "label": "from a filter upgrade to a portable air cleaner",
+        "estimate": true
+      },
+      "frequency": "as_needed",
+      "section": "after_storm",
+      "timing": {
+        "after": "wildfire_smoke"
+      },
+      "conditions": [],
+      "climate_requires": [
+        "wildfire_risk"
+      ],
+      "climate_boost": [],
+      "priority": 4,
+      "safety": true,
+      "sources": [
+        {
+          "org": "Health Canada",
+          "title": "Wildfire smoke and your health"
+        },
+        {
+          "org": "EPA",
+          "title": "Wildfire Smoke and Indoor Air Quality"
+        }
+      ]
+    }
+  ]
+}

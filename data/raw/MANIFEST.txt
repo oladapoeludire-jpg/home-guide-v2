@@ -1,0 +1,19 @@
+Raw data manifest
+Old project: /Users/morounfolu/home-guide
+Imported: 2026-11-27
+
+sha256  size_bytes  path
+11a3910d71fca1b277066344ea12c545c2579dd5fbbecd6f2ed6c546e7dfe532  4450  old-reference/climate_flags.json
+dc2e4ba026e4dc8130a1f7e876dd93483f08d5f9ade21fca3ecc0daecc86ee32  9193  old-reference/conditions.json
+c8ce83c1b5472ae2b8b87e0be17a595d7aa1a1965214126ec9862274be594e53  112366  old-review/task-review.csv
+1913b18503151f8e5052a5f02d802e23cdca81566cbb09304d327a203fc493f4  49940  old-review/task-review.xlsx
+9d8c8689ffe8dbdd764f3246aafbcbb009954e9d00d6b749b04825c1415b6f08  48127  old-tasks/01-heating-cooling.json
+4ee2b7cdc58eb80fbabe5786e57f5f27e04baa7a86afbf5a22464ef2e1ee2609  44761  old-tasks/02-water-plumbing.json
+a87c31054d3da9cc73c25059a2a1da2889641607a2db9adbfbb6882a16ca7a1e  28780  old-tasks/03-foundation-structure.json
+40132983031f8fba7843ff44df1830bfcfed9fea6b593f4daf61d1b6b4234853  17865  old-tasks/04-roof-gutters.json
+e50562d6d5393daa869c66c44c6c47e25941ac4c410f4ebb0f5e18d840dfd34f  25208  old-tasks/05-exterior.json
+808ebc37ee4d1be0d4d5f01e5b7bb337472d1f4761eb02d4779e5a415b87d6e9  18819  old-tasks/06-outdoor-living.json
+d636c8b274ef6a4709b262cc6f99514b49be32cc6b5f457a256cefa3f0cf08d8  23980  old-tasks/07-yard-grounds.json
+17ae4e8728a0e173c5a7d4041a6098cdd65c7b6d676855d9e1642d780887fd2c  16215  old-tasks/08-electrical-safety.json
+9dfd2e46661b4f1fd518b13a87c5fa5ba2de60b4efeaae466caf569e03e84687  11290  old-tasks/09-appliances-garage.json
+8ac35204f56f17b69afbb04373755b3efc98b927b9d7ec105b574d40ed6868b6  23183  old-tasks/10-climate-risks.json

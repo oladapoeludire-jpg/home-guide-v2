@@ -1,0 +1,670 @@
+{
+  "category": "outdoor_living",
+  "tasks": [
+    {
+      "id": "deck-clean",
+      "category": "outdoor_living",
+      "title": "Clean the deck",
+      "why": "Leaves, dirt and mildew trap moisture on deck boards, which leads to rot on wood and stains and slippery spots on composite.",
+      "how": [
+        {
+          "text": "Sweep the deck and clear debris from the gaps between boards with a putty knife."
+        },
+        {
+          "text": "Scrub with a deck cleaner made for your deck type and rinse with a garden hose."
+        },
+        {
+          "text": "If you use a pressure washer on wood, keep it on a low setting with a wide tip and follow the grain, so you don't gouge the boards.",
+          "if": "deck_material=wood,not_sure"
+        },
+        {
+          "text": "Follow the composite maker's cleaning guidance; some products void the warranty.",
+          "if": "deck_material=composite"
+        }
+      ],
+      "how_short": [
+        "Sweep and clear debris from between the boards.",
+        "Scrub with a cleaner made for your deck and rinse."
+      ],
+      "minutes": [
+        60,
+        120
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          20,
+          60
+        ],
+        "CAD": [
+          25,
+          75
+        ],
+        "label": "for deck cleaner",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 30
+        }
+      ],
+      "conditions": [
+        "has_deck"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "high_humidity",
+        "heavy_rain"
+      ],
+      "priority": 2,
+      "safety": false,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Deck board and deck cleaner manufacturer instructions"
+        }
+      ]
+    },
+    {
+      "id": "deck-structure-check",
+      "category": "outdoor_living",
+      "title": "Check the deck's structure, railings and stairs",
+      "why": "Decks can fail where they attach to the house or where posts and joists have rotted, and a loose railing can give way when someone leans on it.",
+      "how": [
+        {
+          "text": "Look under the deck at the ledger board where it attaches to the house: flashing should be intact and bolts or lag screws tight and not rusted."
+        },
+        {
+          "text": "Probe posts, joists and the ledger with a screwdriver, especially near the ground and the house; soft wood means rot."
+        },
+        {
+          "text": "Push firmly on every railing and post and walk the stairs: nothing should wobble, and balusters and treads should be secure."
+        },
+        {
+          "text": "Replace popped nails or screws, and have a contractor look at any rot, rust or wobble before using the deck heavily."
+        }
+      ],
+      "how_short": [
+        "Check the ledger, posts and joists for rot and rusted fasteners.",
+        "Push on railings and walk the stairs: nothing should wobble."
+      ],
+      "minutes": [
+        30,
+        45
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 21
+        }
+      ],
+      "conditions": [
+        "has_deck"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "heavy_rain",
+        "high_humidity",
+        "termite_zone",
+        "heavy_snow"
+      ],
+      "priority": 4,
+      "safety": true,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Structural connector and fastener manufacturer deck guides"
+        }
+      ]
+    },
+    {
+      "id": "deck-seal-stain",
+      "category": "outdoor_living",
+      "title": "Seal or re-stain the wood deck",
+      "why": "Sealer and stain keep water and sun out of the wood. Once it wears off, boards crack, warp and rot faster.",
+      "how": [
+        {
+          "text": "Test first: sprinkle water on the boards. If it soaks in quickly instead of beading, it's time to recoat."
+        },
+        {
+          "text": "Clean the deck and let it dry fully for the time the product says."
+        },
+        {
+          "text": "Apply sealer or stain on a dry day within the temperature range on the label, following the grain."
+        }
+      ],
+      "how_short": [
+        "Sprinkle water: if it soaks in, it's time to recoat.",
+        "Clean, let dry fully, then seal on a dry day."
+      ],
+      "minutes": [
+        180,
+        360
+      ],
+      "who": "DIY or Pro",
+      "cost": {
+        "USD": [
+          60,
+          250
+        ],
+        "CAD": [
+          75,
+          300
+        ],
+        "label": "for stain and supplies (more if hired)",
+        "estimate": true
+      },
+      "frequency": "every_n_years",
+      "every_years": 2,
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 45
+        }
+      ],
+      "conditions": [
+        "has_deck",
+        "deck_material=wood"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "extreme_heat",
+        "heavy_rain",
+        "high_humidity"
+      ],
+      "priority": 3,
+      "safety": false,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Deck stain and sealer label instructions"
+        }
+      ]
+    },
+    {
+      "id": "porch-check",
+      "category": "outdoor_living",
+      "title": "Check the porch floor, steps, railings and posts",
+      "why": "Porch floors and post bases sit in splash zones and rot from the bottom up. Loose steps and railings are a fall risk.",
+      "how": [
+        {
+          "text": "Probe floorboards, step treads and the bottoms of posts and columns with a screwdriver for soft spots."
+        },
+        {
+          "text": "Push on railings and handrails and walk the steps; tighten or repair anything loose."
+        },
+        {
+          "text": "Look up at the porch ceiling and roof edge for stains, peeling paint or sagging."
+        },
+        {
+          "text": "Patch screens on a screened porch, and touch up paint on bare wood."
+        }
+      ],
+      "how_short": [
+        "Probe floorboards, steps and post bases for rot.",
+        "Push on railings and fix anything loose."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 21
+        }
+      ],
+      "conditions": [
+        "has_porch"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "heavy_rain",
+        "high_humidity",
+        "termite_zone"
+      ],
+      "priority": 3,
+      "safety": true,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Railing and fastener manufacturer installation guides"
+        }
+      ]
+    },
+    {
+      "id": "balcony-check-report",
+      "category": "outdoor_living",
+      "title": "Check your balcony and report problems",
+      "why": "Balcony railings and slabs are exposed to weather year-round. Loose railings and spalling concrete are safety problems, and in a condo they're usually the corporation's to fix.",
+      "how": [
+        {
+          "text": "Push firmly on the railing at several points; it should not move."
+        },
+        {
+          "text": "Look for cracks, rust stains or flaking on the concrete slab and its edges, and for loose or missing tiles or decking."
+        },
+        {
+          "text": "Clear the drain or scupper, and make sure water runs off rather than pooling against the wall."
+        },
+        {
+          "text": "Report railing movement, rust stains or spalling to your property manager in writing right away.",
+          "if": "home_type=condo"
+        }
+      ],
+      "how_short": [
+        "Push on the railing; it shouldn't move.",
+        "Look for cracks or rust stains and report them in writing."
+      ],
+      "minutes": [
+        10,
+        15
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 14
+        }
+      ],
+      "conditions": [
+        "has_balcony"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "freeze_thaw",
+        "heavy_rain",
+        "high_wind"
+      ],
+      "priority": 4,
+      "safety": true,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Balcony railing manufacturer guidance"
+        }
+      ]
+    },
+    {
+      "id": "fence-check",
+      "category": "outdoor_living",
+      "title": "Check the fence and gates",
+      "why": "Fence posts rot or heave at ground level, and a leaning section can blow down in the next windstorm. Sagging gates won't latch.",
+      "how": [
+        {
+          "text": "Walk the fence line and push on each post; look for leaning sections, rot at the ground and loose or broken boards."
+        },
+        {
+          "text": "Tighten gate hinges and latches, and check the gate closes and latches on its own."
+        },
+        {
+          "text": "Keep vines, soil and mulch off wood boards, and re-stain a wood fence when water no longer beads on it."
+        }
+      ],
+      "how_short": [
+        "Push on each post and look for rot, leaning and loose boards.",
+        "Tighten gate hinges and check the latch catches."
+      ],
+      "minutes": [
+        30,
+        60
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 30
+        }
+      ],
+      "conditions": [
+        "has_fence"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "high_wind",
+        "heavy_rain",
+        "termite_zone",
+        "freeze_thaw"
+      ],
+      "priority": 2,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "pergola-gazebo-check",
+      "category": "outdoor_living",
+      "title": "Check the pergola or gazebo",
+      "why": "Wind, snow and rot at the posts can loosen these structures until they lean or come down.",
+      "how": [
+        {
+          "text": "Check posts are plumb and firmly anchored, and probe post bases for rot."
+        },
+        {
+          "text": "Tighten bolts and brackets, and look for cracked beams or rafters."
+        },
+        {
+          "text": "Check any roof or canopy for tears or damage, and take fabric canopies down before high winds or snow."
+        }
+      ],
+      "how_short": [
+        "Check posts are firm and not rotting at the base.",
+        "Tighten hardware; take down fabric canopies before storms or snow."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 30
+        }
+      ],
+      "conditions": [
+        "has_pergola"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "high_wind",
+        "heavy_snow",
+        "hurricane_prone"
+      ],
+      "priority": 2,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "patio-check",
+      "category": "outdoor_living",
+      "title": "Check the patio for settling and trip hazards",
+      "why": "Heaved or sunken slabs and pavers are trip hazards, and a patio that slopes toward the house sends water at the foundation.",
+      "how": [
+        {
+          "text": "Look for cracks, heaved or sunken sections, and edges that catch your foot."
+        },
+        {
+          "text": "After rain, check water runs away from the house, not toward it."
+        },
+        {
+          "text": "Pull weeds from joints and cracks before roots widen them."
+        }
+      ],
+      "how_short": [
+        "Look for heaved or sunken sections that could trip someone.",
+        "Check water runs away from the house."
+      ],
+      "minutes": [
+        15,
+        20
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 30
+        }
+      ],
+      "conditions": [
+        "has_patio"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "freeze_thaw",
+        "heavy_rain"
+      ],
+      "priority": 2,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "concrete-patio-seal",
+      "category": "outdoor_living",
+      "title": "Seal the concrete patio and its joints",
+      "why": "Sealer keeps water and de-icing salt out of concrete, and sealed joints stop water from getting under the slab and heaving it.",
+      "how": [
+        {
+          "text": "Clean the slab and let it dry completely."
+        },
+        {
+          "text": "Fill cracks and the gap where the patio meets the house with a flexible concrete joint sealant."
+        },
+        {
+          "text": "Apply a penetrating concrete sealer on a dry day following the label."
+        }
+      ],
+      "how_short": [
+        "Clean and dry the slab, then seal cracks and joints.",
+        "Roll on a penetrating concrete sealer on a dry day."
+      ],
+      "minutes": [
+        120,
+        240
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          40,
+          150
+        ],
+        "CAD": [
+          50,
+          180
+        ],
+        "label": "for sealer and joint filler",
+        "estimate": true
+      },
+      "frequency": "every_n_years",
+      "every_years": 3,
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 60
+        }
+      ],
+      "conditions": [
+        "has_patio",
+        "patio_material=concrete"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "freeze_thaw"
+      ],
+      "priority": 2,
+      "safety": false,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Concrete sealer label instructions"
+        }
+      ]
+    },
+    {
+      "id": "paver-joint-sand",
+      "category": "outdoor_living",
+      "title": "Refill paver joints and reset heaved stones",
+      "why": "When joint sand washes out, pavers shift, weeds and ants move in, and water gets underneath.",
+      "how": [
+        {
+          "text": "Lift and re-bed any heaved or sunken pavers on levelled base."
+        },
+        {
+          "text": "Sweep out loose old sand, then sweep in fresh joint sand (polymeric sand holds better) and mist it as the bag directs."
+        },
+        {
+          "text": "Keep the surface dry until the sand has set."
+        }
+      ],
+      "how_short": [
+        "Re-bed heaved or sunken pavers.",
+        "Sweep in fresh joint sand and mist as directed."
+      ],
+      "minutes": [
+        120,
+        240
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          30,
+          120
+        ],
+        "CAD": [
+          40,
+          150
+        ],
+        "label": "for joint sand",
+        "estimate": true
+      },
+      "frequency": "every_n_years",
+      "every_years": 2,
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 45
+        }
+      ],
+      "conditions": [
+        "has_patio",
+        "patio_material=pavers,stone"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "freeze_thaw",
+        "heavy_rain"
+      ],
+      "priority": 2,
+      "safety": false,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Polymeric sand label instructions"
+        }
+      ]
+    },
+    {
+      "id": "outdoor-furniture-store",
+      "category": "outdoor_living",
+      "title": "Store outdoor furniture and cushions",
+      "why": "Cushions left out grow mildew, and furniture left on decks traps moisture and stains boards. Loose furniture becomes a projectile in high winds and fuel near the house in a wildfire.",
+      "how": [
+        {
+          "text": "Clean cushions and let them dry completely, then store them indoors or in a ventilated deck box."
+        },
+        {
+          "text": "Clean furniture and stack it under cover, or use breathable covers; don't wrap tightly in plastic."
+        },
+        {
+          "text": "When a high wind, hurricane or wildfire warning is issued, bring in or tie down anything loose."
+        }
+      ],
+      "how_short": [
+        "Dry cushions fully and store them indoors.",
+        "Stack furniture under cover with breathable covers."
+      ],
+      "minutes": [
+        30,
+        60
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          30,
+          150
+        ],
+        "CAD": [
+          40,
+          180
+        ],
+        "label": "for covers or a deck box, if needed",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "first_frost",
+          "offset_days": -14
+        }
+      ],
+      "conditions": [
+        "has_deck|has_patio|has_porch|has_balcony"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "high_wind",
+        "hurricane_prone",
+        "wildfire_risk",
+        "high_humidity"
+      ],
+      "priority": 1,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "grill-safety-check",
+      "category": "outdoor_living",
+      "title": "Check the gas grill for leaks",
+      "why": "A cracked hose or loose connection can leak gas and cause a flare-up or fire the first time the grill is lit for the season.",
+      "how": [
+        {
+          "text": "With the burners off, brush soapy water on the hose and connections, then open the tank valve. Bubbles mean a leak: close the valve and replace the part before using it."
+        },
+        {
+          "text": "Clean grease from the grates, burners and drip tray."
+        },
+        {
+          "text": "Keep the grill well away from the house, deck railings and overhanging branches while in use."
+        }
+      ],
+      "how_short": [
+        "Brush soapy water on the hose and fittings; bubbles mean a leak.",
+        "Clean grease and keep the grill away from the house."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 14
+        }
+      ],
+      "conditions": [
+        "has_grill"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "wildfire_risk",
+        "drought"
+      ],
+      "priority": 3,
+      "safety": true,
+      "sources": [
+        {
+          "org": "NFPA",
+          "title": "Grilling safety tips"
+        }
+      ]
+    }
+  ]
+}

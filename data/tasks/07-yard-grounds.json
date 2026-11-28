@@ -1,0 +1,876 @@
+{
+  "category": "yard_grounds",
+  "tasks": [
+    {
+      "id": "lawn-spring-cleanup",
+      "category": "yard_grounds",
+      "title": "Do a spring yard cleanup",
+      "why": "Matted leaves and winter debris smother grass and beds, and spring is when you spot low spots and winter damage.",
+      "how": [
+        {
+          "text": "Rake up leaves, twigs and debris from the lawn and beds."
+        },
+        {
+          "text": "Note soggy low spots and bare patches to fix with soil and seed."
+        },
+        {
+          "text": "Pull mulch and plants back so there's a gap between them and the siding."
+        }
+      ],
+      "how_short": [
+        "Rake leaves and debris off the lawn and beds.",
+        "Note low spots and keep mulch back from the siding."
+      ],
+      "minutes": [
+        60,
+        180
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 14
+        }
+      ],
+      "conditions": [
+        "has_lawn"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 1,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "yard-equipment-service",
+      "category": "yard_grounds",
+      "title": "Service the mower and yard equipment",
+      "why": "A sharp blade and fresh oil help the mower start and cut cleanly. Fuel left in engines over the off-season gums up carburetors.",
+      "how": [
+        {
+          "text": "In spring: with the spark plug wire disconnected, sharpen or replace the blade, change the oil and clean or replace the air filter, following the manual."
+        },
+        {
+          "text": "At the end of the season: add fuel stabilizer and run the engine briefly, or run it dry, before storing."
+        },
+        {
+          "text": "For battery equipment, store batteries indoors, partly charged, as the manual says."
+        }
+      ],
+      "how_short": [
+        "Spring: sharpen the blade, change oil and clean the filter.",
+        "Fall: stabilize or run out the fuel before storing."
+      ],
+      "minutes": [
+        30,
+        60
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          20,
+          80
+        ],
+        "CAD": [
+          25,
+          100
+        ],
+        "label": "for blade, oil and filter",
+        "estimate": true
+      },
+      "frequency": "twice_yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": -14
+        },
+        {
+          "anchor": "first_frost",
+          "offset_days": 7
+        }
+      ],
+      "conditions": [
+        "has_lawn"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 1,
+      "safety": false,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Lawn mower owner's manual: maintenance and storage"
+        }
+      ]
+    },
+    {
+      "id": "fall-leaf-cleanup",
+      "category": "yard_grounds",
+      "title": "Clear fallen leaves from the yard and drains",
+      "why": "Wet leaves kill grass, clog storm drains and window wells, and dry leaves piled against the house are fuel for embers.",
+      "how": [
+        {
+          "text": "Rake or mulch-mow leaves on the lawn."
+        },
+        {
+          "text": "Clear leaves from the street drain in front of your home, window wells, and the base of walls and fences."
+        },
+        {
+          "text": "Compost or bag them; don't pile them against the house."
+        }
+      ],
+      "how_short": [
+        "Rake or mulch-mow the leaves.",
+        "Clear them from street drains, window wells and the house walls."
+      ],
+      "minutes": [
+        60,
+        180
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "leaf_drop",
+          "offset_days": 7
+        }
+      ],
+      "conditions": [
+        "has_lawn|has_trees_near_house"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "wildfire_risk",
+        "heavy_rain"
+      ],
+      "priority": 2,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "tree-check",
+      "category": "yard_grounds",
+      "title": "Check trees near the house",
+      "why": "Dead branches and weak trees fall in wind, ice and snow storms. Branches touching the roof wear shingles, drop debris into gutters and give pests a path in.",
+      "how": [
+        {
+          "text": "With the leaves off, look for dead or hanging branches, cracks or splits in the trunk, mushrooms at the base, and trees leaning toward the house."
+        },
+        {
+          "text": "Note branches over the roof or touching walls, and roots heaving walkways."
+        },
+        {
+          "text": "Hire a certified arborist for removal or pruning near the house. Never trim near power lines; call your utility."
+        }
+      ],
+      "how_short": [
+        "Look for dead branches, cracks and trees leaning toward the house.",
+        "Hire a certified arborist; call the utility about branches near power lines."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          200,
+          1500
+        ],
+        "CAD": [
+          250,
+          1800
+        ],
+        "label": "for arborist pruning, varies widely",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "leaf_drop",
+          "offset_days": 14
+        }
+      ],
+      "conditions": [
+        "has_trees_near_house"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "high_wind",
+        "heavy_snow",
+        "hurricane_prone",
+        "wildfire_risk"
+      ],
+      "priority": 3,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "sprinkler-winterize",
+      "category": "yard_grounds",
+      "title": "Winterize the sprinkler system",
+      "why": "Water left in sprinkler lines, valves and the backflow preventer freezes, splits pipes and fittings, and you won't see the damage until spring.",
+      "how": [
+        {
+          "text": "Turn off the water supply to the system and set the controller to off or rain mode."
+        },
+        {
+          "text": "Drain the lines using the system's drain valves, or hire an irrigation company to blow them out with compressed air."
+        },
+        {
+          "text": "Drain and insulate the backflow preventer and any above-ground pipes."
+        }
+      ],
+      "how_short": [
+        "Shut off the water and set the controller to off.",
+        "Drain or blow out the lines and insulate the backflow preventer."
+      ],
+      "minutes": [
+        30,
+        60
+      ],
+      "who": "DIY or Pro",
+      "cost": {
+        "USD": [
+          75,
+          150
+        ],
+        "CAD": [
+          80,
+          175
+        ],
+        "label": "for a hired blow-out",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "first_frost",
+          "offset_days": -14
+        }
+      ],
+      "conditions": [
+        "has_sprinklers"
+      ],
+      "climate_requires": [
+        "hard_freeze"
+      ],
+      "climate_boost": [],
+      "priority": 4,
+      "safety": false,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Irrigation system winterization guidance"
+        }
+      ]
+    },
+    {
+      "id": "sprinkler-startup",
+      "category": "yard_grounds",
+      "title": "Start up and check the sprinkler system",
+      "why": "Broken heads and leaky valves waste a lot of water, and watering the foundation or siding by mistake adds moisture where you don't want it.",
+      "how": [
+        {
+          "text": "Open the supply valve slowly so pressure doesn't burst fittings."
+        },
+        {
+          "text": "Run each zone and fix broken or clogged heads, leaks and heads spraying the house, driveway or street."
+        },
+        {
+          "text": "Update the controller schedule and check the rain sensor, and follow any local watering restrictions."
+        },
+        {
+          "text": "Check whether your municipality requires a yearly backflow test."
+        }
+      ],
+      "how_short": [
+        "Open the water slowly and run each zone.",
+        "Fix broken heads and aim them away from the house; update the schedule."
+      ],
+      "minutes": [
+        30,
+        60
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 14
+        }
+      ],
+      "conditions": [
+        "has_sprinklers"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "drought",
+        "extreme_heat"
+      ],
+      "priority": 2,
+      "safety": false,
+      "sources": [
+        {
+          "org": "EPA",
+          "title": "WaterSense: Sprinkler Spruce-Up"
+        }
+      ]
+    },
+    {
+      "id": "asphalt-driveway-seal",
+      "category": "yard_grounds",
+      "title": "Fill cracks and seal the asphalt driveway",
+      "why": "Water in cracks freezes and widens them, and sun dries out asphalt. Sealing every few years makes a driveway last much longer.",
+      "how": [
+        {
+          "text": "Clean the surface and fill cracks with asphalt crack filler."
+        },
+        {
+          "text": "On a dry, warm day in the range on the label, apply driveway sealer with a squeegee or hire a sealing company."
+        },
+        {
+          "text": "Keep cars off until it has cured."
+        }
+      ],
+      "how_short": [
+        "Fill cracks with asphalt crack filler.",
+        "Apply sealer on a dry, warm day and keep cars off until cured."
+      ],
+      "minutes": [
+        120,
+        240
+      ],
+      "who": "DIY or Pro",
+      "cost": {
+        "USD": [
+          60,
+          200
+        ],
+        "CAD": [
+          75,
+          250
+        ],
+        "label": "for sealer and filler (more if hired)",
+        "estimate": true
+      },
+      "frequency": "every_n_years",
+      "every_years": 3,
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 60
+        }
+      ],
+      "conditions": [
+        "driveway_material=asphalt"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "freeze_thaw",
+        "extreme_heat"
+      ],
+      "priority": 2,
+      "safety": false,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Driveway sealer label instructions"
+        }
+      ]
+    },
+    {
+      "id": "driveway-walkway-check",
+      "category": "yard_grounds",
+      "title": "Check the driveway and walkways",
+      "why": "Cracks let water under the surface where freezing heaves it, and lifted slabs and loose stones are trip hazards.",
+      "how": [
+        {
+          "text": "Look for cracks, heaved or sunken slabs, potholes and loose pavers or stones on the driveway, walkways and steps."
+        },
+        {
+          "text": "Fill small cracks before winter, and mark or fix trip hazards."
+        },
+        {
+          "text": "Reseal concrete every few years, and use a de-icer that's safe for concrete.",
+          "if": "driveway_material=concrete"
+        },
+        {
+          "text": "Top up and regrade gravel where it has washed out or rutted.",
+          "if": "driveway_material=gravel"
+        }
+      ],
+      "how_short": [
+        "Look for cracks, heaved slabs and trip hazards.",
+        "Fill small cracks before winter."
+      ],
+      "minutes": [
+        20,
+        60
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          20,
+          60
+        ],
+        "CAD": [
+          25,
+          75
+        ],
+        "label": "for crack filler",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "first_frost",
+          "offset_days": -30
+        }
+      ],
+      "conditions": [
+        "!driveway_material=none"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "freeze_thaw",
+        "heavy_rain"
+      ],
+      "priority": 2,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "shed-check",
+      "category": "yard_grounds",
+      "title": "Check the shed",
+      "why": "Leaky roofs, rotting floors and gaps let in water and animals, and sheds often store fuel and chemicals that need safe storage.",
+      "how": [
+        {
+          "text": "Look for roof leaks, rot at the base and floor, and doors that don't close."
+        },
+        {
+          "text": "Seal gaps where animals could get in, and clear leaves and debris from around the base."
+        },
+        {
+          "text": "Store fuel in approved containers and keep chemicals sealed, labelled and out of children's reach."
+        }
+      ],
+      "how_short": [
+        "Check the shed roof, floor and door for leaks and rot.",
+        "Seal animal gaps and store fuel and chemicals safely."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 30
+        }
+      ],
+      "conditions": [
+        "has_shed"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "heavy_snow",
+        "high_wind",
+        "wildfire_risk",
+        "termite_zone"
+      ],
+      "priority": 1,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "retaining-wall-check",
+      "category": "yard_grounds",
+      "title": "Check the retaining wall",
+      "why": "Retaining walls fail when water builds up behind them. Bulging, leaning or blocked drains are early warnings.",
+      "how": [
+        {
+          "text": "Look for bulging, leaning, cracks, or stones or timbers that have shifted."
+        },
+        {
+          "text": "Check the drain holes or pipes at the base aren't blocked, and water isn't pooling at the top."
+        },
+        {
+          "text": "Call a landscape contractor or engineer if the wall is leaning or bulging, especially if it's tall or near the house or a walkway."
+        }
+      ],
+      "how_short": [
+        "Look for bulging, leaning or shifted stones.",
+        "Clear the drain holes; call a pro if it's leaning."
+      ],
+      "minutes": [
+        15,
+        20
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 30
+        }
+      ],
+      "conditions": [
+        "has_retaining_wall"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "heavy_rain",
+        "freeze_thaw"
+      ],
+      "priority": 3,
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "pool-open",
+      "category": "yard_grounds",
+      "title": "Open the pool for the season",
+      "why": "Starting the season with clean water, balanced chemistry and working equipment prevents algae, corrosion and pump damage.",
+      "how": [
+        {
+          "text": "Remove, clean and dry the cover before storing it."
+        },
+        {
+          "text": "Reconnect the pump, filter and heater, and check for leaks or cracked fittings."
+        },
+        {
+          "text": "Fill to the right level, shock and balance the water, and run the filter until it's clear."
+        },
+        {
+          "text": "Hire a pool service if you're unsure about equipment or chemicals."
+        }
+      ],
+      "how_short": [
+        "Remove the cover and reconnect the pump, filter and heater.",
+        "Fill, shock and balance the water; run the filter until clear."
+      ],
+      "minutes": [
+        180,
+        360
+      ],
+      "who": "DIY or Pro",
+      "cost": {
+        "USD": [
+          150,
+          400
+        ],
+        "CAD": [
+          175,
+          450
+        ],
+        "label": "if hired",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "cooling_season_start",
+          "offset_days": -14
+        }
+      ],
+      "conditions": [
+        "has_pool"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 2,
+      "safety": false,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Pool equipment owner's manuals"
+        }
+      ]
+    },
+    {
+      "id": "pool-safety-check",
+      "category": "yard_grounds",
+      "title": "Check pool fencing, gates and safety gear",
+      "why": "Drowning can happen quickly and silently. A fence with a self-closing, self-latching gate and safe drain covers are key layers of protection.",
+      "how": [
+        {
+          "text": "Check the fence has no gaps or climbable spots, and the gate closes and latches by itself every time."
+        },
+        {
+          "text": "Check drain covers are secure and undamaged, and any pool or door alarms work."
+        },
+        {
+          "text": "Make sure a life ring or reaching pole is beside the pool, and check your local pool barrier bylaws."
+        }
+      ],
+      "how_short": [
+        "Check the gate closes and latches on its own and the fence has no gaps.",
+        "Check drain covers, alarms and rescue gear."
+      ],
+      "minutes": [
+        15,
+        20
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "cooling_season_start",
+          "offset_days": -14
+        }
+      ],
+      "conditions": [
+        "has_pool"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 5,
+      "safety": true,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Pool gate latch and drain cover manufacturer guidance"
+        }
+      ]
+    },
+    {
+      "id": "pool-water-check",
+      "category": "yard_grounds",
+      "title": "Test pool water and clean the filter",
+      "why": "Unbalanced water grows algae and bacteria, irritates skin and eyes, and corrodes pool equipment.",
+      "how": [
+        {
+          "text": "Test chlorine (or sanitizer) and pH at least weekly during the season, and adjust as the product labels say."
+        },
+        {
+          "text": "Empty skimmer and pump baskets, and backwash or clean the filter when its pressure gauge rises."
+        },
+        {
+          "text": "Store pool chemicals cool, dry, separated from each other and locked away from children."
+        }
+      ],
+      "how_short": [
+        "Test and balance the water at least weekly.",
+        "Empty baskets and clean the filter when pressure rises."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          30,
+          100
+        ],
+        "CAD": [
+          35,
+          120
+        ],
+        "label": "per month for chemicals",
+        "estimate": true
+      },
+      "frequency": "monthly",
+      "timing": {
+        "season": "cooling"
+      },
+      "conditions": [
+        "has_pool"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "extreme_heat"
+      ],
+      "priority": 3,
+      "safety": true,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Pool chemical label directions"
+        }
+      ]
+    },
+    {
+      "id": "pool-close",
+      "category": "yard_grounds",
+      "title": "Close the pool for winter",
+      "why": "Water left in pipes, the pump and filter freezes and cracks them, and an unsecured cover is both a drowning hazard and a debris trap.",
+      "how": [
+        {
+          "text": "Balance the water, then lower it to the level the pool's manual says for winter."
+        },
+        {
+          "text": "Drain and blow out the lines, drain the pump, filter and heater, and add winter plugs."
+        },
+        {
+          "text": "Fit a winter or safety cover tightly with no gaps."
+        },
+        {
+          "text": "Hire a pool service if you're unsure."
+        }
+      ],
+      "how_short": [
+        "Lower the water and blow out and drain the lines and equipment.",
+        "Fit a tight winter or safety cover."
+      ],
+      "minutes": [
+        180,
+        300
+      ],
+      "who": "DIY or Pro",
+      "cost": {
+        "USD": [
+          150,
+          400
+        ],
+        "CAD": [
+          175,
+          450
+        ],
+        "label": "if hired",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "cooling_season_end",
+          "offset_days": 7
+        }
+      ],
+      "conditions": [
+        "has_pool"
+      ],
+      "climate_requires": [
+        "hard_freeze"
+      ],
+      "climate_boost": [],
+      "priority": 4,
+      "safety": false,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Pool equipment winterizing instructions"
+        }
+      ]
+    },
+    {
+      "id": "hot-tub-filter",
+      "category": "yard_grounds",
+      "title": "Clean the hot tub filter and check the water",
+      "why": "Warm water grows bacteria fast if the filter is dirty or sanitizer is low.",
+      "how": [
+        {
+          "text": "Rinse the filter cartridge with a hose, and soak it in filter cleaner as the manual says."
+        },
+        {
+          "text": "Test sanitizer and pH and adjust as the product labels say."
+        },
+        {
+          "text": "Keep the cover locked with its straps when not in use."
+        }
+      ],
+      "how_short": [
+        "Rinse the filter cartridge and test the water.",
+        "Keep the cover locked when not in use."
+      ],
+      "minutes": [
+        15,
+        20
+      ],
+      "who": "DIY",
+      "cost": null,
+      "frequency": "monthly",
+      "timing": {
+        "season": "year"
+      },
+      "conditions": [
+        "has_hot_tub"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 3,
+      "safety": true,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Hot tub owner's manual: filter and water care"
+        }
+      ]
+    },
+    {
+      "id": "hot-tub-drain-refill",
+      "category": "yard_grounds",
+      "title": "Drain, clean and refill the hot tub",
+      "why": "Dissolved solids build up until chemicals stop working well, and the shell and jets collect film and bacteria.",
+      "how": [
+        {
+          "text": "Turn off power at the breaker, then drain the tub and clean the shell, jets and cover."
+        },
+        {
+          "text": "Refill, restore power and balance the water."
+        },
+        {
+          "text": "In freezing weather, refill and restart right away; don't leave it empty or powered off with water in the lines."
+        }
+      ],
+      "how_short": [
+        "Turn off the breaker, drain and clean the shell and jets.",
+        "Refill, restore power and balance the water."
+      ],
+      "minutes": [
+        120,
+        180
+      ],
+      "who": "DIY",
+      "cost": {
+        "USD": [
+          20,
+          60
+        ],
+        "CAD": [
+          25,
+          75
+        ],
+        "label": "for start-up chemicals",
+        "estimate": true
+      },
+      "frequency": "twice_yearly",
+      "timing": [
+        {
+          "anchor": "last_frost",
+          "offset_days": 14
+        },
+        {
+          "anchor": "first_frost",
+          "offset_days": -14
+        }
+      ],
+      "conditions": [
+        "has_hot_tub"
+      ],
+      "climate_requires": [],
+      "climate_boost": [
+        "hard_freeze"
+      ],
+      "priority": 2,
+      "safety": false,
+      "sources": [
+        {
+          "org": "Manufacturer guidance",
+          "title": "Hot tub owner's manual: draining and refilling"
+        }
+      ]
+    }
+  ]
+}
