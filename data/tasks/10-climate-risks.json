@@ -14,7 +14,7 @@
           "text": "Pull snow off the lower edge of the roof with a roof rake from the ground. Don't climb on a snowy roof."
         },
         {
-          "text": "Watch for warning signs of overload: sagging ceilings, new cracks, creaking, or interior doors that suddenly stick. If you see them, leave that area and call a contractor."
+          "text": "Watch for warning signs of overload: sagging ceilings, new cracks, creaking, or interior doors that suddenly stick. If you see them, leave the building and have it inspected."
         },
         {
           "text": "Have a roofer steam ice dams that are leaking, and note them; they usually point to attic air leaks or low insulation."
@@ -81,7 +81,7 @@
               ]
             },
             {
-              "claim": "Warning signs of overload mean leave and get help.",
+              "claim": "If you see warning signs of overload, leave the building and have it inspected.",
               "fields": [
                 "how[2]"
               ]
@@ -117,7 +117,7 @@
               ]
             },
             {
-              "claim": "Warning signs of overload mean leave and get help.",
+              "claim": "If you see warning signs of overload, leave the building and have it inspected.",
               "fields": [
                 "how[2]"
               ]
@@ -674,7 +674,7 @@
           "text": "Before: bring in or tie down outdoor furniture, bins and decorations; close shutters or board windows; park cars away from trees."
         },
         {
-          "text": "After: stay away from downed power lines and report them to your utility."
+          "text": "After: stay well away from downed power lines and anything touching them. Treat them as live and report them to your utility."
         },
         {
           "text": "When it's safe, walk around and look for missing shingles, damaged siding, broken windows and hanging branches. Photograph damage and call your insurer or condo board."
@@ -715,7 +715,7 @@
           "retrieved": "2026-11-27",
           "supports": [
             {
-              "claim": "Stay away from downed power lines and report them.",
+              "claim": "Stay well away from downed power lines and anything touching them; treat them as live and report them.",
               "fields": [
                 "how[1]",
                 "how_short[1]"
@@ -752,7 +752,7 @@
               ]
             },
             {
-              "claim": "Stay away from downed power lines and report them.",
+              "claim": "Stay well away from downed power lines and anything touching them; treat them as live and report them.",
               "fields": [
                 "how[1]",
                 "how_short[1]"
@@ -776,7 +776,7 @@
           "retrieved": "2026-11-27",
           "supports": [
             {
-              "claim": "Stay away from downed power lines and report them.",
+              "claim": "Stay well away from downed power lines and anything touching them; treat them as live and report them.",
               "fields": [
                 "how[1]",
                 "how_short[1]"
@@ -799,7 +799,7 @@
           "retrieved": "2026-11-27",
           "supports": [
             {
-              "claim": "Stay away from downed power lines and report them.",
+              "claim": "Stay well away from downed power lines and anything touching them; treat them as live and report them.",
               "fields": [
                 "how[1]",
                 "how_short[1]"
@@ -823,7 +823,7 @@
           "retrieved": "2026-11-27",
           "supports": [
             {
-              "claim": "Stay away from downed power lines and report them.",
+              "claim": "Stay well away from downed power lines and anything touching them; treat them as live and report them.",
               "fields": [
                 "how[1]",
                 "how_short[1]"
@@ -887,7 +887,7 @@
           "text": "Choose the safest spot: a basement or storm shelter, or else a small interior room on the lowest floor with no windows."
         },
         {
-          "text": "Keep shoes, a flashlight, a battery or crank radio and helmets for children there if you can."
+          "text": "Keep sturdy shoes, a flashlight and a battery or crank radio there. If you use helmets, keep them there too."
         },
         {
           "text": "Practise getting there with everyone, and set up phone alerts for warnings."
@@ -939,7 +939,7 @@
               ]
             },
             {
-              "claim": "Keep shoes, a flashlight, a radio and helmets at the shelter spot.",
+              "claim": "Keep sturdy shoes, a flashlight and a radio at the shelter spot; keep helmets there if you use them.",
               "fields": [
                 "how[1]",
                 "how_short[1]"
@@ -1037,7 +1037,7 @@
           "retrieved": "2026-11-27",
           "supports": [
             {
-              "claim": "Keep shoes, a flashlight, a radio and helmets at the shelter spot.",
+              "claim": "Keep sturdy shoes, a flashlight and a radio at the shelter spot; keep helmets there if you use them.",
               "fields": [
                 "how[1]",
                 "how_short[1]"
@@ -1068,7 +1068,7 @@
           "retrieved": "2026-11-27",
           "supports": [
             {
-              "claim": "Keep shoes, a flashlight, a radio and helmets at the shelter spot.",
+              "claim": "Keep sturdy shoes, a flashlight and a radio at the shelter spot; keep helmets there if you use them.",
               "fields": [
                 "how[1]",
                 "how_short[1]"
@@ -1105,7 +1105,7 @@
               ]
             },
             {
-              "claim": "Keep shoes, a flashlight, a radio and helmets at the shelter spot.",
+              "claim": "Keep sturdy shoes, a flashlight and a radio at the shelter spot; keep helmets there if you use them.",
               "fields": [
                 "how[1]",
                 "how_short[1]"

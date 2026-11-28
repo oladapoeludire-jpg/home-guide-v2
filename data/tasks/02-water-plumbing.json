@@ -1396,7 +1396,7 @@
           "text": "Keep the heat on and set no lower than usual, even if you're away."
         },
         {
-          "text": "If a pipe freezes, shut off the main water and thaw it gently with warm air. Never use an open flame."
+          "text": "If a pipe freezes and may burst, turn off the main water. Thaw it slowly with warm air, a heating pad or warm towels, and don't leave it unattended. Never use an open flame."
         }
       ],
       "how_short": [
@@ -1438,13 +1438,13 @@
               ]
             },
             {
-              "claim": "If a pipe freezes, shut off the main water.",
+              "claim": "If a pipe freezes and may burst, turn off the main water.",
               "fields": [
                 "how[3]"
               ]
             },
             {
-              "claim": "Thaw a frozen pipe gently with warm air.",
+              "claim": "Thaw a frozen pipe slowly with warm air, a heating pad or warm towels, and don't leave it unattended.",
               "fields": [
                 "how[3]"
               ]
@@ -1488,13 +1488,13 @@
               ]
             },
             {
-              "claim": "If a pipe freezes, shut off the main water.",
+              "claim": "If a pipe freezes and may burst, turn off the main water.",
               "fields": [
                 "how[3]"
               ]
             },
             {
-              "claim": "Thaw a frozen pipe gently with warm air.",
+              "claim": "Thaw a frozen pipe slowly with warm air, a heating pad or warm towels, and don't leave it unattended.",
               "fields": [
                 "how[3]"
               ]
@@ -1531,7 +1531,7 @@
               ]
             },
             {
-              "claim": "Thaw a frozen pipe gently with warm air.",
+              "claim": "Thaw a frozen pipe slowly with warm air, a heating pad or warm towels, and don't leave it unattended.",
               "fields": [
                 "how[3]"
               ]
@@ -1561,7 +1561,7 @@
               ]
             },
             {
-              "claim": "Thaw a frozen pipe gently with warm air.",
+              "claim": "Thaw a frozen pipe slowly with warm air, a heating pad or warm towels, and don't leave it unattended.",
               "fields": [
                 "how[3]"
               ]

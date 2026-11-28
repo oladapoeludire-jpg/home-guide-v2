@@ -602,7 +602,7 @@
           "text": "Seal gaps where animals could get in, and clear leaves and debris from around the base."
         },
         {
-          "text": "Store fuel in approved containers and keep chemicals sealed, labelled and out of children's reach."
+          "text": "Store fuel in approved, capped containers away from heat and flames. Keep chemicals closed in their original labelled containers, out of reach of children and pets."
         }
       ],
       "how_short": [
@@ -651,7 +651,7 @@
               ]
             },
             {
-              "claim": "Store fuel in approved containers.",
+              "claim": "Store fuel in approved, capped containers away from heat and flames.",
               "fields": [
                 "how[2]",
                 "how_short[1]"
@@ -681,14 +681,14 @@
               ]
             },
             {
-              "claim": "Store fuel in approved containers.",
+              "claim": "Store fuel in approved, capped containers away from heat and flames.",
               "fields": [
                 "how[2]",
                 "how_short[1]"
               ]
             },
             {
-              "claim": "Keep chemicals sealed, labelled and out of children's reach.",
+              "claim": "Keep chemicals closed in their original labelled containers, out of reach of children and pets.",
               "fields": [
                 "how[2]",
                 "how_short[1]"
@@ -718,7 +718,7 @@
               ]
             },
             {
-              "claim": "Store fuel in approved containers.",
+              "claim": "Store fuel in approved, capped containers away from heat and flames.",
               "fields": [
                 "how[2]",
                 "how_short[1]"
@@ -742,7 +742,7 @@
           "retrieved": "2026-11-27",
           "supports": [
             {
-              "claim": "Keep chemicals sealed, labelled and out of children's reach.",
+              "claim": "Keep chemicals closed in their original labelled containers, out of reach of children and pets.",
               "fields": [
                 "how[2]",
                 "how_short[1]"
@@ -766,7 +766,7 @@
           "retrieved": "2026-11-27",
           "supports": [
             {
-              "claim": "Keep chemicals sealed, labelled and out of children's reach.",
+              "claim": "Keep chemicals closed in their original labelled containers, out of reach of children and pets.",
               "fields": [
                 "how[2]",
                 "how_short[1]"

@@ -710,7 +710,7 @@
           "text": "From inside, look for stains, peeling paint, drips or mould around the skylight well, and fog between glass panes."
         },
         {
-          "text": "From the ground or a safe vantage point, check flashing and debris around the skylight on the roof."
+          "text": "From the ground or a window, check flashing and debris around the skylight. Never step or lean on a skylight; it may not hold your weight."
         },
         {
           "text": "Clean the interior glass, and call a roofer or the skylight installer about any leak or failed seal."
@@ -759,13 +759,13 @@
           "retrieved": "2026-11-27",
           "supports": [
             {
-              "claim": "Falling through a skylight or off the roof while checking it.",
+              "claim": "Never step or lean on a skylight; it may not hold your weight.",
               "fields": [
                 "how[1]"
               ]
             },
             {
-              "claim": "Check the outside of the skylight from the ground or a safe vantage point.",
+              "claim": "Check the outside of the skylight from the ground or a window.",
               "fields": [
                 "how[1]",
                 "how_short[1]"
@@ -789,7 +789,7 @@
           "retrieved": "2026-11-27",
           "supports": [
             {
-              "claim": "Falling through a skylight or off the roof while checking it.",
+              "claim": "Never step or lean on a skylight; it may not hold your weight.",
               "fields": [
                 "how[1]"
               ]
@@ -889,7 +889,7 @@
           "text": "Walk around the house and look along the roof edge for peeling paint, dark stains, soft or sagging fascia boards and missing soffit panels."
         },
         {
-          "text": "Press suspicious wood with a screwdriver from a ladder if it's safe to reach; soft wood is rot."
+          "text": "For a closer look, set a ladder on firm, level ground, keep three points of contact, and keep the ladder away from power lines. Press suspicious wood with a screwdriver; soft wood is rot."
         },
         {
           "text": "Look for nests, droppings or holes, and have damaged sections repaired before the next rainy season."
@@ -940,13 +940,13 @@
               ]
             },
             {
-              "claim": "Only use a ladder at the roof edge if it is safe to reach.",
+              "claim": "Set a ladder on firm, level ground and keep three points of contact.",
               "fields": [
                 "how[1]"
               ]
             },
             {
-              "claim": "Keep ladders clear of power lines at the roof edge (step proposed in Step 2, not yet in the text).",
+              "claim": "Keep the ladder away from power lines.",
               "fields": [
                 "how[1]"
               ]
@@ -975,7 +975,7 @@
               ]
             },
             {
-              "claim": "Only use a ladder at the roof edge if it is safe to reach.",
+              "claim": "Set a ladder on firm, level ground and keep three points of contact.",
               "fields": [
                 "how[1]"
               ]
@@ -1004,13 +1004,13 @@
               ]
             },
             {
-              "claim": "Only use a ladder at the roof edge if it is safe to reach.",
+              "claim": "Set a ladder on firm, level ground and keep three points of contact.",
               "fields": [
                 "how[1]"
               ]
             },
             {
-              "claim": "Keep ladders clear of power lines at the roof edge (step proposed in Step 2, not yet in the text).",
+              "claim": "Keep the ladder away from power lines.",
               "fields": [
                 "how[1]"
               ]
@@ -1034,7 +1034,7 @@
           "retrieved": "2026-11-27",
           "supports": [
             {
-              "claim": "Keep ladders clear of power lines at the roof edge (step proposed in Step 2, not yet in the text).",
+              "claim": "Keep the ladder away from power lines.",
               "fields": [
                 "how[1]"
               ]
