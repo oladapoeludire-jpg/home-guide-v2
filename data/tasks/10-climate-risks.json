@@ -57,7 +57,134 @@
       ],
       "priority": 4,
       "safety": true,
-      "sources": []
+      "sources": [
+        {
+          "publisher": "Régie du bâtiment du Québec (RBQ)",
+          "title": "Accumulations of snow and ice: how to avoid problems",
+          "url": "https://www.rbq.gouv.qc.ca/en/you-are/owner-or-operator/your-duty-with-regard-to-public-safety/accumulations-of-snow-and-ice-how-to-avoid-problems/",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Very heavy snow can overload roofs.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Rake snow off from the ground; don't climb on a snowy roof.",
+              "fields": [
+                "how[1]",
+                "how_short[1]"
+              ]
+            },
+            {
+              "claim": "Warning signs of overload mean leave and get help.",
+              "fields": [
+                "how[2]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "provincial",
+          "audience": "consumer",
+          "paraphrase": "Snow can cause roofs to sag and collapse. Snow removal is hard work, so consider a professional; if you do it yourself, use a long-handled roof shovel from the ground, and mind the fall risk and nearby electrical wires. Warning signs include cracks in interior walls, interior doors that jam, and loud creaking; if there are many, evacuate.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "Maine Emergency Management Agency",
+          "title": "Removing Snow from Roofs",
+          "url": "https://www1.maine.gov/mema/hazards/natural-hazards/severe-winter-storms/roof-snow-removal",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Very heavy snow can overload roofs.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Rake snow off from the ground; don't climb on a snowy roof.",
+              "fields": [
+                "how[1]",
+                "how_short[1]"
+              ]
+            },
+            {
+              "claim": "Warning signs of overload mean leave and get help.",
+              "fields": [
+                "how[2]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "state",
+          "audience": "consumer",
+          "paraphrase": "Rake small amounts from the ground and stand well back; an aluminum rake conducts electricity, so stay away from where power lines meet the house. Don't climb ladders or go on the roof; that is a job for trained professionals. Don't use flame or electric heat on ice. Signs of stress include sagging, cracks, doors that pop open or stick, and creaking; if seen, evacuate and have the building inspected.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "NOAA National Weather Service (Grand Rapids, MI office)",
+          "title": "Preventing Roof Ice Dams",
+          "url": "https://www.weather.gov/grr/roofIceDams",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Very heavy snow can overload roofs.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Rake snow off from the ground; don't climb on a snowy roof.",
+              "fields": [
+                "how[1]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Roof rakes let you pull snow off from the ground; keeping heavy snow off reduces both ice dams and the chance of roof failure.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "U.S. Occupational Safety and Health Administration (OSHA)",
+          "title": "Winter Weather - Hazards/Precautions",
+          "url": "https://www.osha.gov/winter-weather/hazards",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Rake snow off from the ground; don't climb on a snowy roof.",
+              "fields": [
+                "how[1]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "worker",
+          "paraphrase": "Prefers snow removal methods that keep people off roofs; snow can hide skylights. Written for employers.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        }
+      ]
     },
     {
       "id": "winter-supplies",
@@ -349,7 +476,193 @@
       ],
       "priority": 5,
       "safety": true,
-      "sources": []
+      "sources": [
+        {
+          "publisher": "NOAA National Weather Service",
+          "title": "Actions to Take When a Tropical Storm or Hurricane Threatens",
+          "url": "https://www.weather.gov/safety/hurricane-action",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Wind and flying debris break windows and doors.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Check storm shutters, or have pre-cut plywood ready for windows.",
+              "fields": [
+                "how[0]",
+                "how_short[0]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Cover all windows: permanent storm shutters are best, or plywood cut to fit and ready to install. Buy supplies before the season.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "NOAA National Weather Service",
+          "title": "What to Do Before the Tropical Storm or Hurricane",
+          "url": "https://www.weather.gov/safety/hurricane-plan",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Check storm shutters, or have pre-cut plywood ready for windows.",
+              "fields": [
+                "how[0]",
+                "how_short[0]"
+              ]
+            },
+            {
+              "claim": "Review insurance, including flood coverage, and photograph belongings.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            },
+            {
+              "claim": "Know your evacuation zone and route; keep an emergency kit.",
+              "fields": [
+                "how[3]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Before the season: find out if you are in an evacuation area, build a kit, check equipment such as storm shutters, and review insurance coverage.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "FEMA / Ready.gov",
+          "title": "Hurricanes",
+          "url": "https://www.ready.gov/hurricanes",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Trim trees near the house and plan to bring in outdoor items.",
+              "fields": [
+                "how[1]"
+              ]
+            },
+            {
+              "claim": "Review insurance, including flood coverage, and photograph belongings.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            },
+            {
+              "claim": "Know your evacuation zone and route; keep an emergency kit.",
+              "fields": [
+                "how[3]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Know your evacuation zone and routes, keep insurance and documents up to date, bring in outdoor furniture and consider shutters.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "FEMA",
+          "title": "Six Ways to Prepare Your Home for a Hurricane",
+          "url": "https://www.fema.gov/blog/six-ways-prepare-your-home-hurricane",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Trim trees near the house and plan to bring in outdoor items.",
+              "fields": [
+                "how[1]"
+              ]
+            },
+            {
+              "claim": "Review insurance, including flood coverage, and photograph belongings.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Trim or remove trees that could fall on the house, get flood insurance (most home policies exclude floods), and photograph belongings for claims.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "Public Safety Canada (Get Prepared)",
+          "title": "Hurricanes – Get prepared",
+          "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/hurricanes/how-prepare.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Wind and flying debris break windows and doors.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Check storm shutters, or have pre-cut plywood ready for windows.",
+              "fields": [
+                "how[0]",
+                "how_short[0]"
+              ]
+            },
+            {
+              "claim": "Trim trees near the house and plan to bring in outdoor items.",
+              "fields": [
+                "how[1]"
+              ]
+            },
+            {
+              "claim": "Review insurance, including flood coverage, and photograph belongings.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            },
+            {
+              "claim": "Know your evacuation zone and route; keep an emergency kit.",
+              "fields": [
+                "how[3]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Prepare a kit and plan, review whether your insurance covers hurricane damage, secure anything that could blow around, board windows with storm shutters (don't tape them), and evacuate if told to.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        }
+      ]
     },
     {
       "id": "wind-warning-actions",
@@ -391,7 +704,178 @@
       ],
       "priority": 4,
       "safety": true,
-      "sources": []
+      "sources": [
+        {
+          "publisher": "Public Safety Canada (Get Prepared)",
+          "title": "Power outages - Get prepared",
+          "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/power-outages/how-prepare.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Stay away from downed power lines and report them.",
+              "fields": [
+                "how[1]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Don't touch power lines, stay away from them, and report downed lines to the right local officials.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "Public Safety Canada (Get Prepared)",
+          "title": "Hurricanes – Get prepared",
+          "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/hurricanes/how-prepare.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Loose items become projectiles; downed lines and trees are hazards afterwards.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Before the storm, bring in or tie down loose items and protect windows.",
+              "fields": [
+                "how[0]",
+                "how_short[0]"
+              ]
+            },
+            {
+              "claim": "Stay away from downed power lines and report them.",
+              "fields": [
+                "how[1]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Secure anything that could blow around; flying objects such as bins and lawn furniture injure people. After the storm, watch for unstable trees and downed lines and keep a set distance away (it gives 10 m).",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "Electrical Safety Foundation International (ESFI)",
+          "title": "Power Lines Safety Tips",
+          "url": "https://www.esfi.org/power-lines-safety-tips/",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Stay away from downed power lines and report them.",
+              "fields": [
+                "how[1]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "standards_body",
+          "audience": "consumer",
+          "paraphrase": "Assume every downed line is live; stay away from it and anything it touches, such as a fence or tree limb, and report it to the utility. Never touch a person in contact with a line.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "NOAA National Weather Service",
+          "title": "After a High Wind Event",
+          "url": "https://www.weather.gov/safety/wind-after",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Stay away from downed power lines and report them.",
+              "fields": [
+                "how[1]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Report downed power lines to the police.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "NOAA National Weather Service",
+          "title": "What to Do After Severe Weather",
+          "url": "https://www.weather.gov/safety/thunderstorm-after",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Stay away from downed power lines and report them.",
+              "fields": [
+                "how[1]",
+                "how_short[1]"
+              ]
+            },
+            {
+              "claim": "When it's safe, check for damage and photograph it for your insurer.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Once the threat has passed, check your property for damage in protective clothing, report downed lines to local authorities, and stay out of damaged buildings.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "FEMA / Ready.gov",
+          "title": "Hurricanes",
+          "url": "https://www.ready.gov/hurricanes",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Before the storm, bring in or tie down loose items and protect windows.",
+              "fields": [
+                "how[0]",
+                "how_short[0]"
+              ]
+            },
+            {
+              "claim": "When it's safe, check for damage and photograph it for your insurer.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Bring in outside furniture; afterwards, document damage with photos and contact your insurer.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        }
+      ]
     },
     {
       "id": "tornado-shelter-plan",
@@ -437,7 +921,205 @@
       "climate_boost": [],
       "priority": 4,
       "safety": true,
-      "sources": []
+      "sources": [
+        {
+          "publisher": "Public Safety Canada (Get Prepared)",
+          "title": "Tornadoes – Get prepared",
+          "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/tornados/how-prepare.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Shelter in a basement, or a small interior room on the lowest floor with no windows.",
+              "fields": [
+                "how[0]",
+                "how_short[0]"
+              ]
+            },
+            {
+              "claim": "Keep shoes, a flashlight, a radio and helmets at the shelter spot.",
+              "fields": [
+                "how[1]",
+                "how_short[1]"
+              ]
+            },
+            {
+              "claim": "Practise getting there and set up alerts.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            },
+            {
+              "claim": "Mobile homes don't offer safe shelter from tornadoes.",
+              "fields": [
+                "how[3]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "The safest place is the lowest, most central room, ideally a basement; don't open windows. Mobile homes offer little protection, so go to a sturdy building. Keep a kit and plan, have a way to get alerts, and wear sturdy shoes afterwards because of debris.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "FEMA / Ready.gov",
+          "title": "Tornadoes",
+          "url": "https://www.ready.gov/tornadoes",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Shelter in a basement, or a small interior room on the lowest floor with no windows.",
+              "fields": [
+                "how[0]",
+                "how_short[0]"
+              ]
+            },
+            {
+              "claim": "Practise getting there and set up alerts.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Identify and practise going to a safe shelter; the next best option is a small, interior, windowless room or basement on the lowest level. Use emergency alerts and NOAA Weather Radio.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "NOAA National Weather Service",
+          "title": "What to do During a Tornado",
+          "url": "https://www.weather.gov/safety/tornado-during",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Shelter in a basement, or a small interior room on the lowest floor with no windows.",
+              "fields": [
+                "how[0]",
+                "how_short[0]"
+              ]
+            },
+            {
+              "claim": "Mobile homes don't offer safe shelter from tornadoes.",
+              "fields": [
+                "how[3]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "At home, go to the basement, safe room or an interior room away from windows. Mobile homes are not safe.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "NOAA National Weather Service",
+          "title": "Prepare! Don't let Tornadoes Take You by Surprise",
+          "url": "https://www.weather.gov/safety/tornado-prepare",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Keep shoes, a flashlight, a radio and helmets at the shelter spot.",
+              "fields": [
+                "how[1]",
+                "how_short[1]"
+              ]
+            },
+            {
+              "claim": "Practise getting there and set up alerts.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Listen to NOAA Weather Radio or local news for watches and warnings; hold regular family drills.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "U.S. Centers for Disease Control and Prevention (CDC)",
+          "title": "Preparing for a Tornado",
+          "url": "https://www.cdc.gov/tornadoes/safety/index.html",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Keep shoes, a flashlight, a radio and helmets at the shelter spot.",
+              "fields": [
+                "how[1]",
+                "how_short[1]"
+              ]
+            },
+            {
+              "claim": "Mobile homes don't offer safe shelter from tornadoes.",
+              "fields": [
+                "how[3]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Use a NOAA weather radio with battery backup. If you live in a mobile home, pick a nearby building you can reach quickly; don't stay in the mobile home.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "U.S. Centers for Disease Control and Prevention (CDC)",
+          "title": "Safety Guidelines: During a Tornado",
+          "url": "https://www.cdc.gov/tornadoes/safety/stay-safe-during-a-tornado-safety.html",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Shelter in a basement, or a small interior room on the lowest floor with no windows.",
+              "fields": [
+                "how[0]",
+                "how_short[0]"
+              ]
+            },
+            {
+              "claim": "Keep shoes, a flashlight, a radio and helmets at the shelter spot.",
+              "fields": [
+                "how[1]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "The safest place is the interior of a basement, otherwise an inside room without windows on the lowest floor. CDC has no evidence on helmets, but if people use them they should keep them where they can grab them fast; a helmet is not a substitute for shelter.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        }
+      ]
     },
     {
       "id": "flood-season-prep",
@@ -489,7 +1171,165 @@
       ],
       "priority": 4,
       "safety": true,
-      "sources": []
+      "sources": [
+        {
+          "publisher": "Public Safety Canada (Get Prepared)",
+          "title": "Floods – Get prepared",
+          "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/floods/how-prepare.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Know how to shut off the main power and water.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            },
+            {
+              "claim": "Never touch the panel if there's water; stay out and call your utility.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Learn how to turn off utilities such as electricity and gas, but do not try to shut off electricity if any water is present. Also suggests a sump pump and backflow valve.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "Electrical Safety Authority (Ontario)",
+          "title": "Flood Safety - ESA",
+          "url": "https://esasafe.com/safety/storm-safety/flood-safety/",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Electric shock from wiring and the panel in a flooded basement.",
+              "fields": [
+                "how[2]"
+              ]
+            },
+            {
+              "claim": "Never touch the panel if there's water; stay out and call your utility.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "provincial",
+          "audience": "consumer",
+          "paraphrase": "Electricity travels through water and wet floors. Don't enter a basement if water is above outlets, baseboard heaters or the furnace, or near the panel; call the utility to disconnect power, and have a licensed electrical contractor check the system before power is restored.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "Public Health Agency of Canada",
+          "title": "Climate change, floods and your health",
+          "url": "https://www.canada.ca/en/public-health/services/health-promotion/environmental-public-health-climate-change/climate-change-public-health-factsheets-floods.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Electric shock from wiring and the panel in a flooded basement.",
+              "fields": [
+                "how[2]"
+              ]
+            },
+            {
+              "claim": "Know how to shut off the main power and water.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Flooded buildings can have damaged wiring; stay out of floodwater near outlets, shut power to the flooded area at the breaker box, and ask the utility for help if needed.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "FEMA / Ready.gov",
+          "title": "Floods",
+          "url": "https://www.ready.gov/floods",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Know how to shut off the main power and water.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            },
+            {
+              "claim": "Never touch the panel if there's water; stay out and call your utility.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            },
+            {
+              "claim": "Check insurance covers flooding.",
+              "fields": [
+                "how[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Don't touch electrical equipment if it is wet or you are standing in water; turn off electricity only if it is safe to do so. Move valuables higher. Homeowner policies do not cover flooding (US).",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "Electrical Safety Foundation International (ESFI)",
+          "title": "Flood Electrical Safety: High Water, High Stakes",
+          "url": "https://www.esfi.org/flood-electrical-safety-high-water-high-stakes/",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Electric shock from wiring and the panel in a flooded basement.",
+              "fields": [
+                "how[2]"
+              ]
+            },
+            {
+              "claim": "Never touch the panel if there's water; stay out and call your utility.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "standards_body",
+          "audience": "consumer",
+          "paraphrase": "Don't touch a breaker with wet hands or while standing on a wet surface; after flooding, keep the power off until an electrician has inspected the system.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        }
+      ]
     },
     {
       "id": "after-flood",
@@ -532,7 +1372,8 @@
       "climate_boost": [],
       "priority": 5,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "EPA",
           "title": "A Brief Guide to Mold, Moisture, and Your Home"
@@ -583,7 +1424,8 @@
       "climate_boost": [],
       "priority": 4,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Health Canada",
           "title": "Extreme heat events: how to protect yourself"
@@ -635,7 +1477,8 @@
       "climate_boost": [],
       "priority": 2,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "EPA",
           "title": "WaterSense: outdoor water use"
@@ -691,7 +1534,8 @@
       ],
       "priority": 5,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "NFPA",
           "title": "Firewise USA: preparing homes for wildfire"
@@ -751,7 +1595,8 @@
       "climate_boost": [],
       "priority": 4,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Health Canada",
           "title": "Wildfire smoke and your health"

@@ -109,7 +109,8 @@
       ],
       "priority": 4,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "EPA",
           "title": "A Brief Guide to Mold, Moisture, and Your Home"
@@ -156,7 +157,8 @@
       ],
       "priority": 4,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "EPA",
           "title": "A Brief Guide to Mold, Moisture, and Your Home"
@@ -455,7 +457,8 @@
       ],
       "priority": 4,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "EPA",
           "title": "A Brief Guide to Mold, Moisture, and Your Home"
@@ -554,7 +557,8 @@
       ],
       "priority": 3,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "energy.gov",
           "title": "Insulation"
@@ -608,7 +612,8 @@
       ],
       "priority": 2,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "energy.gov",
           "title": "Insulation"
@@ -668,7 +673,8 @@
       "climate_boost": [],
       "priority": 4,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "EPA",
           "title": "Termites: How to Identify and Control Them"
@@ -723,7 +729,8 @@
       ],
       "priority": 3,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "EPA",
           "title": "Termites: How to Identify and Control Them"
@@ -829,7 +836,8 @@
       "climate_boost": [],
       "priority": 3,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Health Canada",
           "title": "Preventing and controlling mice and rats"
@@ -885,7 +893,8 @@
       ],
       "priority": 5,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Manufactured home installation and owner's manual: anchoring and leveling"
@@ -978,7 +987,8 @@
       ],
       "priority": 4,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "NFPA",
           "title": "Home fire escape planning"

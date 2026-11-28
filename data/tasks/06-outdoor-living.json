@@ -60,7 +60,8 @@
       ],
       "priority": 2,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Deck board and deck cleaner manufacturer instructions"
@@ -115,7 +116,8 @@
       ],
       "priority": 4,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Structural connector and fastener manufacturer deck guides"
@@ -179,7 +181,8 @@
       ],
       "priority": 3,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Deck stain and sealer label instructions"
@@ -233,7 +236,8 @@
       ],
       "priority": 3,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Railing and fastener manufacturer installation guides"
@@ -288,7 +292,8 @@
       ],
       "priority": 4,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Balcony railing manufacturer guidance"
@@ -488,7 +493,8 @@
       ],
       "priority": 2,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Concrete sealer label instructions"
@@ -551,7 +557,8 @@
       ],
       "priority": 2,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Polymeric sand label instructions"
@@ -659,7 +666,8 @@
       ],
       "priority": 3,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "NFPA",
           "title": "Grilling safety tips"

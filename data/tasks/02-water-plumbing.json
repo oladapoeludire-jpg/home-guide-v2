@@ -49,7 +49,8 @@
       "climate_boost": [],
       "priority": 3,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "energy.gov",
           "title": "Storage Water Heaters"
@@ -98,7 +99,8 @@
       "climate_boost": [],
       "priority": 4,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Water heater owner's manual: temperature and pressure relief valve"
@@ -157,7 +159,8 @@
       "climate_boost": [],
       "priority": 3,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Water heater owner's manual: anode inspection"
@@ -204,7 +207,8 @@
       "climate_boost": [],
       "priority": 5,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Health Canada",
           "title": "Carbon monoxide (consumer safety guidance)"
@@ -266,7 +270,8 @@
       "climate_boost": [],
       "priority": 3,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "energy.gov",
           "title": "Tankless or Demand-Type Water Heaters"
@@ -318,7 +323,8 @@
       "climate_boost": [],
       "priority": 2,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "energy.gov",
           "title": "Heat Pump Water Heaters"
@@ -382,7 +388,8 @@
       ],
       "priority": 5,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "EPA",
           "title": "Private Drinking Water Wells"
@@ -439,7 +446,8 @@
       ],
       "priority": 5,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "EPA",
           "title": "Private Drinking Water Wells"
@@ -489,7 +497,8 @@
       ],
       "priority": 4,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "EPA",
           "title": "Private Drinking Water Wells"
@@ -536,7 +545,8 @@
       "climate_boost": [],
       "priority": 3,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Well pressure tank manual"
@@ -588,7 +598,8 @@
       "climate_boost": [],
       "priority": 2,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Water softener owner's manual"
@@ -643,7 +654,8 @@
       "climate_boost": [],
       "priority": 1,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Water softener owner's manual"
@@ -705,7 +717,8 @@
       "climate_boost": [],
       "priority": 3,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Water filter manual: cartridge replacement"
@@ -764,7 +777,8 @@
       "climate_boost": [],
       "priority": 5,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "EPA",
           "title": "SepticSmart: How to Care for Your Septic System"
@@ -818,7 +832,8 @@
       ],
       "priority": 3,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "EPA",
           "title": "SepticSmart: How to Care for Your Septic System"
@@ -924,7 +939,8 @@
       ],
       "priority": 4,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Backwater valve installation and maintenance guide"
@@ -1065,7 +1081,8 @@
       "climate_boost": [],
       "priority": 4,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Washer and refrigerator manuals: inlet hose inspection"
@@ -1110,7 +1127,8 @@
       "climate_boost": [],
       "priority": 3,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "EPA",
           "title": "WaterSense: Fix a Leak Week"
@@ -1207,7 +1225,8 @@
       "climate_boost": [],
       "priority": 2,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "EPA",
           "title": "WaterSense: Fix a Leak Week"
@@ -1353,7 +1372,8 @@
       "climate_boost": [],
       "priority": 3,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "energy.gov",
           "title": "Insulation"
@@ -1400,7 +1420,162 @@
       "climate_boost": [],
       "priority": 4,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "NOAA National Weather Service (Albany, NY office)",
+          "title": "Cold Weather Safety Tips",
+          "url": "https://www.weather.gov/media/aly/PSAs/ExtremeCold.pdf",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Never use an open flame to thaw a pipe.",
+              "fields": [
+                "how[3]",
+                "how_short[1]"
+              ]
+            },
+            {
+              "claim": "If a pipe freezes, shut off the main water.",
+              "fields": [
+                "how[3]"
+              ]
+            },
+            {
+              "claim": "Thaw a frozen pipe gently with warm air.",
+              "fields": [
+                "how[3]"
+              ]
+            },
+            {
+              "claim": "Keep the heat on, even when away.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Says never to thaw a pipe with an open flame or torch and to use a hair dryer instead; make sure the household knows how to shut off the water in case pipes burst; keep the heat on when it is very cold. (It also gives a minimum thermostat setting, which the task does not use.)",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "PDF; the title is its first heading."
+        },
+        {
+          "publisher": "City of Toronto",
+          "title": "Prevent or Thaw Frozen Pipes",
+          "url": "https://www.toronto.ca/services-payments/water-environment/your-water-pipes-meter/water-related-help-advice/prevent-or-thaw-frozen-pipes/",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Thawing pipes with a flame is a fire hazard.",
+              "fields": [
+                "how[3]"
+              ]
+            },
+            {
+              "claim": "Never use an open flame to thaw a pipe.",
+              "fields": [
+                "how[3]",
+                "how_short[1]"
+              ]
+            },
+            {
+              "claim": "If a pipe freezes, shut off the main water.",
+              "fields": [
+                "how[3]"
+              ]
+            },
+            {
+              "claim": "Thaw a frozen pipe gently with warm air.",
+              "fields": [
+                "how[3]"
+              ]
+            },
+            {
+              "claim": "Keep the heat on, even when away.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "municipal",
+          "audience": "consumer",
+          "paraphrase": "Says never to use a blowtorch, propane heater or any open flame because of fire and carbon monoxide risk; thaw with a heating pad, hair dryer or warm towels and don't leave heating devices unattended; turn off the main water if a pipe has burst or may burst; keep the home warm overnight and while away.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "City of Ottawa",
+          "title": "Frozen water service pipes - Drinking water advisories and planned work",
+          "url": "https://ottawa.ca/en/living-ottawa/drinking-water-stormwater-and-wastewater/drinking-water/drinking-water-advisories-and-planned-work/frozen-water-service-pipes",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Never use an open flame to thaw a pipe.",
+              "fields": [
+                "how[3]",
+                "how_short[1]"
+              ]
+            },
+            {
+              "claim": "Thaw a frozen pipe gently with warm air.",
+              "fields": [
+                "how[3]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "municipal",
+          "audience": "consumer",
+          "paraphrase": "Says never to use an open flame on a frozen pipe and suggests an electric heating pad or hair dryer, with care near insulation.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "City of Winnipeg",
+          "title": "Thaw frozen pipes",
+          "url": "https://www.winnipeg.ca/services-programs/water-wastewater/water/frozen-water-pipes/thawing-services",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Never use an open flame to thaw a pipe.",
+              "fields": [
+                "how[3]",
+                "how_short[1]"
+              ]
+            },
+            {
+              "claim": "Thaw a frozen pipe gently with warm air.",
+              "fields": [
+                "how[3]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "municipal",
+          "audience": "consumer",
+          "paraphrase": "Also says no open-flame devices, but goes further: no hair dryers or portable heaters either (fire hazard); suggests warm towels and calling the city or a contractor if that fails.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "Conflicts with Toronto, Ottawa and the NWS on hair dryers. Listed so you can see the disagreement."
+        }
+      ],
       "section": "after_storm"
     },
     {
@@ -1457,7 +1632,8 @@
       ],
       "priority": 5,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Sump pump owner's manual"
@@ -1501,7 +1677,8 @@
       "climate_boost": [],
       "priority": 2,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Leak sensor manual"
@@ -1597,7 +1774,8 @@
       "climate_boost": [],
       "priority": 4,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "EPA",
           "title": "Basic Information about Lead in Drinking Water"

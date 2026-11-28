@@ -22,7 +22,8 @@
       "climate_boost": [],
       "priority": 2,
       "safety": false,
-      "sources": [{"org": "Manufacturer guidance", "title": "Refrigerator owner's manual: cleaning and maintenance"}]
+      "sources": [],
+      "legacy_sources": [{"org": "Manufacturer guidance", "title": "Refrigerator owner's manual: cleaning and maintenance"}]
     },
     {
       "id": "dishwasher-clean",
@@ -45,7 +46,8 @@
       "climate_boost": [],
       "priority": 1,
       "safety": false,
-      "sources": [{"org": "Manufacturer guidance", "title": "Dishwasher owner's manual: filter cleaning"}]
+      "sources": [],
+      "legacy_sources": [{"org": "Manufacturer guidance", "title": "Dishwasher owner's manual: filter cleaning"}]
     },
     {
       "id": "range-hood-filter",
@@ -68,7 +70,8 @@
       "climate_boost": [],
       "priority": 3,
       "safety": true,
-      "sources": [{"org": "Manufacturer guidance", "title": "Range hood owner's manual: filter cleaning"}]
+      "sources": [],
+      "legacy_sources": [{"org": "Manufacturer guidance", "title": "Range hood owner's manual: filter cleaning"}]
     },
     {
       "id": "oven-range-check",
@@ -91,7 +94,8 @@
       "climate_boost": [],
       "priority": 2,
       "safety": true,
-      "sources": [{"org": "Health Canada", "title": "Carbon monoxide (consumer safety guidance)"}, {"org": "Manufacturer guidance", "title": "Range owner's manual: cleaning and burner care"}]
+      "sources": [],
+      "legacy_sources": [{"org": "Health Canada", "title": "Carbon monoxide (consumer safety guidance)"}, {"org": "Manufacturer guidance", "title": "Range owner's manual: cleaning and burner care"}]
     },
     {
       "id": "disposal-clean",
@@ -114,7 +118,8 @@
       "climate_boost": [],
       "priority": 1,
       "safety": false,
-      "sources": [{"org": "Manufacturer guidance", "title": "Disposal owner's manual"}]
+      "sources": [],
+      "legacy_sources": [{"org": "Manufacturer guidance", "title": "Disposal owner's manual"}]
     },
     {
       "id": "dryer-vent-clean",
@@ -138,7 +143,8 @@
       "climate_boost": [],
       "priority": 4,
       "safety": true,
-      "sources": [{"org": "NFPA", "title": "Clothes dryer safety tips"}]
+      "sources": [],
+      "legacy_sources": [{"org": "NFPA", "title": "Clothes dryer safety tips"}]
     },
     {
       "id": "garage-door-safety-test",
@@ -161,7 +167,8 @@
       "climate_boost": [],
       "priority": 5,
       "safety": true,
-      "sources": [{"org": "Manufacturer guidance", "title": "Garage door opener owner's manual: monthly safety reverse test"}]
+      "sources": [],
+      "legacy_sources": [{"org": "Manufacturer guidance", "title": "Garage door opener owner's manual: monthly safety reverse test"}]
     },
     {
       "id": "garage-door-tuneup",
@@ -185,7 +192,8 @@
       "climate_boost": ["hard_freeze"],
       "priority": 3,
       "safety": true,
-      "sources": [{"org": "Manufacturer guidance", "title": "Garage door and opener owner's manuals: maintenance"}]
+      "sources": [],
+      "legacy_sources": [{"org": "Manufacturer guidance", "title": "Garage door and opener owner's manuals: maintenance"}]
     },
     {
       "id": "garage-floor-care",
@@ -208,7 +216,13 @@
       "climate_boost": [],
       "priority": 2,
       "safety": true,
-      "sources": []
+      "sources": [
+        {"publisher": "Health Canada", "title": "Carbon monoxide: Preventing exposure", "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html", "country": ["CA"], "retrieved": "2026-11-27", "supports": [{"claim": "Carbon monoxide from engines in a garage.", "fields": ["how[2]"]}, {"claim": "Never run a car or fuel-powered equipment inside the garage, even with the door open.", "fields": ["how[2]", "how_short[1]"]}], "tier": "government", "level": "federal", "audience": "consumer", "paraphrase": "Don't idle vehicles in the garage even with the garage door open; never run gas-powered equipment in the garage or shed; keep the door between house and garage closed.", "last_checked": "2026-11-28", "link_status": "ok"},
+        {"publisher": "Government of Ontario", "title": "Carbon monoxide safety", "url": "https://www.ontario.ca/page/carbon-monoxide-safety", "country": ["CA"], "retrieved": "2026-11-27", "supports": [{"claim": "Carbon monoxide from engines in a garage.", "fields": ["how[2]"]}, {"claim": "Never run a car or fuel-powered equipment inside the garage, even with the door open.", "fields": ["how[2]", "how_short[1]"]}], "tier": "government", "level": "provincial", "audience": "consumer", "paraphrase": "Never run a vehicle or fuelled engine inside a garage, even with the door open; move a vehicle out right after starting it.", "last_checked": "2026-11-28", "link_status": "ok"},
+        {"publisher": "U.S. Centers for Disease Control and Prevention (CDC)", "title": "Carbon Monoxide (CO) Poisoning Basics", "url": "https://www.cdc.gov/carbon-monoxide/about/index.html", "country": ["US"], "retrieved": "2026-11-27", "supports": [{"claim": "Carbon monoxide from engines in a garage.", "fields": ["how[2]"]}, {"claim": "Never run a car or fuel-powered equipment inside the garage, even with the door open.", "fields": ["how[2]", "how_short[1]"]}], "tier": "government", "level": "federal", "audience": "consumer", "paraphrase": "Never run a car or truck in a garage attached to the house, even with the door open. For a detached garage, open the door when running a vehicle inside.", "last_checked": "2026-11-28", "link_status": "ok"},
+        {"publisher": "U.S. Consumer Product Safety Commission (CPSC)", "title": "Carbon-Monoxide-Questions-and-Answers", "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers", "country": ["US"], "retrieved": "2026-11-27", "supports": [{"claim": "Carbon monoxide from engines in a garage.", "fields": ["how[2]"]}, {"claim": "Never run a car or fuel-powered equipment inside the garage, even with the door open.", "fields": ["how[2]", "how_short[1]"]}], "tier": "government", "level": "federal", "audience": "consumer", "paraphrase": "Never leave a car running in an attached garage, even with the door open; never run gasoline-powered tools in or near a garage.", "last_checked": "2026-11-28", "link_status": "ok"},
+        {"publisher": "U.S. Environmental Protection Agency (EPA)", "title": "Carbon Monoxide Poisoning: Protect Your Family and Yourself Factsheet", "url": "https://www.epa.gov/indoor-air-quality-iaq/carbon-monoxide-poisoning-protect-your-family-and-yourself-factsheet", "country": ["US"], "retrieved": "2026-11-27", "supports": [{"claim": "Carbon monoxide from engines in a garage.", "fields": ["how[2]"]}, {"claim": "Never run a car or fuel-powered equipment inside the garage, even with the door open.", "fields": ["how[2]", "how_short[1]"]}], "tier": "government", "level": "federal", "audience": "consumer", "paraphrase": "Never run a vehicle inside a garage: carbon monoxide can reach deadly levels even with the door open. Move the vehicle out right after starting it.", "last_checked": "2026-11-28", "link_status": "ok"}
+      ]
     }
   ]
 }

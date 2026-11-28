@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Verified source",
+  "description": "One verified web page that backs one or more claims in a task. Lives in a task's \"sources\" array. Only pages that were opened and read go here; name-only references go in \"legacy_sources\".",
+  "type": "object",
+  "required": ["publisher", "title", "url", "country", "retrieved", "supports"],
+  "additionalProperties": false,
+  "properties": {
+    "publisher": {
+      "description": "The organization that publishes the page, e.g. \"Health Canada\".",
+      "type": "string",
+      "minLength": 2
+    },
+    "title": {
+      "description": "The page title exactly as the page shows it.",
+      "type": "string",
+      "minLength": 2
+    },
+    "url": {
+      "description": "The address that was opened and read. Never constructed or guessed. Not an archive copy.",
+      "type": "string",
+      "pattern": "^https://[^\\s]+$"
+    },
+    "country": {
+      "description": "Countries the guidance applies to: CA, US or both.",
+      "type": "array",
+      "items": { "type": "string", "enum": ["CA", "US"] },
+      "minItems": 1,
+      "maxItems": 2,
+      "uniqueItems": true
+    },
+    "retrieved": {
+      "description": "Date the page was first opened and read (YYYY-MM-DD).",
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "supports": {
+      "description": "The claims in this task that the page backs, and the task fields where each claim appears.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["claim", "fields"],
+        "additionalProperties": false,
+        "properties": {
+          "claim": {
+            "description": "The claim in plain words, as the task now states it.",
+            "type": "string",
+            "minLength": 3
+          },
+          "fields": {
+            "description": "Task fields holding the claim, e.g. \"why\", \"how[2]\", \"how_short[1]\".",
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^(title|why|how\\[\\d+\\]|how_short\\[\\d+\\])$" }
+          }
+        }
+      }
+    },
+    "tier": {
+      "description": "Preference tier: government agency, recognized safety or standards body, or named manufacturer document.",
+      "type": "string",
+      "enum": ["government", "standards_body", "manufacturer"]
+    },
+    "level": {
+      "description": "For government sources, which level of government.",
+      "type": "string",
+      "enum": ["federal", "provincial", "state", "municipal"]
+    },
+    "audience": {
+      "description": "Who the page is written for. \"worker\" flags workplace guidance applied to homeowners.",
+      "type": "string",
+      "enum": ["consumer", "worker", "general"]
+    },
+    "paraphrase": {
+      "description": "One or two sentences in our own words. Never a long quote.",
+      "type": "string",
+      "maxLength": 600
+    },
+    "last_checked": {
+      "description": "Date the link was last confirmed to load with real content (YYYY-MM-DD).",
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "link_status": {
+      "description": "Result of the last link check.",
+      "type": "string",
+      "enum": ["ok", "redirect", "dead"]
+    },
+    "archive_url": {
+      "description": "Optional archived copy, for reference only. Never shown as the source.",
+      "type": "string",
+      "pattern": "^https://[^\\s]+$"
+    },
+    "note": {
+      "description": "Anything a reviewer should know, e.g. a conflict with another source.",
+      "type": "string"
+    }
+  }
+}

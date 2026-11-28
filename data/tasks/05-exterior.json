@@ -56,7 +56,8 @@
       ],
       "priority": 2,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Vinyl siding manufacturer cleaning guidance"
@@ -328,7 +329,8 @@
       ],
       "priority": 2,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Fibre cement siding care and maintenance guide"
@@ -393,7 +395,8 @@
       ],
       "priority": 3,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "energy.gov",
           "title": "Caulking"
@@ -512,7 +515,8 @@
       "climate_boost": [],
       "priority": 4,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "EPA",
           "title": "Protect Your Family from Lead in Your Home"
@@ -564,7 +568,8 @@
       ],
       "priority": 3,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "energy.gov",
           "title": "Update or Replace Windows"
@@ -667,7 +672,8 @@
       ],
       "priority": 3,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "energy.gov",
           "title": "Weatherstripping"

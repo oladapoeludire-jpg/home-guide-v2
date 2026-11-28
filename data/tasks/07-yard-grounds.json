@@ -98,7 +98,8 @@
       "climate_boost": [],
       "priority": 1,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Lawn mower owner's manual: maintenance and storage"
@@ -206,7 +207,148 @@
       ],
       "priority": 3,
       "safety": true,
-      "sources": []
+      "sources": [
+        {
+          "publisher": "International Society of Arboriculture (TreesAreGood.org)",
+          "title": "Recognizing Tree Risk",
+          "url": "https://www.treesaregood.org/Portals/0/TreesAreGood_Recognizing%20Tree%20Risk_0721.pdf",
+          "country": [
+            "CA",
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Dead branches and weak trees fall in storms.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Hire a certified arborist for removal or pruning near the house.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            },
+            {
+              "claim": "Never trim near power lines; call your utility.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "standards_body",
+          "audience": "consumer",
+          "paraphrase": "Checklist of warning signs (large dead branches, cracks or splits, mushrooms at the base, root heaving with a lean); judging how serious they are is best left to an arborist. Never try to remove branches from or near power lines; call the electricity provider.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "Consumer brochure, PDF."
+        },
+        {
+          "publisher": "International Society of Arboriculture (TreesAreGood.org)",
+          "title": "TreesAreGood Consumer Brochure: Why Hire an Arborist",
+          "url": "https://www.treesaregood.org/Portals/0/TreesAreGood_Why%20Hire%20An%20Arborist_0321.pdf",
+          "country": [
+            "CA",
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Hire a certified arborist for removal or pruning near the house.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "standards_body",
+          "audience": "consumer",
+          "paraphrase": "Explains what an ISA Certified Arborist is and why to hire one.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "PDF."
+        },
+        {
+          "publisher": "Electrical Safety Authority (Ontario)",
+          "title": "Homeowner Landscaping & Tree Pruning - ESA",
+          "url": "https://esasafe.com/safety/powerline-safety/landscaping-and-tree-pruning/",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Dead branches and weak trees fall in storms.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Never trim near power lines; call your utility.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "provincial",
+          "audience": "consumer",
+          "paraphrase": "Storm-felled limbs can bring power lines down, and branches touching lines can start fires or shock someone touching the tree. If trees grow too close to power lines, call a certified utility arborist or the local electricity distributor.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
+          "title": "Landscaping - Tree Trimming",
+          "url": "https://www.ccohs.ca/oshanswers/safety_haz/landscaping/tree_trimming.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Never trim near power lines; call your utility.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "worker",
+          "paraphrase": "Treat every power line as live, contact the utility before working on trees near lines, and never approach fallen lines. Written for workers.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "Electrical Safety Foundation International (ESFI)",
+          "title": "Power Lines Safety Tips",
+          "url": "https://www.esfi.org/power-lines-safety-tips/",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Never trim near power lines; call your utility.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "standards_body",
+          "audience": "consumer",
+          "paraphrase": "Stay well away from power lines and their connections, and report downed lines to the utility.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        }
+      ]
     },
     {
       "id": "sprinkler-winterize",
@@ -261,7 +403,8 @@
       "climate_boost": [],
       "priority": 4,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Irrigation system winterization guidance"
@@ -314,7 +457,8 @@
       ],
       "priority": 2,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "EPA",
           "title": "WaterSense: Sprinkler Spruce-Up"
@@ -376,7 +520,8 @@
       ],
       "priority": 2,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Driveway sealer label instructions"
@@ -489,7 +634,153 @@
       ],
       "priority": 1,
       "safety": true,
-      "sources": []
+      "sources": [
+        {
+          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
+          "title": "Garages - Fuel Safety",
+          "url": "https://www.ccohs.ca/oshanswers/safety_haz/garages/fuel.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Fuel and chemicals in a shed need safe storage.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Store fuel in approved containers.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "general",
+          "paraphrase": "Use only approved portable gas containers (CSA or ULC are given as examples), store as little as needed, and keep them away from heat and ignition sources in a ventilated place.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "CPSC Promotes Fuel Container Safety During National Consumer Protection Week (March 5-11)",
+          "url": "https://www.cpsc.gov/Newsroom/News-Releases/2023/CPSC-Promotes-Fuel-Container-Safety-During-National-Consumer-Protection-Week-March-5-11",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Fuel and chemicals in a shed need safe storage.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Store fuel in approved containers.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            },
+            {
+              "claim": "Keep chemicals sealed, labelled and out of children's reach.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Use child-resistant fuel cans kept out of children's reach; store them capped in cool, ventilated areas; never store them in the house, basement or near flames, pilot lights or heaters.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "U.S. Fire Administration (FEMA)",
+          "title": "Basement and Garage Fire Safety",
+          "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/basement-and-garage/",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Fuel and chemicals in a shed need safe storage.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Store fuel in approved containers.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Suggests keeping oil, gasoline, paints, propane and varnishes in a shed away from the house.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "Health Canada",
+          "title": "Use household chemicals safely",
+          "url": "https://www.canada.ca/en/health-canada/services/home-safety/household-chemical-safety.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Keep chemicals sealed, labelled and out of children's reach.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Store household chemicals tightly closed in their original containers and out of sight and reach of children and pets.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "U.S. Environmental Protection Agency (EPA)",
+          "title": "Storing Pesticides Safely",
+          "url": "https://www.epa.gov/safepestcontrol/storing-pesticides-safely",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Keep chemicals sealed, labelled and out of children's reach.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Keep pesticides in their original labelled containers, out of reach of children and pets, ideally locked in a ventilated utility area or garden shed; child-resistant is not child-proof.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        }
+      ]
     },
     {
       "id": "retaining-wall-check",
@@ -590,7 +881,8 @@
       "climate_boost": [],
       "priority": 2,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Pool equipment owner's manuals"
@@ -637,7 +929,8 @@
       "climate_boost": [],
       "priority": 5,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Pool gate latch and drain cover manufacturer guidance"
@@ -694,7 +987,8 @@
       ],
       "priority": 3,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Pool chemical label directions"
@@ -757,7 +1051,8 @@
       "climate_boost": [],
       "priority": 4,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Pool equipment winterizing instructions"
@@ -801,7 +1096,8 @@
       "climate_boost": [],
       "priority": 3,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Hot tub owner's manual: filter and water care"
@@ -865,7 +1161,8 @@
       ],
       "priority": 2,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Hot tub owner's manual: draining and refilling"

@@ -52,7 +52,8 @@
       "climate_boost": [],
       "priority": 4,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "energy.gov",
           "title": "Furnaces and Boilers"
@@ -108,7 +109,8 @@
       ],
       "priority": 3,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "energy.gov",
           "title": "Maintaining Your Air Conditioner"
@@ -172,7 +174,8 @@
       ],
       "priority": 5,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Health Canada",
           "title": "Carbon monoxide (consumer safety guidance)"
@@ -228,7 +231,8 @@
       ],
       "priority": 4,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Oil tank and heating-oil supplier inspection guidance"
@@ -279,7 +283,8 @@
       ],
       "priority": 5,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Health Canada",
           "title": "Carbon monoxide (consumer safety guidance)"
@@ -326,7 +331,8 @@
       "climate_boost": [],
       "priority": 5,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Health Canada",
           "title": "Carbon monoxide (consumer safety guidance)"
@@ -374,7 +380,8 @@
       "climate_boost": [],
       "priority": 4,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "NFPA",
           "title": "Heating safety tips"
@@ -424,7 +431,8 @@
       ],
       "priority": 2,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "energy.gov",
           "title": "Maintaining Your Air Conditioner"
@@ -485,7 +493,8 @@
       ],
       "priority": 5,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Health Canada",
           "title": "Carbon monoxide (consumer safety guidance)"
@@ -547,7 +556,8 @@
       "climate_boost": [],
       "priority": 3,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Boiler owner's manual: system pressure"
@@ -636,7 +646,8 @@
       "climate_boost": [],
       "priority": 3,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Baseboard heater manuals: clearances and cleaning"
@@ -690,7 +701,8 @@
       ],
       "priority": 3,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "energy.gov",
           "title": "Heat Pump Systems"
@@ -751,7 +763,8 @@
       ],
       "priority": 4,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "energy.gov",
           "title": "Heat Pump Systems"
@@ -804,6 +817,85 @@
       "priority": 3,
       "safety": true,
       "sources": [
+        {
+          "publisher": "Electrical Safety Authority (Ontario)",
+          "title": "Don’t Work On Energized Equipment - ESA",
+          "url": "https://esasafe.com/safety/occupational-safety/don%E2%80%99t-work-with-energized-equipment/",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Electric shock from a powered outdoor unit while cleaning it.",
+              "fields": [
+                "how[0]"
+              ]
+            },
+            {
+              "claim": "Turn off the power to the outdoor unit before cleaning it.",
+              "fields": [
+                "how[0]",
+                "how_short[0]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "provincial",
+          "audience": "worker",
+          "paraphrase": "Says the best protection against electrocution is to switch the power off before you start and confirm it is off. Written for electrical workers, not homeowners, and not about air conditioners specifically.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "ENERGY STAR (U.S. EPA)",
+          "title": "How to Keep Your HVAC System Working Efficiently",
+          "url": "https://www.energystar.gov/products/ask-the-experts/how-keep-your-hvac-system-working-efficiently",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Turn off the power to the outdoor unit before cleaning it.",
+              "fields": [
+                "how[0]",
+                "how_short[0]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Tells homeowners to turn the furnace, A/C and fan off at the thermostat, the breaker panel or a switch before routine maintenance. The context is a filter change, not cleaning the outdoor unit.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "ENERGY STAR (U.S. EPA)",
+          "title": "Maintenance Checklist",
+          "url": "https://www.energystar.gov/saveathome/heating-cooling/maintenance-checklist",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Dirty coils make the AC work harder and cool less.",
+              "fields": [
+                "why"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Lists cleaning the evaporator and condenser coils as routine cooling maintenance. Supports the \"why\", not the safety step.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        }
+      ],
+      "legacy_sources": [
         {
           "org": "energy.gov",
           "title": "Maintaining Your Air Conditioner"
@@ -916,7 +1008,8 @@
       ],
       "priority": 2,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "energy.gov",
           "title": "Maintaining Your Air Conditioner"
@@ -963,7 +1056,8 @@
       ],
       "priority": 3,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "energy.gov",
           "title": "Ductless Mini-Split Heat Pumps"
@@ -1025,7 +1119,8 @@
       ],
       "priority": 2,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Mini-split owner's manual: professional maintenance"
@@ -1075,7 +1170,8 @@
       ],
       "priority": 2,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "energy.gov",
           "title": "Room Air Conditioners"
@@ -1139,7 +1235,8 @@
       ],
       "priority": 3,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "CMHC",
           "title": "Maintaining Your Heat Recovery Ventilator (HRV)"
@@ -1188,7 +1285,8 @@
       ],
       "priority": 2,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "CMHC",
           "title": "Maintaining Your Heat Recovery Ventilator (HRV)"
@@ -1246,7 +1344,8 @@
       "climate_boost": [],
       "priority": 2,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "EPA",
           "title": "Use and Care of Home Humidifiers"
@@ -1297,7 +1396,8 @@
       "climate_boost": [],
       "priority": 2,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Whole-house humidifier manual"
@@ -1344,7 +1444,8 @@
       ],
       "priority": 3,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "EPA",
           "title": "A Brief Guide to Mold, Moisture, and Your Home"
@@ -1392,7 +1493,8 @@
       "climate_boost": [],
       "priority": 2,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "CMHC",
           "title": "Moisture and air: condensation on windows"
@@ -1455,7 +1557,8 @@
       ],
       "priority": 3,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "EPA",
           "title": "A Brief Guide to Mold, Moisture, and Your Home"
@@ -1515,7 +1618,8 @@
       ],
       "priority": 5,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "NFPA",
           "title": "NFPA 211: Standard for Chimneys, Fireplaces, Vents, and Solid Fuel-Burning Appliances"
@@ -1579,7 +1683,8 @@
       ],
       "priority": 4,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "NFPA",
           "title": "Heating safety tips"
@@ -1629,7 +1734,8 @@
       ],
       "priority": 2,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "EPA",
           "title": "Burn Wise"
@@ -1687,7 +1793,8 @@
       "climate_boost": [],
       "priority": 4,
       "safety": true,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "Manufacturer guidance",
           "title": "Gas fireplace owner's manual: annual service"
@@ -1738,7 +1845,8 @@
       "climate_boost": [],
       "priority": 1,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "energy.gov",
           "title": "Programmable Thermostats"
@@ -1785,7 +1893,8 @@
       "climate_boost": [],
       "priority": 1,
       "safety": false,
-      "sources": [
+      "sources": [],
+      "legacy_sources": [
         {
           "org": "energy.gov",
           "title": "Furnaces and Boilers"
