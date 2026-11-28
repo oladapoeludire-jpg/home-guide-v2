@@ -1,0 +1,1323 @@
+{
+  "step": 4,
+  "title": "Batch 5 sources: water damage, mould, pests, pools, hot tubs, heat and wildfire (report only)",
+  "retrieved": "2026-11-28",
+  "method": "Same rules as Step 2 and earlier batches. Every URL came from a search result or a link on a page already read, and was opened and read. Sources follow data/schema/source.schema.json.",
+  "batch_5": {
+    "topic": "Water damage, mould, pests, pools, hot tubs, heat and wildfire",
+    "tasks": {
+      "after-flood": {
+        "title": "Clean up safely after a flood",
+        "priority": 5,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "Floodwater can be electrified or contaminated; wet materials can grow mould within a day or two.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[0], how_short[0]",
+            "text": "Don't enter a flooded basement until the power is off; if you can't reach the panel safely, call your utility or an electrician.",
+            "kind": "keep out"
+          },
+          {
+            "id": "c3",
+            "field": "how[2], how_short[1]",
+            "text": "Wear boots, gloves and a mask; dry the area within 24 to 48 hours.",
+            "kind": "always"
+          },
+          {
+            "id": "c4",
+            "field": "how[3]",
+            "text": "Throw out soaked materials that can't be dried; have gas appliances that were under water checked before use.",
+            "kind": "always / call a pro"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Electrical Safety Authority (Ontario)",
+            "title": "Flood Safety - ESA",
+            "url": "https://esasafe.com/safety/storm-safety/flood-safety/",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Don't enter a flooded basement until the power is off.",
+                "fields": [
+                  "why",
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Don't enter a basement where water is above outlets, baseboard heaters or the furnace, or near the panel; call the utility to disconnect power, and have a licensed electrical contractor check the system before it is restored.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "Public Safety Canada (Get Prepared)",
+            "title": "Floods – Get prepared",
+            "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/floods/how-prepare.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Don't enter a flooded basement until the power is off.",
+                "fields": [
+                  "how[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Do not try to shut off electricity if any water is present.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "FEMA / Ready.gov",
+            "title": "Floods",
+            "url": "https://www.ready.gov/floods",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Don't enter a flooded basement until the power is off.",
+                "fields": [
+                  "how[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Don't touch electrical equipment if it is wet or you are standing in water; turn off electricity only if it is safe to do so.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "Health Canada",
+            "title": "Guide to addressing moisture and mould indoors",
+            "url": "https://www.canada.ca/en/health-canada/services/publications/healthy-living/addressing-moisture-mould-your-home.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Mould starts growing within 48 hours.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Wear gloves and a mask for cleanup.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Mould will begin to grow in an excessively wet area within 48 hours; minimum cleanup gear is safety glasses, a well-fitting N95 respirator and disposable gloves.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Environmental Protection Agency (EPA)",
+            "title": "Homeowner's and Renter's Guide to Mold Cleanup After Disasters",
+            "url": "https://www.epa.gov/sites/default/files/2017-08/documents/mold._homeowners_and_renters_guide_to_cleanup_after_disasters.pdf",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Dry the area within 24 to 48 hours.",
+                "fields": [
+                  "why",
+                  "how[2]",
+                  "how_short[1]"
+                ]
+              },
+              {
+                "claim": "Wear gloves and a mask for cleanup.",
+                "fields": [
+                  "how[2]"
+                ]
+              },
+              {
+                "claim": "Throw out what can't be dried.",
+                "fields": [
+                  "how[3]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Wait to re-enter until it is safe, with electricity and gas turned off. Wear an N-95 respirator, goggles and gloves. Dry the home within 24 to 48 hours if you can, and throw away anything wet with floodwater that can't be cleaned and dried in that time.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "PDF guide."
+          },
+          {
+            "publisher": "Technical Safety BC",
+            "title": "Flood Safety",
+            "url": "https://www.technicalsafetybc.ca/public-safety/flood-safety",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Have flooded gas appliances checked before use.",
+                "fields": [
+                  "how[3]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Don't turn on gas or electrical equipment exposed to floodwater until a licensed gas or electrical contractor has looked at it.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "Provincial safety authority. The search result address (technicalsafetybc.ca/safety-education/flood) now forwards here."
+          },
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "CPSC Urges Flood Victims to Take Steps to Prevent CO Poisoning, Electrocution, Explosion and Fires",
+            "url": "https://www.cpsc.gov/Newsroom/News-Releases/2024/CPSC-Urges-Flood-Victims-to-Take-Steps-to-Prevent-CO-Poisoning-Electrocution-Explosion-and-Fires",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Have flooded gas appliances checked before use.",
+                "fields": [
+                  "how[3]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Before using appliances after a flood, have a professional or the gas or electric company evaluate them and replace gas control valves, wiring, breakers and fuses that were under water.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "CPSC news release, 2024. Read in a browser."
+          }
+        ],
+        "status": "verified",
+        "not_verified": [
+          "\"Photograph the damage\" (how[1]) is insurance advice; not checked."
+        ],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [],
+        "notes": [
+          "\"24 to 48 hours\" is stated by EPA, so it meets the no-new-numbers rule."
+        ]
+      },
+      "pool-safety-check": {
+        "title": "Check pool fencing, gates and safety gear",
+        "priority": 5,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "Drowning can happen quickly and silently; a self-closing, self-latching gate and safe drain covers are key protections.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[0], how_short[0]",
+            "text": "The fence has no gaps or climbable spots, and the gate closes and latches by itself.",
+            "kind": "check"
+          },
+          {
+            "id": "c3",
+            "field": "how[1], how_short[1]",
+            "text": "Drain covers are secure; pool or door alarms work.",
+            "kind": "check"
+          },
+          {
+            "id": "c4",
+            "field": "how[2], how_short[1]",
+            "text": "Keep a life ring or reaching pole by the pool; check local pool barrier bylaws.",
+            "kind": "always"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Health Canada",
+            "title": "Swimming safety",
+            "url": "https://www.canada.ca/en/health-canada/services/injury-prevention/swimming-safety.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Fence the pool with a self-closing, self-latching gate.",
+                "fields": [
+                  "why",
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              },
+              {
+                "claim": "Keep climbable items away from the fence.",
+                "fields": [
+                  "how[0]"
+                ]
+              },
+              {
+                "claim": "Keep lifesaving equipment by the pool; check local rules.",
+                "fields": [
+                  "how[2]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Build a fence all the way around the pool with a self-closing, self-latching gate and a latch out of a child's reach; keep the gate locked and toys and furniture away from the fence. Keep a safety ring with a rope and a first aid kit by the pool, and check your town's pool fence rules.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "Safety Barrier Guidelines for Residential Pools",
+            "url": "https://www.cpsc.gov/s3fs-public/362%20Safety%20Barrier%20Guidelines%20for%20Pools.pdf",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Fence the pool with a self-closing, self-latching gate.",
+                "fields": [
+                  "why",
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              },
+              {
+                "claim": "Keep climbable items away from the fence.",
+                "fields": [
+                  "how[0]"
+                ]
+              },
+              {
+                "claim": "Use door alarms where the house forms part of the barrier.",
+                "fields": [
+                  "how[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Completely fence pools and use self-closing, self-latching gates that open away from the pool; keep objects that could be used to climb away from the barrier; if the house is one side, put alarms on doors to the pool area.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "CPSC Publication 362 (PDF); guidelines, not a mandatory standard."
+          }
+        ],
+        "status": "partial",
+        "not_verified": [
+          "Drain covers are not covered by the pages read (Pool Safely pages block scripted access)."
+        ],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [
+          "Accept partial support (drain covers unsourced)."
+        ],
+        "notes": []
+      },
+      "wildfire-defensible-space": {
+        "title": "Clear the area closest to your home before wildfire season",
+        "priority": 5,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "Most homes lost to wildfire are ignited by embers; removing fuel around the house gives embers nothing to catch.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[0], how_short[0]",
+            "text": "Clear leaves, needles and debris from the roof, gutters, deck and ground next to the house.",
+            "kind": "always"
+          },
+          {
+            "id": "c3",
+            "field": "how[1], how_short[1]",
+            "text": "Move firewood, propane tanks and other combustibles away from the walls.",
+            "kind": "always"
+          },
+          {
+            "id": "c4",
+            "field": "how[2]",
+            "text": "Replace bark mulch next to the house with gravel; trim branches back from the roof.",
+            "kind": "always"
+          },
+          {
+            "id": "c5",
+            "field": "how[3]",
+            "text": "Vents have fine metal mesh screens.",
+            "kind": "check"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "FireSmart Canada (Canadian Interagency Forest Fire Centre)",
+            "title": "FireSmart Begins at Home Guide",
+            "url": "https://firesmartcanada.ca/wp-content/uploads/2023/04/Begins-at-Home-Guide-WEB.pdf",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Embers ignite homes.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Clear debris from the roof, gutters and around the house.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              },
+              {
+                "claim": "Move firewood away from the house.",
+                "fields": [
+                  "how[1]",
+                  "how_short[1]"
+                ]
+              },
+              {
+                "claim": "Avoid bark mulch near the house.",
+                "fields": [
+                  "how[2]"
+                ]
+              },
+              {
+                "claim": "Screen vents.",
+                "fields": [
+                  "how[3]"
+                ]
+              }
+            ],
+            "tier": "standards_body",
+            "audience": "consumer",
+            "paraphrase": "Embers can blow far ahead of a wildland fire and ignite materials on or near the home. Clean combustibles off the roof and debris from gutters, keep a non-combustible zone around the home, avoid bark or needle mulch near the house, move firewood piles well away, and use vents with fine screening.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "National wildfire program run by the Canadian Interagency Forest Fire Centre; PDF guide."
+          },
+          {
+            "publisher": "FireSmart Canada (Canadian Interagency Forest Fire Centre)",
+            "title": "The Home Ignition Zone",
+            "url": "https://firesmartcanada.ca/about-firesmart-2/the-home-ignition-zone/",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Clear debris from the roof, gutters and around the house.",
+                "fields": [
+                  "how[0]"
+                ]
+              },
+              {
+                "claim": "Move firewood away from the house.",
+                "fields": [
+                  "how[1]"
+                ]
+              },
+              {
+                "claim": "Avoid bark mulch near the house.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "standards_body",
+            "audience": "consumer",
+            "paraphrase": "The zone right around the home should be non-combustible (gravel, brick or concrete), with no woody debris or mulch; keep firewood, furniture and other combustibles out of the next zone.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "FEMA",
+            "title": "3 Tips to Make Your Home Resilient Against Wildfires",
+            "url": "https://www.fema.gov/blog/3-tips-make-your-home-resilient-against-wildfires",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Embers ignite homes.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Clear debris from the roof, gutters and around the house.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              },
+              {
+                "claim": "Move firewood away from the house.",
+                "fields": [
+                  "how[1]"
+                ]
+              },
+              {
+                "claim": "Screen vents.",
+                "fields": [
+                  "how[3]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Homes often catch fire from embers. In the zone closest to the home, remove anything that could fuel a fire, including dead vegetation, mulch, leaves and outdoor furniture, and clean the roof and gutters; cover vents with metal mesh.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "FEMA blog post. Read in a browser."
+          }
+        ],
+        "status": "verified",
+        "not_verified": [
+          "Propane tanks are not named in the pages read (they fall under \"combustible items\").",
+          "\"Most homes lost to wildfire are ignited by embers\" is stronger than the sources, which say homes often catch fire from embers."
+        ],
+        "proposed_text_changes": [
+          {
+            "field": "why",
+            "current": "Most homes lost to wildfire are ignited by embers landing on or near them. Removing fuel from right around the house gives embers nothing to catch.",
+            "proposed": "Embers landing on or near a home are a common way homes catch fire in a wildfire. Removing fuel from right around the house gives embers nothing to catch.",
+            "reason": "FEMA says homes \"often\" catch fire from embers; no source opened gives \"most\".",
+            "my_decision_needed": true
+          }
+        ],
+        "decisions_for_dapo": [
+          "Approve softening \"most homes\" to match the sources."
+        ],
+        "notes": []
+      },
+      "basement-moisture-check": {
+        "title": "Check the basement for moisture and mould",
+        "priority": 4,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "Damp basements grow mould.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[0], how_short[0]",
+            "text": "Look for damp spots, stains, deposits and musty smells.",
+            "kind": "check"
+          },
+          {
+            "id": "c3",
+            "field": "how[3]",
+            "text": "Fix grading, gutters or leaks that feed the moisture.",
+            "kind": "always"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Health Canada",
+            "title": "Guide to addressing moisture and mould indoors",
+            "url": "https://www.canada.ca/en/health-canada/services/publications/healthy-living/addressing-moisture-mould-your-home.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Damp areas grow mould.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Look for leaks, condensation and musty smells.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              },
+              {
+                "claim": "Fix the moisture source, including grading and eavestroughs.",
+                "fields": [
+                  "how[3]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Check basements and crawl spaces for signs of leaks, condensation or flooding and for musty or earthy odours; prevent moisture by sloping the grade away and keeping eavestroughs clear.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Environmental Protection Agency (EPA)",
+            "title": "A Brief Guide to Mold, Moisture and Your Home",
+            "url": "https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Damp areas grow mould.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Fix the moisture source, including grading and eavestroughs.",
+                "fields": [
+                  "how[3]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Fix leaks and water problems quickly and dry wet areas within 24 to 48 hours to prevent mould.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          }
+        ],
+        "status": "verified",
+        "not_verified": [
+          "The foil test (how[1]) has no source; it is a diagnostic tip, not a safety claim."
+        ],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [],
+        "notes": []
+      },
+      "crawlspace-inspect": {
+        "title": "Inspect the crawl space",
+        "priority": 4,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "Crawl spaces hide standing water, mould and pests.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[3], how_short[1]",
+            "text": "Wear a mask and gloves; call a pro for mould or droppings over a small area.",
+            "kind": "always / call a pro"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Health Canada",
+            "title": "Mould",
+            "url": "https://www.canada.ca/en/health-canada/services/air-quality/indoor-air-contaminants/reduce-humidity-moisture-mould.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Wear a mask and gloves; get professional help for larger mould areas.",
+                "fields": [
+                  "how[3]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Small mould areas are up to three patches under 1 m² each; for small to moderate areas wear safety glasses, an N95 respirator and gloves, and consider professional help for extensive mould.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "Health Canada",
+            "title": "Guide to addressing moisture and mould indoors",
+            "url": "https://www.canada.ca/en/health-canada/services/publications/healthy-living/addressing-moisture-mould-your-home.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Check crawl spaces for leaks and mould.",
+                "fields": [
+                  "why"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Include crawl spaces in a walk-through for leaks, condensation, flooding and musty odours; large mould areas need expert assessment and cleanup.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Environmental Protection Agency (EPA)",
+            "title": "A Brief Guide to Mold, Moisture and Your Home",
+            "url": "https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Wear a mask and gloves; get professional help for larger mould areas.",
+                "fields": [
+                  "how[3]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Areas under about 10 square feet can usually be handled yourself; larger areas call for EPA's professional remediation guidance.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "Government of Alberta",
+            "title": "Reducing the risk of hantavirus",
+            "url": "https://www.alberta.ca/reducing-the-risk-of-hantavirus",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Don't disturb droppings; wear gloves and soak them first.",
+                "fields": [
+                  "how[3]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Wear rubber gloves and soak droppings, nests and dead mice with bleach solution or disinfectant before cleaning; never vacuum or sweep them.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          }
+        ],
+        "status": "verified",
+        "not_verified": [],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [],
+        "notes": [
+          "\"Small area\" is defined in the sources (1 m² in Canada, about 10 square feet in the US), so the task's wording is consistent."
+        ]
+      },
+      "extreme-heat-prep": {
+        "title": "Get ready for extreme heat",
+        "priority": 4,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "Long heat waves are a health risk, especially for older adults, young children and people with health conditions.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[0], how[1], how_short[0]",
+            "text": "Check the AC or fans work; shade sun-facing windows.",
+            "kind": "always"
+          },
+          {
+            "id": "c3",
+            "field": "how[2], how[3], how_short[1]",
+            "text": "Know where to cool off; plan to check on people who live alone.",
+            "kind": "always"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Health Canada",
+            "title": "Extreme heat events: How to protect yourself from the health effects of extreme heat",
+            "url": "https://www.canada.ca/en/health-canada/services/climate-change-health/extreme-heat/how-protect-yourself.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Check the AC works and block the sun.",
+                "fields": [
+                  "how[0]",
+                  "how[1]",
+                  "how_short[0]"
+                ]
+              },
+              {
+                "claim": "Know where to cool off and arrange check-ins.",
+                "fields": [
+                  "how[2]",
+                  "how[3]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Before hot weather, make sure your air conditioner works and find a nearby air-conditioned spot; block the sun with awnings, curtains or blinds; arrange regular visits from family, neighbours or friends during very hot days.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "FEMA / Ready.gov",
+            "title": "Extreme Heat",
+            "url": "https://www.ready.gov/heat",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Check the AC works and block the sun.",
+                "fields": [
+                  "how[1]",
+                  "how_short[0]"
+                ]
+              },
+              {
+                "claim": "Know where to cool off and arrange check-ins.",
+                "fields": [
+                  "how[2]",
+                  "how[3]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Cover windows with drapes or shades, don't rely on a fan as your main cooling, find cooling places such as libraries or malls, and check on family, older adults and neighbours.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          }
+        ],
+        "status": "verified",
+        "not_verified": [],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [],
+        "notes": []
+      },
+      "wildfire-smoke-actions": {
+        "title": "Keep wildfire smoke out of your home",
+        "priority": 4,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "Fine particles in wildfire smoke are harmful and get indoors.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[0], how_short[0]",
+            "text": "Close windows and doors; set the system to recirculate.",
+            "kind": "always"
+          },
+          {
+            "id": "c3",
+            "field": "how[2], how_short[1]",
+            "text": "Use the best filter your system can handle and run a portable air cleaner where you sleep.",
+            "kind": "always"
+          },
+          {
+            "id": "c4",
+            "field": "how[3]",
+            "text": "Avoid candles, frying and vacuuming without a HEPA filter.",
+            "kind": "never"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Health Canada",
+            "title": "Wildfire smoke and your health",
+            "url": "https://www.canada.ca/en/health-canada/services/publications/healthy-living/wildfire-smoke-health.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Keep windows and doors closed.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              },
+              {
+                "claim": "Use the best filter and a portable air cleaner.",
+                "fields": [
+                  "how[2]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Keep windows and doors closed as much as possible, use the highest-quality filter your ventilation system can handle and a certified portable air cleaner, and change filters often during smoke events.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Environmental Protection Agency (EPA)",
+            "title": "Wildfires and Indoor Air Quality (IAQ)",
+            "url": "https://www.epa.gov/emergencies-iaq/wildfires-and-indoor-air-quality-iaq",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Smoke gets in through windows and ventilation.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Set the system to recirculate.",
+                "fields": [
+                  "how[0]"
+                ]
+              },
+              {
+                "claim": "Use the best filter and a portable air cleaner.",
+                "fields": [
+                  "how[2]"
+                ]
+              },
+              {
+                "claim": "Avoid candles, frying and vacuuming without a HEPA filter.",
+                "fields": [
+                  "how[3]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Smoke enters through windows, doors and ventilation with outdoor air intakes; close the intake or use recirculate, use a MERV 13 or best-fitting filter and a properly sized portable air cleaner, and avoid frying, candles and vacuuming without a HEPA filter.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          }
+        ],
+        "status": "verified",
+        "not_verified": [
+          "HRV or ERV settings (how[1]) are not covered by the pages read; the task already defers to the manual."
+        ],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [],
+        "notes": []
+      },
+      "humid-season-humidity-check": {
+        "title": "Keep indoor humidity in check during humid months",
+        "priority": 3,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "Damp indoor air lets mould grow and can trigger allergies and asthma.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[1], how_short[1]",
+            "text": "If humidity stays above the recommended range, run the AC or a dehumidifier and use fans.",
+            "kind": "always"
+          },
+          {
+            "id": "c3",
+            "field": "how[3]",
+            "text": "Fix leaks and dry wet areas quickly; clean small mould spots following official guidance.",
+            "kind": "always"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Health Canada",
+            "title": "Guide to addressing moisture and mould indoors",
+            "url": "https://www.canada.ca/en/health-canada/services/publications/healthy-living/addressing-moisture-mould-your-home.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Keep humidity in the recommended range with a dehumidifier.",
+                "fields": [
+                  "how[1]",
+                  "how_short[1]"
+                ]
+              },
+              {
+                "claim": "Clean small mould spots with proper precautions.",
+                "fields": [
+                  "how[3]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Keep relative humidity between 30% and 50%, using a dehumidifier as needed; small mould areas can be cleaned with proper precautions.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Environmental Protection Agency (EPA)",
+            "title": "A Brief Guide to Mold, Moisture and Your Home",
+            "url": "https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Keep humidity in the recommended range with a dehumidifier.",
+                "fields": [
+                  "how[1]"
+                ]
+              },
+              {
+                "claim": "Fix leaks and dry wet areas quickly.",
+                "fields": [
+                  "how[3]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Keep indoor humidity below 60%, ideally 30 to 50%; vent moisture-producing appliances outdoors; fix leaks and dry wet areas within 24 to 48 hours.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          }
+        ],
+        "status": "verified",
+        "not_verified": [
+          "The task cites only \"the range EPA recommends\"; Health Canada gives the same 30–50% range, so both countries are covered."
+        ],
+        "proposed_text_changes": [
+          {
+            "field": "how[1].text",
+            "current": "If readings stay above the range EPA recommends, run the AC or a dehumidifier, and use bathroom and kitchen fans.",
+            "proposed": "If readings stay above the recommended range (Health Canada and EPA both suggest 30 to 50 percent), run the AC or a dehumidifier, and use bathroom and kitchen fans.",
+            "reason": "Names the range both agencies state, so Canadian readers aren't pointed only to EPA.",
+            "my_decision_needed": true
+          }
+        ],
+        "decisions_for_dapo": [
+          "Approve naming the 30–50 percent range (stated by both sources), or keep \"the range EPA recommends\"."
+        ],
+        "notes": []
+      },
+      "rodent-proofing": {
+        "title": "Seal gaps to keep mice and rats out",
+        "priority": 3,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "Rodent droppings carry disease.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[1], how_short[0]",
+            "text": "Pack gaps with steel wool and seal.",
+            "kind": "always"
+          },
+          {
+            "id": "c3",
+            "field": "how[2], how_short[1]",
+            "text": "Don't sweep or vacuum droppings dry; wet them with disinfectant first and wear gloves.",
+            "kind": "never"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Public Health Agency of Canada",
+            "title": "Hantavirus: Spread, prevention and risks",
+            "url": "https://www.canada.ca/en/public-health/services/diseases/hantaviruses/prevention-hantavirus-infection.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Droppings can spread hantavirus.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Seal holes with steel wool.",
+                "fields": [
+                  "how[1]",
+                  "how_short[0]"
+                ]
+              },
+              {
+                "claim": "Don't sweep or vacuum droppings.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Hantavirus can be inhaled when droppings or nesting material are stirred up by sweeping or vacuuming. Block openings and seal holes with wire screening, steel wool, metal flashing or cement, and clean and disinfect contaminated areas properly.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "Government of Alberta",
+            "title": "Reducing the risk of hantavirus",
+            "url": "https://www.alberta.ca/reducing-the-risk-of-hantavirus",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Don't sweep or vacuum droppings.",
+                "fields": [
+                  "how[2]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Wear rubber gloves and soak droppings with a bleach solution or household disinfectant before picking them up; never vacuum or sweep them.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          }
+        ],
+        "status": "partial",
+        "not_verified": [
+          "No US source opened (the CDC rodent pages were unavailable or blocked).",
+          "The task cites \"Health Canada's cleanup advice\"; the Canadian sources here are the Public Health Agency of Canada and Alberta."
+        ],
+        "proposed_text_changes": [
+          {
+            "field": "how[2].text",
+            "current": "If you find droppings, don't sweep or vacuum them dry. Wet them with disinfectant first and wear gloves, following Health Canada's cleanup advice.",
+            "proposed": "If you find droppings, don't sweep or vacuum them. Wear gloves and soak them with disinfectant first, then wipe them up.",
+            "reason": "Matches the Public Health Agency of Canada and Alberta wording, and drops the attribution to Health Canada, which isn't the source.",
+            "my_decision_needed": true
+          }
+        ],
+        "decisions_for_dapo": [
+          "Approve the wording change; accept Canada-only support."
+        ],
+        "notes": []
+      },
+      "pool-water-check": {
+        "title": "Test pool water and clean the filter",
+        "priority": 3,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "how[2]",
+            "text": "Store pool chemicals cool, dry, separated from each other and locked away from children.",
+            "kind": "always"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
+            "title": "Swimming Pool Products",
+            "url": "https://www.ccohs.ca/oshanswers/chemicals/swimming.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Store pool chemicals cool, dry, separately and away from children.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "general",
+            "paraphrase": "Store pool products in their original containers in a cool, dry place away from sunlight, keep each type separate (never oxidizers near acids), and keep them out of reach of children and pets.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Centers for Disease Control and Prevention (CDC)",
+            "title": "Pool Chemical Safety",
+            "url": "https://www.cdc.gov/healthy-swimming/toolkit/pool-chemical-safety.html",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Store pool chemicals cool, dry, separately and away from children.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "worker",
+            "paraphrase": "Store each pool chemical separately in a dedicated spot, keep it dry and cool, and secure the storage area to limit access by children and animals. Written for pool operators.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "Written for pool operators. Read in a browser."
+          }
+        ],
+        "status": "verified",
+        "not_verified": [
+          "Water balance (how[0]) and filter care (how[1]) are not safety claims and were not checked."
+        ],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [
+          "Keep pool-water-check as safety (for the chemical-storage step), or set it to false and rely on shed-check-style storage advice elsewhere."
+        ],
+        "notes": []
+      },
+      "hot-tub-filter": {
+        "title": "Clean the hot tub filter and check the water",
+        "priority": 3,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "how[2], how_short[1]",
+            "text": "Keep the cover locked with its straps when not in use.",
+            "kind": "always"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "Prevent Child In-Home Drowning Deaths",
+            "url": "https://www.cpsc.gov/s3fs-public/PreventChildInHomeDrowningDeaths.pdf",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Keep the hot tub cover secured.",
+                "fields": [
+                  "how[2]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Spas and hot tubs are a drowning hazard; always secure the safety cover, and don't rely on a solar cover, which a child can slip under.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "CPSC Publication 5013 (PDF)."
+          },
+          {
+            "publisher": "Health Canada",
+            "title": "Swimming safety",
+            "url": "https://www.canada.ca/en/health-canada/services/injury-prevention/swimming-safety.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Keep a safety cover on when not in use.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Keep a safety cover on your pool when it is not in use. (Written for pools.)",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          }
+        ],
+        "status": "partial",
+        "not_verified": [
+          "No Canadian page names hot tubs; Health Canada's cover advice is for pools.",
+          "Water care (how[0], how[1]) is not a safety claim and was not checked."
+        ],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [
+          "Accept partial support."
+        ],
+        "notes": []
+      }
+    }
+  },
+  "not_cited": [
+    {
+      "url": "https://www.poolsafely.gov/parents/safety-tips/",
+      "reason": "CPSC Pool Safely page; blocks scripted access. CPSC's own PDFs were used instead."
+    },
+    {
+      "url": "https://www.fema.gov/pdf/rebuild/recover/fema_mold_brochure_english.pdf",
+      "reason": "FEMA PDF; not opened (FEMA PDFs block scripted access). EPA covered the same points."
+    },
+    {
+      "url": "https://www.cdc.gov/rodents/prevention/index.html",
+      "reason": "Tried for a US rodent source, but this address was my guess rather than a search result, and it returned \"temporarily unavailable\". Not cited."
+    }
+  ]
+}
