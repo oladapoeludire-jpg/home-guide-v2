@@ -1,0 +1,1886 @@
+{
+  "step": 2,
+  "title": "Verified sources for 15 safety tasks (report only)",
+  "retrieved": "2026-11-27",
+  "method": "Every source URL was found through search or an agency page, opened, and read. Pages that block scripted fetches were opened in a browser. Redirects, soft 404s and search pages were rejected. No URL was constructed. Archived copies are not cited.",
+  "findings_all_tasks": [
+    "All 15 tasks have \"safety\": false in data/tasks/, although each one carries a safety claim. Suggest setting it to true when the text changes are applied.",
+    "14 of the 15 tasks have an empty sources array; ac-spring-startup has one entry (energy.gov, no URL) whose page is gone. The review CSV has no source name or URL for the other 14, so there was nothing to disagree with."
+  ],
+  "tasks": {
+    "ac-spring-startup": {
+      "group": "A",
+      "review_flag": "[HIGH] safety-related (electrical disconnect) with no working source | [MED] source link broken (404)",
+      "claims": [
+        {
+          "id": "c1",
+          "field": "how[0] (implied hazard)",
+          "text": "Electric shock from a powered outdoor unit while cleaning it.",
+          "kind": "hazard"
+        },
+        {
+          "id": "c2",
+          "field": "how[0]",
+          "text": "Turn off power to the outdoor unit at its disconnect switch.",
+          "kind": "always"
+        },
+        {
+          "id": "c3",
+          "field": "how[2]",
+          "text": "Don't use a pressure washer.",
+          "kind": "never (equipment care, not personal safety)"
+        }
+      ],
+      "sources": [
+        {
+          "publisher": "Electrical Safety Authority (Ontario)",
+          "title": "Don’t Work On Energized Equipment - ESA",
+          "url": "https://esasafe.com/safety/occupational-safety/don%E2%80%99t-work-with-energized-equipment/",
+          "retrieved": "2026-11-27",
+          "country": [
+            "CA"
+          ],
+          "tier": "provincial safety authority",
+          "audience": "worker",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c1",
+            "c2"
+          ],
+          "paraphrase": "Says the best protection against electrocution is to switch the power off before you start and confirm it is off. Written for electrical workers, not homeowners, and not about air conditioners specifically."
+        },
+        {
+          "publisher": "ENERGY STAR (U.S. EPA)",
+          "title": "How to Keep Your HVAC System Working Efficiently",
+          "url": "https://www.energystar.gov/products/ask-the-experts/how-keep-your-hvac-system-working-efficiently",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "government (federal program)",
+          "audience": "consumer",
+          "verified_via": "in-app browser",
+          "supports": [
+            "c2"
+          ],
+          "paraphrase": "Tells homeowners to turn the furnace, A/C and fan off at the thermostat, the breaker panel or a switch before routine maintenance. The context is a filter change, not cleaning the outdoor unit."
+        },
+        {
+          "publisher": "ENERGY STAR (U.S. EPA)",
+          "title": "Maintenance Checklist",
+          "url": "https://www.energystar.gov/saveathome/heating-cooling/maintenance-checklist",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "government (federal program)",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "why"
+          ],
+          "paraphrase": "Lists cleaning the evaporator and condenser coils as routine cooling maintenance. Supports the \"why\", not the safety step."
+        }
+      ],
+      "status": "partial",
+      "not_verified": [
+        "No government or safety-body page I could open tells homeowners to use the outdoor disconnect before cleaning a central AC unit. The general rule (power off before maintenance) is supported; the AC-specific step is not.",
+        "The task's own source (energy.gov \"Maintaining Your Air Conditioner\") is dead: the old address now redirects to /energysaver/air-conditioner-maintenance, which returns \"Page not found\" (checked today). The review notes an archived copy from 2024-12-15; not cited, per your rule.",
+        "c3 (\"don't use a pressure washer\") has no verified source. It is equipment care, not a safety claim."
+      ],
+      "proposed_text_changes": [
+        {
+          "field": "how[0].text",
+          "current": "Turn off power to the outdoor unit at its disconnect switch.",
+          "proposed": "Turn off power to the outdoor unit at its disconnect switch or at the breaker panel.",
+          "reason": "ENERGY STAR names the breaker panel or a switch as the way to cut power before maintenance. Small, source-backed addition.",
+          "my_decision_needed": false
+        },
+        {
+          "field": "sources",
+          "current": "[{\"org\": \"energy.gov\", \"title\": \"Maintaining Your Air Conditioner\"}]",
+          "proposed": "Replace the dead energy.gov entry with the ENERGY STAR and ESA pages above (or a manufacturer manual, if you want an AC-specific source).",
+          "reason": "The listed page no longer exists.",
+          "my_decision_needed": true
+        }
+      ],
+      "decisions_for_dapo": [
+        "Accept partial support (general power-off rule) for c2, or ask me to open a named manufacturer manual as a last-resort AC-specific source.",
+        "Keep, reword or cut \"Don't use a pressure washer\" (no source found; not a safety claim)."
+      ],
+      "notes": [
+        "The task file's sources array is not empty (it holds the dead energy.gov entry); the review CSV shows a \"former address (constructed)\" URL for it."
+      ]
+    },
+    "pipe-freeze-warning": {
+      "group": "A",
+      "review_flag": "[HIGH] safety-related (fire/flame (thawing pipes)) with no working source",
+      "claims": [
+        {
+          "id": "c1",
+          "field": "how[3] (implied hazard)",
+          "text": "Fire (and carbon monoxide) from thawing pipes with a flame or fuel-burning heater.",
+          "kind": "hazard"
+        },
+        {
+          "id": "c2",
+          "field": "how[3], how_short[1]",
+          "text": "Never use an open flame to thaw a pipe.",
+          "kind": "never"
+        },
+        {
+          "id": "c3",
+          "field": "how[3]",
+          "text": "If a pipe freezes, shut off the main water.",
+          "kind": "always"
+        },
+        {
+          "id": "c4",
+          "field": "how[3]",
+          "text": "Thaw it gently with warm air.",
+          "kind": "method"
+        },
+        {
+          "id": "c5",
+          "field": "how[2], how_short[1]",
+          "text": "Keep the heat on and set no lower than usual, even if you're away.",
+          "kind": "always (property protection)"
+        }
+      ],
+      "sources": [
+        {
+          "publisher": "NOAA National Weather Service (Albany, NY office)",
+          "title": "Cold Weather Safety Tips",
+          "url": "https://www.weather.gov/media/aly/PSAs/ExtremeCold.pdf",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "direct fetch, PDF text read",
+          "supports": [
+            "c2",
+            "c3",
+            "c4",
+            "c5"
+          ],
+          "paraphrase": "Says never to thaw a pipe with an open flame or torch and to use a hair dryer instead; make sure the household knows how to shut off the water in case pipes burst; keep the heat on when it is very cold. (It also gives a minimum thermostat setting, which the task does not use.)",
+          "note": "PDF; the title is its first heading."
+        },
+        {
+          "publisher": "City of Toronto",
+          "title": "Prevent or Thaw Frozen Pipes",
+          "url": "https://www.toronto.ca/services-payments/water-environment/your-water-pipes-meter/water-related-help-advice/prevent-or-thaw-frozen-pipes/",
+          "retrieved": "2026-11-27",
+          "country": [
+            "CA"
+          ],
+          "tier": "government (municipal; not on your agency list)",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c1",
+            "c2",
+            "c3",
+            "c4",
+            "c5"
+          ],
+          "paraphrase": "Says never to use a blowtorch, propane heater or any open flame because of fire and carbon monoxide risk; thaw with a heating pad, hair dryer or warm towels and don't leave heating devices unattended; turn off the main water if a pipe has burst or may burst; keep the home warm overnight and while away."
+        },
+        {
+          "publisher": "City of Ottawa",
+          "title": "Frozen water service pipes - Drinking water advisories and planned work",
+          "url": "https://ottawa.ca/en/living-ottawa/drinking-water-stormwater-and-wastewater/drinking-water/drinking-water-advisories-and-planned-work/frozen-water-service-pipes",
+          "retrieved": "2026-11-27",
+          "country": [
+            "CA"
+          ],
+          "tier": "government (municipal; not on your agency list)",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c2",
+            "c4"
+          ],
+          "paraphrase": "Says never to use an open flame on a frozen pipe and suggests an electric heating pad or hair dryer, with care near insulation."
+        },
+        {
+          "publisher": "City of Winnipeg",
+          "title": "Thaw frozen pipes",
+          "url": "https://www.winnipeg.ca/services-programs/water-wastewater/water/frozen-water-pipes/thawing-services",
+          "retrieved": "2026-11-27",
+          "country": [
+            "CA"
+          ],
+          "tier": "government (municipal; not on your agency list)",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c2",
+            "c4"
+          ],
+          "paraphrase": "Also says no open-flame devices, but goes further: no hair dryers or portable heaters either (fire hazard); suggests warm towels and calling the city or a contractor if that fails.",
+          "note": "Conflicts with Toronto, Ottawa and the NWS on hair dryers. Listed so you can see the disagreement."
+        }
+      ],
+      "status": "verified",
+      "not_verified": [
+        "I found no federal or provincial Canadian page on thawing pipes. The Canadian sources are three city governments (Toronto, Ottawa, Winnipeg), which are outside the agency list you gave. The American Red Cross page says the same thing but is not in your tiers, so it is not cited.",
+        "The claim that the dripping tap should be \"the faucet farthest from where water enters the house\" (how[1]) is not supported by any source I opened. Not a safety claim."
+      ],
+      "proposed_text_changes": [
+        {
+          "field": "how[3].text",
+          "current": "If a pipe freezes, shut off the main water and thaw it gently with warm air. Never use an open flame.",
+          "proposed": "If a pipe freezes and may burst, turn off the main water. Thaw it slowly with a hair dryer, heating pad or warm towels, and don't leave it unattended. Never use an open flame.",
+          "reason": "Matches Toronto, Ottawa and NWS wording; adds the \"don't leave it unattended\" warning that Toronto gives.",
+          "my_decision_needed": true
+        },
+        {
+          "field": "how[1].text",
+          "current": "Let a cold tap drip slightly at the faucet farthest from where water enters the house.",
+          "proposed": "Let a tap drip slightly on pipes that run along outside walls.",
+          "reason": "\"Farthest from where water enters\" is not in any source I opened. Optional; not a safety change.",
+          "my_decision_needed": true
+        }
+      ],
+      "decisions_for_dapo": [
+        "Accept city governments as the Canadian source for this claim (no federal or provincial page found).",
+        "Hair dryers: most sources allow them; Winnipeg says no. Keep the hair dryer in the wording (recommended, with \"don't leave it unattended\") or limit it to warm towels."
+      ],
+      "notes": []
+    },
+    "flat-roof-inspect": {
+      "group": "A",
+      "review_flag": "[HIGH] safety-related (roof and ladder work) with no working source",
+      "claims": [
+        {
+          "id": "c1",
+          "field": "how[0] (implied hazard)",
+          "text": "Falls from the roof or the ladder.",
+          "kind": "hazard"
+        },
+        {
+          "id": "c2",
+          "field": "how[0]",
+          "text": "Only go up if there's safe access (a roof hatch or fixed ladder) and the roof is dry; otherwise hire a roofer.",
+          "kind": "conditional / call a pro"
+        },
+        {
+          "id": "c3",
+          "field": "how[3]",
+          "text": "Have a roofer repair any damage.",
+          "kind": "call a pro"
+        }
+      ],
+      "sources": [
+        {
+          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
+          "title": "CCOHS: Health and Safety Report - Past Issues",
+          "url": "https://www.ccohs.ca/newsletters/hsreport/issues/2016/08/ezine.html",
+          "retrieved": "2026-11-27",
+          "country": [
+            "CA"
+          ],
+          "tier": "government (federal agency)",
+          "audience": "worker",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c1",
+            "c2"
+          ],
+          "paraphrase": "Advice on roof work: put it off in thunderstorms, avoid it when windy, and never work on a wet or snow-covered roof. Written for workers.",
+          "note": "Volume 14, Issue 8 (2016), article \"Up on the Roof - Keeping it Safe\"."
+        },
+        {
+          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
+          "title": "Ladders - Portable",
+          "url": "https://www.ccohs.ca/oshanswers/safety_haz/ladders/portable.html",
+          "retrieved": "2026-11-27",
+          "country": [
+            "CA"
+          ],
+          "tier": "government (federal agency)",
+          "audience": "worker",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c1"
+          ],
+          "paraphrase": "Ladder set-up rules: firm, level footing, the right angle, extend the ladder above the landing and secure it, and check for overhead power lines first. Written for workers."
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "HOME SAFE - OUTDOOR REPAIRS",
+          "url": "https://www.cpsc.gov/s3fs-public/Home_Safe_Outdoor-Repairs_checklist_COVID19_FINAL_0.pdf",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "direct fetch, PDF text read",
+          "supports": [
+            "c1"
+          ],
+          "paraphrase": "Consumer checklist for home repairs: have someone steady the ladder, set it on stable ground, never stand on the top rung, and keep it away from power lines. Notes that ladder falls can be fatal.",
+          "note": "PDF checklist."
+        },
+        {
+          "publisher": "U.S. Occupational Safety and Health Administration (OSHA)",
+          "title": "Winter Weather - Hazards/Precautions",
+          "url": "https://www.osha.gov/winter-weather/hazards",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "government (federal)",
+          "audience": "worker",
+          "verified_via": "in-app browser",
+          "supports": [
+            "c1"
+          ],
+          "paraphrase": "Warns that snow-covered roofs can hide skylights people fall through, and favours methods that keep people off roofs. Written for employers."
+        },
+        {
+          "publisher": "Ontario Ministry of Labour, Immigration, Training and Skills Development",
+          "title": "Workers falling through skylights",
+          "url": "https://www.ontario.ca/page/workers-falling-through-skylights",
+          "retrieved": "2026-11-27",
+          "country": [
+            "CA"
+          ],
+          "tier": "government (provincial)",
+          "audience": "worker",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c1"
+          ],
+          "paraphrase": "Skylights can break under a person's weight and should be treated as a fall hazard. Written for workplaces."
+        }
+      ],
+      "status": "partial",
+      "not_verified": [
+        "c3 (have a roofer repair damage) is a call-a-pro step with no source; it is not a safety instruction on its own.",
+        "No consumer-facing agency page says when a homeowner may safely go onto a flat roof. \"Safe access (a roof hatch or fixed ladder)\" is not stated by any source; \"dry\" is supported only by a worker-oriented CCOHS article.",
+        "No US source for \"dry roof\" that I could open (the OSHA and FEMA PDFs on roof work refuse scripted access and could not be read)."
+      ],
+      "proposed_text_changes": [
+        {
+          "field": "how[0].text",
+          "current": "Only go up if there's safe access (a roof hatch or fixed ladder) and the roof is dry; otherwise hire a roofer.",
+          "proposed": "Only go up if there's safe access (a roof hatch or fixed ladder) and the roof is dry, with no wind or snow; otherwise hire a roofer. Stay off skylights.",
+          "reason": "CCOHS adds wind and snow to \"dry\"; OSHA and the Ontario ministry name skylights as a fall-through hazard.",
+          "my_decision_needed": true
+        }
+      ],
+      "decisions_for_dapo": [
+        "Keep this task as \"DIY or Pro\" with the conditions above, or make the on-roof part pro-only (no consumer source endorses homeowners going on the roof)."
+      ],
+      "notes": []
+    },
+    "soffit-fascia-check": {
+      "group": "A",
+      "review_flag": "[HIGH] safety-related (ladder work at roof edge) with no working source",
+      "claims": [
+        {
+          "id": "c1",
+          "field": "how[1] (implied hazard)",
+          "text": "Falls from a ladder at the roof edge.",
+          "kind": "hazard"
+        },
+        {
+          "id": "c2",
+          "field": "how[1]",
+          "text": "Press suspicious wood with a screwdriver from a ladder if it's safe to reach.",
+          "kind": "conditional"
+        },
+        {
+          "id": "c3",
+          "field": "(missing)",
+          "text": "Power lines often enter the house at the roof edge; a ladder there can contact them. The text does not mention this.",
+          "kind": "hazard not covered"
+        }
+      ],
+      "sources": [
+        {
+          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
+          "title": "Ladders - Portable",
+          "url": "https://www.ccohs.ca/oshanswers/safety_haz/ladders/portable.html",
+          "retrieved": "2026-11-27",
+          "country": [
+            "CA"
+          ],
+          "tier": "government (federal agency)",
+          "audience": "worker",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c1",
+            "c2",
+            "c3"
+          ],
+          "paraphrase": "Set the ladder on firm, level footing at the right angle, don't work from the top three rungs, and check for overhead power lines before setting up. Written for workers."
+        },
+        {
+          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
+          "title": "Ladders - Climbing Up and Down Safely",
+          "url": "https://www.ccohs.ca/oshanswers/safety_haz/ladders/climbing_safely.html",
+          "retrieved": "2026-11-27",
+          "country": [
+            "CA"
+          ],
+          "tier": "government (federal agency)",
+          "audience": "worker",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c1",
+            "c2"
+          ],
+          "paraphrase": "Keep three points of contact (two hands and a foot, or two feet and a hand) at all times. Written for workers."
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "HOME SAFE - OUTDOOR REPAIRS",
+          "url": "https://www.cpsc.gov/s3fs-public/Home_Safe_Outdoor-Repairs_checklist_COVID19_FINAL_0.pdf",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "direct fetch, PDF text read",
+          "supports": [
+            "c1",
+            "c2",
+            "c3"
+          ],
+          "paraphrase": "Consumer checklist: a helper should steady the ladder, use stable ground, never stand on the top rung, and keep the ladder away from power lines.",
+          "note": "PDF checklist."
+        },
+        {
+          "publisher": "Electrical Safety Foundation International (ESFI)",
+          "title": "Power Lines Safety Tips",
+          "url": "https://www.esfi.org/power-lines-safety-tips/",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "recognized safety body",
+          "audience": "consumer",
+          "verified_via": "in-app browser",
+          "supports": [
+            "c3"
+          ],
+          "paraphrase": "Look up before raising a ladder so it stays well clear of power lines; use wood or fibreglass ladders outdoors because metal conducts electricity."
+        }
+      ],
+      "status": "partial",
+      "not_verified": [
+        "\"If it's safe to reach\" is not a step a reader can follow. The sources give concrete ladder rules, which the text lacks."
+      ],
+      "proposed_text_changes": [
+        {
+          "field": "how[1].text",
+          "current": "Press suspicious wood with a screwdriver from a ladder if it's safe to reach; soft wood is rot.",
+          "proposed": "For a closer look, set a ladder on firm, level ground, keep three points of contact, and keep the ladder away from power lines. Press suspicious wood with a screwdriver; soft wood is rot.",
+          "reason": "Adds the missing ladder and power-line step, in the sources' words. No numbers added.",
+          "my_decision_needed": true
+        }
+      ],
+      "decisions_for_dapo": [
+        "Approve the added ladder and power-line wording (it lengthens a short how step)."
+      ],
+      "notes": []
+    },
+    "tree-check": {
+      "group": "A",
+      "review_flag": "[HIGH] safety-related (power lines, falling limbs) with no working source",
+      "claims": [
+        {
+          "id": "c1",
+          "field": "why",
+          "text": "Dead branches and weak trees fall in wind, ice and snow storms.",
+          "kind": "hazard"
+        },
+        {
+          "id": "c2",
+          "field": "how[2], how_short[1]",
+          "text": "Hire a certified arborist for removal or pruning near the house.",
+          "kind": "call a pro"
+        },
+        {
+          "id": "c3",
+          "field": "how[2], how_short[1]",
+          "text": "Never trim near power lines; call your utility.",
+          "kind": "never / call a pro"
+        }
+      ],
+      "sources": [
+        {
+          "publisher": "International Society of Arboriculture (TreesAreGood.org)",
+          "title": "Recognizing Tree Risk",
+          "url": "https://www.treesaregood.org/Portals/0/TreesAreGood_Recognizing%20Tree%20Risk_0721.pdf",
+          "retrieved": "2026-11-27",
+          "country": [
+            "CA",
+            "US"
+          ],
+          "tier": "recognized standards/safety body",
+          "audience": "consumer",
+          "verified_via": "direct fetch, PDF text read",
+          "supports": [
+            "c1",
+            "c2",
+            "c3"
+          ],
+          "paraphrase": "Checklist of warning signs (large dead branches, cracks or splits, mushrooms at the base, root heaving with a lean); judging how serious they are is best left to an arborist. Never try to remove branches from or near power lines; call the electricity provider.",
+          "note": "Consumer brochure, PDF."
+        },
+        {
+          "publisher": "International Society of Arboriculture (TreesAreGood.org)",
+          "title": "TreesAreGood Consumer Brochure: Why Hire an Arborist",
+          "url": "https://www.treesaregood.org/Portals/0/TreesAreGood_Why%20Hire%20An%20Arborist_0321.pdf",
+          "retrieved": "2026-11-27",
+          "country": [
+            "CA",
+            "US"
+          ],
+          "tier": "recognized standards/safety body",
+          "audience": "consumer",
+          "verified_via": "direct fetch, PDF text read",
+          "supports": [
+            "c2"
+          ],
+          "paraphrase": "Explains what an ISA Certified Arborist is and why to hire one.",
+          "note": "PDF."
+        },
+        {
+          "publisher": "Electrical Safety Authority (Ontario)",
+          "title": "Homeowner Landscaping & Tree Pruning - ESA",
+          "url": "https://esasafe.com/safety/powerline-safety/landscaping-and-tree-pruning/",
+          "retrieved": "2026-11-27",
+          "country": [
+            "CA"
+          ],
+          "tier": "provincial safety authority",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c1",
+            "c3"
+          ],
+          "paraphrase": "Storm-felled limbs can bring power lines down, and branches touching lines can start fires or shock someone touching the tree. If trees grow too close to power lines, call a certified utility arborist or the local electricity distributor."
+        },
+        {
+          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
+          "title": "Landscaping - Tree Trimming",
+          "url": "https://www.ccohs.ca/oshanswers/safety_haz/landscaping/tree_trimming.html",
+          "retrieved": "2026-11-27",
+          "country": [
+            "CA"
+          ],
+          "tier": "government (federal agency)",
+          "audience": "worker",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c3"
+          ],
+          "paraphrase": "Treat every power line as live, contact the utility before working on trees near lines, and never approach fallen lines. Written for workers."
+        },
+        {
+          "publisher": "Electrical Safety Foundation International (ESFI)",
+          "title": "Power Lines Safety Tips",
+          "url": "https://www.esfi.org/power-lines-safety-tips/",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "recognized safety body",
+          "audience": "consumer",
+          "verified_via": "in-app browser",
+          "supports": [
+            "c3"
+          ],
+          "paraphrase": "Stay well away from power lines and their connections, and report downed lines to the utility."
+        }
+      ],
+      "status": "verified",
+      "not_verified": [
+        "No US government page on homeowner tree work near lines was verified; US coverage comes from ISA and ESFI (recognized bodies)."
+      ],
+      "proposed_text_changes": [],
+      "decisions_for_dapo": [],
+      "notes": [
+        "The task's cost range for arborist work is outside this step and was not checked."
+      ]
+    },
+    "shed-check": {
+      "group": "A",
+      "review_flag": "[HIGH] safety-related (fuel storage) with no working source",
+      "claims": [
+        {
+          "id": "c1",
+          "field": "why",
+          "text": "Sheds often store fuel and chemicals that need safe storage (fire and poisoning hazards).",
+          "kind": "hazard"
+        },
+        {
+          "id": "c2",
+          "field": "how[2]",
+          "text": "Store fuel in approved containers.",
+          "kind": "always"
+        },
+        {
+          "id": "c3",
+          "field": "how[2]",
+          "text": "Keep chemicals sealed, labelled and out of children's reach.",
+          "kind": "always"
+        }
+      ],
+      "sources": [
+        {
+          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
+          "title": "Garages - Fuel Safety",
+          "url": "https://www.ccohs.ca/oshanswers/safety_haz/garages/fuel.html",
+          "retrieved": "2026-11-27",
+          "country": [
+            "CA"
+          ],
+          "tier": "government (federal agency)",
+          "audience": "worker and general",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c1",
+            "c2"
+          ],
+          "paraphrase": "Use only approved portable gas containers (CSA or ULC are given as examples), store as little as needed, and keep them away from heat and ignition sources in a ventilated place."
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "CPSC Promotes Fuel Container Safety During National Consumer Protection Week (March 5-11)",
+          "url": "https://www.cpsc.gov/Newsroom/News-Releases/2023/CPSC-Promotes-Fuel-Container-Safety-During-National-Consumer-Protection-Week-March-5-11",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "in-app browser",
+          "supports": [
+            "c1",
+            "c2",
+            "c3"
+          ],
+          "paraphrase": "Use child-resistant fuel cans kept out of children's reach; store them capped in cool, ventilated areas; never store them in the house, basement or near flames, pilot lights or heaters."
+        },
+        {
+          "publisher": "U.S. Fire Administration (FEMA)",
+          "title": "Basement and Garage Fire Safety",
+          "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/basement-and-garage/",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c1",
+            "c2"
+          ],
+          "paraphrase": "Suggests keeping oil, gasoline, paints, propane and varnishes in a shed away from the house."
+        },
+        {
+          "publisher": "Health Canada",
+          "title": "Use household chemicals safely",
+          "url": "https://www.canada.ca/en/health-canada/services/home-safety/household-chemical-safety.html",
+          "retrieved": "2026-11-27",
+          "country": [
+            "CA"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c3"
+          ],
+          "paraphrase": "Store household chemicals tightly closed in their original containers and out of sight and reach of children and pets."
+        },
+        {
+          "publisher": "U.S. Environmental Protection Agency (EPA)",
+          "title": "Storing Pesticides Safely",
+          "url": "https://www.epa.gov/safepestcontrol/storing-pesticides-safely",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c3"
+          ],
+          "paraphrase": "Keep pesticides in their original labelled containers, out of reach of children and pets, ideally locked in a ventilated utility area or garden shed; child-resistant is not child-proof."
+        }
+      ],
+      "status": "verified",
+      "not_verified": [],
+      "proposed_text_changes": [
+        {
+          "field": "how[2].text",
+          "current": "Store fuel in approved containers and keep chemicals sealed, labelled and out of children's reach.",
+          "proposed": "Store fuel in approved, capped containers away from heat and flames. Keep chemicals closed in their original labelled containers, out of reach of children and pets.",
+          "reason": "\"Sealed, labelled\" becomes \"original labelled containers\" (Health Canada, EPA); adds pets and ignition sources, which every source mentions.",
+          "my_decision_needed": true
+        }
+      ],
+      "decisions_for_dapo": [
+        "Approve the slightly fuller wording."
+      ],
+      "notes": []
+    },
+    "garage-floor-care": {
+      "group": "A",
+      "review_flag": "[HIGH] safety-related (carbon monoxide (engines in closed garage)) with no working source",
+      "claims": [
+        {
+          "id": "c1",
+          "field": "how[2] (implied hazard)",
+          "text": "Carbon monoxide from engines in a garage.",
+          "kind": "hazard"
+        },
+        {
+          "id": "c2",
+          "field": "how[2], how_short[1]",
+          "text": "Never run a car or fuel-powered equipment with the garage door closed.",
+          "kind": "never"
+        }
+      ],
+      "sources": [
+        {
+          "publisher": "Health Canada",
+          "title": "Carbon monoxide: Preventing exposure",
+          "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+          "retrieved": "2026-11-27",
+          "country": [
+            "CA"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c1",
+            "c2"
+          ],
+          "paraphrase": "Don't idle vehicles in the garage even with the garage door open; never run gas-powered equipment in the garage or shed; keep the door between house and garage closed."
+        },
+        {
+          "publisher": "Government of Ontario",
+          "title": "Carbon monoxide safety",
+          "url": "https://www.ontario.ca/page/carbon-monoxide-safety",
+          "retrieved": "2026-11-27",
+          "country": [
+            "CA"
+          ],
+          "tier": "government (provincial)",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c1",
+            "c2"
+          ],
+          "paraphrase": "Never run a vehicle or fuelled engine inside a garage, even with the door open; move a vehicle out right after starting it."
+        },
+        {
+          "publisher": "U.S. Centers for Disease Control and Prevention (CDC)",
+          "title": "Carbon Monoxide (CO) Poisoning Basics",
+          "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "in-app browser (site blocks scripted fetch)",
+          "supports": [
+            "c1",
+            "c2"
+          ],
+          "paraphrase": "Never run a car or truck in a garage attached to the house, even with the door open. For a detached garage, open the door when running a vehicle inside."
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "Carbon-Monoxide-Questions-and-Answers",
+          "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "in-app browser",
+          "supports": [
+            "c1",
+            "c2"
+          ],
+          "paraphrase": "Never leave a car running in an attached garage, even with the door open; never run gasoline-powered tools in or near a garage."
+        },
+        {
+          "publisher": "U.S. Environmental Protection Agency (EPA)",
+          "title": "Carbon Monoxide Poisoning: Protect Your Family and Yourself Factsheet",
+          "url": "https://www.epa.gov/indoor-air-quality-iaq/carbon-monoxide-poisoning-protect-your-family-and-yourself-factsheet",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c1",
+            "c2"
+          ],
+          "paraphrase": "Never run a vehicle inside a garage: carbon monoxide can reach deadly levels even with the door open. Move the vehicle out right after starting it."
+        }
+      ],
+      "status": "verified",
+      "not_verified": [],
+      "proposed_text_changes": [
+        {
+          "field": "how[2].text",
+          "current": "Never run a car or fuel-powered equipment with the garage door closed.",
+          "proposed": "Never run a car or fuel-powered equipment inside the garage, even with the door open.",
+          "reason": "The current wording implies an open door makes it safe. Every source says carbon monoxide can build up even with the door open. Health Canada, Ontario and EPA give no exception; CDC makes one for detached garages only.",
+          "my_decision_needed": true
+        },
+        {
+          "field": "how_short[1]",
+          "current": "Fill cracks; never run engines with the door closed.",
+          "proposed": "Fill cracks; never run engines in the garage, even with the door open.",
+          "reason": "Same reason.",
+          "my_decision_needed": true
+        }
+      ],
+      "decisions_for_dapo": [
+        "Approve the stricter wording (recommended: the current text is less safe than every official source)."
+      ],
+      "notes": []
+    },
+    "hurricane-season-prep": {
+      "group": "A",
+      "review_flag": "[HIGH] safety-related (storm safety) with no working source",
+      "region_coverage": "Hurricane-prone areas: US Atlantic and Gulf coasts (NWS, FEMA, Ready.gov) and Canada (Public Safety Canada's hurricane page). Sources cover both countries.",
+      "claims": [
+        {
+          "id": "c1",
+          "field": "why",
+          "text": "Wind and flying debris break windows and doors, and once the wind gets inside it can lift the roof.",
+          "kind": "hazard"
+        },
+        {
+          "id": "c2",
+          "field": "how[0]",
+          "text": "Check storm shutters work, or have pre-cut, labelled plywood and hardware ready.",
+          "kind": "always"
+        },
+        {
+          "id": "c3",
+          "field": "how[1]",
+          "text": "Have trees near the house trimmed; plan where to bring in outdoor furniture, grills and planters.",
+          "kind": "always"
+        },
+        {
+          "id": "c4",
+          "field": "how[2]",
+          "text": "Review insurance, including flood coverage; photograph home and belongings.",
+          "kind": "always (financial)"
+        },
+        {
+          "id": "c5",
+          "field": "how[3]",
+          "text": "Know your evacuation zone and route; keep an emergency kit ready.",
+          "kind": "always"
+        }
+      ],
+      "sources": [
+        {
+          "publisher": "NOAA National Weather Service",
+          "title": "Actions to Take When a Tropical Storm or Hurricane Threatens",
+          "url": "https://www.weather.gov/safety/hurricane-action",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c1",
+            "c2"
+          ],
+          "paraphrase": "Cover all windows: permanent storm shutters are best, or plywood cut to fit and ready to install. Buy supplies before the season."
+        },
+        {
+          "publisher": "NOAA National Weather Service",
+          "title": "What to Do Before the Tropical Storm or Hurricane",
+          "url": "https://www.weather.gov/safety/hurricane-plan",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c2",
+            "c4",
+            "c5"
+          ],
+          "paraphrase": "Before the season: find out if you are in an evacuation area, build a kit, check equipment such as storm shutters, and review insurance coverage."
+        },
+        {
+          "publisher": "FEMA / Ready.gov",
+          "title": "Hurricanes",
+          "url": "https://www.ready.gov/hurricanes",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c3",
+            "c4",
+            "c5"
+          ],
+          "paraphrase": "Know your evacuation zone and routes, keep insurance and documents up to date, bring in outdoor furniture and consider shutters."
+        },
+        {
+          "publisher": "FEMA",
+          "title": "Six Ways to Prepare Your Home for a Hurricane",
+          "url": "https://www.fema.gov/blog/six-ways-prepare-your-home-hurricane",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "in-app browser",
+          "supports": [
+            "c3",
+            "c4"
+          ],
+          "paraphrase": "Trim or remove trees that could fall on the house, get flood insurance (most home policies exclude floods), and photograph belongings for claims."
+        },
+        {
+          "publisher": "Public Safety Canada (Get Prepared)",
+          "title": "Hurricanes – Get prepared",
+          "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/hurricanes/how-prepare.html",
+          "retrieved": "2026-11-27",
+          "country": [
+            "CA"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c1",
+            "c2",
+            "c3",
+            "c4",
+            "c5"
+          ],
+          "paraphrase": "Prepare a kit and plan, review whether your insurance covers hurricane damage, secure anything that could blow around, board windows with storm shutters (don't tape them), and evacuate if told to."
+        }
+      ],
+      "status": "verified",
+      "not_verified": [
+        "The \"why\" clause \"once the wind gets inside it can lift the roof\" is not stated by any source I opened."
+      ],
+      "proposed_text_changes": [
+        {
+          "field": "why",
+          "current": "Wind and flying debris break windows and doors, and once the wind gets inside it can lift the roof. Preparing before the season starts avoids the last-minute rush.",
+          "proposed": "Wind and flying debris can break windows and doors. Preparing before the season starts avoids the last-minute rush.",
+          "reason": "The roof-lift claim has no verified source. Cut it unless you want me to look further.",
+          "my_decision_needed": true
+        }
+      ],
+      "decisions_for_dapo": [
+        "Cut the unsourced roof-lift clause in \"why\", or keep it and have me look for a source."
+      ],
+      "notes": [
+        "Get Prepared also says not to stay in a mobile home when a hurricane is imminent; the task has no mobile-home line. Not added, since it wasn't flagged."
+      ]
+    },
+    "after-heavy-snow-roof": {
+      "group": "A",
+      "review_flag": "[HIGH] safety-related (roof snow load and collapse) with no working source",
+      "claims": [
+        {
+          "id": "c1",
+          "field": "why",
+          "text": "Very heavy snow can overload roofs, decks and carports.",
+          "kind": "hazard"
+        },
+        {
+          "id": "c2",
+          "field": "how[1], how_short[1]",
+          "text": "Pull snow off the lower edge with a roof rake from the ground. Never climb on a snowy roof.",
+          "kind": "never"
+        },
+        {
+          "id": "c3",
+          "field": "how[1]",
+          "text": "Don't chip at ice; it damages shingles.",
+          "kind": "never"
+        },
+        {
+          "id": "c4",
+          "field": "how[2]",
+          "text": "Warning signs of overload (sagging ceilings, new cracks, creaking, sticking doors): leave that area and call a contractor.",
+          "kind": "keep out / call a pro"
+        },
+        {
+          "id": "c5",
+          "field": "(missing)",
+          "text": "Roof rakes near power lines: an aluminum rake conducts electricity. Not in the text.",
+          "kind": "hazard not covered"
+        },
+        {
+          "id": "c6",
+          "field": "how[3]",
+          "text": "Have a roofer steam ice dams that are leaking.",
+          "kind": "call a pro"
+        }
+      ],
+      "sources": [
+        {
+          "publisher": "Régie du bâtiment du Québec (RBQ)",
+          "title": "Accumulations of snow and ice: how to avoid problems",
+          "url": "https://www.rbq.gouv.qc.ca/en/you-are/owner-or-operator/your-duty-with-regard-to-public-safety/accumulations-of-snow-and-ice-how-to-avoid-problems/",
+          "retrieved": "2026-11-27",
+          "country": [
+            "CA"
+          ],
+          "tier": "government (provincial)",
+          "audience": "owner/consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c1",
+            "c2",
+            "c4",
+            "c5"
+          ],
+          "paraphrase": "Snow can cause roofs to sag and collapse. Snow removal is hard work, so consider a professional; if you do it yourself, use a long-handled roof shovel from the ground, and mind the fall risk and nearby electrical wires. Warning signs include cracks in interior walls, interior doors that jam, and loud creaking; if there are many, evacuate."
+        },
+        {
+          "publisher": "Maine Emergency Management Agency",
+          "title": "Removing Snow from Roofs",
+          "url": "https://www1.maine.gov/mema/hazards/natural-hazards/severe-winter-storms/roof-snow-removal",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "government (state; not on your agency list)",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c1",
+            "c2",
+            "c4",
+            "c5"
+          ],
+          "paraphrase": "Rake small amounts from the ground and stand well back; an aluminum rake conducts electricity, so stay away from where power lines meet the house. Don't climb ladders or go on the roof; that is a job for trained professionals. Don't use flame or electric heat on ice. Signs of stress include sagging, cracks, doors that pop open or stick, and creaking; if seen, evacuate and have the building inspected."
+        },
+        {
+          "publisher": "NOAA National Weather Service (Grand Rapids, MI office)",
+          "title": "Preventing Roof Ice Dams",
+          "url": "https://www.weather.gov/grr/roofIceDams",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c1",
+            "c2"
+          ],
+          "paraphrase": "Roof rakes let you pull snow off from the ground; keeping heavy snow off reduces both ice dams and the chance of roof failure."
+        },
+        {
+          "publisher": "U.S. Occupational Safety and Health Administration (OSHA)",
+          "title": "Winter Weather - Hazards/Precautions",
+          "url": "https://www.osha.gov/winter-weather/hazards",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "government (federal)",
+          "audience": "worker",
+          "verified_via": "in-app browser",
+          "supports": [
+            "c2"
+          ],
+          "paraphrase": "Prefers snow removal methods that keep people off roofs; snow can hide skylights. Written for employers."
+        }
+      ],
+      "status": "partial",
+      "not_verified": [
+        "c3 (\"Don't chip at ice; it damages shingles\") has no verified source. The FEMA snow-load guide and a NIOSH report reportedly cover this, but both PDFs refuse scripted access and I did not read them, so they are not cited.",
+        "\"Call a contractor\" when warning signs appear: the sources say evacuate and have the building inspected (Maine) or deal with the snow load (RBQ). Neither says contractor.",
+        "c6 (\"Have a roofer steam ice dams\") has no verified source. Not a safety claim.",
+        "The main US source here is a state agency (Maine Emergency Management Agency). State agencies are not on your list; I found no federal page I could open that covers the same points (the FEMA snow-load PDF refuses scripted access)."
+      ],
+      "proposed_text_changes": [
+        {
+          "field": "how[1].text",
+          "current": "Pull snow off the lower edge of the roof with a roof rake from the ground. Don't climb on a snowy roof or chip at ice; it damages shingles.",
+          "proposed": "Pull snow off the lower edge of the roof with a roof rake from the ground. Stand well back, and keep the rake away from power lines. Don't climb onto the roof or use a ladder in snow and ice.",
+          "reason": "Adds the power-line and stand-back warnings both sources give; drops the unsourced ice-chipping claim; \"or use a ladder\" is from Maine.",
+          "my_decision_needed": true
+        },
+        {
+          "field": "how[2].text",
+          "current": "Watch for warning signs of overload: sagging ceilings, new cracks, creaking, or interior doors that suddenly stick. If you see them, leave that area and call a contractor.",
+          "proposed": "Watch for warning signs of overload: sagging ceilings, new cracks, creaking, or interior doors that suddenly stick. If you see them, leave the building and have it inspected.",
+          "reason": "Both sources say leave the building (not just the area) and have it checked.",
+          "my_decision_needed": true
+        }
+      ],
+      "decisions_for_dapo": [
+        "Cut \"chip at ice; it damages shingles\" (no verified source), or open the FEMA Snow Load Safety Guide yourself and send it to me to check.",
+        "Accept a US state agency (Maine) as the US source for this task.",
+        "Approve \"leave the building and have it inspected\" in place of \"leave that area and call a contractor\"."
+      ],
+      "notes": []
+    },
+    "flood-season-prep": {
+      "group": "A",
+      "review_flag": "[HIGH] safety-related (electrical panel in floods) with no working source",
+      "claims": [
+        {
+          "id": "c1",
+          "field": "how[2] (implied hazard)",
+          "text": "Electric shock or electrocution from wiring and the panel in a flooded basement.",
+          "kind": "hazard"
+        },
+        {
+          "id": "c2",
+          "field": "how[2]",
+          "text": "Know how to shut off the main power and water, and keep the area around the electrical panel clear.",
+          "kind": "always"
+        },
+        {
+          "id": "c3",
+          "field": "(missing)",
+          "text": "Never shut off power yourself if there is water present or you are standing in water; stay out of a basement where water is near outlets or the panel and call the utility. Not in the text.",
+          "kind": "never (not covered)"
+        },
+        {
+          "id": "c4",
+          "field": "how[1]",
+          "text": "Check your insurance covers overland flooding and sewer backup; many policies don't by default.",
+          "kind": "financial"
+        }
+      ],
+      "sources": [
+        {
+          "publisher": "Public Safety Canada (Get Prepared)",
+          "title": "Floods – Get prepared",
+          "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/floods/how-prepare.html",
+          "retrieved": "2026-11-27",
+          "country": [
+            "CA"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c2",
+            "c3"
+          ],
+          "paraphrase": "Learn how to turn off utilities such as electricity and gas, but do not try to shut off electricity if any water is present. Also suggests a sump pump and backflow valve."
+        },
+        {
+          "publisher": "Electrical Safety Authority (Ontario)",
+          "title": "Flood Safety - ESA",
+          "url": "https://esasafe.com/safety/storm-safety/flood-safety/",
+          "retrieved": "2026-11-27",
+          "country": [
+            "CA"
+          ],
+          "tier": "provincial safety authority",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c1",
+            "c3"
+          ],
+          "paraphrase": "Electricity travels through water and wet floors. Don't enter a basement if water is above outlets, baseboard heaters or the furnace, or near the panel; call the utility to disconnect power, and have a licensed electrical contractor check the system before power is restored."
+        },
+        {
+          "publisher": "Public Health Agency of Canada",
+          "title": "Climate change, floods and your health",
+          "url": "https://www.canada.ca/en/public-health/services/health-promotion/environmental-public-health-climate-change/climate-change-public-health-factsheets-floods.html",
+          "retrieved": "2026-11-27",
+          "country": [
+            "CA"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c1",
+            "c2"
+          ],
+          "paraphrase": "Flooded buildings can have damaged wiring; stay out of floodwater near outlets, shut power to the flooded area at the breaker box, and ask the utility for help if needed."
+        },
+        {
+          "publisher": "FEMA / Ready.gov",
+          "title": "Floods",
+          "url": "https://www.ready.gov/floods",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c2",
+            "c3",
+            "c4"
+          ],
+          "paraphrase": "Don't touch electrical equipment if it is wet or you are standing in water; turn off electricity only if it is safe to do so. Move valuables higher. Homeowner policies do not cover flooding (US)."
+        },
+        {
+          "publisher": "Electrical Safety Foundation International (ESFI)",
+          "title": "Flood Electrical Safety: High Water, High Stakes",
+          "url": "https://www.esfi.org/flood-electrical-safety-high-water-high-stakes/",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "recognized safety body",
+          "audience": "consumer",
+          "verified_via": "in-app browser",
+          "supports": [
+            "c1",
+            "c3"
+          ],
+          "paraphrase": "Don't touch a breaker with wet hands or while standing on a wet surface; after flooding, keep the power off until an electrician has inspected the system."
+        }
+      ],
+      "status": "verified",
+      "not_verified": [
+        "Canadian insurance wording (\"overland flooding and sewer backup\") was not on the Get Prepared flood page; I did not verify a Canadian source for it. Not a safety claim."
+      ],
+      "proposed_text_changes": [
+        {
+          "field": "how[2].text",
+          "current": "Know how to shut off the main power and water, and keep the area around the electrical panel clear.",
+          "proposed": "Know how to shut off the main power and water, and keep the area around the electrical panel clear. Never touch the panel if there's water on the floor or you're wet. If water is near outlets or the panel, stay out and call your utility.",
+          "reason": "Adds the missing \"if water is present, don't\" step that Get Prepared, ESA, Ready.gov and ESFI all give.",
+          "my_decision_needed": true
+        },
+        {
+          "field": "how_short[1]",
+          "current": "Check your insurance covers overland flooding and sewer backup.",
+          "proposed": "Know how to shut off power, but never touch the panel if there's water.",
+          "reason": "The short version currently drops the electrical step entirely. Optional: you may prefer to keep insurance in the short version.",
+          "my_decision_needed": true
+        }
+      ],
+      "decisions_for_dapo": [
+        "Approve the added \"never touch the panel if there's water\" step.",
+        "Choose what the two-line short version should carry: insurance (current) or the electrical safety line."
+      ],
+      "notes": [
+        "Your brief says the text doesn't mention the panel or power. The full how[2] does; it's the short version (how_short) and the safety condition that are missing."
+      ]
+    },
+    "tornado-shelter-plan": {
+      "group": "A",
+      "review_flag": "[HIGH] safety-related (storm shelter safety) with no working source",
+      "region_coverage": "Tornado-prone areas in both Canada and the US. Sources cover both countries.",
+      "claims": [
+        {
+          "id": "c1",
+          "field": "why",
+          "text": "A tornado warning can give very little notice.",
+          "kind": "hazard"
+        },
+        {
+          "id": "c2",
+          "field": "how[0]",
+          "text": "Safest spot: a basement or storm shelter, or else a small interior room on the lowest floor with no windows.",
+          "kind": "always"
+        },
+        {
+          "id": "c3",
+          "field": "how[1]",
+          "text": "Keep shoes, a flashlight, a battery or crank radio and helmets for children there if you can.",
+          "kind": "always"
+        },
+        {
+          "id": "c4",
+          "field": "how[2]",
+          "text": "Practise getting there with everyone, and set up phone alerts for warnings.",
+          "kind": "always"
+        },
+        {
+          "id": "c5",
+          "field": "how[3]",
+          "text": "Mobile homes don't offer safe shelter from tornadoes. Plan where you'll go instead.",
+          "kind": "keep out"
+        }
+      ],
+      "sources": [
+        {
+          "publisher": "Public Safety Canada (Get Prepared)",
+          "title": "Tornadoes – Get prepared",
+          "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/tornados/how-prepare.html",
+          "retrieved": "2026-11-27",
+          "country": [
+            "CA"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c2",
+            "c3",
+            "c4",
+            "c5"
+          ],
+          "paraphrase": "The safest place is the lowest, most central room, ideally a basement; don't open windows. Mobile homes offer little protection, so go to a sturdy building. Keep a kit and plan, have a way to get alerts, and wear sturdy shoes afterwards because of debris."
+        },
+        {
+          "publisher": "FEMA / Ready.gov",
+          "title": "Tornadoes",
+          "url": "https://www.ready.gov/tornadoes",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c2",
+            "c4"
+          ],
+          "paraphrase": "Identify and practise going to a safe shelter; the next best option is a small, interior, windowless room or basement on the lowest level. Use emergency alerts and NOAA Weather Radio."
+        },
+        {
+          "publisher": "NOAA National Weather Service",
+          "title": "What to do During a Tornado",
+          "url": "https://www.weather.gov/safety/tornado-during",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c2",
+            "c5"
+          ],
+          "paraphrase": "At home, go to the basement, safe room or an interior room away from windows. Mobile homes are not safe."
+        },
+        {
+          "publisher": "NOAA National Weather Service",
+          "title": "Prepare! Don't let Tornadoes Take You by Surprise",
+          "url": "https://www.weather.gov/safety/tornado-prepare",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c3",
+            "c4"
+          ],
+          "paraphrase": "Listen to NOAA Weather Radio or local news for watches and warnings; hold regular family drills."
+        },
+        {
+          "publisher": "U.S. Centers for Disease Control and Prevention (CDC)",
+          "title": "Preparing for a Tornado",
+          "url": "https://www.cdc.gov/tornadoes/safety/index.html",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "in-app browser",
+          "supports": [
+            "c3",
+            "c5"
+          ],
+          "paraphrase": "Use a NOAA weather radio with battery backup. If you live in a mobile home, pick a nearby building you can reach quickly; don't stay in the mobile home."
+        },
+        {
+          "publisher": "U.S. Centers for Disease Control and Prevention (CDC)",
+          "title": "Safety Guidelines: During a Tornado",
+          "url": "https://www.cdc.gov/tornadoes/safety/stay-safe-during-a-tornado-safety.html",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "in-app browser",
+          "supports": [
+            "c2",
+            "c3"
+          ],
+          "paraphrase": "The safest place is the interior of a basement, otherwise an inside room without windows on the lowest floor. CDC has no evidence on helmets, but if people use them they should keep them where they can grab them fast; a helmet is not a substitute for shelter."
+        }
+      ],
+      "status": "verified",
+      "not_verified": [
+        "No source limits helmets to children; CDC's statement is about helmets for anyone.",
+        "c1 (\"a tornado warning can give very little notice\") is background, not an instruction; no source states it in those words."
+      ],
+      "proposed_text_changes": [
+        {
+          "field": "how[1].text",
+          "current": "Keep shoes, a flashlight, a battery or crank radio and helmets for children there if you can.",
+          "proposed": "Keep sturdy shoes, a flashlight and a battery or crank radio there. If you use helmets, keep them there too.",
+          "reason": "CDC frames helmets as optional and for anyone, kept where you shelter; Get Prepared says \"sturdy shoes\".",
+          "my_decision_needed": true
+        }
+      ],
+      "decisions_for_dapo": [
+        "Approve the helmet wording change (small)."
+      ],
+      "notes": []
+    },
+    "wind-warning-actions": {
+      "group": "A",
+      "review_flag": "[HIGH] safety-related (downed power lines) with no working source",
+      "claims": [
+        {
+          "id": "c1",
+          "field": "why",
+          "text": "Loose items become projectiles; downed lines and damaged trees are the biggest hazards afterwards.",
+          "kind": "hazard"
+        },
+        {
+          "id": "c2",
+          "field": "how[0]",
+          "text": "Before: bring in or tie down outdoor items; close shutters or board windows; park cars away from trees.",
+          "kind": "always"
+        },
+        {
+          "id": "c3",
+          "field": "how[1], how_short[1]",
+          "text": "After: stay away from downed power lines and report them to your utility.",
+          "kind": "keep out"
+        },
+        {
+          "id": "c4",
+          "field": "how[2]",
+          "text": "When it's safe, walk around and look for damage; photograph it and call your insurer or condo board.",
+          "kind": "conditional"
+        }
+      ],
+      "sources": [
+        {
+          "publisher": "Public Safety Canada (Get Prepared)",
+          "title": "Power outages - Get prepared",
+          "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/power-outages/how-prepare.html",
+          "retrieved": "2026-11-27",
+          "country": [
+            "CA"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c3"
+          ],
+          "paraphrase": "Don't touch power lines, stay away from them, and report downed lines to the right local officials."
+        },
+        {
+          "publisher": "Public Safety Canada (Get Prepared)",
+          "title": "Hurricanes – Get prepared",
+          "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/hurricanes/how-prepare.html",
+          "retrieved": "2026-11-27",
+          "country": [
+            "CA"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c1",
+            "c2",
+            "c3"
+          ],
+          "paraphrase": "Secure anything that could blow around; flying objects such as bins and lawn furniture injure people. After the storm, watch for unstable trees and downed lines and keep a set distance away (it gives 10 m)."
+        },
+        {
+          "publisher": "Electrical Safety Foundation International (ESFI)",
+          "title": "Power Lines Safety Tips",
+          "url": "https://www.esfi.org/power-lines-safety-tips/",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "recognized safety body",
+          "audience": "consumer",
+          "verified_via": "in-app browser",
+          "supports": [
+            "c3"
+          ],
+          "paraphrase": "Assume every downed line is live; stay away from it and anything it touches, such as a fence or tree limb, and report it to the utility. Never touch a person in contact with a line."
+        },
+        {
+          "publisher": "NOAA National Weather Service",
+          "title": "After a High Wind Event",
+          "url": "https://www.weather.gov/safety/wind-after",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c3"
+          ],
+          "paraphrase": "Report downed power lines to the police."
+        },
+        {
+          "publisher": "NOAA National Weather Service",
+          "title": "What to Do After Severe Weather",
+          "url": "https://www.weather.gov/safety/thunderstorm-after",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c3",
+            "c4"
+          ],
+          "paraphrase": "Once the threat has passed, check your property for damage in protective clothing, report downed lines to local authorities, and stay out of damaged buildings."
+        },
+        {
+          "publisher": "FEMA / Ready.gov",
+          "title": "Hurricanes",
+          "url": "https://www.ready.gov/hurricanes",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c2",
+            "c4"
+          ],
+          "paraphrase": "Bring in outside furniture; afterwards, document damage with photos and contact your insurer."
+        }
+      ],
+      "status": "verified",
+      "not_verified": [
+        "\"Park cars away from trees\" is not stated as a pre-storm step by any source I opened (Get Prepared only mentions avoiding parking near tall objects while sheltering in a vehicle). Low-risk advice; left as is."
+      ],
+      "proposed_text_changes": [
+        {
+          "field": "how[1].text",
+          "current": "After: stay away from downed power lines and report them to your utility.",
+          "proposed": "After: stay well away from downed power lines and anything touching them. Treat them as live and report them to your utility.",
+          "reason": "ESFI and Get Prepared both say to treat lines as live and keep clear of objects they touch.",
+          "my_decision_needed": true
+        }
+      ],
+      "decisions_for_dapo": [
+        "Whether to add a distance. Get Prepared says 10 m; ESFI says 10 feet in one place and up to 35 feet of energized ground in another. I recommend no number, since the two countries' sources disagree and a converted figure would be a new number."
+      ],
+      "notes": []
+    },
+    "roof-ground-inspection": {
+      "group": "B",
+      "review_flag": "[MED] safety-related (roof (checked from the ground)) with no source",
+      "claims": [
+        {
+          "id": "c1",
+          "field": "how[0] (implied hazard)",
+          "text": "Falls from the roof.",
+          "kind": "hazard"
+        },
+        {
+          "id": "c2",
+          "field": "how[0], how_short[0]",
+          "text": "Use binoculars from the yard or street. Don't climb onto the roof.",
+          "kind": "never"
+        }
+      ],
+      "sources": [
+        {
+          "publisher": "Maine Emergency Management Agency",
+          "title": "Removing Snow from Roofs",
+          "url": "https://www1.maine.gov/mema/hazards/natural-hazards/severe-winter-storms/roof-snow-removal",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "government (state; not on your agency list)",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c1",
+            "c2"
+          ],
+          "paraphrase": "As a rule, anything that requires getting onto your roof may be too dangerous for anyone but a trained professional. (Said in the context of winter snow removal.)"
+        },
+        {
+          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
+          "title": "CCOHS: Health and Safety Report - Past Issues",
+          "url": "https://www.ccohs.ca/newsletters/hsreport/issues/2016/08/ezine.html",
+          "retrieved": "2026-11-27",
+          "country": [
+            "CA"
+          ],
+          "tier": "government (federal agency)",
+          "audience": "worker",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c1"
+          ],
+          "paraphrase": "Roof falls injure many workers each year; never work on a wet or snow-covered roof. Written for workers.",
+          "note": "Volume 14, Issue 8 (2016), article \"Up on the Roof - Keeping it Safe\"."
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "HOME SAFE - OUTDOOR REPAIRS",
+          "url": "https://www.cpsc.gov/s3fs-public/Home_Safe_Outdoor-Repairs_checklist_COVID19_FINAL_0.pdf",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "direct fetch, PDF text read",
+          "supports": [
+            "c1"
+          ],
+          "paraphrase": "Consumer checklist: falls from ladders cause injuries up to death; take ladder precautions.",
+          "note": "PDF checklist."
+        }
+      ],
+      "status": "partial",
+      "not_verified": [
+        "No government or safety-body page I could open recommends a binocular check from the ground for homeowners. (Home-inspector training material from InterNACHI describes it, but InterNACHI is not in your source tiers, so it is not cited.)",
+        "The only source close to \"don't climb onto the roof\" is a US state agency (Maine), in a winter context; state agencies are not on your list."
+      ],
+      "proposed_text_changes": [],
+      "decisions_for_dapo": [
+        "Accept partial support: the \"don't climb\" instruction is more cautious than the sources, the binocular method itself has no tier-a or tier-b source, and the closest support is a US state agency (Maine)."
+      ],
+      "notes": []
+    },
+    "skylight-check": {
+      "group": "B",
+      "review_flag": "[MED] safety-related (roof / skylight) with no source",
+      "claims": [
+        {
+          "id": "c1",
+          "field": "how[1] (implied hazard)",
+          "text": "Falling through a skylight or off the roof while checking it.",
+          "kind": "hazard"
+        },
+        {
+          "id": "c2",
+          "field": "how[1]",
+          "text": "Check flashing from the ground or a safe vantage point.",
+          "kind": "conditional"
+        },
+        {
+          "id": "c3",
+          "field": "how[2]",
+          "text": "Call a roofer or the skylight installer about any leak or failed seal.",
+          "kind": "call a pro"
+        }
+      ],
+      "sources": [
+        {
+          "publisher": "Ontario Ministry of Labour, Immigration, Training and Skills Development",
+          "title": "Workers falling through skylights",
+          "url": "https://www.ontario.ca/page/workers-falling-through-skylights",
+          "retrieved": "2026-11-27",
+          "country": [
+            "CA"
+          ],
+          "tier": "government (provincial)",
+          "audience": "worker",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c1",
+            "c2"
+          ],
+          "paraphrase": "Skylights are built for snow loads but can break under a person's weight, and plastic domes weaken over time; treat every skylight as a fall hazard unless proven otherwise. Written for workplaces."
+        },
+        {
+          "publisher": "U.S. Occupational Safety and Health Administration (OSHA)",
+          "title": "Winter Weather - Hazards/Precautions",
+          "url": "https://www.osha.gov/winter-weather/hazards",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "government (federal)",
+          "audience": "worker",
+          "verified_via": "in-app browser",
+          "supports": [
+            "c1"
+          ],
+          "paraphrase": "Snow on a roof can hide skylights that people fall through. Written for employers."
+        }
+      ],
+      "status": "partial",
+      "not_verified": [
+        "Both sources are written for workers. No consumer page on homeowners checking skylights was found.",
+        "c3 (call a roofer or the installer about leaks) is a call-a-pro step with no source."
+      ],
+      "proposed_text_changes": [
+        {
+          "field": "how[1].text",
+          "current": "From the ground or a safe vantage point, check flashing and debris around the skylight on the roof.",
+          "proposed": "From the ground or a safe vantage point, check flashing and debris around the skylight. Never step or lean on a skylight; it may not hold your weight.",
+          "reason": "Ontario and OSHA both describe skylights breaking under a person. Adds the hazard in plain words.",
+          "my_decision_needed": true
+        }
+      ],
+      "decisions_for_dapo": [
+        "Approve the added skylight warning, sourced from worker-safety pages."
+      ],
+      "notes": []
+    },
+    "roof-pro-inspection": {
+      "group": "B",
+      "review_flag": "[MED] safety-related (roof (hired roofer)) with no source",
+      "claims": [
+        {
+          "id": "c1",
+          "field": "why",
+          "text": "A roofer can safely check the roof up close (that is, roof work is a job for a professional).",
+          "kind": "call a pro"
+        },
+        {
+          "id": "c2",
+          "field": "how[0], how_short[0]",
+          "text": "Book a licensed roofer for an inspection.",
+          "kind": "call a pro"
+        }
+      ],
+      "sources": [
+        {
+          "publisher": "U.S. Federal Trade Commission (FTC)",
+          "title": "How To Avoid a Home Improvement Scam",
+          "url": "https://consumer.ftc.gov/articles/how-avoid-home-improvement-scam",
+          "retrieved": "2026-11-27",
+          "country": [
+            "US"
+          ],
+          "tier": "government (federal)",
+          "audience": "consumer",
+          "verified_via": "in-app browser",
+          "supports": [
+            "c2"
+          ],
+          "paraphrase": "Consider only licensed, insured contractors; confirm the licence with your state or county and ask for proof of insurance."
+        },
+        {
+          "publisher": "Government of Alberta",
+          "title": "Hiring a contractor",
+          "url": "https://www.alberta.ca/hiring-contractor",
+          "retrieved": "2026-11-27",
+          "country": [
+            "CA"
+          ],
+          "tier": "government (provincial)",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c2"
+          ],
+          "paraphrase": "Check that the contractor and workers have Workers' Compensation coverage and liability insurance; prepaid contractors must be licensed by Service Alberta."
+        },
+        {
+          "publisher": "Régie du bâtiment du Québec (RBQ)",
+          "title": "Choosing a contractor",
+          "url": "https://www.rbq.gouv.qc.ca/en/you-are/citizen/renovation-work/choosing-a-contractor/",
+          "retrieved": "2026-11-27",
+          "country": [
+            "CA"
+          ],
+          "tier": "government (provincial)",
+          "audience": "consumer",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c2"
+          ],
+          "paraphrase": "In Quebec, anyone doing home renovation work must hold an RBQ licence; check it in the RBQ register."
+        },
+        {
+          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
+          "title": "CCOHS: Health and Safety Report - Past Issues",
+          "url": "https://www.ccohs.ca/newsletters/hsreport/issues/2016/08/ezine.html",
+          "retrieved": "2026-11-27",
+          "country": [
+            "CA"
+          ],
+          "tier": "government (federal agency)",
+          "audience": "worker",
+          "verified_via": "direct fetch",
+          "supports": [
+            "c1"
+          ],
+          "paraphrase": "Says falls from rooftops injure many Canadian workers, and that roof work needs safe procedures, training and well-maintained fall-protection gear. Written for workers.",
+          "note": "Volume 14, Issue 8 (2016), article \"Up on the Roof - Keeping it Safe\"."
+        }
+      ],
+      "status": "partial",
+      "not_verified": [
+        "\"Licensed\" fits Quebec and US states that license contractors, but not everywhere: Alberta's page stresses insurance and WCB coverage and names a licence requirement only for prepaid contractors. I did not survey every province and state."
+      ],
+      "proposed_text_changes": [
+        {
+          "field": "how[0].text",
+          "current": "Book a licensed roofer for an inspection (not a sales visit). Ask for photos and a written condition report.",
+          "proposed": "Book a qualified roofer for an inspection (not a sales visit). Check they're insured and, where your province or state requires it, licensed. Ask for photos and a written condition report.",
+          "reason": "\"Licensed\" overstates what applies across Canada; the sources agree on insurance and on checking a licence where one is required.",
+          "my_decision_needed": true
+        },
+        {
+          "field": "how_short[0]",
+          "current": "Book a licensed roofer for an inspection with photos.",
+          "proposed": "Book an insured roofer for an inspection with photos.",
+          "reason": "Same reason.",
+          "my_decision_needed": true
+        }
+      ],
+      "decisions_for_dapo": [
+        "Keep \"licensed roofer\" or switch to \"qualified, insured, licensed where required\" (recommended)."
+      ],
+      "notes": [
+        "The cost estimate on this task is outside this step and was not checked."
+      ]
+    }
+  }
+}
