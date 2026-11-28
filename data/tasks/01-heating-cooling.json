@@ -124,7 +124,7 @@
       "why": "A technician checks the burner, heat exchanger, venting and safety controls. A cracked heat exchanger or blocked vent can leak carbon monoxide.",
       "how": [
         {
-          "text": "Call a licensed heating contractor a few weeks before the heating season, before the fall rush."
+          "text": "Call a qualified heating technician, licensed where your province or state requires it, a few weeks before the heating season, before the fall rush."
         },
         {
           "text": "Ask for a combustion and safety check, not just a cleaning."
@@ -138,7 +138,7 @@
         }
       ],
       "how_short": [
-        "Book a licensed heating tech before the fall rush.",
+        "Book a qualified heating tech before the fall rush.",
         "Ask for a combustion and safety check, and log the visit."
       ],
       "minutes": [
@@ -174,7 +174,171 @@
       ],
       "priority": 5,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "Health Canada",
+          "title": "Carbon monoxide: Preventing exposure",
+          "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Fuel-burning appliances can leak carbon monoxide.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Have a professional inspect fuel-burning appliances every year.",
+              "fields": [
+                "how[0]",
+                "how[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Keep fuel-burning appliances maintained and have a professional inspect them at least once a year or as the manufacturer says.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "Government of Ontario",
+          "title": "Carbon monoxide safety",
+          "url": "https://www.ontario.ca/page/carbon-monoxide-safety",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Have a professional inspect fuel-burning appliances every year.",
+              "fields": [
+                "how[0]",
+                "how[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "provincial",
+          "audience": "consumer",
+          "paraphrase": "Have fuel-burning appliances, chimneys and vents cleaned and inspected by professionals every year before cold weather.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "Technical Safety BC",
+          "title": "Carbon Monoxide Safety",
+          "url": "https://www.technicalsafetybc.ca/public-safety/carbon-monoxide-safety",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Have a professional inspect fuel-burning appliances every year.",
+              "fields": [
+                "how[0]",
+                "how[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "provincial",
+          "audience": "consumer",
+          "paraphrase": "Book a yearly inspection with a licensed gas contractor so appliances stay safe and properly vented; furnaces are named as a carbon monoxide source.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "Provincial safety authority. The search result address (technicalsafetybc.ca/guidelines-gas-service-industry-carbon-monoxide) now forwards here; this is the address of the page that was read."
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "Carbon-Monoxide-Questions-and-Answers",
+          "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Fuel-burning appliances can leak carbon monoxide.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Have a professional inspect fuel-burning appliances every year.",
+              "fields": [
+                "how[0]",
+                "how[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Have the heating system professionally inspected and serviced every year; the inspector should also check chimneys and flues for blockages, corrosion and loose or broken connections.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "U.S. Centers for Disease Control and Prevention (CDC)",
+          "title": "Carbon Monoxide (CO) Poisoning Basics",
+          "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Have a professional inspect fuel-burning appliances every year.",
+              "fields": [
+                "how[0]",
+                "how[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Have the heating system, water heater and other gas, oil or coal appliances serviced by a qualified technician every year.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "U.S. Environmental Protection Agency (EPA)",
+          "title": "Carbon Monoxide Poisoning: Protect Your Family and Yourself Factsheet",
+          "url": "https://www.epa.gov/indoor-air-quality-iaq/carbon-monoxide-poisoning-protect-your-family-and-yourself-factsheet",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Fuel-burning appliances can leak carbon monoxide.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Have a professional inspect fuel-burning appliances every year.",
+              "fields": [
+                "how[0]",
+                "how[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "A leaking furnace is listed as a carbon monoxide source; hire a certified professional to inspect, clean and tune fuel-burning appliances every year.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        }
+      ],
       "legacy_sources": [
         {
           "org": "Health Canada",
@@ -193,7 +357,7 @@
       "why": "A rusting or leaking oil tank can contaminate soil and water, and cleanup is expensive. Most insurers ask about tank condition.",
       "how": [
         {
-          "text": "Look over the tank, legs and lines for rust, wet spots, drips or a fuel smell."
+          "text": "Look over the tank, legs and lines for rust, wet spots, drips or a fuel smell. Don't press on rust bubbles or damp spots; a corroded tank can start leaking."
         },
         {
           "text": "Check the vent and fill pipes outside are capped and not blocked by snow or plants."
@@ -202,7 +366,7 @@
           "text": "Make sure the gauge works and the filter housing isn't weeping."
         },
         {
-          "text": "Call your oil supplier or a tank inspector right away if you see a leak."
+          "text": "Call your oil supplier or a licensed tank installer right away if you see a leak, and report any spill to your provincial or state environment department."
         }
       ],
       "how_short": [
@@ -230,8 +394,128 @@
         "flood_prone"
       ],
       "priority": 4,
-      "safety": true,
-      "sources": [],
+      "safety": false,
+      "sources": [
+        {
+          "publisher": "Government of New Brunswick",
+          "title": "Guidelines on oil tank maintenance and spill prevention",
+          "url": "https://www.gnb.ca/en/topic/environment-resources/waste-management/oil-tank-maintenance.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Leaking oil tanks are a common source of spills.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Look for rust, wet spots, drips and a fuel smell.",
+              "fields": [
+                "how[0]",
+                "how_short[0]"
+              ]
+            },
+            {
+              "claim": "Call a professional about a leak.",
+              "fields": [
+                "how[3]"
+              ]
+            },
+            {
+              "claim": "Don't press on rust bubbles or damp spots.",
+              "fields": [
+                "how[0]"
+              ]
+            },
+            {
+              "claim": "Report any spill to your provincial or state environment department.",
+              "fields": [
+                "how[3]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "provincial",
+          "audience": "consumer",
+          "paraphrase": "Domestic tanks cause a large share of reported oil spills. Have the tank inspected yearly by a licensed installer; check it yourself for dents, cracks and rust blisters without pushing on weak spots, look for staining underneath, and treat a stronger oil smell as a reason to look further. Report a known or suspected spill to the province.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "Government of Nova Scotia (Fuel Safety)",
+          "title": "Domestic Oil Tanks",
+          "url": "https://novascotia.ca/lae/fuelsafety/petroleum-domestic/",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Look for rust, wet spots, drips and a fuel smell.",
+              "fields": [
+                "how[0]",
+                "how[1]"
+              ]
+            },
+            {
+              "claim": "Call a professional about a leak.",
+              "fields": [
+                "how[3]"
+              ]
+            },
+            {
+              "claim": "Don't press on rust bubbles or damp spots.",
+              "fields": [
+                "how[0]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "provincial",
+          "audience": "consumer",
+          "paraphrase": "Check the tank for rust from time to time and be careful with damp spots or rust bubbles, since light pressure can open a leak; inspect the vent and fill pipes and the tank bottom before and after each fill; have a service professional look at any weep right away.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "The page's browser title is blank apart from \"| novascotia.ca\"; the title given is its heading."
+        },
+        {
+          "publisher": "Maine Department of Environmental Protection",
+          "title": "Check Your Tank, Prevent a Leak",
+          "url": "https://www.maine.gov/dep/waste/publications/check-your-tank.html",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Leaking oil tanks are a common source of spills.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Look for rust, wet spots, drips and a fuel smell.",
+              "fields": [
+                "how[0]",
+                "how[1]",
+                "how[2]",
+                "how_short[0]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "state",
+          "audience": "consumer",
+          "paraphrase": "Checklist: rust, weeps, wet spots or dents on the tank, drips around the filter and valves, a blocked vent, and staining around the tank all point to a leak or weak spot.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "Heading shown on the page; the browser title is \"Is Your Tank in Shape?\". Read in a browser (the site blocks scripted fetches)."
+        }
+      ],
       "legacy_sources": [
         {
           "org": "Manufacturer guidance",
@@ -249,7 +533,7 @@
           "text": "Find the vent pipes on the outside wall (often two white plastic pipes) and any chimney or vent cap."
         },
         {
-          "text": "Clear snow, ice, leaves and nests from around them. Don't pile shovelled snow nearby."
+          "text": "Clear snow, ice, leaves and nests from around them, and keep snow cleared from the vents."
         },
         {
           "text": "Check again after every heavy snowfall or drifting storm."
@@ -283,7 +567,111 @@
       ],
       "priority": 5,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "Health Canada",
+          "title": "Carbon monoxide: Preventing exposure",
+          "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Keep outside vents clear of snow and debris, and check after storms.",
+              "fields": [
+                "how[1]",
+                "how[2]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Check exhaust vents during and after snowstorms so they are not blocked by ice, snow or debris, including furnace, dryer and fireplace vents.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "Government of Ontario",
+          "title": "Carbon monoxide safety",
+          "url": "https://www.ontario.ca/page/carbon-monoxide-safety",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Keep outside vents clear of snow and debris, and check after storms.",
+              "fields": [
+                "how[1]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "provincial",
+          "audience": "consumer",
+          "paraphrase": "Keep outside vents and chimneys for the dryer, furnace, stove and fireplace clear of snow and debris at all times.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "Technical Safety BC",
+          "title": "Carbon Monoxide Safety",
+          "url": "https://www.technicalsafetybc.ca/public-safety/carbon-monoxide-safety",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Keep outside vents clear of snow and debris, and check after storms.",
+              "fields": [
+                "how[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "provincial",
+          "audience": "consumer",
+          "paraphrase": "Check that exhaust vents, flues, chimneys and air intakes are free of snow, ice, leaves and other debris.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "Provincial safety authority. The search result address (technicalsafetybc.ca/guidelines-gas-service-industry-carbon-monoxide) now forwards here; this is the address of the page that was read."
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "CPSC Issues Winter Weather Safety Tips to Prevent Fires and Carbon Monoxide Poisoning",
+          "url": "https://www.cpsc.gov/Newsroom/News-Releases/2026/CPSC-Issues-Winter-Weather-Safety-Tips-to-Prevent-Fires-and-Carbon-Monoxide-Poisoning",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Blocked vents let carbon monoxide build up inside.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Keep outside vents clear of snow and debris, and check after storms.",
+              "fields": [
+                "how[1]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Clear snow away from outside vents of fuel-burning appliances such as furnaces so carbon monoxide does not build up in the house.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        }
+      ],
       "legacy_sources": [
         {
           "org": "Health Canada",
@@ -331,7 +719,84 @@
       "climate_boost": [],
       "priority": 5,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "Health Canada",
+          "title": "Carbon monoxide: Preventing exposure",
+          "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "After a storm, clear snow and ice from furnace, boiler and dryer vents.",
+              "fields": [
+                "how[0]",
+                "how_short[0]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Check exhaust vents during and after snowstorms, naming the dryer, furnace, fireplace and other vented appliances.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "Government of Ontario",
+          "title": "Carbon monoxide safety",
+          "url": "https://www.ontario.ca/page/carbon-monoxide-safety",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "After a storm, clear snow and ice from furnace, boiler and dryer vents.",
+              "fields": [
+                "how[0]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "provincial",
+          "audience": "consumer",
+          "paraphrase": "Keep outside vents for the dryer, furnace and other fuel-burning appliances clear of snow and debris.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "CPSC Issues Winter Weather Safety Tips to Prevent Fires and Carbon Monoxide Poisoning",
+          "url": "https://www.cpsc.gov/Newsroom/News-Releases/2026/CPSC-Issues-Winter-Weather-Safety-Tips-to-Prevent-Fires-and-Carbon-Monoxide-Poisoning",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "A buried vent can let carbon monoxide build up inside.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "After a storm, clear snow and ice from furnace, boiler and dryer vents.",
+              "fields": [
+                "how[0]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Clear snow from outside vents of fuel-burning appliances so carbon monoxide does not build up indoors.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        }
+      ],
       "legacy_sources": [
         {
           "org": "Health Canada",
@@ -446,7 +911,7 @@
       "why": "A technician checks the burner, venting, pressure relief valve and expansion tank. Fuel-burning boilers can leak carbon monoxide if venting or combustion is off.",
       "how": [
         {
-          "text": "Book a licensed heating contractor before the heating season."
+          "text": "Book a qualified heating technician, licensed where your province or state requires it, before the heating season."
         },
         {
           "text": "Ask them to check combustion, venting, the relief valve and the expansion tank."
@@ -456,7 +921,7 @@
         }
       ],
       "how_short": [
-        "Book a licensed heating tech before the season.",
+        "Book a qualified heating tech before the season.",
         "Ask for combustion, venting and relief-valve checks."
       ],
       "minutes": [
@@ -493,7 +958,117 @@
       ],
       "priority": 5,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "Health Canada",
+          "title": "Carbon monoxide: Preventing exposure",
+          "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Fuel-burning appliances can leak carbon monoxide.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Have a professional inspect the boiler every year.",
+              "fields": [
+                "how[0]",
+                "how[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Have a professional inspect fuel-burning appliances at least once a year or as the manufacturer says.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "Technical Safety BC",
+          "title": "Carbon Monoxide Safety",
+          "url": "https://www.technicalsafetybc.ca/public-safety/carbon-monoxide-safety",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Fuel-burning appliances can leak carbon monoxide.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Have a professional inspect the boiler every year.",
+              "fields": [
+                "how[0]",
+                "how[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "provincial",
+          "audience": "consumer",
+          "paraphrase": "Boilers are named as a carbon monoxide source; book yearly inspections with a licensed gas contractor.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "Provincial safety authority. The search result address (technicalsafetybc.ca/guidelines-gas-service-industry-carbon-monoxide) now forwards here; this is the address of the page that was read."
+        },
+        {
+          "publisher": "U.S. Centers for Disease Control and Prevention (CDC)",
+          "title": "Carbon Monoxide (CO) Poisoning Basics",
+          "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Have a professional inspect the boiler every year.",
+              "fields": [
+                "how[0]",
+                "how[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Have the heating system and other gas, oil or coal appliances serviced by a qualified technician every year.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "U.S. Environmental Protection Agency (EPA)",
+          "title": "Carbon Monoxide Poisoning: Protect Your Family and Yourself Factsheet",
+          "url": "https://www.epa.gov/indoor-air-quality-iaq/carbon-monoxide-poisoning-protect-your-family-and-yourself-factsheet",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Have a professional inspect the boiler every year.",
+              "fields": [
+                "how[0]",
+                "how[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Hire a certified professional to inspect, clean and tune fuel-burning appliances every year.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        }
+      ],
       "legacy_sources": [
         {
           "org": "Health Canada",
@@ -1343,7 +1918,7 @@
       "climate_requires": [],
       "climate_boost": [],
       "priority": 2,
-      "safety": true,
+      "safety": false,
       "sources": [],
       "legacy_sources": [
         {
@@ -1443,7 +2018,7 @@
         "heavy_rain"
       ],
       "priority": 3,
-      "safety": true,
+      "safety": false,
       "sources": [],
       "legacy_sources": [
         {
@@ -1572,7 +2147,7 @@
       "why": "Creosote builds up inside chimneys and flues from wood burning and can cause a chimney fire. Cracks or blockages can also let smoke and carbon monoxide inside.",
       "how": [
         {
-          "text": "Book a certified chimney sweep before you start burning for the season."
+          "text": "Book a qualified chimney sweep, licensed where your province or state requires it, before you start burning for the season."
         },
         {
           "text": "Ask for an inspection of the flue, liner, cap and damper as well as a sweep."
@@ -1582,7 +2157,7 @@
         }
       ],
       "how_short": [
-        "Book a certified chimney sweep before burning season.",
+        "Book a qualified chimney sweep before burning season.",
         "Ask for an inspection as well as a sweep."
       ],
       "minutes": [
@@ -1618,7 +2193,163 @@
       ],
       "priority": 5,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "Health Canada",
+          "title": "Carbon monoxide: Preventing exposure",
+          "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Have the chimney cleaned every year.",
+              "fields": [
+                "how[0]",
+                "how_short[0]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "If you have a wood-burning fireplace, have the chimney cleaned every year.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "Government of Ontario",
+          "title": "Carbon monoxide safety",
+          "url": "https://www.ontario.ca/page/carbon-monoxide-safety",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Have the chimney inspected and cleaned every year before cold weather.",
+              "fields": [
+                "how[0]",
+                "how[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "provincial",
+          "audience": "consumer",
+          "paraphrase": "Have chimneys and vents cleaned and inspected by professionals every year before cold weather sets in.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "Public Safety Canada (Get Prepared)",
+          "title": "Power outages - Get prepared",
+          "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/power-outages/how-prepare.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Have the chimney cleaned every year.",
+              "fields": [
+                "how[0]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "If you have a wood-burning fireplace, clean the chimney every fall.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "U.S. Environmental Protection Agency (EPA)",
+          "title": "Frequent Questions about Wood-Burning Appliances",
+          "url": "https://www.epa.gov/burnwise/frequent-questions-about-wood-burning-appliances",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Creosote builds up in chimneys and can cause a chimney fire.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Have a certified professional check the chimney every year.",
+              "fields": [
+                "how[0]",
+                "how_short[0]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Smoke condenses into creosote, a highly flammable residue that can cause a chimney fire if enough builds up; have the wood-burning appliance checked yearly by a certified chimney sweep or similar certified professional.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "U.S. Fire Administration (FEMA)",
+          "title": "Fireplace and Wood Stove Safety",
+          "url": "https://www.usfa.fema.gov/downloads/pdf/publications/fireplace_woodstove_safety_card.pdf",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Have the chimney inspected and cleaned every year.",
+              "fields": [
+                "how[0]",
+                "how[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Have your chimney inspected and cleaned by a professional each year.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "PDF card; the title is its heading (the file's metadata says \"Electrical and Appliance Fire Safety\")."
+        },
+        {
+          "publisher": "U.S. Centers for Disease Control and Prevention (CDC)",
+          "title": "Carbon Monoxide (CO) Poisoning Basics",
+          "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Chimney blockages can let carbon monoxide build up inside.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Have the chimney checked every year.",
+              "fields": [
+                "how[0]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Have the chimney checked or cleaned every year; debris can block it and let carbon monoxide build up indoors.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        }
+      ],
       "legacy_sources": [
         {
           "org": "NFPA",
@@ -1749,17 +2480,17 @@
       "why": "A technician cleans the burner and logs, checks the pilot and venting, and confirms the glass seal. Poor venting can leak carbon monoxide.",
       "how": [
         {
-          "text": "Book a licensed gas technician before the heating season."
+          "text": "Book a qualified gas technician, licensed where your province or state requires it, before the heating season."
         },
         {
           "text": "Ask for a burner, pilot, venting and glass gasket check."
         },
         {
-          "text": "If you have small children, ask about a safety screen; the glass gets very hot."
+          "text": "If you have small children, put a barrier or safety screen in front of the fireplace. The glass gets very hot and stays hot after it's turned off."
         }
       ],
       "how_short": [
-        "Book a licensed gas tech before the heating season.",
+        "Book a qualified gas tech before the heating season.",
         "Ask for burner, pilot, venting and glass checks."
       ],
       "minutes": [
@@ -1793,7 +2524,140 @@
       "climate_boost": [],
       "priority": 4,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "Technical Safety BC",
+          "title": "Carbon Monoxide Safety",
+          "url": "https://www.technicalsafetybc.ca/public-safety/carbon-monoxide-safety",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Fireplaces can leak carbon monoxide.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Have a licensed gas contractor service gas appliances every year.",
+              "fields": [
+                "how[0]",
+                "how_short[0]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "provincial",
+          "audience": "consumer",
+          "paraphrase": "Fireplaces are named as a carbon monoxide source; gas appliances should be serviced by a licensed gas contractor every year or as the manufacturer says.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "Provincial safety authority. The search result address (technicalsafetybc.ca/guidelines-gas-service-industry-carbon-monoxide) now forwards here; this is the address of the page that was read."
+        },
+        {
+          "publisher": "Government of Alberta",
+          "title": "Safety Tips: Natural Gas and Propane Safety",
+          "url": "https://open.alberta.ca/dataset/8eb475db-c941-4c9d-8336-8f5afef1a80b/resource/ebf6f68a-5c01-4a6c-b716-8b06bcbd996d/download/safety-tips-natural-gas-and-propane-safety.pdf",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Have a licensed gas technician service gas appliances every year.",
+              "fields": [
+                "how[0]",
+                "how_short[0]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "provincial",
+          "audience": "consumer",
+          "paraphrase": "Only a certified gasfitter should install or repair gas appliances; have the furnace, water heater, stove and fireplace serviced every year.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "One-page PDF."
+        },
+        {
+          "publisher": "U.S. Environmental Protection Agency (EPA)",
+          "title": "Carbon Monoxide Poisoning: Protect Your Family and Yourself Factsheet",
+          "url": "https://www.epa.gov/indoor-air-quality-iaq/carbon-monoxide-poisoning-protect-your-family-and-yourself-factsheet",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Fireplaces can leak carbon monoxide.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Have a professional service the fireplace every year.",
+              "fields": [
+                "how[0]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Improperly vented fireplaces are a carbon monoxide source; hire a certified professional to inspect and tune fuel-burning appliances and fireplaces every year.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "Health Canada",
+          "title": "Is Your Child Safe?",
+          "url": "https://www.canada.ca/en/health-canada/services/consumer-product-safety/reports-publications/consumer-education/your-child-safe/is-your-child-safe.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Fireplace glass gets very hot; keep children away with a barrier.",
+              "fields": [
+                "how[2]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Put a barrier around a gas or wood fireplace so children can't touch hot surfaces; fireplace doors get very hot during and after use.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "Protect Young Children from Burns on Glass Fronts of Gas Fireplaces—Use Protective Barriers",
+          "url": "https://onsafety.cpsc.gov/blog/2014/12/19/protect-young-children-from-burns-on-glass-fronts-of-gas-fireplaces-use-protective-barriers/",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Fireplace glass gets very hot; keep children away with a barrier.",
+              "fields": [
+                "how[2]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Gas fireplace glass can get hot enough to cause severe burns in seconds; use the protective barrier that comes with newer units, or buy a retrofit barrier for an older fireplace.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "CPSC OnSafety blog post from December 2014."
+        }
+      ],
       "legacy_sources": [
         {
           "org": "Manufacturer guidance",

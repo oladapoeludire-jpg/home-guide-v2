@@ -156,7 +156,7 @@
         "flood_prone"
       ],
       "priority": 4,
-      "safety": true,
+      "safety": false,
       "sources": [],
       "legacy_sources": [
         {
