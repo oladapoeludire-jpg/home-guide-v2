@@ -987,7 +987,99 @@
       ],
       "priority": 4,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "Government of Ontario (Office of the Fire Marshal)",
+          "title": "Fire safety at home",
+          "url": "https://www.ontario.ca/page/fire-safety-home",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Bedrooms need a second way out.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Windows should open easily; bars need a quick release.",
+              "fields": [
+                "how[0]",
+                "how[1]",
+                "how_short[0]"
+              ]
+            },
+            {
+              "claim": "Include the route in your fire escape plan.",
+              "fields": [
+                "how[2]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "provincial",
+          "audience": "consumer",
+          "paraphrase": "Show two ways out of every room; a window may be the second exit, so make sure windows open easily and that security bars have a quick release.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "FEMA / Ready.gov",
+          "title": "Home Fires",
+          "url": "https://www.ready.gov/home-fires",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Windows should open easily; bars need a quick release.",
+              "fields": [
+                "how[0]",
+                "how[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Find two ways out of each room; make sure windows aren't stuck, screens come out quickly and security bars can be opened.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "U.S. Fire Administration (FEMA)",
+          "title": "Home Fire Escape Plans",
+          "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Keep exits clear.",
+              "fields": [
+                "how[1]",
+                "how_short[1]"
+              ]
+            },
+            {
+              "claim": "Include the route in your fire escape plan.",
+              "fields": [
+                "how[2]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Include all doors and windows in the escape plan and make sure they are not blocked.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        }
+      ],
       "legacy_sources": [
         {
           "org": "NFPA",

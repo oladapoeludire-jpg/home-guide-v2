@@ -666,7 +666,124 @@
       ],
       "priority": 3,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "Government of Alberta",
+          "title": "Safety Tips: Barbecue Safety",
+          "url": "https://open.alberta.ca/dataset/8b638ab8-cac5-4d27-8291-03ddf9571ee4/resource/7311d3cd-0438-41bd-87b7-18b36a2142d3/download/safety-tips-barbecue-safety.pdf",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Leak-test with soapy water; close the valve if it bubbles.",
+              "fields": [
+                "how[0]",
+                "how_short[0]"
+              ]
+            },
+            {
+              "claim": "Keep the grill away from the house and anything that can burn.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "provincial",
+          "audience": "consumer",
+          "paraphrase": "With the appliance off and cylinder valve open, brush a soap-and-water solution over all connections; bubbles mean a leak, so close the valve and call a certified gasfitter, then retest. Replace cracked hoses. Set the barbecue outside, away from the house and combustible materials.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "One-page PDF."
+        },
+        {
+          "publisher": "Technical Standards and Safety Authority (Ontario)",
+          "title": "Ready... Set... Sizzle... Safely this BBQ Season!",
+          "url": "https://www.tssa.org/ready-set-sizzle-safely-bbq-season",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "A cracked hose can leak gas.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Leak-test with soapy water; close the valve if it bubbles.",
+              "fields": [
+                "how[0]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "provincial",
+          "audience": "consumer",
+          "paraphrase": "Replace a cracked or damaged hose; test cylinder connections and hoses with soapy water, and if bubbles appear, tighten or replace parts and test again.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "Provincial safety authority."
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "Fire It Up Safely: CPSC Recommends Safety Check Before Grilling This Summer",
+          "url": "https://www.cpsc.gov/Newsroom/News-Releases/2011/Fire-It-Up-Safely-CPSC-Recommends-Safety-Check-Before-Grilling-This-Summer",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "A cracked hose can leak gas.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Leak-test with soapy water; close the valve if it bubbles.",
+              "fields": [
+                "how[0]",
+                "how_short[0]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Inspect hoses for cracks and leaks; brush soapy solution on connections with the gas on, and if bubbles don't stop after tightening, close the valve and have the grill repaired by a qualified professional.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "CPSC news release, 2011. Read in a browser."
+        },
+        {
+          "publisher": "Government of Ontario (Office of the Fire Marshal)",
+          "title": "Fire safety at home",
+          "url": "https://www.ontario.ca/page/fire-safety-home",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Keep the grill away from the house and anything that can burn.",
+              "fields": [
+                "how[2]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "provincial",
+          "audience": "consumer",
+          "paraphrase": "Keep combustibles, children and pets well away from a lit barbecue, and don't leave it unattended.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        }
+      ],
       "legacy_sources": [
         {
           "org": "NFPA",
