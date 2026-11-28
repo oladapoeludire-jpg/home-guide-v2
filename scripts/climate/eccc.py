@@ -4,7 +4,7 @@ Daily: https://api.weather.gc.ca/collections/climate-daily  (ECCC says this coll
 subset of stations, favouring operating and long-record ones).
 Hourly: https://api.weather.gc.ca/collections/climate-hourly  (has a HUMIDEX field).
 """
-import csv, io, json
+import csv, io, json, math
 from collections import defaultdict
 from common import fetch, PERIOD, km
 
@@ -66,19 +66,41 @@ def hourly_humidex(climate_id, first=None, last=None):
     for y in range(lo, hi + 1):
         rows = _paged_csv('climate-hourly', dict(CLIMATE_IDENTIFIER=climate_id, properties='LOCAL_DATE,TEMP,HUMIDEX',
                           datetime=f'{y}-05-01 00:00:00/{y}-09-30 23:00:00'), f'eccc_hly_{climate_id}_{y}')
-        day = defaultdict(lambda: [0, None])
+        day = defaultdict(lambda: [0, None, None])
         for r in rows:
             d = r['LOCAL_DATE'][:10]
             if r['TEMP'] not in ('', None):
                 day[d][0] += 1
-            if r['HUMIDEX'] not in ('', None):
-                h = float(r['HUMIDEX'])
+            if r['HUMIDEX'] not in ('', None) and r['TEMP'] not in ('', None):
+                h, t = float(r['HUMIDEX']), float(r['TEMP'])
                 day[d][1] = h if day[d][1] is None else max(day[d][1], h)
+                td = dew_from_humidex(h, t)
+                if td is not None:
+                    day[d][2] = td if day[d][2] is None else max(day[d][2], td)
         out.update({d: tuple(v) for d, v in day.items()})
     return out
+
+
+def dew_from_humidex(h, t):
+    """Dew point back-calculated from ECCC humidex and temperature (inverse of the ECCC humidex formula).
+    ECCC reports humidex only when the temperature is 20 °C or more and humidex is 25 or more, so this
+    covers every hour with a dew point of 18 °C or more and a temperature of 20 °C or more."""
+    e = (h - t) / 0.5555 + 10.0
+    if e <= 0:
+        return None
+    x = 1 / 273.16 - math.log(e / 6.11) / 5417.7530
+    return 1 / x - 273.15
 
 
 def join_group(st, all_st):
     """Stations at the same site (replacement stations), primary first."""
     grp = [s for s in all_st if s['id'] != st['id'] and km(st['lat'], st['lon'], s['lat'], s['lon']) <= 3.0 and abs(s['elev'] - st['elev']) <= 30]
     return [st] + grp
+
+
+def hail_normals(lat, lon):
+    """Stations near a point with the ECCC 1981-2010 normal 'Days with hail' (annual value, NORMAL_ID 85)."""
+    bbox = f'{lon - 1.4:.3f},{lat - 1.0:.3f},{lon + 1.4:.3f},{lat + 1.0:.3f}'
+    d = json.loads(fetch(f'{API}/climate-normals/items', dict(f='json', limit=500, bbox=bbox, NORMAL_ID=85, MONTH=13,
+                         properties='CLIMATE_IDENTIFIER,STATION_NAME,VALUE,FIRST_YEAR,LAST_YEAR'), f'eccc_hail_{lat:.3f}_{lon:.3f}.json'))
+    return {f['properties']['CLIMATE_IDENTIFIER']: f['properties']['VALUE'] for f in d.get('features', []) if f['properties'].get('VALUE') is not None}

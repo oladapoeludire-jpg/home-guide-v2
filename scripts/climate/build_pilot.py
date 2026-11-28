@@ -10,9 +10,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from common import PLACES, PERIOD, TIERS, YEAR_COMPLETE, MIN_YEARS, REPO, km, tier_of, downloaded_total
-import points, eccc, ncei, fema
+import points, eccc, ncei, fema, nbc
 
 YEARS = list(range(PERIOD[0], PERIOD[1] + 1))
+DEW_C = 18.0  # 65 °F: NWS La Crosse 'lots of moisture in the air, becoming oppressive'
+DEW_DAYS = 10
 MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
 # ---------------------------------------------------------------- rules (Dapo's decisions)
@@ -22,14 +24,17 @@ RULES = {
     'freeze_thaw': 'At least 10 days a year with maximum above 0 °C (32 °F) and minimum 0 °C (32 °F) or lower (Step 7b; was 60).',
     'ice_dam_risk': 'heavy_snow and freeze_thaw both apply (locked definition).',
     'heavy_rain': 'At least 5 days a year with 25 mm (US: 1.00 in = 25.4 mm) or more of precipitation.',
-    'high_humidity': 'At least 5 days a year with humidex 30 or more (daily maximum from hourly data, May to September) (Step 7b; was 20).',
+    'high_humidity': 'At least 10 days a year (May to September) when the dew point reaches 18 °C (65 °F), the level NWS La Crosse describes as "lots of moisture in the air, becoming oppressive" (Step 7c; was humidex).',
     'extreme_heat': 'A day of 30 °C (86 °F) or more in at least 1 year in 10 (Step 7b; was 10 days a year).',
-    'high_wind': 'Official maps (Step 7 decision 4). US: FEMA National Risk Index strong-wind risk rating of Relatively Moderate or higher for the census tract (cut-off proposed in Step 7b, for review). Canada: NBC Table C-2 wind pressures (not yet readable).',
+    'high_wind': 'Official maps (Step 7 decision 4). US: FEMA National Risk Index strong-wind risk rating of Relatively Moderate or higher for the census tract (cut-off proposed in Step 7b, for review). Canada: NBC 2020 Table C-2 1-in-50 hourly wind pressure of 0.55 kPa or more, the level at which NBC Part 9 (Article 9.6.1.3) moves house window glass to a stricter table (Step 7c proposal).',
     'radon_zone': 'Applies everywhere (Step 7 decision 9).',
     'termite_zone': 'Off everywhere until a source is chosen (Step 7 decision 10).',
     'flood_prone': 'Decided by the buyer at intake; the flood task shows unless they answer no (Step 7 decision 8).',
-    'hail_prone': 'No cut-off decided yet.', 'hurricane_prone': 'No cut-off decided yet.', 'tornado_prone': 'No cut-off decided yet.',
-    'drought': 'No cut-off decided yet.', 'wildfire_risk': 'No cut-off decided yet.',
+    'hail_prone': 'US: FEMA NRI hail risk rating Relatively Moderate or higher. Canada: ECCC 1981–2010 normals, at least 1 day a year with hail (Step 7c proposal).',
+    'hurricane_prone': 'US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: not built (Step 7c).',
+    'tornado_prone': 'US: FEMA NRI tornado risk rating Relatively Moderate or higher. Canada: not built (Step 7c).',
+    'drought': 'US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: not built (Step 7c).',
+    'wildfire_risk': 'US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: not built (Step 7c).',
 }
 DATE_RULES = {
     'last_frost': '50% date of the last spring minimum of 0 °C (32 °F) or lower; only where frost happens in at least half of years. Fallback 1 March.',
@@ -40,13 +45,23 @@ DATE_RULES = {
     'cooling_season_end': 'Normal daily maximum falls back below the same threshold. Fallback 1 November.',
     'snowmelt': 'Average snow depth on the ground drops below 1 cm (10 mm) in spring. Falls back to last_frost (as the task data already say).',
     'leaf_drop': '21 days after first_frost (old project rule; no official dataset), capped at 15 December: if the rule lands later, the fallback 1 December is used (Step 7b).',
-    'humid_season_start': 'First month averaging at least 1 day with humidex 30 or more. Falls back to cooling_season_start.',
+    'humid_season_start': 'First month averaging at least 1 day with a dew point of 18 °C (65 °F) or more. Falls back to cooling_season_start.',
     'hail_season_start': 'No data built yet; fallback 1 May.',
     'hurricane_season_start': 'Atlantic hurricane season start, 1 June (NOAA National Hurricane Center).',
     'wildfire_season_start': 'No data built yet; fallback 1 May.',
 }
 WIND_YES = {'Very High', 'Relatively High', 'Relatively Moderate'}
 WIND_NO = {'Relatively Low', 'Very Low'}
+HAZ_NO = WIND_NO | {'Not Applicable'}  # NRI: hazard not applicable to the area
+CA_MISSING = {
+    'hurricane_prone': 'not built: NOAA HURDAT2 (Atlantic tracks, 6.8 MB) would go past the 200 MB download limit',
+    'tornado_prone': 'not built: Northern Tornadoes Project 1980–2023 data not downloaded (size not checked; download limit)',
+    'wildfire_risk': 'not built: no confirmed CWFIS product for wildfire exposure near homes (Step 6 gap)',
+    'drought': 'not built: AAFC Canadian Drought Monitor monthly maps since 2002 not downloaded (download limit)',
+}
+NBC_WIND_KPA = 0.55  # NBC 2020 Div. B Art. 9.6.1.3: house window glass tables step up at a 1-in-50 HWP of 0.55 kPa
+# Pilot: each place uses its own named Table C-2 location (the table gives names, not coordinates).
+NBC_LOCATION = {'Calgary': 'Calgary', 'Halifax': 'Halifax', 'Toronto': 'Toronto (City Hall)', 'Vancouver': 'Vancouver (City Hall)', 'Winnipeg': 'Winnipeg'}
 FALLBACK = {'last_frost': '03-01', 'first_frost': '12-01', 'heating_season_start': '11-01', 'heating_season_end': '03-01',
             'cooling_season_start': '04-01', 'cooling_season_end': '11-01', 'leaf_drop': '12-01', 'hail_season_start': '05-01',
             'wildfire_season_start': '05-01'}
@@ -57,6 +72,8 @@ SRC = {
     'ncei_ann': 'NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)',
     'ncei_mly': 'NOAA NCEI U.S. Climate Normals 1991–2020, monthly by station (https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/)',
     'ghcnd': 'NOAA NCEI GHCN-Daily via the Access Data Service (dataset=daily-summaries), 1991–2020, computed in scripts/climate',
+    'eccc_normals': 'ECCC Canadian Climate Normals 1981–2010, "Days with hail" (MSC GeoMet climate-normals, https://api.weather.gc.ca/collections/climate-normals); 1981–2010 is the only period with this element',
+    'nbc': 'National Building Code of Canada 2020, Division B, Appendix C, Table C-2, hourly wind pressure 1/50 (NR24-28-2020-eng.pdf, saved by Dapo)',
     'fema_nri': 'FEMA National Risk Index, census tract layer on FEMA\'s ArcGIS Online organisation (https://services.arcgis.com/XG15cJAlne2vxtgt/ArcGIS/rest/services/National_Risk_Index_Census_Tracts/FeatureServer/0)',
     'isd': 'NOAA NCEI Global Hourly (ISD) via the Access Data Service (dataset=global-hourly), TMP and DEW, May–Sep 1991–2020; humidex by the ECCC formula',
 }
@@ -175,19 +192,26 @@ def stats_daily(series, country):
 
 
 def humidex_stats(daymap):
-    """daymap: {date: (hours, max_humidex)} -> mean days/yr with max humidex >= 30, and per-month means."""
-    per_year = defaultdict(lambda: [0, 0, defaultdict(int)])  # valid days, h30 days, by month
-    for d, (hours, hmax) in daymap.items():
-        y = int(d[:4])
+    """daymap: {date: (hours, max_humidex, max_dew_point)} -> (humidex-30 days/yr, years, by month,
+    dew-point-18 days/yr, dew by month)."""
+    per_year = defaultdict(lambda: [0, 0, defaultdict(int), 0, defaultdict(int)])
+    for d, v in daymap.items():
+        hours, hmax = v[0], v[1]
+        tdmax = v[2] if len(v) > 2 else None
+        y, m = int(d[:4]), int(d[5:7])
         if hours >= 20:
             per_year[y][0] += 1
             if hmax is not None and hmax >= 30:
-                per_year[y][1] += 1; per_year[y][2][int(d[5:7])] += 1
+                per_year[y][1] += 1; per_year[y][2][m] += 1
+            if tdmax is not None and tdmax >= DEW_C:
+                per_year[y][3] += 1; per_year[y][4][m] += 1
     good = [y for y in YEARS if per_year[y][0] >= YEAR_COMPLETE * 153]
     if len(good) < MIN_YEARS:
         return None
     by_month = {m: round(statistics.mean(per_year[y][2][m] for y in good), 2) for m in range(5, 10)}
-    return (round(statistics.mean(per_year[y][1] for y in good), 1), len(good), by_month)
+    dew_month = {m: round(statistics.mean(per_year[y][4][m] for y in good), 2) for m in range(5, 10)}
+    return (round(statistics.mean(per_year[y][1] for y in good), 1), len(good), by_month,
+            round(statistics.mean(per_year[y][3] for y in good), 1), dew_month)
 
 
 # ---------------------------------------------------------------- matching
@@ -327,6 +351,12 @@ def build():
 
         if p['country'] == 'CA':
             dc = candidates(pt, est, 'dly', 'dly_end')
+            hail = eccc.hail_normals(pt['lat'], pt['lon'])
+            hs_c = [c for c in candidates(pt, est) if c['id'] in hail]
+            if hs_c:
+                put('hail_days', 'eccc_normals', hs_c[0], hail[hs_c[0]['id']])
+            else:
+                V['hail_days'] = dict(value=None, note='no ECCC normals station with hail days within the matching limits')
             for key in ['last_frost_50', 'first_frost_50', 'frost_share', 'hard_freeze_share', 'freeze_thaw_days', 'heat30_days',
                         'rain25_days', 'snowfall_cm', 'snowmelt', 'monthly_mean_c', 'monthly_max_c', 'heat30_share', 'snow10_days']:
                 s, v = pick(dc, ca_daily_stats, key, max_tries=30 if key in ('snowfall_cm', 'snow10_days', 'snowmelt') else 12)
@@ -367,8 +397,10 @@ def build():
                 rec['values']['humidex30_days'] = dict(value=None, note='no station within the matching limits has 20 complete seasons of hourly data')
             else:
                 rec['values']['humidex30_days'] = dict(value=v[0], years=v[1], source=SRC[src_key], station=station_ref(s, extra))
+                rec['values']['dew18_days'] = dict(value=v[3], years=v[1], source=SRC[src_key] + ('; dew point back-calculated from humidex' if src_key == 'eccc_hourly' else ''),
+                                                   station=station_ref(s, dict(extra or {}, by_month=v[4])))
         if capped:
-            rec['values']['humidex30_days'] = dict(value=None, note='not downloaded: the 100 MB download cap was reached')
+            rec['values']['humidex30_days'] = dict(value=None, note='not downloaded: the download cap was reached')
         else:
             try:
                 if p['country'] == 'CA':
@@ -381,7 +413,7 @@ def build():
                     put_h('isd', s, v, dict(by_month=v[2]) if s else None)
             except SystemExit as e:
                 capped = True
-                rec['values']['humidex30_days'] = dict(value=None, note='not downloaded: the 100 MB download cap was reached')
+                rec['values']['humidex30_days'] = dict(value=None, note='not downloaded: the download cap was reached')
                 print(e, flush=True)
         derive(rec)
         print(p['place'], 'humidex done', f'{downloaded_total()/1e6:.1f} MB downloaded so far', flush=True)
@@ -410,8 +442,8 @@ def derive(rec):
     flag('ice_dam_risk', ice, 'heavy_snow and freeze_thaw')
     rn = val(rec, 'rain25_days')
     flag('heavy_rain', None if rn is None else rn >= 5, 'rain25_days')
-    hx = val(rec, 'humidex30_days')
-    flag('high_humidity', None if hx is None else hx >= 5, 'humidex30_days')
+    dw = val(rec, 'dew18_days')
+    flag('high_humidity', None if dw is None else dw >= DEW_DAYS, 'dew18_days')
     ht = val(rec, 'heat30_share')
     flag('extreme_heat', None if ht is None else ht >= 10, 'heat30_share')
     if rec['country'] == 'US':
@@ -424,12 +456,32 @@ def derive(rec):
         else:
             flag('high_wind', None, 'FEMA NRI tract not found')
     else:
-        flag('high_wind', None, 'not built: the National Building Code PDF is behind an archive notice that a script cannot pass')
+        rows = nbc.load()
+        loc = NBC_LOCATION.get(rec['place'])
+        if rows and loc in rows:
+            q = rows[loc]['wind_q50']
+            rec['values']['nbc_wind_q50'] = dict(value=q, source=SRC['nbc'], location=loc, page=rows[loc]['page'])
+            flag('high_wind', q >= NBC_WIND_KPA, f"NBC 2020 Table C-2, {loc}: 1-in-50 hourly wind pressure {q} kPa")
+        else:
+            flag('high_wind', None, 'NBC Table C-2 location not read')
     flag('radon_zone', True, 'decision')
     flag('termite_zone', False, 'decision')
     flag('flood_prone', None, 'intake question; shows unless the buyer says no')
-    for k in ['hail_prone', 'hurricane_prone', 'tornado_prone', 'drought', 'wildfire_risk']:
-        flag(k, None, 'not built in the pilot')
+    nri = (rec['values'].get('nri_tract') or {}).get('value')
+    for k, field in [('hurricane_prone', 'HRCN_RISKR'), ('tornado_prone', 'TRND_RISKR'), ('hail_prone', 'HAIL_RISKR'),
+                     ('wildfire_risk', 'WFIR_RISKR'), ('drought', 'DRGT_RISKR')]:
+        if rec['country'] == 'US':
+            if nri:
+                r = nri.get(field)
+                v = True if r in WIND_YES else (False if r in HAZ_NO else None)
+                flag(k, v, f"FEMA NRI {field} '{r}' for tract {nri['TRACTFIPS']} ({nri['NRI_VER']})")
+            else:
+                flag(k, None, 'FEMA NRI tract not found')
+        elif k == 'hail_prone':
+            hd = val(rec, 'hail_days')
+            flag(k, None if hd is None else hd >= 1, 'ECCC 1981–2010 normals, days with hail')
+        else:
+            flag(k, None, CA_MISSING[k])
 
     def setd(name, v, how):
         D[name] = dict(date=v, how=how, rule=DATE_RULES[name])
@@ -466,7 +518,7 @@ def derive(rec):
             setd('leaf_drop', mmdd(ld), 'calculated')
     else:
         setd('leaf_drop', FALLBACK['leaf_drop'], 'fallback (no regular frost)')
-    hv = rec['values'].get('humidex30_days', {})
+    hv = rec['values'].get('dew18_days', {})
     bm = (hv.get('station') or {}).get('by_month') if hv.get('value') is not None else None
     start = next((m for m in range(5, 10) if bm and bm.get(m, bm.get(str(m), 0)) >= 1), None)
     if start:

@@ -515,9 +515,7 @@
       "conditions": [
         "fuel_burning_heat"
       ],
-      "climate_requires": [
-        "heavy_snow"
-      ],
+      "climate_requires": [],
       "climate_boost": [
         "high_wind"
       ],
@@ -2227,9 +2225,7 @@
         }
       ],
       "conditions": [],
-      "climate_requires": [
-        "high_humidity|heavy_rain"
-      ],
+      "climate_requires": [],
       "climate_boost": [
         "flood_prone"
       ],

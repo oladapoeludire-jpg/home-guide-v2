@@ -86,7 +86,7 @@ def humidex(t, td):
 
 
 def isd_humidex(isd_id):
-    """{date: (hours_with_temp, max_humidex)} for May-September 1991-2020 from Global Hourly."""
+    """{date: (hours_with_temp, max_humidex, max_dew_point_at_20C_or_warmer)} for May-September 1991-2020 from Global Hourly."""
     out = {}
     for y in range(PERIOD[0], PERIOD[1] + 1):
         txt = fetch(ADS, dict(dataset='global-hourly', stations=isd_id, startDate=f'{y}-05-01', endDate=f'{y}-09-30',
@@ -100,7 +100,9 @@ def isd_humidex(isd_id):
             if t.strip() in ('+9999', '9999') or dw.strip() in ('+9999', '9999') or tq not in '0145' or dq not in '0145':
                 continue
             d, h = r['DATE'][:10], r['DATE'][11:13]
-            hours[d][h] = humidex(int(t) / 10.0, int(dw) / 10.0)
+            tc, tdc = int(t) / 10.0, int(dw) / 10.0
+            hours[d][h] = (humidex(tc, tdc), tdc if tc >= 20 else None)
         for d, hv in hours.items():
-            out[d] = (len(hv), max(hv.values()))
+            tds = [x[1] for x in hv.values() if x[1] is not None]
+            out[d] = (len(hv), max(x[0] for x in hv.values()), max(tds) if tds else None)
     return out

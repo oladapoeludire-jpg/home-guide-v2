@@ -15,3 +15,5 @@ python3 scripts/climate/report_step7b.py  # writes data/review/climate-step7b.md
 
 Raw downloads are cached in `CLIMATE_RAW` (default `~/home-guide-climate-raw`), never in the repo. Every download is logged in `download_log.json` there; the build stops downloading once the total passes 200 MB (raised from 100 MB in Step 7b), so we can ask before going further.
 - `fema.py`: FEMA National Risk Index census tract lookup (FEMA's ArcGIS Online service).
+- `nbc.py`: reads NBC 2020 Table C-2 (wind pressures) from the PDF saved in CLIMATE_RAW; needs pypdf once to make the cached extract.
+- `report_step7c.py`: writes data/review/climate-step7c.md.

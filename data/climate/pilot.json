@@ -23,17 +23,17 @@
   "freeze_thaw": "At least 10 days a year with maximum above 0 °C (32 °F) and minimum 0 °C (32 °F) or lower (Step 7b; was 60).",
   "ice_dam_risk": "heavy_snow and freeze_thaw both apply (locked definition).",
   "heavy_rain": "At least 5 days a year with 25 mm (US: 1.00 in = 25.4 mm) or more of precipitation.",
-  "high_humidity": "At least 5 days a year with humidex 30 or more (daily maximum from hourly data, May to September) (Step 7b; was 20).",
+  "high_humidity": "At least 10 days a year (May to September) when the dew point reaches 18 °C (65 °F), the level NWS La Crosse describes as \"lots of moisture in the air, becoming oppressive\" (Step 7c; was humidex).",
   "extreme_heat": "A day of 30 °C (86 °F) or more in at least 1 year in 10 (Step 7b; was 10 days a year).",
-  "high_wind": "Official maps (Step 7 decision 4). US: FEMA National Risk Index strong-wind risk rating of Relatively Moderate or higher for the census tract (cut-off proposed in Step 7b, for review). Canada: NBC Table C-2 wind pressures (not yet readable).",
+  "high_wind": "Official maps (Step 7 decision 4). US: FEMA National Risk Index strong-wind risk rating of Relatively Moderate or higher for the census tract (cut-off proposed in Step 7b, for review). Canada: NBC 2020 Table C-2 1-in-50 hourly wind pressure of 0.55 kPa or more, the level at which NBC Part 9 (Article 9.6.1.3) moves house window glass to a stricter table (Step 7c proposal).",
   "radon_zone": "Applies everywhere (Step 7 decision 9).",
   "termite_zone": "Off everywhere until a source is chosen (Step 7 decision 10).",
   "flood_prone": "Decided by the buyer at intake; the flood task shows unless they answer no (Step 7 decision 8).",
-  "hail_prone": "No cut-off decided yet.",
-  "hurricane_prone": "No cut-off decided yet.",
-  "tornado_prone": "No cut-off decided yet.",
-  "drought": "No cut-off decided yet.",
-  "wildfire_risk": "No cut-off decided yet."
+  "hail_prone": "US: FEMA NRI hail risk rating Relatively Moderate or higher. Canada: ECCC 1981–2010 normals, at least 1 day a year with hail (Step 7c proposal).",
+  "hurricane_prone": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: not built (Step 7c).",
+  "tornado_prone": "US: FEMA NRI tornado risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+  "drought": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+  "wildfire_risk": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: not built (Step 7c)."
  },
  "date_rules": {
   "last_frost": "50% date of the last spring minimum of 0 °C (32 °F) or lower; only where frost happens in at least half of years. Fallback 1 March.",
@@ -44,7 +44,7 @@
   "cooling_season_end": "Normal daily maximum falls back below the same threshold. Fallback 1 November.",
   "snowmelt": "Average snow depth on the ground drops below 1 cm (10 mm) in spring. Falls back to last_frost (as the task data already say).",
   "leaf_drop": "21 days after first_frost (old project rule; no official dataset), capped at 15 December: if the rule lands later, the fallback 1 December is used (Step 7b).",
-  "humid_season_start": "First month averaging at least 1 day with humidex 30 or more. Falls back to cooling_season_start.",
+  "humid_season_start": "First month averaging at least 1 day with a dew point of 18 °C (65 °F) or more. Falls back to cooling_season_start.",
   "hail_season_start": "No data built yet; fallback 1 May.",
   "hurricane_season_start": "Atlantic hurricane season start, 1 June (NOAA National Hurricane Center).",
   "wildfire_season_start": "No data built yet; fallback 1 May."
@@ -55,10 +55,12 @@
   "ncei_ann": "NOAA NCEI U.S. Climate Normals 1991–2020, annual/seasonal by station (https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/)",
   "ncei_mly": "NOAA NCEI U.S. Climate Normals 1991–2020, monthly by station (https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/)",
   "ghcnd": "NOAA NCEI GHCN-Daily via the Access Data Service (dataset=daily-summaries), 1991–2020, computed in scripts/climate",
+  "eccc_normals": "ECCC Canadian Climate Normals 1981–2010, \"Days with hail\" (MSC GeoMet climate-normals, https://api.weather.gc.ca/collections/climate-normals); 1981–2010 is the only period with this element",
+  "nbc": "National Building Code of Canada 2020, Division B, Appendix C, Table C-2, hourly wind pressure 1/50 (NR24-28-2020-eng.pdf, saved by Dapo)",
   "fema_nri": "FEMA National Risk Index, census tract layer on FEMA's ArcGIS Online organisation (https://services.arcgis.com/XG15cJAlne2vxtgt/ArcGIS/rest/services/National_Risk_Index_Census_Tracts/FeatureServer/0)",
   "isd": "NOAA NCEI Global Hourly (ISD) via the Access Data Service (dataset=global-hourly), TMP and DEW, May–Sep 1991–2020; humidex by the ECCC formula"
  },
- "downloaded_mb": 197.9,
+ "downloaded_mb": 198.3,
  "places": {
   "Calgary": {
    "place": "Calgary",
@@ -72,6 +74,19 @@
     "elev_source": "NRCan Elevation API (CDEM)"
    },
    "values": {
+    "hail_days": {
+     "value": 3.84,
+     "years": null,
+     "source": "ECCC Canadian Climate Normals 1981–2010, \"Days with hail\" (MSC GeoMet climate-normals, https://api.weather.gc.ca/collections/climate-normals); 1981–2010 is the only period with this element",
+     "station": {
+      "id": "3031093",
+      "name": "CALGARY INT'L A",
+      "dist_km": 24.5,
+      "elev_m": 1084.1,
+      "delev_m": 81.1,
+      "tier": "within 50 km and 150 m"
+     }
+    },
     "last_frost_50": {
      "value": "05-19",
      "years": 29,
@@ -356,6 +371,37 @@
        "9": 0.27
       }
      }
+    },
+    "dew18_days": {
+     "value": 0.5,
+     "years": 30,
+     "source": "ECCC hourly climate observations (HUMIDEX field), MSC GeoMet climate-hourly (https://api.weather.gc.ca/collections/climate-hourly), May–Sep 1991–2020; dew point back-calculated from humidex",
+     "station": {
+      "id": "3031094",
+      "name": "CALGARY INT'L CS",
+      "dist_km": 23.0,
+      "elev_m": 1081.9,
+      "delev_m": 78.9,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "3031094",
+       "3031093",
+       "3031092"
+      ],
+      "by_month": {
+       "5": 0,
+       "6": 0.03,
+       "7": 0.47,
+       "8": 0.03,
+       "9": 0
+      }
+     }
+    },
+    "nbc_wind_q50": {
+     "value": 0.48,
+     "source": "National Building Code of Canada 2020, Division B, Appendix C, Table C-2, hourly wind pressure 1/50 (NR24-28-2020-eng.pdf, saved by Dapo)",
+     "location": "Calgary",
+     "page": 653
     }
    },
    "flags": {
@@ -385,9 +431,9 @@
      "basis": "rain25_days"
     },
     "high_humidity": {
-     "value": true,
-     "rule": "At least 5 days a year with humidex 30 or more (daily maximum from hourly data, May to September) (Step 7b; was 20).",
-     "basis": "humidex30_days"
+     "value": false,
+     "rule": "At least 10 days a year (May to September) when the dew point reaches 18 °C (65 °F), the level NWS La Crosse describes as \"lots of moisture in the air, becoming oppressive\" (Step 7c; was humidex).",
+     "basis": "dew18_days"
     },
     "extreme_heat": {
      "value": true,
@@ -395,9 +441,9 @@
      "basis": "heat30_share"
     },
     "high_wind": {
-     "value": "unknown",
-     "rule": "Official maps (Step 7 decision 4). US: FEMA National Risk Index strong-wind risk rating of Relatively Moderate or higher for the census tract (cut-off proposed in Step 7b, for review). Canada: NBC Table C-2 wind pressures (not yet readable).",
-     "basis": "not built: the National Building Code PDF is behind an archive notice that a script cannot pass"
+     "value": false,
+     "rule": "Official maps (Step 7 decision 4). US: FEMA National Risk Index strong-wind risk rating of Relatively Moderate or higher for the census tract (cut-off proposed in Step 7b, for review). Canada: NBC 2020 Table C-2 1-in-50 hourly wind pressure of 0.55 kPa or more, the level at which NBC Part 9 (Article 9.6.1.3) moves house window glass to a stricter table (Step 7c proposal).",
+     "basis": "NBC 2020 Table C-2, Calgary: 1-in-50 hourly wind pressure 0.48 kPa"
     },
     "radon_zone": {
      "value": true,
@@ -414,30 +460,30 @@
      "rule": "Decided by the buyer at intake; the flood task shows unless they answer no (Step 7 decision 8).",
      "basis": "intake question; shows unless the buyer says no"
     },
-    "hail_prone": {
-     "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
-    },
     "hurricane_prone": {
      "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+     "rule": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: not built (Step 7c).",
+     "basis": "not built: NOAA HURDAT2 (Atlantic tracks, 6.8 MB) would go past the 200 MB download limit"
     },
     "tornado_prone": {
      "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+     "rule": "US: FEMA NRI tornado risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "basis": "not built: Northern Tornadoes Project 1980–2023 data not downloaded (size not checked; download limit)"
     },
-    "drought": {
-     "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+    "hail_prone": {
+     "value": true,
+     "rule": "US: FEMA NRI hail risk rating Relatively Moderate or higher. Canada: ECCC 1981–2010 normals, at least 1 day a year with hail (Step 7c proposal).",
+     "basis": "ECCC 1981–2010 normals, days with hail"
     },
     "wildfire_risk": {
      "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+     "rule": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "basis": "not built: no confirmed CWFIS product for wildfire exposure near homes (Step 6 gap)"
+    },
+    "drought": {
+     "value": "unknown",
+     "rule": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "basis": "not built: AAFC Canadian Drought Monitor monthly maps since 2002 not downloaded (download limit)"
     }
    },
    "dates": {
@@ -482,9 +528,9 @@
      "rule": "21 days after first_frost (old project rule; no official dataset), capped at 15 December: if the rule lands later, the fallback 1 December is used (Step 7b)."
     },
     "humid_season_start": {
-     "date": "07-01",
-     "how": "calculated",
-     "rule": "First month averaging at least 1 day with humidex 30 or more. Falls back to cooling_season_start."
+     "date": "06-16",
+     "how": "falls back to cooling_season_start",
+     "rule": "First month averaging at least 1 day with a dew point of 18 °C (65 °F) or more. Falls back to cooling_season_start."
     },
     "hail_season_start": {
      "date": "05-01",
@@ -521,6 +567,19 @@
     "elev_source": "NRCan Elevation API (CDEM)"
    },
    "values": {
+    "hail_days": {
+     "value": 0.15,
+     "years": null,
+     "source": "ECCC Canadian Climate Normals 1981–2010, \"Days with hail\" (MSC GeoMet climate-normals, https://api.weather.gc.ca/collections/climate-normals); 1981–2010 is the only period with this element",
+     "station": {
+      "id": "8202220",
+      "name": "HALIFAX CITADEL",
+      "dist_km": 1.3,
+      "elev_m": 70.1,
+      "delev_m": 52.1,
+      "tier": "within 50 km and 150 m"
+     }
+    },
     "last_frost_50": {
      "value": "04-26",
      "years": 30,
@@ -801,6 +860,37 @@
        "9": 2.45
       }
      }
+    },
+    "dew18_days": {
+     "value": 26.1,
+     "years": 29,
+     "source": "ECCC hourly climate observations (HUMIDEX field), MSC GeoMet climate-hourly (https://api.weather.gc.ca/collections/climate-hourly), May–Sep 1991–2020; dew point back-calculated from humidex",
+     "station": {
+      "id": "8205092",
+      "name": "SHEARWATER RCS",
+      "dist_km": 4.5,
+      "elev_m": 45.3,
+      "delev_m": 27.3,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "8205092",
+       "8205090",
+       "8205091"
+      ],
+      "by_month": {
+       "5": 0.03,
+       "6": 1.62,
+       "7": 9.79,
+       "8": 10.31,
+       "9": 4.34
+      }
+     }
+    },
+    "nbc_wind_q50": {
+     "value": 0.58,
+     "source": "National Building Code of Canada 2020, Division B, Appendix C, Table C-2, hourly wind pressure 1/50 (NR24-28-2020-eng.pdf, saved by Dapo)",
+     "location": "Halifax",
+     "page": 671
     }
    },
    "flags": {
@@ -831,8 +921,8 @@
     },
     "high_humidity": {
      "value": true,
-     "rule": "At least 5 days a year with humidex 30 or more (daily maximum from hourly data, May to September) (Step 7b; was 20).",
-     "basis": "humidex30_days"
+     "rule": "At least 10 days a year (May to September) when the dew point reaches 18 °C (65 °F), the level NWS La Crosse describes as \"lots of moisture in the air, becoming oppressive\" (Step 7c; was humidex).",
+     "basis": "dew18_days"
     },
     "extreme_heat": {
      "value": true,
@@ -840,9 +930,9 @@
      "basis": "heat30_share"
     },
     "high_wind": {
-     "value": "unknown",
-     "rule": "Official maps (Step 7 decision 4). US: FEMA National Risk Index strong-wind risk rating of Relatively Moderate or higher for the census tract (cut-off proposed in Step 7b, for review). Canada: NBC Table C-2 wind pressures (not yet readable).",
-     "basis": "not built: the National Building Code PDF is behind an archive notice that a script cannot pass"
+     "value": true,
+     "rule": "Official maps (Step 7 decision 4). US: FEMA National Risk Index strong-wind risk rating of Relatively Moderate or higher for the census tract (cut-off proposed in Step 7b, for review). Canada: NBC 2020 Table C-2 1-in-50 hourly wind pressure of 0.55 kPa or more, the level at which NBC Part 9 (Article 9.6.1.3) moves house window glass to a stricter table (Step 7c proposal).",
+     "basis": "NBC 2020 Table C-2, Halifax: 1-in-50 hourly wind pressure 0.58 kPa"
     },
     "radon_zone": {
      "value": true,
@@ -859,30 +949,30 @@
      "rule": "Decided by the buyer at intake; the flood task shows unless they answer no (Step 7 decision 8).",
      "basis": "intake question; shows unless the buyer says no"
     },
-    "hail_prone": {
-     "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
-    },
     "hurricane_prone": {
      "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+     "rule": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: not built (Step 7c).",
+     "basis": "not built: NOAA HURDAT2 (Atlantic tracks, 6.8 MB) would go past the 200 MB download limit"
     },
     "tornado_prone": {
      "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+     "rule": "US: FEMA NRI tornado risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "basis": "not built: Northern Tornadoes Project 1980–2023 data not downloaded (size not checked; download limit)"
     },
-    "drought": {
-     "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+    "hail_prone": {
+     "value": false,
+     "rule": "US: FEMA NRI hail risk rating Relatively Moderate or higher. Canada: ECCC 1981–2010 normals, at least 1 day a year with hail (Step 7c proposal).",
+     "basis": "ECCC 1981–2010 normals, days with hail"
     },
     "wildfire_risk": {
      "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+     "rule": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "basis": "not built: no confirmed CWFIS product for wildfire exposure near homes (Step 6 gap)"
+    },
+    "drought": {
+     "value": "unknown",
+     "rule": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "basis": "not built: AAFC Canadian Drought Monitor monthly maps since 2002 not downloaded (download limit)"
     }
    },
    "dates": {
@@ -929,7 +1019,7 @@
     "humid_season_start": {
      "date": "06-01",
      "how": "calculated",
-     "rule": "First month averaging at least 1 day with humidex 30 or more. Falls back to cooling_season_start."
+     "rule": "First month averaging at least 1 day with a dew point of 18 °C (65 °F) or more. Falls back to cooling_season_start."
     },
     "hail_season_start": {
      "date": "05-01",
@@ -966,6 +1056,19 @@
     "elev_source": "NRCan Elevation API (CDEM)"
    },
    "values": {
+    "hail_days": {
+     "value": 0.3,
+     "years": null,
+     "source": "ECCC Canadian Climate Normals 1981–2010, \"Days with hail\" (MSC GeoMet climate-normals, https://api.weather.gc.ca/collections/climate-normals); 1981–2010 is the only period with this element",
+     "station": {
+      "id": "6158350",
+      "name": "TORONTO",
+      "dist_km": 2.5,
+      "elev_m": 112.5,
+      "delev_m": 27.5,
+      "tier": "within 50 km and 150 m"
+     }
+    },
     "last_frost_50": {
      "value": "04-13",
      "years": 30,
@@ -1235,6 +1338,38 @@
        "9": 6.58
       }
      }
+    },
+    "dew18_days": {
+     "value": 54.8,
+     "years": 26,
+     "source": "ECCC hourly climate observations (HUMIDEX field), MSC GeoMet climate-hourly (https://api.weather.gc.ca/collections/climate-hourly), May–Sep 1991–2020; dew point back-calculated from humidex",
+     "station": {
+      "id": "6158666",
+      "name": "TORONTO IS A (AUT)",
+      "dist_km": 2.2,
+      "elev_m": 76.5,
+      "delev_m": -8.5,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "6158666",
+       "6158665",
+       "6158667",
+       "6158359"
+      ],
+      "by_month": {
+       "5": 0.92,
+       "6": 7.42,
+       "7": 17.73,
+       "8": 19.73,
+       "9": 9
+      }
+     }
+    },
+    "nbc_wind_q50": {
+     "value": 0.44,
+     "source": "National Building Code of Canada 2020, Division B, Appendix C, Table C-2, hourly wind pressure 1/50 (NR24-28-2020-eng.pdf, saved by Dapo)",
+     "location": "Toronto (City Hall)",
+     "page": 665
     }
    },
    "flags": {
@@ -1265,8 +1400,8 @@
     },
     "high_humidity": {
      "value": true,
-     "rule": "At least 5 days a year with humidex 30 or more (daily maximum from hourly data, May to September) (Step 7b; was 20).",
-     "basis": "humidex30_days"
+     "rule": "At least 10 days a year (May to September) when the dew point reaches 18 °C (65 °F), the level NWS La Crosse describes as \"lots of moisture in the air, becoming oppressive\" (Step 7c; was humidex).",
+     "basis": "dew18_days"
     },
     "extreme_heat": {
      "value": true,
@@ -1274,9 +1409,9 @@
      "basis": "heat30_share"
     },
     "high_wind": {
-     "value": "unknown",
-     "rule": "Official maps (Step 7 decision 4). US: FEMA National Risk Index strong-wind risk rating of Relatively Moderate or higher for the census tract (cut-off proposed in Step 7b, for review). Canada: NBC Table C-2 wind pressures (not yet readable).",
-     "basis": "not built: the National Building Code PDF is behind an archive notice that a script cannot pass"
+     "value": false,
+     "rule": "Official maps (Step 7 decision 4). US: FEMA National Risk Index strong-wind risk rating of Relatively Moderate or higher for the census tract (cut-off proposed in Step 7b, for review). Canada: NBC 2020 Table C-2 1-in-50 hourly wind pressure of 0.55 kPa or more, the level at which NBC Part 9 (Article 9.6.1.3) moves house window glass to a stricter table (Step 7c proposal).",
+     "basis": "NBC 2020 Table C-2, Toronto (City Hall): 1-in-50 hourly wind pressure 0.44 kPa"
     },
     "radon_zone": {
      "value": true,
@@ -1293,30 +1428,30 @@
      "rule": "Decided by the buyer at intake; the flood task shows unless they answer no (Step 7 decision 8).",
      "basis": "intake question; shows unless the buyer says no"
     },
-    "hail_prone": {
-     "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
-    },
     "hurricane_prone": {
      "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+     "rule": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: not built (Step 7c).",
+     "basis": "not built: NOAA HURDAT2 (Atlantic tracks, 6.8 MB) would go past the 200 MB download limit"
     },
     "tornado_prone": {
      "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+     "rule": "US: FEMA NRI tornado risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "basis": "not built: Northern Tornadoes Project 1980–2023 data not downloaded (size not checked; download limit)"
     },
-    "drought": {
-     "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+    "hail_prone": {
+     "value": false,
+     "rule": "US: FEMA NRI hail risk rating Relatively Moderate or higher. Canada: ECCC 1981–2010 normals, at least 1 day a year with hail (Step 7c proposal).",
+     "basis": "ECCC 1981–2010 normals, days with hail"
     },
     "wildfire_risk": {
      "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+     "rule": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "basis": "not built: no confirmed CWFIS product for wildfire exposure near homes (Step 6 gap)"
+    },
+    "drought": {
+     "value": "unknown",
+     "rule": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "basis": "not built: AAFC Canadian Drought Monitor monthly maps since 2002 not downloaded (download limit)"
     }
    },
    "dates": {
@@ -1361,9 +1496,9 @@
      "rule": "21 days after first_frost (old project rule; no official dataset), capped at 15 December: if the rule lands later, the fallback 1 December is used (Step 7b)."
     },
     "humid_season_start": {
-     "date": "05-01",
+     "date": "06-01",
      "how": "calculated",
-     "rule": "First month averaging at least 1 day with humidex 30 or more. Falls back to cooling_season_start."
+     "rule": "First month averaging at least 1 day with a dew point of 18 °C (65 °F) or more. Falls back to cooling_season_start."
     },
     "hail_season_start": {
      "date": "05-01",
@@ -1400,6 +1535,19 @@
     "elev_source": "NRCan Elevation API (CDEM)"
    },
    "values": {
+    "hail_days": {
+     "value": 0.24,
+     "years": null,
+     "source": "ECCC Canadian Climate Normals 1981–2010, \"Days with hail\" (MSC GeoMet climate-normals, https://api.weather.gc.ca/collections/climate-normals); 1981–2010 is the only period with this element",
+     "station": {
+      "id": "1105669",
+      "name": "N VANCOUVER WHARVES",
+      "dist_km": 3.2,
+      "elev_m": 7.0,
+      "delev_m": -17.0,
+      "tier": "within 50 km and 150 m"
+     }
+    },
     "last_frost_50": {
      "value": "02-27",
      "years": 27,
@@ -1672,6 +1820,35 @@
        "9": 0.18
       }
      }
+    },
+    "dew18_days": {
+     "value": 0.6,
+     "years": 22,
+     "source": "ECCC hourly climate observations (HUMIDEX field), MSC GeoMet climate-hourly (https://api.weather.gc.ca/collections/climate-hourly), May–Sep 1991–2020; dew point back-calculated from humidex",
+     "station": {
+      "id": "1108446",
+      "name": "VANCOUVER HARBOUR CS",
+      "dist_km": 1.0,
+      "elev_m": 2.5,
+      "delev_m": -21.5,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "1108446"
+      ],
+      "by_month": {
+       "5": 0,
+       "6": 0,
+       "7": 0.5,
+       "8": 0.09,
+       "9": 0
+      }
+     }
+    },
+    "nbc_wind_q50": {
+     "value": 0.45,
+     "source": "National Building Code of Canada 2020, Division B, Appendix C, Table C-2, hourly wind pressure 1/50 (NR24-28-2020-eng.pdf, saved by Dapo)",
+     "location": "Vancouver (City Hall)",
+     "page": 652
     }
    },
    "flags": {
@@ -1701,9 +1878,9 @@
      "basis": "rain25_days"
     },
     "high_humidity": {
-     "value": true,
-     "rule": "At least 5 days a year with humidex 30 or more (daily maximum from hourly data, May to September) (Step 7b; was 20).",
-     "basis": "humidex30_days"
+     "value": false,
+     "rule": "At least 10 days a year (May to September) when the dew point reaches 18 °C (65 °F), the level NWS La Crosse describes as \"lots of moisture in the air, becoming oppressive\" (Step 7c; was humidex).",
+     "basis": "dew18_days"
     },
     "extreme_heat": {
      "value": true,
@@ -1711,9 +1888,9 @@
      "basis": "heat30_share"
     },
     "high_wind": {
-     "value": "unknown",
-     "rule": "Official maps (Step 7 decision 4). US: FEMA National Risk Index strong-wind risk rating of Relatively Moderate or higher for the census tract (cut-off proposed in Step 7b, for review). Canada: NBC Table C-2 wind pressures (not yet readable).",
-     "basis": "not built: the National Building Code PDF is behind an archive notice that a script cannot pass"
+     "value": false,
+     "rule": "Official maps (Step 7 decision 4). US: FEMA National Risk Index strong-wind risk rating of Relatively Moderate or higher for the census tract (cut-off proposed in Step 7b, for review). Canada: NBC 2020 Table C-2 1-in-50 hourly wind pressure of 0.55 kPa or more, the level at which NBC Part 9 (Article 9.6.1.3) moves house window glass to a stricter table (Step 7c proposal).",
+     "basis": "NBC 2020 Table C-2, Vancouver (City Hall): 1-in-50 hourly wind pressure 0.45 kPa"
     },
     "radon_zone": {
      "value": true,
@@ -1730,30 +1907,30 @@
      "rule": "Decided by the buyer at intake; the flood task shows unless they answer no (Step 7 decision 8).",
      "basis": "intake question; shows unless the buyer says no"
     },
-    "hail_prone": {
-     "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
-    },
     "hurricane_prone": {
      "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+     "rule": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: not built (Step 7c).",
+     "basis": "not built: NOAA HURDAT2 (Atlantic tracks, 6.8 MB) would go past the 200 MB download limit"
     },
     "tornado_prone": {
      "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+     "rule": "US: FEMA NRI tornado risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "basis": "not built: Northern Tornadoes Project 1980–2023 data not downloaded (size not checked; download limit)"
     },
-    "drought": {
-     "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+    "hail_prone": {
+     "value": false,
+     "rule": "US: FEMA NRI hail risk rating Relatively Moderate or higher. Canada: ECCC 1981–2010 normals, at least 1 day a year with hail (Step 7c proposal).",
+     "basis": "ECCC 1981–2010 normals, days with hail"
     },
     "wildfire_risk": {
      "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+     "rule": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "basis": "not built: no confirmed CWFIS product for wildfire exposure near homes (Step 6 gap)"
+    },
+    "drought": {
+     "value": "unknown",
+     "rule": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "basis": "not built: AAFC Canadian Drought Monitor monthly maps since 2002 not downloaded (download limit)"
     }
    },
    "dates": {
@@ -1798,9 +1975,9 @@
      "rule": "21 days after first_frost (old project rule; no official dataset), capped at 15 December: if the rule lands later, the fallback 1 December is used (Step 7b)."
     },
     "humid_season_start": {
-     "date": "07-01",
-     "how": "calculated",
-     "rule": "First month averaging at least 1 day with humidex 30 or more. Falls back to cooling_season_start."
+     "date": "06-13",
+     "how": "falls back to cooling_season_start",
+     "rule": "First month averaging at least 1 day with a dew point of 18 °C (65 °F) or more. Falls back to cooling_season_start."
     },
     "hail_season_start": {
      "date": "05-01",
@@ -1837,6 +2014,19 @@
     "elev_source": "NRCan Elevation API (CDEM)"
    },
    "values": {
+    "hail_days": {
+     "value": 0.87,
+     "years": null,
+     "source": "ECCC Canadian Climate Normals 1981–2010, \"Days with hail\" (MSC GeoMet climate-normals, https://api.weather.gc.ca/collections/climate-normals); 1981–2010 is the only period with this element",
+     "station": {
+      "id": "5023222",
+      "name": "WINNIPEG RICHARDSON INT'L A",
+      "dist_km": 9.8,
+      "elev_m": 238.7,
+      "delev_m": -0.3,
+      "tier": "within 50 km and 150 m"
+     }
+    },
     "last_frost_50": {
      "value": "05-24",
      "years": 29,
@@ -2146,6 +2336,38 @@
        "9": 3.53
       }
      }
+    },
+    "dew18_days": {
+     "value": 25.6,
+     "years": 30,
+     "source": "ECCC hourly climate observations (HUMIDEX field), MSC GeoMet climate-hourly (https://api.weather.gc.ca/collections/climate-hourly), May–Sep 1991–2020; dew point back-calculated from humidex",
+     "station": {
+      "id": "502S001",
+      "name": "WINNIPEG A CS",
+      "dist_km": 9.6,
+      "elev_m": 238.7,
+      "delev_m": -0.3,
+      "tier": "within 50 km and 150 m",
+      "joined_climate_ids": [
+       "502S001",
+       "5023222",
+       "5023226",
+       "5023227"
+      ],
+      "by_month": {
+       "5": 0.23,
+       "6": 4.17,
+       "7": 11.3,
+       "8": 8.13,
+       "9": 1.8
+      }
+     }
+    },
+    "nbc_wind_q50": {
+     "value": 0.45,
+     "source": "National Building Code of Canada 2020, Division B, Appendix C, Table C-2, hourly wind pressure 1/50 (NR24-28-2020-eng.pdf, saved by Dapo)",
+     "location": "Winnipeg",
+     "page": 657
     }
    },
    "flags": {
@@ -2176,8 +2398,8 @@
     },
     "high_humidity": {
      "value": true,
-     "rule": "At least 5 days a year with humidex 30 or more (daily maximum from hourly data, May to September) (Step 7b; was 20).",
-     "basis": "humidex30_days"
+     "rule": "At least 10 days a year (May to September) when the dew point reaches 18 °C (65 °F), the level NWS La Crosse describes as \"lots of moisture in the air, becoming oppressive\" (Step 7c; was humidex).",
+     "basis": "dew18_days"
     },
     "extreme_heat": {
      "value": true,
@@ -2185,9 +2407,9 @@
      "basis": "heat30_share"
     },
     "high_wind": {
-     "value": "unknown",
-     "rule": "Official maps (Step 7 decision 4). US: FEMA National Risk Index strong-wind risk rating of Relatively Moderate or higher for the census tract (cut-off proposed in Step 7b, for review). Canada: NBC Table C-2 wind pressures (not yet readable).",
-     "basis": "not built: the National Building Code PDF is behind an archive notice that a script cannot pass"
+     "value": false,
+     "rule": "Official maps (Step 7 decision 4). US: FEMA National Risk Index strong-wind risk rating of Relatively Moderate or higher for the census tract (cut-off proposed in Step 7b, for review). Canada: NBC 2020 Table C-2 1-in-50 hourly wind pressure of 0.55 kPa or more, the level at which NBC Part 9 (Article 9.6.1.3) moves house window glass to a stricter table (Step 7c proposal).",
+     "basis": "NBC 2020 Table C-2, Winnipeg: 1-in-50 hourly wind pressure 0.45 kPa"
     },
     "radon_zone": {
      "value": true,
@@ -2204,30 +2426,30 @@
      "rule": "Decided by the buyer at intake; the flood task shows unless they answer no (Step 7 decision 8).",
      "basis": "intake question; shows unless the buyer says no"
     },
-    "hail_prone": {
-     "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
-    },
     "hurricane_prone": {
      "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+     "rule": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: not built (Step 7c).",
+     "basis": "not built: NOAA HURDAT2 (Atlantic tracks, 6.8 MB) would go past the 200 MB download limit"
     },
     "tornado_prone": {
      "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+     "rule": "US: FEMA NRI tornado risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "basis": "not built: Northern Tornadoes Project 1980–2023 data not downloaded (size not checked; download limit)"
     },
-    "drought": {
-     "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+    "hail_prone": {
+     "value": false,
+     "rule": "US: FEMA NRI hail risk rating Relatively Moderate or higher. Canada: ECCC 1981–2010 normals, at least 1 day a year with hail (Step 7c proposal).",
+     "basis": "ECCC 1981–2010 normals, days with hail"
     },
     "wildfire_risk": {
      "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+     "rule": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "basis": "not built: no confirmed CWFIS product for wildfire exposure near homes (Step 6 gap)"
+    },
+    "drought": {
+     "value": "unknown",
+     "rule": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "basis": "not built: AAFC Canadian Drought Monitor monthly maps since 2002 not downloaded (download limit)"
     }
    },
    "dates": {
@@ -2272,9 +2494,9 @@
      "rule": "21 days after first_frost (old project rule; no official dataset), capped at 15 December: if the rule lands later, the fallback 1 December is used (Step 7b)."
     },
     "humid_season_start": {
-     "date": "05-01",
+     "date": "06-01",
      "how": "calculated",
-     "rule": "First month averaging at least 1 day with humidex 30 or more. Falls back to cooling_season_start."
+     "rule": "First month averaging at least 1 day with a dew point of 18 °C (65 °F) or more. Falls back to cooling_season_start."
     },
     "hail_season_start": {
      "date": "05-01",
@@ -2536,6 +2758,26 @@
       }
      }
     },
+    "dew18_days": {
+     "value": 35.1,
+     "years": 30,
+     "source": "NOAA NCEI Global Hourly (ISD) via the Access Data Service (dataset=global-hourly), TMP and DEW, May–Sep 1991–2020; humidex by the ECCC formula",
+     "station": {
+      "id": "72278023183",
+      "name": "PHOENIX SKY HARBOR INTL AIRPORT",
+      "dist_km": 6.7,
+      "elev_m": 339.2,
+      "delev_m": 7.2,
+      "tier": "within 50 km and 150 m",
+      "by_month": {
+       "5": 0.03,
+       "6": 0.67,
+       "7": 10.67,
+       "8": 16,
+       "9": 7.73
+      }
+     }
+    },
     "nri_tract": {
      "value": {
       "TRACTFIPS": "04013113100",
@@ -2580,8 +2822,8 @@
     },
     "high_humidity": {
      "value": true,
-     "rule": "At least 5 days a year with humidex 30 or more (daily maximum from hourly data, May to September) (Step 7b; was 20).",
-     "basis": "humidex30_days"
+     "rule": "At least 10 days a year (May to September) when the dew point reaches 18 °C (65 °F), the level NWS La Crosse describes as \"lots of moisture in the air, becoming oppressive\" (Step 7c; was humidex).",
+     "basis": "dew18_days"
     },
     "extreme_heat": {
      "value": true,
@@ -2590,7 +2832,7 @@
     },
     "high_wind": {
      "value": true,
-     "rule": "Official maps (Step 7 decision 4). US: FEMA National Risk Index strong-wind risk rating of Relatively Moderate or higher for the census tract (cut-off proposed in Step 7b, for review). Canada: NBC Table C-2 wind pressures (not yet readable).",
+     "rule": "Official maps (Step 7 decision 4). US: FEMA National Risk Index strong-wind risk rating of Relatively Moderate or higher for the census tract (cut-off proposed in Step 7b, for review). Canada: NBC 2020 Table C-2 1-in-50 hourly wind pressure of 0.55 kPa or more, the level at which NBC Part 9 (Article 9.6.1.3) moves house window glass to a stricter table (Step 7c proposal).",
      "basis": "FEMA NRI strong wind rating 'Relatively Moderate' for tract 04013113100 (December 2025)"
     },
     "radon_zone": {
@@ -2608,30 +2850,30 @@
      "rule": "Decided by the buyer at intake; the flood task shows unless they answer no (Step 7 decision 8).",
      "basis": "intake question; shows unless the buyer says no"
     },
-    "hail_prone": {
-     "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
-    },
     "hurricane_prone": {
-     "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+     "value": false,
+     "rule": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: not built (Step 7c).",
+     "basis": "FEMA NRI HRCN_RISKR 'Very Low' for tract 04013113100 (December 2025)"
     },
     "tornado_prone": {
-     "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+     "value": false,
+     "rule": "US: FEMA NRI tornado risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "basis": "FEMA NRI TRND_RISKR 'Very Low' for tract 04013113100 (December 2025)"
     },
-    "drought": {
-     "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+    "hail_prone": {
+     "value": true,
+     "rule": "US: FEMA NRI hail risk rating Relatively Moderate or higher. Canada: ECCC 1981–2010 normals, at least 1 day a year with hail (Step 7c proposal).",
+     "basis": "FEMA NRI HAIL_RISKR 'Relatively Moderate' for tract 04013113100 (December 2025)"
     },
     "wildfire_risk": {
      "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+     "rule": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "basis": "FEMA NRI WFIR_RISKR 'No Rating' for tract 04013113100 (December 2025)"
+    },
+    "drought": {
+     "value": "unknown",
+     "rule": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "basis": "FEMA NRI DRGT_RISKR 'No Rating' for tract 04013113100 (December 2025)"
     }
    },
    "dates": {
@@ -2676,9 +2918,9 @@
      "rule": "21 days after first_frost (old project rule; no official dataset), capped at 15 December: if the rule lands later, the fallback 1 December is used (Step 7b)."
     },
     "humid_season_start": {
-     "date": "05-01",
+     "date": "07-01",
      "how": "calculated",
-     "rule": "First month averaging at least 1 day with humidex 30 or more. Falls back to cooling_season_start."
+     "rule": "First month averaging at least 1 day with a dew point of 18 °C (65 °F) or more. Falls back to cooling_season_start."
     },
     "hail_season_start": {
      "date": "05-01",
@@ -2911,6 +3153,26 @@
       }
      }
     },
+    "dew18_days": {
+     "value": 150.5,
+     "years": 30,
+     "source": "NOAA NCEI Global Hourly (ISD) via the Access Data Service (dataset=global-hourly), TMP and DEW, May–Sep 1991–2020; humidex by the ECCC formula",
+     "station": {
+      "id": "72202012839",
+      "name": "MIAMI INTERNATIONAL AIRPORT",
+      "dist_km": 11.6,
+      "elev_m": 1.4,
+      "delev_m": -0.1,
+      "tier": "within 50 km and 150 m",
+      "by_month": {
+       "5": 28.67,
+       "6": 29.97,
+       "7": 30.97,
+       "8": 31,
+       "9": 29.93
+      }
+     }
+    },
     "nri_tract": {
      "value": {
       "TRACTFIPS": "12086003605",
@@ -2955,8 +3217,8 @@
     },
     "high_humidity": {
      "value": true,
-     "rule": "At least 5 days a year with humidex 30 or more (daily maximum from hourly data, May to September) (Step 7b; was 20).",
-     "basis": "humidex30_days"
+     "rule": "At least 10 days a year (May to September) when the dew point reaches 18 °C (65 °F), the level NWS La Crosse describes as \"lots of moisture in the air, becoming oppressive\" (Step 7c; was humidex).",
+     "basis": "dew18_days"
     },
     "extreme_heat": {
      "value": true,
@@ -2965,7 +3227,7 @@
     },
     "high_wind": {
      "value": false,
-     "rule": "Official maps (Step 7 decision 4). US: FEMA National Risk Index strong-wind risk rating of Relatively Moderate or higher for the census tract (cut-off proposed in Step 7b, for review). Canada: NBC Table C-2 wind pressures (not yet readable).",
+     "rule": "Official maps (Step 7 decision 4). US: FEMA National Risk Index strong-wind risk rating of Relatively Moderate or higher for the census tract (cut-off proposed in Step 7b, for review). Canada: NBC 2020 Table C-2 1-in-50 hourly wind pressure of 0.55 kPa or more, the level at which NBC Part 9 (Article 9.6.1.3) moves house window glass to a stricter table (Step 7c proposal).",
      "basis": "FEMA NRI strong wind rating 'Very Low' for tract 12086003605 (December 2025)"
     },
     "radon_zone": {
@@ -2983,30 +3245,30 @@
      "rule": "Decided by the buyer at intake; the flood task shows unless they answer no (Step 7 decision 8).",
      "basis": "intake question; shows unless the buyer says no"
     },
-    "hail_prone": {
-     "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
-    },
     "hurricane_prone": {
-     "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+     "value": true,
+     "rule": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: not built (Step 7c).",
+     "basis": "FEMA NRI HRCN_RISKR 'Relatively Moderate' for tract 12086003605 (December 2025)"
     },
     "tornado_prone": {
-     "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+     "value": false,
+     "rule": "US: FEMA NRI tornado risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "basis": "FEMA NRI TRND_RISKR 'Relatively Low' for tract 12086003605 (December 2025)"
     },
-    "drought": {
-     "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+    "hail_prone": {
+     "value": false,
+     "rule": "US: FEMA NRI hail risk rating Relatively Moderate or higher. Canada: ECCC 1981–2010 normals, at least 1 day a year with hail (Step 7c proposal).",
+     "basis": "FEMA NRI HAIL_RISKR 'Very Low' for tract 12086003605 (December 2025)"
     },
     "wildfire_risk": {
      "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+     "rule": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "basis": "FEMA NRI WFIR_RISKR 'No Rating' for tract 12086003605 (December 2025)"
+    },
+    "drought": {
+     "value": "unknown",
+     "rule": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "basis": "FEMA NRI DRGT_RISKR 'No Rating' for tract 12086003605 (December 2025)"
     }
    },
    "dates": {
@@ -3053,7 +3315,7 @@
     "humid_season_start": {
      "date": "05-01",
      "how": "calculated",
-     "rule": "First month averaging at least 1 day with humidex 30 or more. Falls back to cooling_season_start."
+     "rule": "First month averaging at least 1 day with a dew point of 18 °C (65 °F) or more. Falls back to cooling_season_start."
     },
     "hail_season_start": {
      "date": "05-01",
@@ -3315,6 +3577,26 @@
       }
      }
     },
+    "dew18_days": {
+     "value": 0.3,
+     "years": 22,
+     "source": "NOAA NCEI Global Hourly (ISD) via the Access Data Service (dataset=global-hourly), TMP and DEW, May–Sep 1991–2020; humidex by the ECCC formula",
+     "station": {
+      "id": "72565003017",
+      "name": "DENVER INTERNATIONAL AIRPORT",
+      "dist_km": 31.1,
+      "elev_m": 1647.2,
+      "delev_m": 63.1,
+      "tier": "within 50 km and 150 m",
+      "by_month": {
+       "5": 0.05,
+       "6": 0.05,
+       "7": 0.09,
+       "8": 0.14,
+       "9": 0
+      }
+     }
+    },
     "nri_tract": {
      "value": {
       "TRACTFIPS": "08031001704",
@@ -3358,9 +3640,9 @@
      "basis": "rain25_days"
     },
     "high_humidity": {
-     "value": true,
-     "rule": "At least 5 days a year with humidex 30 or more (daily maximum from hourly data, May to September) (Step 7b; was 20).",
-     "basis": "humidex30_days"
+     "value": false,
+     "rule": "At least 10 days a year (May to September) when the dew point reaches 18 °C (65 °F), the level NWS La Crosse describes as \"lots of moisture in the air, becoming oppressive\" (Step 7c; was humidex).",
+     "basis": "dew18_days"
     },
     "extreme_heat": {
      "value": true,
@@ -3369,7 +3651,7 @@
     },
     "high_wind": {
      "value": true,
-     "rule": "Official maps (Step 7 decision 4). US: FEMA National Risk Index strong-wind risk rating of Relatively Moderate or higher for the census tract (cut-off proposed in Step 7b, for review). Canada: NBC Table C-2 wind pressures (not yet readable).",
+     "rule": "Official maps (Step 7 decision 4). US: FEMA National Risk Index strong-wind risk rating of Relatively Moderate or higher for the census tract (cut-off proposed in Step 7b, for review). Canada: NBC 2020 Table C-2 1-in-50 hourly wind pressure of 0.55 kPa or more, the level at which NBC Part 9 (Article 9.6.1.3) moves house window glass to a stricter table (Step 7c proposal).",
      "basis": "FEMA NRI strong wind rating 'Relatively Moderate' for tract 08031001704 (December 2025)"
     },
     "radon_zone": {
@@ -3387,30 +3669,30 @@
      "rule": "Decided by the buyer at intake; the flood task shows unless they answer no (Step 7 decision 8).",
      "basis": "intake question; shows unless the buyer says no"
     },
-    "hail_prone": {
-     "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
-    },
     "hurricane_prone": {
-     "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+     "value": false,
+     "rule": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: not built (Step 7c).",
+     "basis": "FEMA NRI HRCN_RISKR 'Not Applicable' for tract 08031001704 (December 2025)"
     },
     "tornado_prone": {
-     "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+     "value": true,
+     "rule": "US: FEMA NRI tornado risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "basis": "FEMA NRI TRND_RISKR 'Relatively High' for tract 08031001704 (December 2025)"
     },
-    "drought": {
-     "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+    "hail_prone": {
+     "value": true,
+     "rule": "US: FEMA NRI hail risk rating Relatively Moderate or higher. Canada: ECCC 1981–2010 normals, at least 1 day a year with hail (Step 7c proposal).",
+     "basis": "FEMA NRI HAIL_RISKR 'Very High' for tract 08031001704 (December 2025)"
     },
     "wildfire_risk": {
      "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+     "rule": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "basis": "FEMA NRI WFIR_RISKR 'No Rating' for tract 08031001704 (December 2025)"
+    },
+    "drought": {
+     "value": "unknown",
+     "rule": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "basis": "FEMA NRI DRGT_RISKR 'No Rating' for tract 08031001704 (December 2025)"
     }
    },
    "dates": {
@@ -3455,9 +3737,9 @@
      "rule": "21 days after first_frost (old project rule; no official dataset), capped at 15 December: if the rule lands later, the fallback 1 December is used (Step 7b)."
     },
     "humid_season_start": {
-     "date": "05-01",
-     "how": "calculated",
-     "rule": "First month averaging at least 1 day with humidex 30 or more. Falls back to cooling_season_start."
+     "date": "04-28",
+     "how": "falls back to cooling_season_start",
+     "rule": "First month averaging at least 1 day with a dew point of 18 °C (65 °F) or more. Falls back to cooling_season_start."
     },
     "hail_season_start": {
      "date": "05-01",
@@ -3719,6 +4001,26 @@
       }
      }
     },
+    "dew18_days": {
+     "value": 54.5,
+     "years": 30,
+     "source": "NOAA NCEI Global Hourly (ISD) via the Access Data Service (dataset=global-hourly), TMP and DEW, May–Sep 1991–2020; humidex by the ECCC formula",
+     "station": {
+      "id": "72658014922",
+      "name": "MINNEAPOLIS-ST PAUL INTERNATIONAL AP",
+      "dist_km": 11.6,
+      "elev_m": 254.5,
+      "delev_m": -1.2,
+      "tier": "within 50 km and 150 m",
+      "by_month": {
+       "5": 2.43,
+       "6": 10.53,
+       "7": 18.4,
+       "8": 16.2,
+       "9": 6.9
+      }
+     }
+    },
     "nri_tract": {
      "value": {
       "TRACTFIPS": "27053126202",
@@ -3763,8 +4065,8 @@
     },
     "high_humidity": {
      "value": true,
-     "rule": "At least 5 days a year with humidex 30 or more (daily maximum from hourly data, May to September) (Step 7b; was 20).",
-     "basis": "humidex30_days"
+     "rule": "At least 10 days a year (May to September) when the dew point reaches 18 °C (65 °F), the level NWS La Crosse describes as \"lots of moisture in the air, becoming oppressive\" (Step 7c; was humidex).",
+     "basis": "dew18_days"
     },
     "extreme_heat": {
      "value": true,
@@ -3773,7 +4075,7 @@
     },
     "high_wind": {
      "value": false,
-     "rule": "Official maps (Step 7 decision 4). US: FEMA National Risk Index strong-wind risk rating of Relatively Moderate or higher for the census tract (cut-off proposed in Step 7b, for review). Canada: NBC Table C-2 wind pressures (not yet readable).",
+     "rule": "Official maps (Step 7 decision 4). US: FEMA National Risk Index strong-wind risk rating of Relatively Moderate or higher for the census tract (cut-off proposed in Step 7b, for review). Canada: NBC 2020 Table C-2 1-in-50 hourly wind pressure of 0.55 kPa or more, the level at which NBC Part 9 (Article 9.6.1.3) moves house window glass to a stricter table (Step 7c proposal).",
      "basis": "FEMA NRI strong wind rating 'Relatively Low' for tract 27053126202 (December 2025)"
     },
     "radon_zone": {
@@ -3791,30 +4093,30 @@
      "rule": "Decided by the buyer at intake; the flood task shows unless they answer no (Step 7 decision 8).",
      "basis": "intake question; shows unless the buyer says no"
     },
-    "hail_prone": {
-     "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
-    },
     "hurricane_prone": {
-     "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+     "value": false,
+     "rule": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: not built (Step 7c).",
+     "basis": "FEMA NRI HRCN_RISKR 'Not Applicable' for tract 27053126202 (December 2025)"
     },
     "tornado_prone": {
-     "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+     "value": true,
+     "rule": "US: FEMA NRI tornado risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "basis": "FEMA NRI TRND_RISKR 'Relatively Moderate' for tract 27053126202 (December 2025)"
     },
-    "drought": {
-     "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+    "hail_prone": {
+     "value": true,
+     "rule": "US: FEMA NRI hail risk rating Relatively Moderate or higher. Canada: ECCC 1981–2010 normals, at least 1 day a year with hail (Step 7c proposal).",
+     "basis": "FEMA NRI HAIL_RISKR 'Relatively Moderate' for tract 27053126202 (December 2025)"
     },
     "wildfire_risk": {
      "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+     "rule": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "basis": "FEMA NRI WFIR_RISKR 'No Rating' for tract 27053126202 (December 2025)"
+    },
+    "drought": {
+     "value": "unknown",
+     "rule": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "basis": "FEMA NRI DRGT_RISKR 'No Rating' for tract 27053126202 (December 2025)"
     }
    },
    "dates": {
@@ -3861,7 +4163,7 @@
     "humid_season_start": {
      "date": "05-01",
      "how": "calculated",
-     "rule": "First month averaging at least 1 day with humidex 30 or more. Falls back to cooling_season_start."
+     "rule": "First month averaging at least 1 day with a dew point of 18 °C (65 °F) or more. Falls back to cooling_season_start."
     },
     "hail_season_start": {
      "date": "05-01",
@@ -4123,6 +4425,26 @@
       }
      }
     },
+    "dew18_days": {
+     "value": 144.1,
+     "years": 29,
+     "source": "NOAA NCEI Global Hourly (ISD) via the Access Data Service (dataset=global-hourly), TMP and DEW, May–Sep 1991–2020; humidex by the ECCC formula",
+     "station": {
+      "id": "72243012960",
+      "name": "G BUSH INTERCONTINENTAL AP/HOUSTON AP",
+      "dist_km": 25.3,
+      "elev_m": 27.5,
+      "delev_m": 13.3,
+      "tier": "within 50 km and 150 m",
+      "by_month": {
+       "5": 26.83,
+       "6": 29.52,
+       "7": 30.76,
+       "8": 30.45,
+       "9": 26.55
+      }
+     }
+    },
     "nri_tract": {
      "value": {
       "TRACTFIPS": "48201980700",
@@ -4167,8 +4489,8 @@
     },
     "high_humidity": {
      "value": true,
-     "rule": "At least 5 days a year with humidex 30 or more (daily maximum from hourly data, May to September) (Step 7b; was 20).",
-     "basis": "humidex30_days"
+     "rule": "At least 10 days a year (May to September) when the dew point reaches 18 °C (65 °F), the level NWS La Crosse describes as \"lots of moisture in the air, becoming oppressive\" (Step 7c; was humidex).",
+     "basis": "dew18_days"
     },
     "extreme_heat": {
      "value": true,
@@ -4177,7 +4499,7 @@
     },
     "high_wind": {
      "value": false,
-     "rule": "Official maps (Step 7 decision 4). US: FEMA National Risk Index strong-wind risk rating of Relatively Moderate or higher for the census tract (cut-off proposed in Step 7b, for review). Canada: NBC Table C-2 wind pressures (not yet readable).",
+     "rule": "Official maps (Step 7 decision 4). US: FEMA National Risk Index strong-wind risk rating of Relatively Moderate or higher for the census tract (cut-off proposed in Step 7b, for review). Canada: NBC 2020 Table C-2 1-in-50 hourly wind pressure of 0.55 kPa or more, the level at which NBC Part 9 (Article 9.6.1.3) moves house window glass to a stricter table (Step 7c proposal).",
      "basis": "FEMA NRI strong wind rating 'Relatively Low' for tract 48201980700 (December 2025)"
     },
     "radon_zone": {
@@ -4195,30 +4517,30 @@
      "rule": "Decided by the buyer at intake; the flood task shows unless they answer no (Step 7 decision 8).",
      "basis": "intake question; shows unless the buyer says no"
     },
-    "hail_prone": {
-     "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
-    },
     "hurricane_prone": {
-     "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+     "value": true,
+     "rule": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: not built (Step 7c).",
+     "basis": "FEMA NRI HRCN_RISKR 'Very High' for tract 48201980700 (December 2025)"
     },
     "tornado_prone": {
-     "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+     "value": true,
+     "rule": "US: FEMA NRI tornado risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "basis": "FEMA NRI TRND_RISKR 'Relatively High' for tract 48201980700 (December 2025)"
     },
-    "drought": {
-     "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+    "hail_prone": {
+     "value": false,
+     "rule": "US: FEMA NRI hail risk rating Relatively Moderate or higher. Canada: ECCC 1981–2010 normals, at least 1 day a year with hail (Step 7c proposal).",
+     "basis": "FEMA NRI HAIL_RISKR 'Relatively Low' for tract 48201980700 (December 2025)"
     },
     "wildfire_risk": {
      "value": "unknown",
-     "rule": "No cut-off decided yet.",
-     "basis": "not built in the pilot"
+     "rule": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "basis": "FEMA NRI WFIR_RISKR 'No Rating' for tract 48201980700 (December 2025)"
+    },
+    "drought": {
+     "value": "unknown",
+     "rule": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "basis": "FEMA NRI DRGT_RISKR 'No Rating' for tract 48201980700 (December 2025)"
     }
    },
    "dates": {
@@ -4265,7 +4587,7 @@
     "humid_season_start": {
      "date": "05-01",
      "how": "calculated",
-     "rule": "First month averaging at least 1 day with humidex 30 or more. Falls back to cooling_season_start."
+     "rule": "First month averaging at least 1 day with a dew point of 18 °C (65 °F) or more. Falls back to cooling_season_start."
     },
     "hail_season_start": {
      "date": "05-01",
