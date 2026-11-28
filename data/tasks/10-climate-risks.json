@@ -11,7 +11,7 @@
           "text": "From the ground, look for thick ice ridges along the eaves and large icicles; inside, check top-floor ceilings and the attic for drips or stains."
         },
         {
-          "text": "Pull snow off the lower edge of the roof with a roof rake from the ground. Don't climb on a snowy roof or chip at ice; it damages shingles."
+          "text": "Pull snow off the lower edge of the roof with a roof rake from the ground. Don't climb on a snowy roof."
         },
         {
           "text": "Watch for warning signs of overload: sagging ceilings, new cracks, creaking, or interior doors that suddenly stick. If you see them, leave that area and call a contractor."
@@ -56,7 +56,7 @@
         "ice_dam_risk"
       ],
       "priority": 4,
-      "safety": false,
+      "safety": true,
       "sources": []
     },
     {
@@ -308,7 +308,7 @@
       "id": "hurricane-season-prep",
       "category": "climate_risks",
       "title": "Get the house ready for hurricane season",
-      "why": "Wind and flying debris break windows and doors, and once the wind gets inside it can lift the roof. Preparing before the season starts avoids the last-minute rush.",
+      "why": "Wind and flying debris break windows and doors. Preparing before the season starts avoids the last-minute rush.",
       "how": [
         {
           "text": "Check storm shutters work, or have pre-cut, labelled plywood and hardware ready for windows and glass doors."
@@ -348,7 +348,7 @@
         "flood_prone"
       ],
       "priority": 5,
-      "safety": false,
+      "safety": true,
       "sources": []
     },
     {
@@ -390,7 +390,7 @@
         "hurricane_prone"
       ],
       "priority": 4,
-      "safety": false,
+      "safety": true,
       "sources": []
     },
     {
@@ -436,7 +436,7 @@
       ],
       "climate_boost": [],
       "priority": 4,
-      "safety": false,
+      "safety": true,
       "sources": []
     },
     {
@@ -452,7 +452,7 @@
           "text": "Check your insurance covers overland flooding and sewer backup; many policies don't by default."
         },
         {
-          "text": "Know how to shut off the main power and water, and keep the area around the electrical panel clear."
+          "text": "Know how to shut off the main power and water, and keep the area around the electrical panel clear. Never touch the panel if there's water; stay out and call your utility."
         },
         {
           "text": "Test the sump pump and backup, and check the backwater valve.",
@@ -461,7 +461,7 @@
       ],
       "how_short": [
         "Move valuables off the basement floor.",
-        "Check your insurance covers overland flooding and sewer backup."
+        "Know how to shut off power; never touch the panel if there's water."
       ],
       "minutes": [
         30,
@@ -488,7 +488,7 @@
         "heavy_rain"
       ],
       "priority": 4,
-      "safety": false,
+      "safety": true,
       "sources": []
     },
     {

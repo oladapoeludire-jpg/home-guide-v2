@@ -1399,7 +1399,7 @@
       ],
       "climate_boost": [],
       "priority": 4,
-      "safety": false,
+      "safety": true,
       "sources": [],
       "section": "after_storm"
     },

@@ -765,7 +765,7 @@
       "why": "Dirty coils and blocked airflow make the AC work harder and cool less.",
       "how": [
         {
-          "text": "Turn off power to the outdoor unit at its disconnect switch."
+          "text": "Turn off the power to the outdoor unit as your manual describes."
         },
         {
           "text": "Remove any cover, then clear leaves and debris from around it."
@@ -802,7 +802,7 @@
         "extreme_heat"
       ],
       "priority": 3,
-      "safety": false,
+      "safety": true,
       "sources": [
         {
           "org": "energy.gov",

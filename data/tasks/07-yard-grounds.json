@@ -205,7 +205,7 @@
         "wildfire_risk"
       ],
       "priority": 3,
-      "safety": false,
+      "safety": true,
       "sources": []
     },
     {
@@ -488,7 +488,7 @@
         "termite_zone"
       ],
       "priority": 1,
-      "safety": false,
+      "safety": true,
       "sources": []
     },
     {

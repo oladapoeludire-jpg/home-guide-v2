@@ -8,7 +8,7 @@
       "why": "A lifted shingle or cracked vent boot is a cheap fix. Found later as a ceiling stain, it means rotten sheathing and wet insulation.",
       "how": [
         {
-          "text": "Use binoculars from the yard or street. Don't climb onto the roof."
+          "text": "Look at the roof from the ground. Don't climb onto the roof."
         },
         {
           "text": "Look for missing, curled, cracked or lifted shingles, and piles of granules at downspout outlets.",
@@ -35,7 +35,7 @@
         }
       ],
       "how_short": [
-        "Scan the roof with binoculars from the ground.",
+        "Look over the roof from the ground.",
         "Look for missing pieces, flashing gaps and debris in valleys."
       ],
       "minutes": [
@@ -67,7 +67,7 @@
         "ice_dam_risk"
       ],
       "priority": 4,
-      "safety": false,
+      "safety": true,
       "sources": [],
       "condo_note": {
         "covered_by": "condo-building-walkaround"
@@ -80,7 +80,7 @@
       "why": "A roofer can safely check flashing, sealants and decking up close and spot wear you can't see from the ground, before it becomes a leak.",
       "how": [
         {
-          "text": "Book a licensed roofer for an inspection (not a sales visit). Ask for photos and a written condition report."
+          "text": "Book a roofer for an inspection (not a sales visit). Make sure they are insured, and licensed where your province or state requires it. Ask for photos and a written condition report."
         },
         {
           "text": "Ask them to reseal flashing and vent boots as needed and clear valleys."
@@ -90,7 +90,7 @@
         }
       ],
       "how_short": [
-        "Book a licensed roofer for an inspection with photos.",
+        "Book an insured roofer for an inspection with photos.",
         "Have flashing and vent boots resealed as needed."
       ],
       "minutes": [
@@ -128,7 +128,7 @@
         "hurricane_prone"
       ],
       "priority": 2,
-      "safety": false,
+      "safety": true,
       "sources": [],
       "condo_note": {
         "reason": "The condo corporation arranges roof inspections."
@@ -141,21 +141,18 @@
       "why": "Flat roofs depend on drains and scuppers. Leaves or a clogged drain let water pond, which ages the membrane and finds every weak seam.",
       "how": [
         {
-          "text": "Only go up if there's safe access (a roof hatch or fixed ladder) and the roof is dry; otherwise hire a roofer."
+          "text": "From the ground, look for blocked scuppers or downspouts and water stains on the walls below them. Inside, check top-floor ceilings for stains."
         },
         {
-          "text": "Clear leaves and debris from the surface, drains, scuppers and gutters."
+          "text": "Don't go onto the roof yourself. Hire a roofer to clear the surface, drains, scuppers and gutters, and to look for ponding, blisters, cracks, open seams and damaged flashing at walls and penetrations."
         },
         {
-          "text": "Look for ponding, blisters, cracks, open seams and damaged flashing at walls and penetrations."
-        },
-        {
-          "text": "Have a roofer repair any damage before the next rainy or snowy season."
+          "text": "Have the roofer repair any damage before the next rainy or snowy season."
         }
       ],
       "how_short": [
-        "Clear debris from flat-roof drains and scuppers.",
-        "Look for ponding, blisters and open seams."
+        "Check scuppers, downspouts and ceilings from the ground.",
+        "Have a roofer clear the drains and check the roof."
       ],
       "minutes": [
         30,
@@ -189,7 +186,7 @@
         "extreme_heat"
       ],
       "priority": 4,
-      "safety": false,
+      "safety": true,
       "sources": [],
       "condo_note": {
         "reason": "Condo owners don't have roof access; drains are the corporation's job."
@@ -446,7 +443,7 @@
         "ice_dam_risk"
       ],
       "priority": 3,
-      "safety": false,
+      "safety": true,
       "sources": []
     },
     {
@@ -566,7 +563,7 @@
         "ice_dam_risk"
       ],
       "priority": 2,
-      "safety": false,
+      "safety": true,
       "sources": [],
       "condo_note": {
         "covered_by": "condo-building-walkaround"

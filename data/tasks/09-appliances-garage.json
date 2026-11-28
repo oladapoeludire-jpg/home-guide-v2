@@ -195,9 +195,9 @@
       "how": [
         {"text": "Sweep, then hose or mop the floor with plain water and let it dry with the door open."},
         {"text": "Fill cracks with concrete crack filler, and check the floor drain (if any) isn't clogged."},
-        {"text": "Never run a car or fuel-powered equipment with the garage door closed."}
+        {"text": "Never run a car or fuel-powered equipment inside the garage, even with the door open."}
       ],
-      "how_short": ["Rinse salt off the floor and let it dry.", "Fill cracks; never run engines with the door closed."],
+      "how_short": ["Rinse salt off the floor and let it dry.", "Fill cracks; never run engines in the garage, even with the door open."],
       "minutes": [30, 60],
       "who": "DIY",
       "cost": {"USD": [20, 60], "CAD": [25, 75], "label": "for crack filler", "estimate": true},
@@ -207,7 +207,7 @@
       "climate_requires": ["heavy_snow|freeze_thaw"],
       "climate_boost": [],
       "priority": 2,
-      "safety": false,
+      "safety": true,
       "sources": []
     }
   ]
