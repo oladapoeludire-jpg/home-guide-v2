@@ -1,0 +1,1204 @@
+{
+  "step": 4,
+  "title": "Batch 3 sources: drinking water, radon, lead and water heaters (report only)",
+  "retrieved": "2026-11-28",
+  "method": "Same rules as Step 2 and earlier batches. Every URL came from a search result or a link on a page already read, and was opened and read. Sources follow data/schema/source.schema.json.",
+  "batch_3": {
+    "topic": "Drinking water, radon, lead and water heaters",
+    "tasks": {
+      "well-water-test": {
+        "title": "Test your well water",
+        "priority": 5,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "Most contaminants can't be seen or tasted; private well owners are responsible for their own water.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "why",
+            "text": "Test yearly.",
+            "kind": "frequency"
+          },
+          {
+            "id": "c3",
+            "field": "how[0], how[1], how_short[0], how_short[1]",
+            "text": "Use an accredited lab or the health unit; test at least for bacteria (total coliform and E. coli) and nitrate.",
+            "kind": "always"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Health Canada",
+            "title": "Well water and your health: Test your well water",
+            "url": "https://www.canada.ca/en/health-canada/services/environment/drinking-water/well/test.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Well owners are responsible for testing their water.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Use an accredited lab or the health unit; test for bacteria.",
+                "fields": [
+                  "how[0]",
+                  "how[1]",
+                  "how_short[0]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Test your well at least once every 6 months for microbial contamination (E. coli and total coliforms), and more often for vulnerable households; check with public health about chemicals such as nitrate. Only tests through an accredited lab or the public health unit are reliable.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "Government of Ontario (Ministry of Agriculture, Food and Agribusiness)",
+            "title": "Disinfecting private water wells",
+            "url": "https://www.ontario.ca/page/disinfecting-private-water-wells",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Well owners are responsible for testing their water.",
+                "fields": [
+                  "why"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Owners are responsible for regular testing; Ontario recommends at least three tests a year, and Public Health Ontario tests well water for bacteria at no charge.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Environmental Protection Agency (EPA)",
+            "title": "Protect Your Home's Water",
+            "url": "https://www.epa.gov/privatewells/protect-your-homes-water",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Test yearly.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Use an accredited lab or the health unit; test for bacteria.",
+                "fields": [
+                  "how[0]",
+                  "how[1]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Test a private well every year for total coliform bacteria, nitrates, total dissolved solids and pH, using a certified lab or the local health department.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          }
+        ],
+        "status": "partial",
+        "not_verified": [
+          "\"Yearly\" matches US guidance (EPA). Health Canada says at least every 6 months for bacteria, and Ontario recommends three times a year."
+        ],
+        "proposed_text_changes": [
+          {
+            "field": "why",
+            "current": "You can't see or taste most contaminants. Private well owners are responsible for their own water safety, and a yearly test catches problems early.",
+            "proposed": "You can't see or taste most contaminants. Private well owners are responsible for their own water safety, and regular testing catches problems early.",
+            "reason": "Removes \"yearly\" from the reason so the text doesn't contradict Health Canada; how often the task repeats is set separately (see the decision).",
+            "my_decision_needed": true
+          }
+        ],
+        "decisions_for_dapo": [
+          "Testing frequency: keep the task yearly (EPA), or make it every 6 months for bacteria (Health Canada). Ontario recommends three times a year. Canadian guidance first would mean every 6 months; this changes the task's frequency field, which the engine reads.",
+          "Approve dropping \"yearly\" from the \"why\" either way."
+        ],
+        "notes": []
+      },
+      "well-test-after-flood": {
+        "title": "Test the well after flooding",
+        "priority": 5,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "Floodwater can carry sewage and chemicals into a well; don't drink it until a test shows it's safe.",
+            "kind": "hazard / never"
+          },
+          {
+            "id": "c2",
+            "field": "how[0], how_short[0]",
+            "text": "Use bottled or boiled water until you have results.",
+            "kind": "always"
+          },
+          {
+            "id": "c3",
+            "field": "how[1], how_short[1]",
+            "text": "If the wellhead was under water, have the well shock disinfected by a professional or as the health unit advises.",
+            "kind": "call a pro"
+          },
+          {
+            "id": "c4",
+            "field": "how[2], how_short[1]",
+            "text": "Test for bacteria after disinfection, and again a few weeks later.",
+            "kind": "always"
+          },
+          {
+            "id": "c5",
+            "field": "(missing)",
+            "text": "Don't turn on the well pump after a flood; wet equipment is a shock risk.",
+            "kind": "never (not covered)"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Health Canada",
+            "title": "Well water and health: Well safety during and after emergencies",
+            "url": "https://www.canada.ca/en/health-canada/services/environment/drinking-water/well/safety-during-after-emergencies.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Don't use the well water until it's tested after a flood.",
+                "fields": [
+                  "why",
+                  "how[0]"
+                ]
+              },
+              {
+                "claim": "Test and disinfect the well after a flood.",
+                "fields": [
+                  "how[1]",
+                  "how[2]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "During a flood, don't use well water for drinking, cooking, bathing or brushing teeth. After a flood, don't turn on the well pump because of the shock risk from wet equipment; test for microbial contaminants and shock disinfect if needed, and ask public health about chemical testing.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "Found through a link on Health Canada's \"Test your well water\" page."
+          },
+          {
+            "publisher": "Health Canada",
+            "title": "Well water and your health: Treat your well water",
+            "url": "https://www.canada.ca/en/health-canada/services/environment/drinking-water/well/treat.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Have the well shock disinfected, with help if needed.",
+                "fields": [
+                  "how[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Shock disinfect a well contaminated with E. coli; a licensed well contractor can help the first time. Warns of shock risk when working with water near electricity.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "Health Canada",
+            "title": "Well water and your health: Test your well water",
+            "url": "https://www.canada.ca/en/health-canada/services/environment/drinking-water/well/test.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Use boiled or bottled water until results show it is safe.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              },
+              {
+                "claim": "Test after floods.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "If a sample has E. coli, boil drinking and cooking water or use another safe source until tests show it is safe; heavy rain and floods are times to test.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Environmental Protection Agency (EPA)",
+            "title": "Protect Your Home's Water",
+            "url": "https://www.epa.gov/privatewells/protect-your-homes-water",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Don't use the well water until it's tested after a flood.",
+                "fields": [
+                  "why",
+                  "how[0]"
+                ]
+              },
+              {
+                "claim": "Test and disinfect the well after a flood.",
+                "fields": [
+                  "how[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Stay away from a flooded well pump to avoid electric shock, don't drink or wash with water from a flooded well, and contact the local health department about inspecting and testing it.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          }
+        ],
+        "status": "verified",
+        "not_verified": [
+          "\"Again a few weeks later\" is not stated by the sources opened (an Alberta health page in search results says so, but it was not read)."
+        ],
+        "proposed_text_changes": [
+          {
+            "field": "how[1].text",
+            "current": "If the wellhead was under water, have the well disinfected (shock chlorinated) by a professional or as your health unit advises.",
+            "proposed": "Don't turn on the well pump until it's been checked; wet equipment can give a shock. If the wellhead was under water, have the well disinfected (shock chlorinated) by a professional or as your health unit advises.",
+            "reason": "Health Canada and EPA both warn about electric shock from a flooded pump; the task leaves it out.",
+            "my_decision_needed": true
+          }
+        ],
+        "decisions_for_dapo": [
+          "Approve the pump-shock warning.",
+          "Keep or cut \"again a few weeks later\" (no verified source)."
+        ],
+        "notes": []
+      },
+      "radon-test": {
+        "title": "Test your home for radon",
+        "priority": 5,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "Radon is an invisible, odourless radioactive gas; testing is the only way to know your level.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[0], how_short[0]",
+            "text": "Use a long-term test (three months or longer).",
+            "kind": "always"
+          },
+          {
+            "id": "c3",
+            "field": "how[1], how_short[0]",
+            "text": "Place it on the lowest lived-in floor, away from drafts and the kitchen; fall and winter are best.",
+            "kind": "method"
+          },
+          {
+            "id": "c4",
+            "field": "how[2], how_short[1]",
+            "text": "Above the guideline, contact a certified radon mitigation professional.",
+            "kind": "call a pro"
+          },
+          {
+            "id": "c5",
+            "field": "how[3]",
+            "text": "Retest after major renovations.",
+            "kind": "always"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Health Canada",
+            "title": "Radon Reduction Guide for Canadians",
+            "url": "https://www.canada.ca/content/dam/hc-sc/migration/hc-sc/ewh-semt/alt_formats/pdf/pubs/radiation/radon_canadians-canadiens/radon_canadians-canadien-eng.pdf",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Testing is the only way to know your radon level.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Use a long-term test of at least three months.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              },
+              {
+                "claim": "Test on the lowest lived-in level in fall or winter.",
+                "fields": [
+                  "how[1]",
+                  "how_short[0]"
+                ]
+              },
+              {
+                "claim": "Above the guideline, hire a certified mitigation professional.",
+                "fields": [
+                  "how[2]",
+                  "how_short[1]"
+                ]
+              },
+              {
+                "claim": "Retest after renovations.",
+                "fields": [
+                  "how[3]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "The only way to know is to test. Do a long-term test of at least three months in fall or winter, on the lowest level where people spend at least 4 hours a day. Above the Canadian guideline, hire a C-NRPP certified professional; retest after remodelling.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "PDF guide; the title is its cover heading."
+          },
+          {
+            "publisher": "U.S. Environmental Protection Agency (EPA)",
+            "title": "A Citizen's Guide to Radon: The Guide to Protecting Yourself and Your Family from Radon",
+            "url": "https://www.epa.gov/sites/default/files/2016-12/documents/2016_a_citizens_guide_to_radon.pdf",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Use a long-term test of at least three months.",
+                "fields": [
+                  "how[0]"
+                ]
+              },
+              {
+                "claim": "Test on the lowest lived-in level, away from drafts and the kitchen.",
+                "fields": [
+                  "how[1]"
+                ]
+              },
+              {
+                "claim": "Above the guideline, hire a certified mitigation professional.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Long-term tests (more than 90 days) best show the year-round average. Place the kit on the lowest lived-in level in a regularly used room, not the kitchen or bathroom, away from drafts. Fix the home at or above EPA's action level, using a qualified or state-certified contractor. Also test an area before a major renovation such as finishing a basement.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "PDF guide (2016 edition)."
+          }
+        ],
+        "status": "verified",
+        "not_verified": [],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [],
+        "notes": [
+          "\"Certified\" is supported in Canada (C-NRPP) and in the US (state-certified or privately certified), so the credentials rule doesn't change it."
+        ]
+      },
+      "well-cap-inspect": {
+        "title": "Inspect the wellhead and cap",
+        "priority": 4,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "A cracked casing or loose cap lets surface water, insects and animals into drinking water.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[0], how_short[0]",
+            "text": "The cap is secure, vented and screened; the casing has no cracks.",
+            "kind": "check"
+          },
+          {
+            "id": "c3",
+            "field": "how[1], how_short[1]",
+            "text": "Ground slopes away from the well.",
+            "kind": "check"
+          },
+          {
+            "id": "c4",
+            "field": "how[2], how_short[1]",
+            "text": "Keep fuel, fertilizer, pesticides and pet waste well away.",
+            "kind": "always"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Health Canada",
+            "title": "Well water and health: Protect and maintain your well",
+            "url": "https://www.canada.ca/en/health-canada/services/environment/drinking-water/well/protect-maintain.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "A damaged cap or casing lets contamination in.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Check the cap is secure and the vent screened.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              },
+              {
+                "claim": "Ground slopes away from the well.",
+                "fields": [
+                  "how[1]",
+                  "how_short[1]"
+                ]
+              },
+              {
+                "claim": "Keep fuel, fertilizer, pesticides and animal waste away.",
+                "fields": [
+                  "how[2]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Inspect the well at least once a year: the cap is secure and watertight, the vent is screened and unblocked, there are no cracks or gaps around the casing, and the ground slopes away. Keep fertilizers, herbicides, fuel, oil, chemicals and animal waste a safe distance away.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Environmental Protection Agency (EPA)",
+            "title": "Protect Your Home's Water",
+            "url": "https://www.epa.gov/privatewells/protect-your-homes-water",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Check the cap is secure and the vent screened.",
+                "fields": [
+                  "how[0]"
+                ]
+              },
+              {
+                "claim": "Ground slopes away from the well.",
+                "fields": [
+                  "how[1]"
+                ]
+              },
+              {
+                "claim": "Keep fuel, fertilizer, pesticides and animal waste away.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Slope the ground so runoff drains away, install a well cap or sanitary seal, check for cracked casing or a broken cap, and avoid using fuels, pesticides and fertilizers near the well.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          }
+        ],
+        "status": "verified",
+        "not_verified": [],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [],
+        "notes": []
+      },
+      "lead-service-line": {
+        "title": "Check for a lead water service line",
+        "priority": 4,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "Lead in drinking water is a health risk, especially for children and in pregnancy.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[0], how_short[0]",
+            "text": "A lead pipe is dull grey and soft, and shows a shiny scratch when scraped with a key.",
+            "kind": "check"
+          },
+          {
+            "id": "c3",
+            "field": "how[1], how_short[0]",
+            "text": "Ask your water utility whether your service line is lead.",
+            "kind": "always"
+          },
+          {
+            "id": "c4",
+            "field": "how[2], how_short[1]",
+            "text": "Until you know, run the cold tap until it is colder, and use only cold water for drinking and cooking.",
+            "kind": "always"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Health Canada",
+            "title": "Reduce your exposure to lead",
+            "url": "https://www.canada.ca/en/health-canada/services/home-garden-safety/reduce-your-exposure-lead.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Lead is a health risk, especially for children and in pregnancy.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "A lead pipe is greyish-black and soft.",
+                "fields": [
+                  "how[0]"
+                ]
+              },
+              {
+                "claim": "Run the tap until cold and use only cold water.",
+                "fields": [
+                  "how[2]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Children absorb lead more easily and it passes the placenta. A lead service line is greyish-black, soft and easily dented when scraped with a knife. Let tap water run until it is cold before drinking or cooking, and don't use hot tap water for either.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "Health Canada",
+            "title": "Drinking water: what about lead?",
+            "url": "https://www.canada.ca/en/health-canada/services/environmental-workplace-health/reports-publications/water-quality/what-about-lead.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "A lead pipe is greyish-black and soft.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              },
+              {
+                "claim": "Ask your water utility.",
+                "fields": [
+                  "how[1]",
+                  "how_short[0]"
+                ]
+              },
+              {
+                "claim": "Run the tap until cold and use only cold water.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Ask your municipality or utility whether you have a lead service line; you can also look for a greyish-black, soft pipe that dents or scrapes easily with a knife. Run the tap until it is cold before using water that has sat for hours, and use only cold water for drinking and cooking.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Environmental Protection Agency (EPA)",
+            "title": "Basic Information about Lead in Drinking Water",
+            "url": "https://www.epa.gov/ground-water-and-drinking-water/basic-information-about-lead-drinking-water",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Ask your water utility.",
+                "fields": [
+                  "how[1]"
+                ]
+              },
+              {
+                "claim": "Run the tap until cold and use only cold water.",
+                "fields": [
+                  "how[2]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Find out from your water utility (or a licensed plumber) whether your service line is lead; flush pipes before drinking and use only cold water for drinking, cooking and formula. Boiling does not remove lead.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          }
+        ],
+        "status": "partial",
+        "not_verified": [
+          "The \"shiny silver scratch when scraped gently with a key\" test is not how the sources describe it; they say greyish-black, soft and easily dented or scraped with a knife."
+        ],
+        "proposed_text_changes": [
+          {
+            "field": "how[0].text",
+            "current": "Look at the pipe where water enters the house, before the meter. Lead is dull grey, soft, and shows a shiny silver scratch when scraped gently with a key.",
+            "proposed": "Look at the pipe where water enters the house, before the meter. A lead pipe is greyish-black and soft, and dents or scratches easily.",
+            "reason": "Matches Health Canada's description; avoids an unsourced test method.",
+            "my_decision_needed": true
+          },
+          {
+            "field": "how[2].text",
+            "current": "Until you know, run the cold tap until it feels colder before drinking, and use only cold water for cooking and drinking.",
+            "proposed": "Until you know, run the cold tap until it's cold before drinking, and use only cold water for cooking and drinking. Boiling doesn't remove lead.",
+            "reason": "\"Until it's cold\" is Health Canada's wording; EPA adds that boiling doesn't help, which people often assume it does.",
+            "my_decision_needed": true
+          }
+        ],
+        "decisions_for_dapo": [
+          "Approve the pipe description and the cold-water wording."
+        ],
+        "notes": []
+      },
+      "lead-paint-check": {
+        "title": "Test for lead paint before scraping or sanding",
+        "priority": 4,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "Homes built before 1980 may have lead-based paint.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "why",
+            "text": "Scraping, sanding or heat-stripping creates dust that is especially dangerous for children and in pregnancy.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c3",
+            "field": "how[0], how_short[0]",
+            "text": "Test painted surfaces with an approved test kit or a certified inspector before work.",
+            "kind": "always"
+          },
+          {
+            "id": "c4",
+            "field": "how[1], how_short[1]",
+            "text": "If lead is present, hire a contractor certified in lead-safe work practices.",
+            "kind": "call a pro"
+          },
+          {
+            "id": "c5",
+            "field": "how[2]",
+            "text": "Keep children and pregnant people away, and never dry-sand or use an open flame on old paint.",
+            "kind": "never"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Health Canada",
+            "title": "Reduce your exposure to lead",
+            "url": "https://www.canada.ca/en/health-canada/services/home-garden-safety/reduce-your-exposure-lead.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Older homes may have lead-based paint.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Sanding or heat creates lead dust and fumes.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Have the paint tested by a certified inspector or a lab.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              },
+              {
+                "claim": "Keep children and pregnant people away; no sanders, heat guns or open flame.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Homes built before 1960 probably have lead paint, and exterior paint up to 1990 may too. Have suspect paint tested by a certified inspector or send chips to a lab. Don't use sanders, heat guns or blowlamps on old paint, and keep children and pregnant women away from the work.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Environmental Protection Agency (EPA)",
+            "title": "Post-Disaster Renovations and Lead-Based Paint",
+            "url": "https://www.epa.gov/lead/post-disaster-renovations-and-lead-based-paint",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Older homes may have lead-based paint.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Sanding or heat creates lead dust and fumes.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Hire a lead-safe certified contractor.",
+                "fields": [
+                  "how[1]",
+                  "how_short[1]"
+                ]
+              },
+              {
+                "claim": "Keep children and pregnant people away; no sanders, heat guns or open flame.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "In homes built before 1978, contractors disturbing paint must be certified and follow lead-safe practices; sanding, cutting and demolition create lead dust that is especially harmful to pregnant people and young children. Keep them out of the work area and use wet methods or HEPA-equipped tools.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          }
+        ],
+        "status": "partial",
+        "not_verified": [
+          "\"Before 1980\" matches neither country: Health Canada says before 1960 (and exterior paint up to 1990); EPA uses 1978.",
+          "\"Approved test kit\" is not in the pages read; Health Canada names a certified inspector or a lab test of paint chips.",
+          "Lead-safe contractor certification is a US (EPA) requirement; no Canadian equivalent was found."
+        ],
+        "proposed_text_changes": [
+          {
+            "field": "why",
+            "current": "Homes built before 1980 may have lead-based paint. Scraping, sanding or heat-stripping it creates dust that's especially dangerous for children and during pregnancy.",
+            "proposed": "Older homes may have lead-based paint: in Canada, most homes built before 1960 and some exterior paint up to 1990; in the US, homes built before 1978. Scraping, sanding or heat-stripping it creates dust that's especially dangerous for children and during pregnancy.",
+            "reason": "Uses the years each country's source gives instead of 1980, which neither states.",
+            "my_decision_needed": true
+          },
+          {
+            "field": "how[0].text",
+            "current": "Before any scraping, sanding or demolition, test painted surfaces with an approved test kit or hire a certified inspector.",
+            "proposed": "Before any scraping, sanding or demolition, have painted surfaces tested by a certified inspector or send paint chips to a lab.",
+            "reason": "Health Canada names these two methods; test kits were not in the sources read.",
+            "my_decision_needed": true
+          },
+          {
+            "field": "how[1].text",
+            "current": "If lead is present, hire a contractor certified in lead-safe work practices, or follow official lead-safe guidance closely.",
+            "proposed": "If lead is present, hire a contractor trained in lead-safe work practices (in the US, an EPA lead-safe certified firm), or follow official lead-safe guidance closely.",
+            "reason": "Certification is a US requirement; follows your credentials rule for Canada.",
+            "my_decision_needed": true
+          },
+          {
+            "field": "how[2].text",
+            "current": "Keep children and pregnant people away from the work area, and never dry-sand or use an open flame on old paint.",
+            "proposed": "Keep children and pregnant people away from the work area. Don't dry-sand, use a heat gun or use an open flame on old paint.",
+            "reason": "Health Canada also rules out heat guns.",
+            "my_decision_needed": true
+          }
+        ],
+        "decisions_for_dapo": [
+          "Approve the four wording changes (years, testing method, contractor wording, heat guns)."
+        ],
+        "notes": []
+      },
+      "radon-system-check": {
+        "title": "Check the radon mitigation system",
+        "priority": 4,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "The system only works while the fan runs; a quiet failure lets radon climb back up.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[0], how_short[0]",
+            "text": "Check the U-tube manometer: uneven liquid levels mean it is working; level liquid means the fan may have stopped.",
+            "kind": "check"
+          },
+          {
+            "id": "c3",
+            "field": "how[2], how_short[1]",
+            "text": "Retest as your contractor recommends, and after renovations.",
+            "kind": "always"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Health Canada",
+            "title": "Radon Reduction Guide for Canadians",
+            "url": "https://www.canada.ca/content/dam/hc-sc/migration/hc-sc/ewh-semt/alt_formats/pdf/pubs/radiation/radon_canadians-canadiens/radon_canadians-canadien-eng.pdf",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Check the manometer regularly; level liquid means the system is not working.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              },
+              {
+                "claim": "Retest as recommended and after renovations.",
+                "fields": [
+                  "how[2]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Radon systems need occasional maintenance: look at the manometer regularly; equal levels on both sides of the U-tube mean the system isn't working. Ask your contractor about re-testing, and retest after remodelling.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "PDF guide; the title is its cover heading."
+          },
+          {
+            "publisher": "U.S. Environmental Protection Agency (EPA)",
+            "title": "How do I know if my radon mitigation system is working properly?",
+            "url": "https://www.epa.gov/radon/how-do-i-know-if-my-radon-mitigation-system-working-properly",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "The fan can fail and need replacing.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Retest as recommended and after renovations.",
+                "fields": [
+                  "how[2]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Fans may last five years or more and may then need repair or replacement; retest at least every two years to make sure radon levels stay low.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          }
+        ],
+        "status": "verified",
+        "not_verified": [
+          "\"Listen for the fan running\" (how[1]) is not stated in the pages read."
+        ],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [],
+        "notes": []
+      },
+      "wh-relief-valve-test": {
+        "title": "Test the water heater's relief valve",
+        "priority": 4,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "The relief valve stops dangerous pressure build-up; a stuck valve is a serious hazard.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[0], how_short[0]",
+            "text": "Put a bucket under the discharge pipe and stand clear; the water is scalding.",
+            "kind": "always"
+          },
+          {
+            "id": "c3",
+            "field": "how[1], how_short[0]",
+            "text": "Lift the lever briefly; water should flow, then stop.",
+            "kind": "method"
+          },
+          {
+            "id": "c4",
+            "field": "how[2], how_short[1]",
+            "text": "If nothing comes out or it keeps dripping, call a plumber.",
+            "kind": "call a pro"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "U.S. Department of Energy (Oak Ridge National Laboratory)",
+            "title": "No Regrets Remodeling, 2nd Edition",
+            "url": "https://www1.eere.energy.gov/buildings/publications/pdfs/building_america/no_regrets_remodeling_ornl.pdf",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Test the relief valve once a year.",
+                "fields": [
+                  "how[1]",
+                  "how_short[0]"
+                ]
+              },
+              {
+                "claim": "Have a plumber do the first test, and call one about problems.",
+                "fields": [
+                  "how[2]",
+                  "how_short[1]"
+                ]
+              },
+              {
+                "claim": "Discharged water can be steaming hot.",
+                "fields": [
+                  "how[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Test the temperature and pressure relief valve once a year, having a plumber do it the first time; if the valve is gushing steaming hot water, don't shut off the water, because water above boiling risks an explosion.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "Long PDF handbook for homeowners published by DOE's Building America program."
+          },
+          {
+            "publisher": "Technical Safety BC (formerly BC Safety Authority)",
+            "title": "Information Bulletin: Annual Servicing for Gas Appliances",
+            "url": "https://www.technicalsafetybc.ca/regulatory-resources/regulatory-notices/information-bulletin-annual-servicing-gas-appliances",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "The relief valve is a safety control checked in yearly service.",
+                "fields": [
+                  "why"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Lists checking the water heater's temperature and pressure relief valve as part of the yearly service checklist for hot water heaters.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "Bulletin dated May 19, 2010; still published."
+          }
+        ],
+        "status": "partial",
+        "not_verified": [
+          "No Canadian page I could open describes a homeowner lever test (a Natural Resources Canada water heater guide in search results returns an empty challenge page to scripted access).",
+          "The bucket and \"stand clear\" steps are sensible but not stated in the pages read."
+        ],
+        "proposed_text_changes": [
+          {
+            "field": "how[0].text",
+            "current": "Put a bucket under the discharge pipe and stand clear; the water is scalding.",
+            "proposed": "Have a plumber show you this test the first time. Put a bucket under the discharge pipe and stand clear; the water is scalding.",
+            "reason": "DOE's handbook says to have a plumber do the first test.",
+            "my_decision_needed": true
+          }
+        ],
+        "decisions_for_dapo": [
+          "Accept partial (US-only) support for a DIY lever test, or make the task \"Pro\" and fold the valve check into a yearly water heater service.",
+          "If it stays DIY, approve adding \"have a plumber show you the first time\"."
+        ],
+        "notes": []
+      },
+      "septic-drainfield-care": {
+        "title": "Walk the septic drain field",
+        "priority": 3,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "Soggy ground, odours or lush green strips are signs of failure; failing systems can contaminate water.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[1], how_short[1]",
+            "text": "Keep cars, sheds and deep-rooted trees off the drain field; point downspouts and sump water away.",
+            "kind": "always"
+          },
+          {
+            "id": "c3",
+            "field": "how[2]",
+            "text": "Call a septic professional if you see warning signs.",
+            "kind": "call a pro"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Government of Nova Scotia (Nova Scotia Environment)",
+            "title": "A Homeowner's Guide to Septic Systems",
+            "url": "https://novascotia.ca/nse/wastewater/docs/homeowners.guide.to.septic.systems.pdf",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Soggy ground, backups or bright green strips are signs of failure; failure can pollute wells.",
+                "fields": [
+                  "why",
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              },
+              {
+                "claim": "Keep vehicles and tree roots off the drain field.",
+                "fields": [
+                  "how[1]",
+                  "how_short[1]"
+                ]
+              },
+              {
+                "claim": "Call a septic professional about warning signs.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Signs of failure include pooling water or muddy soil, backups and strips of bright green grass over the drainfield; some failures pollute wells and streams unseen. Don't drive or park on any part of the system, and keep roots away. Check with a septic professional if you suspect a problem.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "PDF guide; the title is its cover heading."
+          },
+          {
+            "publisher": "U.S. Environmental Protection Agency (EPA)",
+            "title": "How to Care for Your Septic System",
+            "url": "https://www.epa.gov/septic/how-care-your-septic-system",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Keep vehicles and tree roots off the drain field.",
+                "fields": [
+                  "how[1]",
+                  "how_short[1]"
+                ]
+              },
+              {
+                "claim": "Keep roof drains and sump water away from the drain field.",
+                "fields": [
+                  "how[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Don't park or drive on the drainfield, plant trees far enough away that roots can't reach it, and keep roof drains and sump pumps away from it.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          }
+        ],
+        "status": "verified",
+        "not_verified": [
+          "Odours are not named in the pages read (both name pooling water, backups and green grass)."
+        ],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [
+          "Keep septic-drainfield-care marked as safety (the hazard is contaminated well water), or set it to false like septic-pump-inspect."
+        ],
+        "notes": []
+      }
+    }
+  },
+  "not_cited": [
+    {
+      "url": "https://natural-resources.canada.ca/sites/nrcan/files/oee/files/pdf/equipment/WaterHeaterGuide_e.pdf",
+      "reason": "Search lead for the relief valve test; returns an empty challenge page to scripted access."
+    },
+    {
+      "url": "https://www.cdc.gov/drinking-water/safety/guidelines-for-testing-well-water.html",
+      "reason": "Blocks scripted access; EPA covered the same US guidance, so it was not opened in a browser."
+    }
+  ]
+}
