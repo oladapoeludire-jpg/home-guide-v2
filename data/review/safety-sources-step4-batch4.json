@@ -1,0 +1,1164 @@
+{
+  "step": 4,
+  "title": "Batch 4 sources: electrical, ladders, structures and garage doors (report only)",
+  "retrieved": "2026-11-28",
+  "method": "Same rules as Step 2 and earlier batches. Every URL came from a search result or a link on a page already read, and was opened and read. Sources follow data/schema/source.schema.json.",
+  "batch_4": {
+    "topic": "Electrical, ladders, structures and garage doors",
+    "tasks": {
+      "mobile-home-level-anchors": {
+        "title": "Check the home is level and the tie-downs are tight",
+        "priority": 5,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "Loose tie-downs leave a manufactured home vulnerable in high winds.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[1], how_short[1]",
+            "text": "Check tie-down straps and anchors for rust, slack or damage.",
+            "kind": "check"
+          },
+          {
+            "id": "c3",
+            "field": "how[2], how_short[1]",
+            "text": "Have a licensed installer re-level or tension the straps; check again after windstorms.",
+            "kind": "call a pro"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "NOAA National Weather Service (Weather-Ready Nation)",
+            "title": "WRN Ambassador Perspective: Why Anchoring Is So Important to Home Safety",
+            "url": "https://www.weather.gov/wrn/ambassador-perspective",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Proper anchoring keeps a manufactured home on its foundation in high winds.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Older or deteriorated anchors fail.",
+                "fields": [
+                  "how[1]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "After tornado and hurricane damage surveys, the author found anchoring was the main difference between manufactured homes that held and those that slid off their foundations; surface \"pan\" anchors and old, deteriorated soil anchors performed poorly.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "A guest article by a manufactured-housing installation trainer, published on weather.gov."
+          }
+        ],
+        "status": "partial",
+        "not_verified": [
+          "No Canadian source found, and no US agency page I could open gives homeowner inspection steps (a FEMA course page and FEMA P-85 guide were unavailable).",
+          "\"Licensed installer\" has no source for the word."
+        ],
+        "proposed_text_changes": [
+          {
+            "field": "how[2].text",
+            "current": "Have a licensed installer re-level the home or tension the straps if anything is off. Check again after any severe windstorm.",
+            "proposed": "Have a qualified installer, licensed where your province or state requires it, re-level the home or tension the straps if anything is off. Check again after any severe windstorm.",
+            "reason": "Applies your credentials rule; \"licensed\" has no source.",
+            "my_decision_needed": true
+          }
+        ],
+        "decisions_for_dapo": [
+          "Accept partial (US, guest article) support, and approve the installer wording."
+        ],
+        "notes": []
+      },
+      "garage-door-safety-test": {
+        "title": "Test the garage door's auto-reverse and sensors",
+        "priority": 5,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "A door that doesn't reverse can seriously injure a child, pet or anyone under it.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[0], how_short[0]",
+            "text": "Close the door on a flat 2x4: it should reverse.",
+            "kind": "check"
+          },
+          {
+            "id": "c3",
+            "field": "how[1], how_short[1]",
+            "text": "Break the sensor beam while closing: it should stop and reverse.",
+            "kind": "check"
+          },
+          {
+            "id": "c4",
+            "field": "how[2]",
+            "text": "If either test fails, stop using the opener until it's adjusted or repaired.",
+            "kind": "never"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "Non-Reversing Automatic Garage Door Openers Are a Hazard",
+            "url": "https://www.cpsc.gov/s3fs-public/garage.pdf",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "A door that doesn't reverse can trap and kill children.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Close the door on a 2x4: it should reverse.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              },
+              {
+                "claim": "Openers have an electric eye or edge sensor.",
+                "fields": [
+                  "how[1]"
+                ]
+              },
+              {
+                "claim": "If it fails, stop using the opener until it's fixed.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Openers that don't reverse have trapped and killed children. Test the reverse by placing a 2x4 in the door's path; if it doesn't reverse, disengage the opener until it is adjusted per the manual, repaired or replaced. Newer openers also have an electric eye or edge sensor.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "CPSC Publication 523 (PDF); the title is its heading."
+          }
+        ],
+        "status": "partial",
+        "not_verified": [
+          "No Canadian source found (Health Canada pages only cover individual recalls).",
+          "CPSC describes the sensor but not a test that passes an object through the beam."
+        ],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [
+          "Accept US-only support."
+        ],
+        "notes": []
+      },
+      "electrical-panel-check": {
+        "title": "Check the electrical panel and warning signs",
+        "priority": 4,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "Scorch marks, buzzing and warm breakers are early signs of a fault that can start a fire.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[2], how_short[1]",
+            "text": "Note warm or buzzing outlets, flickering lights and breakers that trip repeatedly.",
+            "kind": "check"
+          },
+          {
+            "id": "c3",
+            "field": "how[3], how_short[1]",
+            "text": "Call a licensed electrician; never open the panel yourself.",
+            "kind": "call a pro / never"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Electrical Safety Authority (Ontario)",
+            "title": "Homeowner Electrical Safety Handbook: Inside Your Home",
+            "url": "https://esasafe.com/assets/files/esasafe/pdf/Homeowner/ESA_Homeowner-Handbook-INSIDE.pdf",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Warm outlets, flickering lights and repeated trips are warning signs.",
+                "fields": [
+                  "why",
+                  "how[2]",
+                  "how_short[1]"
+                ]
+              },
+              {
+                "claim": "Call a licensed electrician.",
+                "fields": [
+                  "how[3]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Flickering or surging lights can mean a loose connection and a shock or fire risk; overheated plugs or outlets, blown fuses and circuits that trip often point to overloading or faulty wiring. Contact a Licensed Electrical Contractor about any of these.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "Provincial safety authority; PDF handbook."
+          },
+          {
+            "publisher": "Electrical Safety Foundation International (ESFI)",
+            "title": "Home Wiring Safety Tips",
+            "url": "https://www.esfi.org/home-wiring-safety-tips/",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Warm outlets, flickering lights and repeated trips are warning signs.",
+                "fields": [
+                  "how[2]"
+                ]
+              },
+              {
+                "claim": "Call a licensed electrician.",
+                "fields": [
+                  "how[3]"
+                ]
+              }
+            ],
+            "tier": "standards_body",
+            "audience": "consumer",
+            "paraphrase": "Warning signs include breakers that trip often, dim or flickering lights and sizzling or buzzing sounds; if you see any, call a licensed electrician to inspect the wiring.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "Read in a browser."
+          },
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "HOME ELECTRICAL Safety Checklist",
+            "url": "https://www.cpsc.gov/s3fs-public/pdfs/513.pdf",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Warm outlets, flickering lights and repeated trips are warning signs.",
+                "fields": [
+                  "why",
+                  "how[2]"
+                ]
+              },
+              {
+                "claim": "Call a licensed electrician.",
+                "fields": [
+                  "how[3]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Unusually warm outlets or switches may mean a loose connection that can start a fire; stop using them and have an electrician check.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "CPSC Publication 513 (PDF, 2008); the title is its cover heading."
+          }
+        ],
+        "status": "verified",
+        "not_verified": [
+          "\"Never open the panel yourself\" is not stated in the pages read."
+        ],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [
+          "Keep \"Never open the panel yourself\" without a direct source (it is cautious advice), or cut it."
+        ],
+        "notes": [
+          "\"Licensed electrician\" is supported: Ontario requires a Licensed Electrical Contractor, and ESFI says licensed electrician."
+        ]
+      },
+      "gfci-test": {
+        "title": "Test GFCI outlets and breakers",
+        "priority": 4,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "GFCIs prevent shocks near water and can fail without any sign.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[1], how_short[0], how_short[1]",
+            "text": "Press TEST: power should cut off; press RESET to restore it.",
+            "kind": "check"
+          },
+          {
+            "id": "c3",
+            "field": "how[2], how_short[1]",
+            "text": "If one won't trip or reset, stop using it and call an electrician.",
+            "kind": "call a pro"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Electrical Safety Authority (Ontario)",
+            "title": "Homeowner Electrical Safety Handbook: Inside Your Home",
+            "url": "https://esasafe.com/assets/files/esasafe/pdf/Homeowner/ESA_Homeowner-Handbook-INSIDE.pdf",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "A faulty GFCI raises the shock risk.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Test GFCIs monthly with the test button.",
+                "fields": [
+                  "how[1]",
+                  "how_short[0]"
+                ]
+              },
+              {
+                "claim": "If power stays on after TEST, the GFCI is defective.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "A faulty GFCI increases the risk of shock. Test GFCI outlets monthly or as the manufacturer says; if power stays on after you press TEST, the GFCI is defective.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "Provincial safety authority; PDF handbook."
+          },
+          {
+            "publisher": "Electrical Safety Foundation International (ESFI)",
+            "title": "Ground Fault Circuit Interrupters (GFCI)",
+            "url": "https://www.esfi.org/ground-fault-circuit-interrupters-gfci/",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Test GFCIs monthly with the test button.",
+                "fields": [
+                  "how[1]",
+                  "how_short[0]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "standards_body",
+            "audience": "consumer",
+            "paraphrase": "Test GFCIs every month (press TEST, then RESET); they should be installed by a licensed, qualified electrician.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "Read in a browser."
+          },
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "HOME ELECTRICAL Safety Checklist",
+            "url": "https://www.cpsc.gov/s3fs-public/pdfs/513.pdf",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "GFCIs can prevent electrocution.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Test GFCIs monthly with the test button.",
+                "fields": [
+                  "how[1]"
+                ]
+              },
+              {
+                "claim": "Replace a GFCI that fails the test.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Test every GFCI once a month as the manufacturer says, and replace one that fails; GFCIs can prevent electrocutions.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "CPSC Publication 513 (PDF, 2008); the title is its cover heading."
+          }
+        ],
+        "status": "verified",
+        "not_verified": [],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [],
+        "notes": []
+      },
+      "old-wiring-inspection": {
+        "title": "Have older wiring inspected by an electrician",
+        "priority": 4,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "Homes from before 1980 may have knob-and-tube or aluminum wiring or an undersized panel, which can overheat.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[0], how_short[0]",
+            "text": "Book a licensed electrician for a safety inspection.",
+            "kind": "call a pro"
+          },
+          {
+            "id": "c3",
+            "field": "how[2]",
+            "text": "Keep the report; insurers may ask about wiring type.",
+            "kind": "advice"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "Repairing Aluminum Wiring",
+            "url": "https://www.cpsc.gov/s3fs-public/516.pdf",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Aluminum wiring from that era can overheat at connections.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Have a qualified electrician check it.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Homes wired with aluminum before 1972 were far more likely to have connections reach fire-hazard conditions; aluminum was used in branch circuits from the mid-1960s to the mid-1970s, failing connections give little warning, and a qualified electrician should determine the cause of any problem.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "CPSC Publication 516 (PDF, 2011)."
+          },
+          {
+            "publisher": "Electrical Safety Authority (Ontario)",
+            "title": "Flash 22-30-FL: Aluminum wiring in residential installations",
+            "url": "https://esasafe.com/assets/files/esasafe/pdf/Electrical_Safety_Products/Flash_Notices/22-30-FL.pdf",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Aluminum wiring from that era can overheat at connections.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Insurers may ask about the wiring.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Many insurers won't cover homes built from the mid-1960s to the late 1970s with aluminum wiring unless it is inspected and repaired; the wiring is safe with proper terminations and approved devices.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "ESA technical notice (PDF, May 2022)."
+          },
+          {
+            "publisher": "Electrical Safety Foundation International (ESFI)",
+            "title": "Home Wiring Safety Tips",
+            "url": "https://www.esfi.org/home-wiring-safety-tips/",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Older homes should have their wiring inspected.",
+                "fields": [
+                  "why",
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              }
+            ],
+            "tier": "standards_body",
+            "audience": "consumer",
+            "paraphrase": "Lists a home 40 or more years old among reasons to have a licensed electrician inspect the wiring.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "Read in a browser."
+          }
+        ],
+        "status": "partial",
+        "not_verified": [
+          "Knob-and-tube wiring and undersized panels are not covered by the pages read (an ESA podcast for contractors mentions knob-and-tube but was not used).",
+          "\"Before 1980\" is approximate: sources give mid-1960s to late 1970s for aluminum."
+        ],
+        "proposed_text_changes": [
+          {
+            "field": "why",
+            "current": "Homes from before 1980 may have knob-and-tube wiring, aluminum branch wiring or an undersized panel, which can overheat with today's electrical loads.",
+            "proposed": "Older homes may have outdated wiring. Aluminum branch wiring, used from the mid-1960s to the late 1970s, can overheat at its connections.",
+            "reason": "Matches what CPSC and ESA state; knob-and-tube and undersized panels have no verified source here.",
+            "my_decision_needed": true
+          }
+        ],
+        "decisions_for_dapo": [
+          "Approve the narrower \"why\", or keep knob-and-tube and panels in it without a source."
+        ],
+        "notes": []
+      },
+      "gutter-clean": {
+        "title": "Clean and check the gutters",
+        "priority": 4,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "how[0], how_short[1]",
+            "text": "Use a sturdy ladder on firm, level ground with someone steadying it; hire a pro for second-storey gutters if not comfortable.",
+            "kind": "always"
+          },
+          {
+            "id": "c2",
+            "field": "(missing)",
+            "text": "Keep the ladder away from power lines, including the line to the house. Not in the text.",
+            "kind": "hazard not covered"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Public Safety Canada (Get Prepared)",
+            "title": "Eavestroughs and downspouts",
+            "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/floods/flood-risk/prevent-flood-damage/eavestroughs-and-downspouts.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Don't work alone on a ladder; get help or hire a professional.",
+                "fields": [
+                  "how[0]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Check eavestroughs at least twice a year; for safety, don't work alone, ask a friend for help or hire a professional.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "HOME SAFE - OUTDOOR REPAIRS",
+            "url": "https://www.cpsc.gov/s3fs-public/Home_Safe_Outdoor-Repairs_checklist_COVID19_FINAL_0.pdf",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Use a ladder on stable ground with a spotter.",
+                "fields": [
+                  "how[0]"
+                ]
+              },
+              {
+                "claim": "Keep the ladder away from power lines.",
+                "fields": [
+                  "how[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "For gutter cleaning, have someone spot you, set the ladder on stable ground, never stand on the top rung, and keep the ladder away from power lines.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "PDF checklist."
+          },
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "Ladders and Electricity Don't Mix",
+            "url": "https://www.cpsc.gov/s3fs-public/Ladders%20and%20Electricity%20Don't%20Mix.pdf",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Keep the ladder away from power lines.",
+                "fields": [
+                  "how[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "People cleaning gutters use ladders near overhead wires; keep ladders well away from power lines, including the line from the street to the house, and use a non-conductive ladder near wires.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "PDF safety alert."
+          },
+          {
+            "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
+            "title": "Ladders - Portable",
+            "url": "https://www.ccohs.ca/oshanswers/safety_haz/ladders/portable.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Use a ladder on stable ground with a spotter.",
+                "fields": [
+                  "how[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "worker",
+            "paraphrase": "Set the ladder on firm, level footing at the right angle and check for overhead power lines first. Written for workers.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          }
+        ],
+        "status": "verified",
+        "not_verified": [],
+        "proposed_text_changes": [
+          {
+            "field": "how[0].text",
+            "current": "Use a sturdy ladder on firm, level ground, follow its label, and have someone steady it. Hire a pro for second-storey gutters if you're not comfortable.",
+            "proposed": "Use a sturdy ladder on firm, level ground, follow its label, and have someone steady it. Keep the ladder away from power lines, including the line to your house. Hire a pro for second-storey gutters if you're not comfortable.",
+            "reason": "Both CPSC sources warn about power lines during gutter cleaning; the task leaves it out.",
+            "my_decision_needed": true
+          }
+        ],
+        "decisions_for_dapo": [
+          "Approve the power-line line."
+        ],
+        "notes": []
+      },
+      "deck-structure-check": {
+        "title": "Check the deck's structure, railings and stairs",
+        "priority": 4,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "Decks can fail at the ledger or where wood has rotted; loose railings can give way.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[1], how[2], how_short[0], how_short[1]",
+            "text": "Probe for rot, check fasteners, push on railings and walk the stairs.",
+            "kind": "check"
+          },
+          {
+            "id": "c3",
+            "field": "how[3]",
+            "text": "Have a contractor look at rot, rust or wobble before heavy use.",
+            "kind": "call a pro"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "HOME SAFE - OUTDOOR REPAIRS",
+            "url": "https://www.cpsc.gov/s3fs-public/Home_Safe_Outdoor-Repairs_checklist_COVID19_FINAL_0.pdf",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Deck failures injure people.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Check for loose hardware and rot.",
+                "fields": [
+                  "how[1]",
+                  "how[3]",
+                  "how_short[0]"
+                ]
+              },
+              {
+                "claim": "Have the deck professionally inspected.",
+                "fields": [
+                  "how[3]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Before using a deck, check for loose nails or screws, rotting boards and eroding foundations; collapses of decks, balconies and porches cause injuries. Have the deck professionally inspected if you can.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "PDF checklist."
+          },
+          {
+            "publisher": "City of Toronto",
+            "title": "Property Standards",
+            "url": "https://www.toronto.ca/city-government/public-notices-bylaws/bylaw-enforcement/property-standards-keep/",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Decks, guards and handrails must be safe and in good repair.",
+                "fields": [
+                  "how[2]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "municipal",
+            "audience": "consumer",
+            "paraphrase": "Under Toronto's bylaw, stairs, porches, decks and balconies, with their guards, handrails and supports, must be kept safe and in good repair.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          }
+        ],
+        "status": "partial",
+        "not_verified": [
+          "No source covers the ledger board or flashing specifically.",
+          "The Toronto bylaw is municipal and applies to Toronto properties."
+        ],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [
+          "Accept partial support (ledger detail unsourced)."
+        ],
+        "notes": []
+      },
+      "balcony-check-report": {
+        "title": "Check your balcony and report problems",
+        "priority": 4,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "Loose balcony railings and spalling concrete are safety problems.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[0], how[1], how_short[0], how_short[1]",
+            "text": "The railing should not move; look for cracks, rust stains or flaking concrete.",
+            "kind": "check"
+          },
+          {
+            "id": "c3",
+            "field": "how[3], how_short[1]",
+            "text": "Report railing movement or spalling to the property manager in writing.",
+            "kind": "always"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Canada Mortgage and Housing Corporation (CMHC)",
+            "title": "Condominium Buyer's Guide: Physical Evaluation Checklist (For Resale Units)",
+            "url": "https://www.cmhc-schl.gc.ca/consumers/home-buying/buying-guides/condominium/physical-evaluation-checklist-for-resale-units",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Railings should be rigid and slabs not breaking up.",
+                "fields": [
+                  "how[0]",
+                  "how[1]",
+                  "how_short[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "A condo buyer's checklist: balcony railings should be rigid and rust-free, and balcony slabs should not be breaking up.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "Federal Crown corporation."
+          },
+          {
+            "publisher": "City of Toronto",
+            "title": "Property Standards",
+            "url": "https://www.toronto.ca/city-government/public-notices-bylaws/bylaw-enforcement/property-standards-keep/",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Balconies and guards must be kept safe.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Report problems to the property manager in writing.",
+                "fields": [
+                  "how[3]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "municipal",
+            "audience": "consumer",
+            "paraphrase": "Balconies and their guards must be kept safe and in good repair; tenants should raise concerns with the landlord or property manager in a written request, then call 311 if it isn't fixed.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "HOME SAFE - OUTDOOR REPAIRS",
+            "url": "https://www.cpsc.gov/s3fs-public/Home_Safe_Outdoor-Repairs_checklist_COVID19_FINAL_0.pdf",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Balcony failures injure people.",
+                "fields": [
+                  "why"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Counts balconies with decks and porches in collapse-related injuries.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "PDF checklist."
+          }
+        ],
+        "status": "verified",
+        "not_verified": [
+          "The Toronto bylaw covers rental housing in Toronto; condo owners elsewhere report through their corporation."
+        ],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [],
+        "notes": []
+      },
+      "chimney-exterior-check": {
+        "title": "Check the chimney cap, crown and flashing",
+        "priority": 3,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "A spark arrestor screen stops embers from landing on the roof.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[0], how_short[0]",
+            "text": "Check the cap and spark arrestor from the ground with binoculars.",
+            "kind": "method"
+          },
+          {
+            "id": "c3",
+            "field": "how[3]",
+            "text": "Have a chimney professional or roofer repair damage.",
+            "kind": "call a pro"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "FireSmart Canada (Canadian Interagency Forest Fire Centre)",
+            "title": "FireSmart Begins at Home Guide",
+            "url": "https://firesmartcanada.ca/wp-content/uploads/2023/04/Begins-at-Home-Guide-WEB.pdf",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "A spark arrestor reduces escaping sparks and embers.",
+                "fields": [
+                  "why",
+                  "how[0]"
+                ]
+              }
+            ],
+            "tier": "standards_body",
+            "audience": "consumer",
+            "paraphrase": "A spark arrestor on the chimney reduces the chance of sparks and embers escaping and starting fires.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "National wildfire program run by the Canadian Interagency Forest Fire Centre; PDF guide."
+          }
+        ],
+        "status": "partial",
+        "not_verified": [
+          "No US source was opened (a FEMA wildfire checklist blocks scripted access).",
+          "The binoculars method has no source; you dropped binoculars from roof-ground-inspection for the same reason."
+        ],
+        "proposed_text_changes": [
+          {
+            "field": "how[0].text",
+            "current": "From the ground with binoculars, check the cap and spark arrestor screen are in place and undamaged.",
+            "proposed": "From the ground, check the cap and spark arrestor screen are in place and undamaged.",
+            "reason": "Matches your roof-ground-inspection decision.",
+            "my_decision_needed": true
+          },
+          {
+            "field": "how_short[0]",
+            "current": "Check the chimney cap and spark screen with binoculars.",
+            "proposed": "Check the chimney cap and spark screen from the ground.",
+            "reason": "Same reason.",
+            "my_decision_needed": true
+          }
+        ],
+        "decisions_for_dapo": [
+          "Approve dropping binoculars here too."
+        ],
+        "notes": []
+      },
+      "porch-check": {
+        "title": "Check the porch floor, steps, railings and posts",
+        "priority": 3,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "Porches rot from the bottom up; loose steps and railings are a fall risk.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[0], how[1], how_short[0], how_short[1]",
+            "text": "Probe for rot and fix loose steps and railings.",
+            "kind": "check"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "City of Toronto",
+            "title": "Property Standards",
+            "url": "https://www.toronto.ca/city-government/public-notices-bylaws/bylaw-enforcement/property-standards-keep/",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Porches, steps, guards and handrails must be safe and in good repair.",
+                "fields": [
+                  "how[1]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "municipal",
+            "audience": "consumer",
+            "paraphrase": "Stairs, verandas, porches and similar structures, with their treads, guards and handrails, must be kept safe and in good repair.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "HOME SAFE - OUTDOOR REPAIRS",
+            "url": "https://www.cpsc.gov/s3fs-public/Home_Safe_Outdoor-Repairs_checklist_COVID19_FINAL_0.pdf",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Porch failures injure people.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Check for loose hardware and rot.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Counts porches with decks and balconies in collapse-related injuries; check for loose hardware and rotting boards.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "PDF checklist."
+          }
+        ],
+        "status": "partial",
+        "not_verified": [
+          "CPSC's rot and hardware check is written for decks; it is applied to porches here."
+        ],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [
+          "Accept partial support."
+        ],
+        "notes": []
+      },
+      "garage-door-tuneup": {
+        "title": "Tune up the garage door",
+        "priority": 3,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "Springs and cables are under high tension and can cause serious injury if they fail.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[2], how_short[1]",
+            "text": "Never adjust or remove springs or cables yourself; call a technician.",
+            "kind": "never / call a pro"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "Vote Sheet for Final Rule Garage Door Operators",
+            "url": "https://www.cpsc.gov/s3fs-public/FinalRuleAmendSafetyStandardAutomaticResidentialGarageDoorOperators.pdf",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Springs and cables are under high tension; weak springs can let the door fall.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Have a qualified service person repair springs and cables.",
+                "fields": [
+                  "how[2]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Required opener warnings: have a qualified service person repair cables, spring assemblies and other hardware; weak or broken springs may let the door fall rapidly, causing injury or death.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "Long rulemaking PDF; the relevant lines are the required consumer warning text."
+          },
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "Non-Reversing Automatic Garage Door Openers Are a Hazard",
+            "url": "https://www.cpsc.gov/s3fs-public/garage.pdf",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Have a qualified service person repair springs and cables.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Check the springs by moving the door by hand; doors that are unbalanced, bind or stick should be serviced by a professional.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "CPSC Publication 523 (PDF); the title is its heading."
+          }
+        ],
+        "status": "partial",
+        "not_verified": [
+          "No Canadian source found."
+        ],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [
+          "Accept US-only support."
+        ],
+        "notes": []
+      }
+    }
+  },
+  "not_cited": [
+    {
+      "url": "https://emilms.fema.gov/IS0319a/groups/90.html",
+      "reason": "Search lead on manufactured home straps; now redirects to a \"file not found\" page."
+    },
+    {
+      "url": "https://www.fema.gov/pdf/hazard/wildfire/wdfrdam.pdf",
+      "reason": "FEMA wildfire checklist (spark arrestors); blocks scripted access, PDF not readable in the browser."
+    },
+    {
+      "url": "https://www2.gov.bc.ca/assets/gov/housing-and-tenancy/strata-housing/strata-guides/guide20.pdf",
+      "reason": "Marked \"Archived\" by the province; not cited."
+    }
+  ]
+}
