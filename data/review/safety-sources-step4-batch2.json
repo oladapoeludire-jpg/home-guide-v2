@@ -1,0 +1,1936 @@
+{
+  "step": 4,
+  "title": "Batch 2 sources: fire, alarms and escape (report only)",
+  "retrieved": "2026-11-28",
+  "method": "Same rules as Step 2 and batch 1. Every URL came from a search result, was opened and read; pages blocking scripted access were read in a browser. Sources follow data/schema/source.schema.json.",
+  "batch_plan_updated": [
+    {
+      "batch": "1",
+      "topic": "Carbon monoxide and fuel-burning appliances",
+      "state": "done (sources attached)",
+      "task_count": 10,
+      "priority_5_count": 7,
+      "tasks": [
+        {
+          "id": "fuel-furnace-service",
+          "title": "Book a yearly furnace service",
+          "priority": 5
+        },
+        {
+          "id": "heating-vents-clear",
+          "title": "Keep outside furnace and boiler vents clear",
+          "priority": 5
+        },
+        {
+          "id": "heating-vents-after-snow",
+          "title": "Clear heating vents after heavy snow",
+          "priority": 5
+        },
+        {
+          "id": "boiler-service",
+          "title": "Book a yearly boiler service",
+          "priority": 5
+        },
+        {
+          "id": "chimney-inspect-sweep",
+          "title": "Have the chimney inspected and swept",
+          "priority": 5
+        },
+        {
+          "id": "wh-gas-vent-check",
+          "title": "Check the gas water heater's vent",
+          "priority": 5
+        },
+        {
+          "id": "outage-generator-safety",
+          "title": "Use backup power safely during an outage",
+          "priority": 5
+        },
+        {
+          "id": "gas-fireplace-service",
+          "title": "Have the gas fireplace serviced",
+          "priority": 4
+        },
+        {
+          "id": "generator-service",
+          "title": "Service and test the generator",
+          "priority": 3
+        },
+        {
+          "id": "oven-range-check",
+          "title": "Clean the oven and check the stove",
+          "priority": 2
+        }
+      ]
+    },
+    {
+      "batch": "2",
+      "topic": "Fire, alarms and escape",
+      "state": "this report",
+      "task_count": 12,
+      "priority_5_count": 3,
+      "tasks": [
+        {
+          "id": "alarm-test-monthly",
+          "title": "Test smoke and CO alarms",
+          "priority": 5
+        },
+        {
+          "id": "alarm-batteries-dates",
+          "title": "Replace alarm batteries and check expiry dates",
+          "priority": 5
+        },
+        {
+          "id": "alarm-coverage-check",
+          "title": "Make sure you have enough smoke and CO alarms",
+          "priority": 5
+        },
+        {
+          "id": "heating-clearance",
+          "title": "Clear space around the furnace or boiler",
+          "priority": 4
+        },
+        {
+          "id": "wood-burning-ash-check",
+          "title": "Empty ashes safely and check the stove or fireplace",
+          "priority": 4
+        },
+        {
+          "id": "basement-egress-check",
+          "title": "Check basement bedroom windows open for escape",
+          "priority": 4
+        },
+        {
+          "id": "dryer-vent-clean",
+          "title": "Clean the dryer vent",
+          "priority": 4
+        },
+        {
+          "id": "baseboard-heater-clean",
+          "title": "Vacuum and clear electric baseboard heaters",
+          "priority": 3
+        },
+        {
+          "id": "range-hood-filter",
+          "title": "Clean the range hood filter",
+          "priority": 3
+        },
+        {
+          "id": "extinguisher-check",
+          "title": "Check your fire extinguishers",
+          "priority": 3
+        },
+        {
+          "id": "fire-escape-drill",
+          "title": "Practise your home fire escape plan",
+          "priority": 3
+        },
+        {
+          "id": "grill-safety-check",
+          "title": "Check the gas grill for leaks",
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "batch": "3",
+      "topic": "Drinking water, radon, lead and water heaters",
+      "state": "not started",
+      "task_count": 9,
+      "priority_5_count": 3,
+      "tasks": [
+        {
+          "id": "well-water-test",
+          "title": "Test your well water",
+          "priority": 5
+        },
+        {
+          "id": "well-test-after-flood",
+          "title": "Test the well after flooding",
+          "priority": 5
+        },
+        {
+          "id": "radon-test",
+          "title": "Test your home for radon",
+          "priority": 5
+        },
+        {
+          "id": "well-cap-inspect",
+          "title": "Inspect the wellhead and cap",
+          "priority": 4
+        },
+        {
+          "id": "lead-service-line",
+          "title": "Check for a lead water service line",
+          "priority": 4
+        },
+        {
+          "id": "lead-paint-check",
+          "title": "Test for lead paint before scraping or sanding",
+          "priority": 4
+        },
+        {
+          "id": "radon-system-check",
+          "title": "Check the radon mitigation system",
+          "priority": 4
+        },
+        {
+          "id": "wh-relief-valve-test",
+          "title": "Test the water heater's relief valve",
+          "priority": 4
+        },
+        {
+          "id": "septic-drainfield-care",
+          "title": "Walk the septic drain field",
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "batch": "4",
+      "topic": "Electrical, ladders, structures and garage doors",
+      "state": "not started",
+      "task_count": 11,
+      "priority_5_count": 2,
+      "tasks": [
+        {
+          "id": "mobile-home-level-anchors",
+          "title": "Check the home is level and the tie-downs are tight",
+          "priority": 5
+        },
+        {
+          "id": "garage-door-safety-test",
+          "title": "Test the garage door's auto-reverse and sensors",
+          "priority": 5
+        },
+        {
+          "id": "electrical-panel-check",
+          "title": "Check the electrical panel and warning signs",
+          "priority": 4
+        },
+        {
+          "id": "gfci-test",
+          "title": "Test GFCI outlets and breakers",
+          "priority": 4
+        },
+        {
+          "id": "old-wiring-inspection",
+          "title": "Have older wiring inspected by an electrician",
+          "priority": 4
+        },
+        {
+          "id": "gutter-clean",
+          "title": "Clean and check the gutters",
+          "priority": 4
+        },
+        {
+          "id": "deck-structure-check",
+          "title": "Check the deck's structure, railings and stairs",
+          "priority": 4
+        },
+        {
+          "id": "balcony-check-report",
+          "title": "Check your balcony and report problems",
+          "priority": 4
+        },
+        {
+          "id": "chimney-exterior-check",
+          "title": "Check the chimney cap, crown and flashing",
+          "priority": 3
+        },
+        {
+          "id": "porch-check",
+          "title": "Check the porch floor, steps, railings and posts",
+          "priority": 3
+        },
+        {
+          "id": "garage-door-tuneup",
+          "title": "Tune up the garage door",
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "batch": "5",
+      "topic": "Water damage, mould, pests, pools, heat and wildfire",
+      "state": "not started",
+      "task_count": 11,
+      "priority_5_count": 3,
+      "tasks": [
+        {
+          "id": "after-flood",
+          "title": "Clean up safely after a flood",
+          "priority": 5
+        },
+        {
+          "id": "pool-safety-check",
+          "title": "Check pool fencing, gates and safety gear",
+          "priority": 5
+        },
+        {
+          "id": "wildfire-defensible-space",
+          "title": "Clear the area closest to your home before wildfire season",
+          "priority": 5
+        },
+        {
+          "id": "basement-moisture-check",
+          "title": "Check the basement for moisture and mould",
+          "priority": 4
+        },
+        {
+          "id": "crawlspace-inspect",
+          "title": "Inspect the crawl space",
+          "priority": 4
+        },
+        {
+          "id": "extreme-heat-prep",
+          "title": "Get ready for extreme heat",
+          "priority": 4
+        },
+        {
+          "id": "wildfire-smoke-actions",
+          "title": "Keep wildfire smoke out of your home",
+          "priority": 4
+        },
+        {
+          "id": "humid-season-humidity-check",
+          "title": "Keep indoor humidity in check during humid months",
+          "priority": 3
+        },
+        {
+          "id": "rodent-proofing",
+          "title": "Seal gaps to keep mice and rats out",
+          "priority": 3
+        },
+        {
+          "id": "pool-water-check",
+          "title": "Test pool water and clean the filter",
+          "priority": 3
+        },
+        {
+          "id": "hot-tub-filter",
+          "title": "Clean the hot tub filter and check the water",
+          "priority": 3
+        }
+      ]
+    }
+  ],
+  "batch_1_follow_up": {
+    "task": "oven-range-check",
+    "new_sources": [
+      {
+        "publisher": "U.S. Environmental Protection Agency (EPA)",
+        "title": "Sources of Combustion Products",
+        "url": "https://www.epa.gov/indoor-air-quality-iaq/sources-combustion-products",
+        "country": [
+          "US"
+        ],
+        "retrieved": "2026-11-28",
+        "supports": [
+          {
+            "claim": "Yellow burner flames mean the burner needs adjusting.",
+            "fields": [
+              "how[1]",
+              "how_short[1]"
+            ]
+          }
+        ],
+        "tier": "government",
+        "level": "federal",
+        "audience": "consumer",
+        "paraphrase": "A persistent yellow-tipped flame usually means the burner is out of adjustment and giving off more pollutants; ask the gas company to adjust it so the flame tip is blue.",
+        "last_checked": "2026-11-28",
+        "link_status": "ok"
+      },
+      {
+        "publisher": "Manitoba Office of the Fire Commissioner",
+        "title": "Prevention Post",
+        "url": "https://firecomm.gov.mb.ca/docs/prevention_post_1.pdf",
+        "country": [
+          "CA"
+        ],
+        "retrieved": "2026-11-28",
+        "supports": [
+          {
+            "claim": "Yellow burner flames mean the burner needs adjusting.",
+            "fields": [
+              "how[1]",
+              "how_short[1]"
+            ]
+          }
+        ],
+        "tier": "government",
+        "level": "provincial",
+        "audience": "consumer",
+        "paraphrase": "Lists a yellow burner flame instead of the normal clear blue as a sign of carbon monoxide in the home.",
+        "last_checked": "2026-11-28",
+        "link_status": "ok",
+        "note": "Newsletter PDF (first issue); the carbon monoxide signs are credited there to Manitoba Hydro."
+      },
+      {
+        "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+        "title": "Avoid Kitchen Fires: Keep Stovetops Clean and Clear",
+        "url": "https://www.cpsc.gov/s3fs-public/3001_Stove_SafetyAlert_v10.pdf?VersionId=xH8sKk5wnN.bucSj_0PgOQEbluaKpj2E",
+        "country": [
+          "US"
+        ],
+        "retrieved": "2026-11-28",
+        "supports": [
+          {
+            "claim": "Built-up grease in the oven can catch fire.",
+            "fields": [
+              "why"
+            ]
+          }
+        ],
+        "tier": "government",
+        "level": "federal",
+        "audience": "consumer",
+        "paraphrase": "Keep the oven and stovetop clean of grease and dust; cooking is the most frequent cause of home fires.",
+        "last_checked": "2026-11-28",
+        "link_status": "ok",
+        "note": "CPSC safety alert (PDF). The address carries a file version number from the search result."
+      }
+    ],
+    "proposed": [
+      {
+        "field": "how[1].text",
+        "current": "Check burner flames are mostly blue and even; if they burn yellow or flicker, call a gas technician. If you smell gas, don't touch light switches. Leave the home and call your gas utility from outside.",
+        "proposed": "Check burner flames are mostly blue; if they burn yellow instead of blue, call a gas technician. If you smell gas, don't touch light switches. Leave the home and call your gas utility from outside.",
+        "reason": "EPA and Manitoba support a yellow flame (instead of blue) as the warning sign. \"Flicker\" has no source.",
+        "my_decision_needed": true
+      }
+    ],
+    "recommendation": "Keep the yellow-flame line (sources found) but drop \"or flicker\". Also attach these three sources to oven-range-check, which also covers its grease-fire \"why\"."
+  },
+  "batch_2": {
+    "topic": "Fire, alarms and escape",
+    "tasks": {
+      "alarm-test-monthly": {
+        "title": "Test smoke and CO alarms",
+        "priority": 5,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "Smoke and CO alarms only protect you if they work.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[0], how[1], how_short[0]",
+            "text": "Test every smoke and CO alarm monthly with the test button.",
+            "kind": "always"
+          },
+          {
+            "id": "c3",
+            "field": "how[3], how_short[1]",
+            "text": "Replace the battery or the alarm right away if it does not sound.",
+            "kind": "always"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Government of Ontario (Office of the Fire Marshal)",
+            "title": "Fire safety at home",
+            "url": "https://www.ontario.ca/page/fire-safety-home",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Test every smoke and CO alarm monthly with the test button.",
+                "fields": [
+                  "how[0]",
+                  "how[1]",
+                  "how_short[0]"
+                ]
+              },
+              {
+                "claim": "Replace the battery or the alarm if it does not sound.",
+                "fields": [
+                  "how[3]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Test smoke alarms every month with the test button; if one doesn't sound, check or replace the battery, and replace the alarm if it still fails. Maintain working smoke and CO alarms.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "Government of Nova Scotia (Office of the Fire Marshal)",
+            "title": "Fire Safety for the Holiday Season and Year Round",
+            "url": "https://news.novascotia.ca/en/2024/12/20/fire-safety-holiday-season-and-year-round-0",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Test every smoke and CO alarm monthly with the test button.",
+                "fields": [
+                  "how[0]",
+                  "how[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Test smoke alarms, and test carbon monoxide alarms at least once a month.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "Government news release, December 20, 2024."
+          },
+          {
+            "publisher": "U.S. Fire Administration (FEMA)",
+            "title": "Smoke Alarms",
+            "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Smoke alarms only protect you if they work.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Test every smoke and CO alarm monthly with the test button.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Test every smoke alarm monthly, whatever its power source; a smoke alarm with a dead or missing battery is the same as no alarm.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "Carbon-Monoxide-Questions-and-Answers",
+            "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Test every smoke and CO alarm monthly with the test button.",
+                "fields": [
+                  "how[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Test CO alarms as the manufacturer says; the test button checks the circuitry, not the sensor.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          }
+        ],
+        "status": "verified",
+        "not_verified": [
+          "\"Check that pressing one sets off the others\" (how[2]) is not stated as a test step; sources only recommend interconnected alarms."
+        ],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [],
+        "notes": []
+      },
+      "alarm-batteries-dates": {
+        "title": "Replace alarm batteries and check expiry dates",
+        "priority": 5,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why, how[1], how_short[1]",
+            "text": "Replace smoke alarms 10 years after their manufacture date.",
+            "kind": "always"
+          },
+          {
+            "id": "c2",
+            "field": "how[0], how_short[0]",
+            "text": "Replace replaceable batteries in smoke and CO alarms (hardwired alarms have backup batteries).",
+            "kind": "always"
+          },
+          {
+            "id": "c3",
+            "field": "how[2], how_short[1]",
+            "text": "Replace CO alarms at the manufacturer's end-of-life date.",
+            "kind": "always"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Government of Ontario (Office of the Fire Marshal)",
+            "title": "Fire safety at home",
+            "url": "https://www.ontario.ca/page/fire-safety-home",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Replace smoke alarms every 10 years.",
+                "fields": [
+                  "why",
+                  "how[1]",
+                  "how_short[1]"
+                ]
+              },
+              {
+                "claim": "Replace alarm batteries at least once a year.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Smoke alarms wear out; replace them every 10 years as the manufacturer says. Install a new battery at least once a year or as recommended, and give hardwired alarms a battery backup.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Fire Administration (FEMA)",
+            "title": "Smoke Alarms",
+            "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Replace smoke alarms every 10 years.",
+                "fields": [
+                  "why",
+                  "how[1]",
+                  "how_short[1]"
+                ]
+              },
+              {
+                "claim": "Replace alarm batteries at least once a year.",
+                "fields": [
+                  "why",
+                  "how[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Replace smoke alarms 10 years from the manufacture date; hardwired alarms usually have a backup battery to replace yearly; sealed 10-year alarms don't need battery changes.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "Health Canada",
+            "title": "Carbon monoxide: Preventing exposure",
+            "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Replace CO alarms at the manufacturer's end-of-life date.",
+                "fields": [
+                  "how[2]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Replace batteries and the CO alarm as the manufacturer recommends, and check the expiry date.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "Carbon-Monoxide-Questions-and-Answers",
+            "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Replace CO alarms at the manufacturer's end-of-life date.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "CO alarms have a recommended replacement age, found in the product literature or from the manufacturer.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          }
+        ],
+        "status": "verified",
+        "not_verified": [],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [],
+        "notes": [
+          "The 10-year figure is stated by both Ontario and USFA, so it meets the \"no new numbers\" rule."
+        ]
+      },
+      "alarm-coverage-check": {
+        "title": "Make sure you have enough smoke and CO alarms",
+        "priority": 5,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "how[0], how_short[0]",
+            "text": "Smoke alarm on every level, inside each bedroom and outside each sleeping area.",
+            "kind": "always"
+          },
+          {
+            "id": "c2",
+            "field": "how[1], how_short[1]",
+            "text": "CO alarm outside sleeping areas and on each level with a fuel-burning appliance or attached garage.",
+            "kind": "always"
+          },
+          {
+            "id": "c3",
+            "field": "how[2]",
+            "text": "Interconnected alarms give the earliest warning.",
+            "kind": "advice"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Government of Ontario (Office of the Fire Marshal)",
+            "title": "Fire safety at home",
+            "url": "https://www.ontario.ca/page/fire-safety-home",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Smoke alarm on every level and outside each sleeping area.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "By law every Ontario home must have a working smoke alarm on every storey and outside all sleeping areas.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Fire Administration (FEMA)",
+            "title": "Smoke Alarms",
+            "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Smoke alarm on every level and inside and outside each bedroom.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              },
+              {
+                "claim": "Interconnected alarms all sound together.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Put smoke alarms inside and outside each bedroom and sleeping area and on every level; choose interconnected alarms so all sound when one does.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "Government of Ontario",
+            "title": "Carbon monoxide safety",
+            "url": "https://www.ontario.ca/page/carbon-monoxide-safety",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "CO alarm outside sleeping areas and on every level.",
+                "fields": [
+                  "how[1]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Where the rules apply, a CO alarm must be next to each sleeping area and, from January 1, 2026, on every storey, including storeys without bedrooms.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "Health Canada",
+            "title": "Carbon monoxide: Preventing exposure",
+            "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "CO alarm outside sleeping areas.",
+                "fields": [
+                  "how[1]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Install at least one CO alarm with battery backup; the most important place is the hallway outside sleeping areas.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "Carbon-Monoxide-Questions-and-Answers",
+            "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "CO alarm outside sleeping areas and on every level.",
+                "fields": [
+                  "how[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Install battery or battery-backup CO alarms on every level of the home and outside sleeping areas, following the manufacturer's instructions; not in kitchens or above fuel-burning appliances.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          }
+        ],
+        "status": "verified",
+        "not_verified": [
+          "\"Inside each bedroom\" is US guidance (USFA). Ontario's law requires every storey and outside sleeping areas, not inside bedrooms."
+        ],
+        "proposed_text_changes": [
+          {
+            "field": "how[1].text",
+            "current": "Check there's a CO alarm outside sleeping areas and on each level with a fuel-burning appliance or an attached garage, following the manufacturer's placement guide.",
+            "proposed": "Check there's a CO alarm outside sleeping areas and on every level of the home, following the manufacturer's placement guide.",
+            "reason": "Ontario (since January 2026) and CPSC both say every level, not only levels with a fuel-burning appliance. The step already only shows to homes with a CO source.",
+            "my_decision_needed": true
+          }
+        ],
+        "decisions_for_dapo": [
+          "Approve \"every level of the home\" for CO alarms."
+        ],
+        "notes": []
+      },
+      "heating-clearance": {
+        "title": "Clear space around the furnace or boiler",
+        "priority": 4,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why, how[0], how_short[0]",
+            "text": "Keep anything that can burn away from the furnace, boiler and water heater.",
+            "kind": "always"
+          },
+          {
+            "id": "c2",
+            "field": "how[1], how_short[1]",
+            "text": "Don't store paint, gasoline or solvents in the same room.",
+            "kind": "never"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Government of Alberta",
+            "title": "Safety Tips: Natural Gas and Propane Safety",
+            "url": "https://open.alberta.ca/dataset/8eb475db-c941-4c9d-8336-8f5afef1a80b/resource/ebf6f68a-5c01-4a6c-b716-8b06bcbd996d/download/safety-tips-natural-gas-and-propane-safety.pdf",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Keep anything that can burn away from the furnace and water heater.",
+                "fields": [
+                  "why",
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Keep the area around the furnace and water heater clear; furniture, trash and other combustibles there can catch fire.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "One-page PDF."
+          },
+          {
+            "publisher": "U.S. Fire Administration (FEMA)",
+            "title": "Basement and Garage Fire Safety",
+            "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/basement-and-garage/",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Keep anything that can burn away from the furnace and water heater.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Keep anything that can burn a set distance (it gives 3 feet) from the furnace, oil burner, wood stove, water heater and other heat-producing equipment.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
+            "title": "Garages - Fuel Safety",
+            "url": "https://www.ccohs.ca/oshanswers/safety_haz/garages/fuel.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Keep fuel and solvents away from heating equipment.",
+                "fields": [
+                  "how[1]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "general",
+            "paraphrase": "Store gasoline away from heat and ignition sources, naming the furnace and hot water tank.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "CPSC Promotes Fuel Container Safety During National Consumer Protection Week (March 5-11)",
+            "url": "https://www.cpsc.gov/Newsroom/News-Releases/2023/CPSC-Promotes-Fuel-Container-Safety-During-National-Consumer-Protection-Week-March-5-11",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Keep fuel and solvents away from heating equipment.",
+                "fields": [
+                  "how[1]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Never store gas cans inside the house or basement, or near fuel-burning appliances, pilot lights or heaters.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          }
+        ],
+        "status": "verified",
+        "not_verified": [],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [],
+        "notes": [
+          "Sources give 3 feet (US) and 1 metre (Ontario, for space heaters). The task says to follow the equipment label, so no number was added."
+        ]
+      },
+      "wood-burning-ash-check": {
+        "title": "Empty ashes safely and check the stove or fireplace",
+        "priority": 4,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "Hot coals stay hot for days, and ashes in the wrong container start house fires.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[0], how_short[0]",
+            "text": "Put cold ashes in a metal can with a tight lid, stored outside away from the house.",
+            "kind": "always"
+          },
+          {
+            "id": "c3",
+            "field": "how[2], how_short[1]",
+            "text": "Keep the fireplace screen or doors in place.",
+            "kind": "always"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Government of Ontario (Office of the Fire Marshal)",
+            "title": "Fire safety at home",
+            "url": "https://www.ontario.ca/page/fire-safety-home",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Put cooled ashes in a lidded metal can stored outside.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              },
+              {
+                "claim": "Keep the fireplace screen in place.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Let ashes cool, then empty them into a metal container with a tight-fitting lid kept outside; always use a fire screen in front of a fireplace.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "Government of Nova Scotia (Office of the Fire Marshal)",
+            "title": "Fire Safety for the Holiday Season and Year Round",
+            "url": "https://news.novascotia.ca/en/2024/12/20/fire-safety-holiday-season-and-year-round-0",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Put cooled ashes in a lidded metal can stored outside.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Store cooled ashes in a tightly covered metal container kept outside, a set distance (it gives 3 m) from homes and other buildings.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "Government news release, December 20, 2024."
+          },
+          {
+            "publisher": "U.S. Fire Administration (FEMA)",
+            "title": "Fireplace and Wood Stove Safety",
+            "url": "https://www.usfa.fema.gov/downloads/pdf/publications/fireplace_woodstove_safety_card.pdf",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Put cooled ashes in a lidded metal can stored outside.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Put ashes in a metal container with a lid and place it outside a set distance (it gives 10 feet) from the home.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "PDF card; the title is its heading."
+          }
+        ],
+        "status": "partial",
+        "not_verified": [
+          "c1 \"hot coals can stay hot for days\" has no verified source (the Quebec page that said so is gone).",
+          "Door gasket and glass checks (how[1]) are not sourced; they relate to smoke, not fire."
+        ],
+        "proposed_text_changes": [
+          {
+            "field": "why",
+            "current": "Hot coals can stay hot for days, and ashes put in the wrong container start house fires. Worn door gaskets let smoke into the room.",
+            "proposed": "Ashes put in the wrong container can start house fires. Worn door gaskets let smoke into the room.",
+            "reason": "The \"hot for days\" claim has no verified source. Cut it or let me keep looking.",
+            "my_decision_needed": true
+          }
+        ],
+        "decisions_for_dapo": [
+          "Cut \"hot coals can stay hot for days\" (no source found)."
+        ],
+        "notes": []
+      },
+      "basement-egress-check": {
+        "title": "Check basement bedroom windows open for escape",
+        "priority": 4,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "A basement bedroom needs a second way out; stuck windows, bars or blocked wells can trap people.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[0], how_short[0]",
+            "text": "Each basement bedroom window opens fully and easily.",
+            "kind": "always"
+          },
+          {
+            "id": "c3",
+            "field": "how[1], how_short[1]",
+            "text": "Keep the window well clear; bars need a quick release.",
+            "kind": "always"
+          },
+          {
+            "id": "c4",
+            "field": "how[2], how_short[1]",
+            "text": "Include the route in your fire escape plan.",
+            "kind": "always"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Government of Ontario (Office of the Fire Marshal)",
+            "title": "Fire safety at home",
+            "url": "https://www.ontario.ca/page/fire-safety-home",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Bedrooms need a second way out.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Windows should open easily; bars need a quick release.",
+                "fields": [
+                  "how[0]",
+                  "how[1]",
+                  "how_short[0]"
+                ]
+              },
+              {
+                "claim": "Include the route in your fire escape plan.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Show two ways out of every room; a window may be the second exit, so make sure windows open easily and that security bars have a quick release.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "FEMA / Ready.gov",
+            "title": "Home Fires",
+            "url": "https://www.ready.gov/home-fires",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Windows should open easily; bars need a quick release.",
+                "fields": [
+                  "how[0]",
+                  "how[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Find two ways out of each room; make sure windows aren't stuck, screens come out quickly and security bars can be opened.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Fire Administration (FEMA)",
+            "title": "Home Fire Escape Plans",
+            "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Keep exits clear.",
+                "fields": [
+                  "how[1]",
+                  "how_short[1]"
+                ]
+              },
+              {
+                "claim": "Include the route in your fire escape plan.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Include all doors and windows in the escape plan and make sure they are not blocked.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          }
+        ],
+        "status": "verified",
+        "not_verified": [
+          "\"Without tools or a key\" is not stated in the pages read (it appears in an NFPA tip sheet that blocks scripted access)."
+        ],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [],
+        "notes": []
+      },
+      "dryer-vent-clean": {
+        "title": "Clean the dryer vent",
+        "priority": 4,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "Lint past the lint screen is a common cause of dryer fires.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[1], how_short[0]",
+            "text": "Clean the duct and vent opening.",
+            "kind": "always"
+          },
+          {
+            "id": "c3",
+            "field": "how[2], how_short[1]",
+            "text": "Check the outside vent flap opens and isn't blocked.",
+            "kind": "check"
+          },
+          {
+            "id": "c4",
+            "field": "how[3]",
+            "text": "Replace plastic or foil ducts with rigid or semi-rigid metal duct.",
+            "kind": "always"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Health Canada",
+            "title": "Electrical product safety",
+            "url": "https://www.canada.ca/en/health-canada/services/home-safety/electrical-products.html",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Lint in the dryer and exhaust piping can start a fire.",
+                "fields": [
+                  "why"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Dryers have filters and screens that need regular cleaning; lint left in the screen and exhaust piping can ignite.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Fire Administration (FEMA)",
+            "title": "Clothes Dryer Fire Safety",
+            "url": "https://www.usfa.fema.gov/downloads/pdf/publications/clothes_dryer_fire_safety_flyer.pdf",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Lint in the dryer and exhaust piping can start a fire.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Check the outside vent opens and the duct isn't crushed.",
+                "fields": [
+                  "how[2]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Not cleaning the lint filter and vents raises the risk of a dryer fire. Clean the filter every cycle and behind the dryer, check the venting isn't damaged, crushed or restricted, and make sure the outdoor vent opens when the dryer runs.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "PDF flyer."
+          },
+          {
+            "publisher": "U.S. Fire Administration (FEMA)",
+            "title": "Basement and Garage Fire Safety",
+            "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/basement-and-garage/",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-27",
+            "supports": [
+              {
+                "claim": "Clean the duct and vent opening.",
+                "fields": [
+                  "how[1]",
+                  "how_short[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Clean lint filters every use and the dryer vent ductwork every year.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "Overheated Clothes Dryers Can Cause Fires",
+            "url": "https://www.cpsc.gov/s3fs-public/5022.pdf",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Lint in the dryer and exhaust piping can start a fire.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Clean the duct and vent opening.",
+                "fields": [
+                  "how[1]"
+                ]
+              },
+              {
+                "claim": "Check the outside vent opens and the duct isn't crushed.",
+                "fields": [
+                  "how[2]"
+                ]
+              },
+              {
+                "claim": "Replace plastic or foil ducts with rigid or semi-rigid metal duct.",
+                "fields": [
+                  "how[3]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Lint in the dryer or duct can block airflow and cause a fire. Clean the vent and duct periodically, check exhaust air leaves the outside vent, and replace plastic or foil accordion duct with rigid or semi-rigid metal duct.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "CPSC Publication 5022 safety alert (PDF); the title is its heading."
+          }
+        ],
+        "status": "verified",
+        "not_verified": [
+          "\"Unplug the dryer (and turn off its gas valve)\" (how[0]) is a manufacturer step; not sourced here.",
+          "No Canadian source for metal duct; Health Canada covers the lint hazard only."
+        ],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [],
+        "notes": []
+      },
+      "baseboard-heater-clean": {
+        "title": "Vacuum and clear electric baseboard heaters",
+        "priority": 3,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why, how[2], how_short[1]",
+            "text": "Curtains or furniture touching a heater are a fire risk; keep them away.",
+            "kind": "hazard / always"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Government of Ontario (Office of the Fire Marshal)",
+            "title": "Fire safety at home",
+            "url": "https://www.ontario.ca/page/fire-safety-home",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Keep curtains, furniture and bedding away from heaters.",
+                "fields": [
+                  "why",
+                  "how[2]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Keep space heaters a set distance (it gives 1 metre) from anything that can burn, including curtains, upholstery and clothing.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Fire Administration (FEMA)",
+            "title": "Heating Fire Safety",
+            "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/heating/",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Keep curtains, furniture and bedding away from heaters.",
+                "fields": [
+                  "why",
+                  "how[2]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Keep anything that can burn a set distance (it gives 3 feet) from all heat sources, naming radiators and space heaters.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          }
+        ],
+        "status": "partial",
+        "not_verified": [
+          "Neither source names baseboard heaters; both give the general rule for heaters and heat sources."
+        ],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [
+          "Accept the general heater rule as support for baseboard heaters."
+        ],
+        "notes": []
+      },
+      "range-hood-filter": {
+        "title": "Clean the range hood filter",
+        "priority": 3,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "Grease in the hood filter adds fuel for a kitchen fire.",
+            "kind": "hazard"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "Avoid Kitchen Fires: Keep Stovetops Clean and Clear",
+            "url": "https://www.cpsc.gov/s3fs-public/3001_Stove_SafetyAlert_v10.pdf?VersionId=xH8sKk5wnN.bucSj_0PgOQEbluaKpj2E",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Grease build-up around the stove is a fire risk.",
+                "fields": [
+                  "why"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Cooking is the most frequent cause of home fires; keep the oven and stovetop clean of grease and dust, and keep things that can burn away from hot surfaces.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "CPSC safety alert (PDF). The address carries a file version number from the search result."
+          }
+        ],
+        "status": "partial",
+        "not_verified": [
+          "No government or safety-body page I opened talks about home range hood filters. Fire-code material covers commercial kitchen hoods only. CPSC covers grease on the oven and stovetop, not the hood."
+        ],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [
+          "Keep range-hood-filter as safety with partial support, or set it to false (it reads as routine cleaning). I lean toward false."
+        ],
+        "notes": []
+      },
+      "extinguisher-check": {
+        "title": "Check your fire extinguishers",
+        "priority": 3,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "how[0], how_short[0]",
+            "text": "Check the gauge is in the green and the pin and seal are in place.",
+            "kind": "check"
+          },
+          {
+            "id": "c2",
+            "field": "how[1], how_short[1]",
+            "text": "Keep one in the kitchen (not beside the stove), on each level and in the garage.",
+            "kind": "always"
+          },
+          {
+            "id": "c3",
+            "field": "how[2]",
+            "text": "Replace extinguishers that are discharged, damaged or past their service life.",
+            "kind": "always"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Government of British Columbia (Office of the Fire Commissioner)",
+            "title": "Get to Know Fire - Get to Know Portable Fire Extinguishers package",
+            "url": "https://www2.gov.bc.ca/assets/gov/public-safety-and-emergency-services/public-safety/fire-safety/fire-prevention-and-education/gtkf/gtkf-package-portable_fire_extinguishers.pdf",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Check the gauge and pin monthly.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              },
+              {
+                "claim": "Keep one in the kitchen (away from the stove) and on every level.",
+                "fields": [
+                  "how[1]",
+                  "how_short[1]"
+                ]
+              },
+              {
+                "claim": "Service or replace failed or used extinguishers.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Keep at least one extinguisher in the kitchen and on every level, away from stoves and heating appliances and close to areas such as the kitchen, bedrooms or garage. Inspect monthly (gauge, damage, pin, weight) and take any that fail for service; disposable ones must be replaced after use.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "PDF education package."
+          },
+          {
+            "publisher": "U.S. Fire Administration (FEMA)",
+            "title": "Choosing and Using Fire Extinguishers",
+            "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/fire-extinguishers/",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Check the gauge and pin monthly.",
+                "fields": [
+                  "how[0]"
+                ]
+              },
+              {
+                "claim": "Service or replace failed or used extinguishers.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Many extinguishers have a gauge showing whether pressure is too high or low; some can be recharged and others must be replaced when pressure is low.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "FEMA / Ready.gov",
+            "title": "Home Fires",
+            "url": "https://www.ready.gov/home-fires",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Keep one in the kitchen.",
+                "fields": [
+                  "how[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Keep a fire extinguisher in the kitchen.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          }
+        ],
+        "status": "verified",
+        "not_verified": [],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [],
+        "notes": []
+      },
+      "fire-escape-drill": {
+        "title": "Practise your home fire escape plan",
+        "priority": 3,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "how[0], how_short[0]",
+            "text": "Find two ways out of every room.",
+            "kind": "always"
+          },
+          {
+            "id": "c2",
+            "field": "how[1], how_short[0]",
+            "text": "Agree on an outside meeting place; keep escape windows and doors easy to open.",
+            "kind": "always"
+          },
+          {
+            "id": "c3",
+            "field": "how[2], how_short[1]",
+            "text": "Practise the drill, including at night, and teach children to escape.",
+            "kind": "always"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Government of Ontario (Office of the Fire Marshal)",
+            "title": "Fire safety at home",
+            "url": "https://www.ontario.ca/page/fire-safety-home",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Find two ways out of every room.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              },
+              {
+                "claim": "Pick a meeting place outside; keep windows easy to open.",
+                "fields": [
+                  "how[1]"
+                ]
+              },
+              {
+                "claim": "Practise the drill with everyone.",
+                "fields": [
+                  "how[2]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Make a plan showing two ways out of every room, make sure windows open easily, decide who helps young children and others, choose an outside meeting place, and hold a drill twice a year.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "FEMA / Ready.gov",
+            "title": "Practice Your Home Fire Escape Plan",
+            "url": "https://www.ready.gov/home-fire-escape-plan",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Find two ways out of every room.",
+                "fields": [
+                  "how[0]"
+                ]
+              },
+              {
+                "claim": "Pick a meeting place outside; keep windows easy to open.",
+                "fields": [
+                  "how[1]"
+                ]
+              },
+              {
+                "claim": "Practise the drill with everyone, including at night, and teach children.",
+                "fields": [
+                  "how[2]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Learn two ways out of every room, choose a meeting place a safe distance away, practise at different times of day and night, and help children learn what to do when the alarm sounds.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          },
+          {
+            "publisher": "U.S. Fire Administration (FEMA)",
+            "title": "Home Fire Escape Plans",
+            "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Pick a meeting place outside; keep windows easy to open.",
+                "fields": [
+                  "how[1]"
+                ]
+              },
+              {
+                "claim": "Practise the drill with everyone.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Include all doors and windows, keep them clear, choose an outside meeting place in front of the home and practise the drill with everyone.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          }
+        ],
+        "status": "verified",
+        "not_verified": [],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [],
+        "notes": []
+      },
+      "grill-safety-check": {
+        "title": "Check the gas grill for leaks",
+        "priority": 3,
+        "claims": [
+          {
+            "id": "c1",
+            "field": "why",
+            "text": "A cracked hose or loose connection can leak gas and cause a fire.",
+            "kind": "hazard"
+          },
+          {
+            "id": "c2",
+            "field": "how[0], how_short[0]",
+            "text": "Leak-test the hose and connections with soapy water; bubbles mean a leak, so close the valve and fix it before use.",
+            "kind": "always"
+          },
+          {
+            "id": "c3",
+            "field": "how[2], how_short[1]",
+            "text": "Keep the grill well away from the house, deck railings and branches while in use.",
+            "kind": "always"
+          }
+        ],
+        "sources": [
+          {
+            "publisher": "Government of Alberta",
+            "title": "Safety Tips: Barbecue Safety",
+            "url": "https://open.alberta.ca/dataset/8b638ab8-cac5-4d27-8291-03ddf9571ee4/resource/7311d3cd-0438-41bd-87b7-18b36a2142d3/download/safety-tips-barbecue-safety.pdf",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Leak-test with soapy water; close the valve if it bubbles.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              },
+              {
+                "claim": "Keep the grill away from the house and anything that can burn.",
+                "fields": [
+                  "how[2]",
+                  "how_short[1]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "With the appliance off and cylinder valve open, brush a soap-and-water solution over all connections; bubbles mean a leak, so close the valve and call a certified gasfitter, then retest. Replace cracked hoses. Set the barbecue outside, away from the house and combustible materials.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "One-page PDF."
+          },
+          {
+            "publisher": "Technical Standards and Safety Authority (Ontario)",
+            "title": "Ready... Set... Sizzle... Safely this BBQ Season!",
+            "url": "https://www.tssa.org/ready-set-sizzle-safely-bbq-season",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "A cracked hose can leak gas.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Leak-test with soapy water; close the valve if it bubbles.",
+                "fields": [
+                  "how[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Replace a cracked or damaged hose; test cylinder connections and hoses with soapy water, and if bubbles appear, tighten or replace parts and test again.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "Provincial safety authority."
+          },
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "Fire It Up Safely: CPSC Recommends Safety Check Before Grilling This Summer",
+            "url": "https://www.cpsc.gov/Newsroom/News-Releases/2011/Fire-It-Up-Safely-CPSC-Recommends-Safety-Check-Before-Grilling-This-Summer",
+            "country": [
+              "US"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "A cracked hose can leak gas.",
+                "fields": [
+                  "why"
+                ]
+              },
+              {
+                "claim": "Leak-test with soapy water; close the valve if it bubbles.",
+                "fields": [
+                  "how[0]",
+                  "how_short[0]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "federal",
+            "audience": "consumer",
+            "paraphrase": "Inspect hoses for cracks and leaks; brush soapy solution on connections with the gas on, and if bubbles don't stop after tightening, close the valve and have the grill repaired by a qualified professional.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok",
+            "note": "CPSC news release, 2011. Read in a browser."
+          },
+          {
+            "publisher": "Government of Ontario (Office of the Fire Marshal)",
+            "title": "Fire safety at home",
+            "url": "https://www.ontario.ca/page/fire-safety-home",
+            "country": [
+              "CA"
+            ],
+            "retrieved": "2026-11-28",
+            "supports": [
+              {
+                "claim": "Keep the grill away from the house and anything that can burn.",
+                "fields": [
+                  "how[2]"
+                ]
+              }
+            ],
+            "tier": "government",
+            "level": "provincial",
+            "audience": "consumer",
+            "paraphrase": "Keep combustibles, children and pets well away from a lit barbecue, and don't leave it unattended.",
+            "last_checked": "2026-11-28",
+            "link_status": "ok"
+          }
+        ],
+        "status": "verified",
+        "not_verified": [],
+        "proposed_text_changes": [],
+        "decisions_for_dapo": [],
+        "notes": []
+      }
+    }
+  },
+  "not_cited": [
+    {
+      "url": "https://natural-resources.canada.ca/sites/www.nrcan.gc.ca/files/energy/pdf/energystar/EnerGuideappliances.pdf",
+      "reason": "Search lead on dryer lint; the site returns an empty challenge page to scripted access and was not read."
+    },
+    {
+      "url": "https://www.nfpa.org/education-and-research/home-fire-safety/escape-planning",
+      "reason": "NFPA pages and tip sheets were not opened; government sources covered each claim."
+    }
+  ]
+}
