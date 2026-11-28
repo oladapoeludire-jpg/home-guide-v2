@@ -250,11 +250,7 @@
           "text": "Shovel snow back a few feet from the foundation, window wells and basement doors."
         },
         {
-          "text": "Clear ice and snow from downspout outlets and extensions, and from the street drain in front of your home."
-        },
-        {
-          "text": "Check the sump pump runs and its discharge line is clear and not frozen.",
-          "if": "has_sump_pump"
+          "text": "Clear ice and snow from downspout outlets and from the street drain in front of your home."
         }
       ],
       "how_short": [
@@ -1135,10 +1131,6 @@
         },
         {
           "text": "Know how to shut off the main power and water, and keep the area around the electrical panel clear. Never touch the panel if there's water; stay out and call your utility."
-        },
-        {
-          "text": "Test the sump pump and backup, and check the backwater valve.",
-          "if": "has_sump_pump|has_backwater_valve"
         }
       ],
       "how_short": [

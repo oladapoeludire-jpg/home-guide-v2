@@ -5,7 +5,7 @@
       "id": "hvac-filter-check",
       "category": "heating_cooling",
       "title": "Check the furnace or air handler filter",
-      "why": "A clogged filter makes the system work harder, wastes energy and can shorten the life of the blower and heat exchanger.",
+      "why": "A clogged filter makes the system work harder, wastes energy and can shorten the life of the blower and heat exchanger. With central AC or a ducted heat pump, it also hurts cooling and can freeze the indoor coil.",
       "how": [
         {
           "text": "Turn the system off at the thermostat."
@@ -42,14 +42,23 @@
         "estimate": true
       },
       "frequency": "monthly",
-      "timing": {
-        "season": "heating"
-      },
+      "timing": [
+        {
+          "season": "heating"
+        },
+        {
+          "season": "cooling",
+          "if": "cooling_type=central_ac,heat_pump"
+        }
+      ],
       "conditions": [
         "has_forced_air"
       ],
       "climate_requires": [],
-      "climate_boost": [],
+      "climate_boost": [
+        "extreme_heat",
+        "wildfire_risk"
+      ],
       "priority": 4,
       "safety": false,
       "sources": [],
@@ -57,64 +66,14 @@
         {
           "org": "energy.gov",
           "title": "Furnaces and Boilers"
-        }
-      ]
-    },
-    {
-      "id": "hvac-filter-check-cooling",
-      "category": "heating_cooling",
-      "title": "Check the filter during cooling season",
-      "why": "Central AC and ducted heat pumps pull air through the same filter, so a dirty one hurts cooling and can freeze the indoor coil.",
-      "how": [
-        {
-          "text": "Same check as winter: hold the filter up to a light."
         },
-        {
-          "text": "Replace it if light doesn't come through, or at the interval on the packaging."
-        }
-      ],
-      "how_short": [
-        "Hold the filter up to a light.",
-        "Replace it if no light comes through."
-      ],
-      "minutes": [
-        5,
-        5
-      ],
-      "who": "DIY",
-      "cost": {
-        "USD": [
-          5,
-          40
-        ],
-        "CAD": [
-          8,
-          50
-        ],
-        "label": "per filter",
-        "estimate": true
-      },
-      "frequency": "monthly",
-      "timing": {
-        "season": "cooling"
-      },
-      "conditions": [
-        "has_forced_air",
-        "cooling_type=central_ac,heat_pump"
-      ],
-      "climate_requires": [],
-      "climate_boost": [
-        "extreme_heat",
-        "wildfire_risk"
-      ],
-      "priority": 3,
-      "safety": false,
-      "sources": [],
-      "legacy_sources": [
         {
           "org": "energy.gov",
           "title": "Maintaining Your Air Conditioner"
         }
+      ],
+      "replaces": [
+        "hvac-filter-check-cooling"
       ]
     },
     {
@@ -534,14 +493,11 @@
         },
         {
           "text": "Clear snow, ice, leaves and nests from around them, and keep snow cleared from the vents."
-        },
-        {
-          "text": "Check again after every heavy snowfall or drifting storm."
         }
       ],
       "how_short": [
         "Find the furnace vent pipes outside.",
-        "Brush them clear, and check again after every big snowfall."
+        "Brush them clear of snow, ice and leaves."
       ],
       "minutes": [
         5,
@@ -581,7 +537,6 @@
               "claim": "Keep outside vents clear of snow and debris, and check after storms.",
               "fields": [
                 "how[1]",
-                "how[2]",
                 "how_short[1]"
               ]
             }

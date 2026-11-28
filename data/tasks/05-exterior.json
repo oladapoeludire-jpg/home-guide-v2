@@ -286,61 +286,6 @@
       }
     },
     {
-      "id": "fibre-cement-check",
-      "category": "exterior",
-      "title": "Check fibre cement siding joints and paint",
-      "why": "Fibre cement is durable, but its painted surface and the caulked joints at trim and butt joints are where water gets in.",
-      "how": [
-        {
-          "text": "Look for cracked or missing caulk at trim, windows and board ends, and for chipped or faded paint."
-        },
-        {
-          "text": "Check boards near the ground and roof lines aren't sitting in soil or wet debris."
-        },
-        {
-          "text": "Re-caulk with a sealant the siding maker recommends and touch up bare spots."
-        }
-      ],
-      "how_short": [
-        "Check caulk at trim and board ends, and chipped paint.",
-        "Re-caulk and touch up bare spots."
-      ],
-      "minutes": [
-        20,
-        30
-      ],
-      "who": "DIY",
-      "cost": null,
-      "frequency": "yearly",
-      "timing": [
-        {
-          "anchor": "last_frost",
-          "offset_days": 30
-        }
-      ],
-      "conditions": [
-        "siding_material=fibre_cement",
-        "!home_type=condo"
-      ],
-      "climate_requires": [],
-      "climate_boost": [
-        "heavy_rain",
-        "extreme_heat"
-      ],
-      "priority": 2,
-      "safety": false,
-      "sources": [],
-      "legacy_sources": [
-        {
-          "org": "Manufacturer guidance",
-          "title": "Fibre cement siding care and maintenance guide"
-        }
-      ],
-      "condo_note": {
-        "covered_by": "condo-building-walkaround"
-      }
-    },
-    {
       "id": "exterior-caulking",
       "category": "exterior",
       "title": "Re-caulk gaps around windows, doors and wall openings",
@@ -354,6 +299,10 @@
         },
         {
           "text": "Don't caulk weep holes or the bottom edge of windows meant to drain."
+        },
+        {
+          "text": "On fibre cement siding, also check caulk at board ends and butt joints, touch up chipped or faded paint, and keep boards clear of soil and wet debris. Use the sealant the siding maker recommends.",
+          "if": "siding_material=fibre_cement"
         }
       ],
       "how_short": [
@@ -400,11 +349,18 @@
         {
           "org": "energy.gov",
           "title": "Caulking"
+        },
+        {
+          "org": "Manufacturer guidance",
+          "title": "Fibre cement siding care and maintenance guide"
         }
       ],
       "condo_note": {
         "covered_by": "condo-building-walkaround"
-      }
+      },
+      "replaces": [
+        "fibre-cement-check"
+      ]
     },
     {
       "id": "trim-paint-touchup",
