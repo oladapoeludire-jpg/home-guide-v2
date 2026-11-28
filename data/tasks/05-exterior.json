@@ -470,16 +470,16 @@
       "id": "lead-paint-check",
       "category": "exterior",
       "title": "Test for lead paint before scraping or sanding",
-      "why": "Homes built before 1980 may have lead-based paint. Scraping, sanding or heat-stripping it creates dust that's especially dangerous for children and during pregnancy.",
+      "why": "Older homes may have lead-based paint: in Canada, most homes built before 1960 and some exterior paint up to 1990; in the US, homes built before 1978. Scraping, sanding or heat-stripping it creates dust that's especially dangerous for children and during pregnancy.",
       "how": [
         {
-          "text": "Before any scraping, sanding or demolition, test painted surfaces with an approved test kit or hire a certified inspector."
+          "text": "Before any scraping, sanding or demolition, have painted surfaces tested by a certified inspector or send paint chips to a lab."
         },
         {
-          "text": "If lead is present, hire a contractor certified in lead-safe work practices, or follow official lead-safe guidance closely."
+          "text": "If lead is present, hire a contractor trained in lead-safe work practices (in the US, an EPA lead-safe certified firm), or follow official lead-safe guidance closely."
         },
         {
-          "text": "Keep children and pregnant people away from the work area, and never dry-sand or use an open flame on old paint."
+          "text": "Keep children and pregnant people away from the work area. Don't dry-sand, use a heat gun or use an open flame on old paint."
         }
       ],
       "how_short": [
@@ -509,13 +509,99 @@
         "anchor": "flexible"
       },
       "conditions": [
-        "year_built=before_1950,1950_79"
+        "year_built=before_1950,1950_79,1980_99",
+        "year_built=before_1950,1950_79|province=AB,BC,MB,NB,NL,NS,NT,NU,ON,PE,QC,SK,YT"
       ],
       "climate_requires": [],
       "climate_boost": [],
       "priority": 4,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "Health Canada",
+          "title": "Reduce your exposure to lead",
+          "url": "https://www.canada.ca/en/health-canada/services/home-garden-safety/reduce-your-exposure-lead.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Older homes may have lead-based paint.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Sanding or heat creates lead dust and fumes.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Have the paint tested by a certified inspector or a lab.",
+              "fields": [
+                "how[0]",
+                "how_short[0]"
+              ]
+            },
+            {
+              "claim": "Keep children and pregnant people away; no sanders, heat guns or open flame.",
+              "fields": [
+                "how[2]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Homes built before 1960 probably have lead paint, and exterior paint up to 1990 may too. Have suspect paint tested by a certified inspector or send chips to a lab. Don't use sanders, heat guns or blowlamps on old paint, and keep children and pregnant women away from the work.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "U.S. Environmental Protection Agency (EPA)",
+          "title": "Post-Disaster Renovations and Lead-Based Paint",
+          "url": "https://www.epa.gov/lead/post-disaster-renovations-and-lead-based-paint",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Older homes may have lead-based paint.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Sanding or heat creates lead dust and fumes.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Hire a contractor trained in lead-safe work (EPA-certified in the US).",
+              "fields": [
+                "how[1]",
+                "how_short[1]"
+              ]
+            },
+            {
+              "claim": "Keep children and pregnant people away; no sanders, heat guns or open flame.",
+              "fields": [
+                "how[2]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "In homes built before 1978, contractors disturbing paint must be certified and follow lead-safe practices; sanding, cutting and demolition create lead dust that is especially harmful to pregnant people and young children. Keep them out of the work area and use wet methods or HEPA-equipped tools.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        }
+      ],
       "legacy_sources": [
         {
           "org": "EPA",

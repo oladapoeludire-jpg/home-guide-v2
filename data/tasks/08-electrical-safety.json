@@ -242,7 +242,10 @@
       "climate_boost": ["radon_zone"],
       "priority": 5,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {"publisher": "Health Canada", "title": "Radon Reduction Guide for Canadians", "url": "https://www.canada.ca/content/dam/hc-sc/migration/hc-sc/ewh-semt/alt_formats/pdf/pubs/radiation/radon_canadians-canadiens/radon_canadians-canadien-eng.pdf", "country": ["CA"], "retrieved": "2026-11-28", "supports": [{"claim": "Testing is the only way to know your radon level.", "fields": ["why"]}, {"claim": "Use a long-term test of at least three months.", "fields": ["how[0]", "how_short[0]"]}, {"claim": "Test on the lowest lived-in level in fall or winter.", "fields": ["how[1]", "how_short[0]"]}, {"claim": "Above the guideline, hire a certified mitigation professional.", "fields": ["how[2]", "how_short[1]"]}, {"claim": "Retest after renovations.", "fields": ["how[3]"]}], "tier": "government", "level": "federal", "audience": "consumer", "paraphrase": "The only way to know is to test. Do a long-term test of at least three months in fall or winter, on the lowest level where people spend at least 4 hours a day. Above the Canadian guideline, hire a C-NRPP certified professional; retest after remodelling.", "last_checked": "2026-11-28", "link_status": "ok", "note": "PDF guide; the title is its cover heading."},
+        {"publisher": "U.S. Environmental Protection Agency (EPA)", "title": "A Citizen's Guide to Radon: The Guide to Protecting Yourself and Your Family from Radon", "url": "https://www.epa.gov/sites/default/files/2016-12/documents/2016_a_citizens_guide_to_radon.pdf", "country": ["US"], "retrieved": "2026-11-28", "supports": [{"claim": "Use a long-term test of at least three months.", "fields": ["how[0]"]}, {"claim": "Test on the lowest lived-in level, away from drafts and the kitchen.", "fields": ["how[1]"]}, {"claim": "Above the guideline, hire a certified mitigation professional.", "fields": ["how[2]"]}], "tier": "government", "level": "federal", "audience": "consumer", "paraphrase": "Long-term tests (more than 90 days) best show the year-round average. Place the kit on the lowest lived-in level in a regularly used room, not the kitchen or bathroom, away from drafts. Fix the home at or above EPA's action level, using a qualified or state-certified contractor. Also test an area before a major renovation such as finishing a basement.", "last_checked": "2026-11-28", "link_status": "ok", "note": "PDF guide (2016 edition)."}
+      ],
       "legacy_sources": [{"org": "Health Canada", "title": "Radon: reduction guide for Canadians"}, {"org": "EPA", "title": "A Citizen's Guide to Radon"}]
     },
     {
@@ -266,7 +269,10 @@
       "climate_boost": ["radon_zone"],
       "priority": 4,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {"publisher": "Health Canada", "title": "Radon Reduction Guide for Canadians", "url": "https://www.canada.ca/content/dam/hc-sc/migration/hc-sc/ewh-semt/alt_formats/pdf/pubs/radiation/radon_canadians-canadiens/radon_canadians-canadien-eng.pdf", "country": ["CA"], "retrieved": "2026-11-28", "supports": [{"claim": "Check the manometer regularly; level liquid means the system is not working.", "fields": ["how[0]", "how_short[0]"]}, {"claim": "Retest as recommended and after renovations.", "fields": ["how[2]", "how_short[1]"]}], "tier": "government", "level": "federal", "audience": "consumer", "paraphrase": "Radon systems need occasional maintenance: look at the manometer regularly; equal levels on both sides of the U-tube mean the system isn't working. Ask your contractor about re-testing, and retest after remodelling.", "last_checked": "2026-11-28", "link_status": "ok", "note": "PDF guide; the title is its cover heading."},
+        {"publisher": "U.S. Environmental Protection Agency (EPA)", "title": "How do I know if my radon mitigation system is working properly?", "url": "https://www.epa.gov/radon/how-do-i-know-if-my-radon-mitigation-system-working-properly", "country": ["US"], "retrieved": "2026-11-28", "supports": [{"claim": "The fan can fail and need replacing.", "fields": ["why"]}, {"claim": "Retest as recommended and after renovations.", "fields": ["how[2]", "how_short[1]"]}], "tier": "government", "level": "federal", "audience": "consumer", "paraphrase": "Fans may last five years or more and may then need repair or replacement; retest at least every two years to make sure radon levels stay low.", "last_checked": "2026-11-28", "link_status": "ok"}
+      ],
       "legacy_sources": [{"org": "EPA", "title": "Consumer's Guide to Radon Reduction"}]
     },
     {

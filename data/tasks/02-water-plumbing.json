@@ -68,7 +68,7 @@
       "why": "The temperature and pressure relief valve stops pressure from building up to a dangerous level. A stuck valve is a serious safety hazard.",
       "how": [
         {
-          "text": "Put a bucket under the discharge pipe and stand clear; the water is scalding."
+          "text": "Have a plumber show you the first time. Put a bucket under the discharge pipe and stand clear; the water is scalding."
         },
         {
           "text": "Lift the valve's lever briefly. Water should rush out, then stop when you let go."
@@ -99,7 +99,70 @@
       "climate_boost": [],
       "priority": 4,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "U.S. Department of Energy (Oak Ridge National Laboratory)",
+          "title": "No Regrets Remodeling, 2nd Edition",
+          "url": "https://www1.eere.energy.gov/buildings/publications/pdfs/building_america/no_regrets_remodeling_ornl.pdf",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Test the relief valve once a year.",
+              "fields": [
+                "how[1]",
+                "how_short[0]"
+              ]
+            },
+            {
+              "claim": "Have a plumber do the first test, and call one about problems.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            },
+            {
+              "claim": "Discharged water can be steaming hot.",
+              "fields": [
+                "how[0]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Test the temperature and pressure relief valve once a year, having a plumber do it the first time; if the valve is gushing steaming hot water, don't shut off the water, because water above boiling risks an explosion.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "Long PDF handbook for homeowners published by DOE's Building America program."
+        },
+        {
+          "publisher": "Technical Safety BC (formerly BC Safety Authority)",
+          "title": "Information Bulletin: Annual Servicing for Gas Appliances",
+          "url": "https://www.technicalsafetybc.ca/regulatory-resources/regulatory-notices/information-bulletin-annual-servicing-gas-appliances",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "The relief valve is a safety control checked in yearly service.",
+              "fields": [
+                "why"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "provincial",
+          "audience": "consumer",
+          "paraphrase": "Lists checking the water heater's temperature and pressure relief valve as part of the yearly service checklist for hot water heaters.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "Bulletin dated May 19, 2010; still published."
+        }
+      ],
       "legacy_sources": [
         {
           "org": "Manufacturer guidance",
@@ -444,7 +507,7 @@
       "id": "well-water-test",
       "category": "water_plumbing",
       "title": "Test your well water",
-      "why": "You can't see or taste most contaminants. Private well owners are responsible for their own water safety, and a yearly test catches problems early.",
+      "why": "You can't see or taste most contaminants. Private well owners are responsible for their own water safety, and regular testing catches problems early.",
       "how": [
         {
           "text": "Get sample bottles from an accredited lab or your local health unit."
@@ -480,11 +543,15 @@
         "label": "lab fees, depending on tests",
         "estimate": true
       },
-      "frequency": "yearly",
+      "frequency": "twice_yearly",
       "timing": [
         {
           "anchor": "last_frost",
           "offset_days": 30
+        },
+        {
+          "anchor": "first_frost",
+          "offset_days": -30
         }
       ],
       "conditions": [
@@ -497,7 +564,94 @@
       ],
       "priority": 5,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "Health Canada",
+          "title": "Well water and your health: Test your well water",
+          "url": "https://www.canada.ca/en/health-canada/services/environment/drinking-water/well/test.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Well owners are responsible for testing their water.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Use an accredited lab or the health unit; test for bacteria.",
+              "fields": [
+                "how[0]",
+                "how[1]",
+                "how_short[0]",
+                "how_short[1]"
+              ]
+            },
+            {
+              "claim": "Test for bacteria at least every 6 months.",
+              "fields": [
+                "how[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Test your well at least once every 6 months for microbial contamination (E. coli and total coliforms), and more often for vulnerable households; check with public health about chemicals such as nitrate. Only tests through an accredited lab or the public health unit are reliable.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "Government of Ontario (Ministry of Agriculture, Food and Agribusiness)",
+          "title": "Disinfecting private water wells",
+          "url": "https://www.ontario.ca/page/disinfecting-private-water-wells",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Well owners are responsible for testing their water.",
+              "fields": [
+                "why"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "provincial",
+          "audience": "consumer",
+          "paraphrase": "Owners are responsible for regular testing; Ontario recommends at least three tests a year, and Public Health Ontario tests well water for bacteria at no charge.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "U.S. Environmental Protection Agency (EPA)",
+          "title": "Protect Your Home's Water",
+          "url": "https://www.epa.gov/privatewells/protect-your-homes-water",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Use an accredited lab or the health unit; test for bacteria.",
+              "fields": [
+                "how[0]",
+                "how[1]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Test a private well every year for total coliform bacteria, nitrates, total dissolved solids and pH, using a certified lab or the local health department.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        }
+      ],
       "legacy_sources": [
         {
           "org": "EPA",
@@ -515,10 +669,10 @@
           "text": "Use bottled or boiled water until you have results."
         },
         {
-          "text": "If the wellhead was under water, have the well disinfected (shock chlorinated) by a professional or as your health unit advises."
+          "text": "Don't turn on the well pump until it's been checked; wet equipment can give a shock. If the wellhead was under water, have the well disinfected (shock chlorinated) by a professional or as your health unit advises."
         },
         {
-          "text": "Test for bacteria after disinfection, and again a few weeks later."
+          "text": "Test for bacteria after disinfection."
         }
       ],
       "how_short": [
@@ -555,7 +709,142 @@
       ],
       "priority": 5,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "Health Canada",
+          "title": "Well water and health: Well safety during and after emergencies",
+          "url": "https://www.canada.ca/en/health-canada/services/environment/drinking-water/well/safety-during-after-emergencies.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Don't use the well water until it's tested after a flood.",
+              "fields": [
+                "why",
+                "how[0]"
+              ]
+            },
+            {
+              "claim": "Test and disinfect the well after a flood.",
+              "fields": [
+                "how[1]",
+                "how[2]",
+                "how_short[1]"
+              ]
+            },
+            {
+              "claim": "Don't turn on a flooded well pump; wet equipment can give a shock.",
+              "fields": [
+                "how[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "During a flood, don't use well water for drinking, cooking, bathing or brushing teeth. After a flood, don't turn on the well pump because of the shock risk from wet equipment; test for microbial contaminants and shock disinfect if needed, and ask public health about chemical testing.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "Found through a link on Health Canada's \"Test your well water\" page."
+        },
+        {
+          "publisher": "Health Canada",
+          "title": "Well water and your health: Treat your well water",
+          "url": "https://www.canada.ca/en/health-canada/services/environment/drinking-water/well/treat.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Have the well shock disinfected, with help if needed.",
+              "fields": [
+                "how[1]"
+              ]
+            },
+            {
+              "claim": "Don't turn on a flooded well pump; wet equipment can give a shock.",
+              "fields": [
+                "how[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Shock disinfect a well contaminated with E. coli; a licensed well contractor can help the first time. Warns of shock risk when working with water near electricity.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "Health Canada",
+          "title": "Well water and your health: Test your well water",
+          "url": "https://www.canada.ca/en/health-canada/services/environment/drinking-water/well/test.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Use boiled or bottled water until results show it is safe.",
+              "fields": [
+                "how[0]",
+                "how_short[0]"
+              ]
+            },
+            {
+              "claim": "Test after floods.",
+              "fields": [
+                "how[2]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "If a sample has E. coli, boil drinking and cooking water or use another safe source until tests show it is safe; heavy rain and floods are times to test.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "U.S. Environmental Protection Agency (EPA)",
+          "title": "Protect Your Home's Water",
+          "url": "https://www.epa.gov/privatewells/protect-your-homes-water",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Don't use the well water until it's tested after a flood.",
+              "fields": [
+                "why",
+                "how[0]"
+              ]
+            },
+            {
+              "claim": "Test and disinfect the well after a flood.",
+              "fields": [
+                "how[1]"
+              ]
+            },
+            {
+              "claim": "Don't turn on a flooded well pump; wet equipment can give a shock.",
+              "fields": [
+                "how[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Stay away from a flooded well pump to avoid electric shock, don't drink or wash with water from a flooded well, and contact the local health department about inspecting and testing it.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        }
+      ],
       "legacy_sources": [
         {
           "org": "EPA",
@@ -606,7 +895,87 @@
       ],
       "priority": 4,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "Health Canada",
+          "title": "Well water and health: Protect and maintain your well",
+          "url": "https://www.canada.ca/en/health-canada/services/environment/drinking-water/well/protect-maintain.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "A damaged cap or casing lets contamination in.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Check the cap is secure and the vent screened.",
+              "fields": [
+                "how[0]",
+                "how_short[0]"
+              ]
+            },
+            {
+              "claim": "Ground slopes away from the well.",
+              "fields": [
+                "how[1]",
+                "how_short[1]"
+              ]
+            },
+            {
+              "claim": "Keep fuel, fertilizer, pesticides and animal waste away.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Inspect the well at least once a year: the cap is secure and watertight, the vent is screened and unblocked, there are no cracks or gaps around the casing, and the ground slopes away. Keep fertilizers, herbicides, fuel, oil, chemicals and animal waste a safe distance away.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "U.S. Environmental Protection Agency (EPA)",
+          "title": "Protect Your Home's Water",
+          "url": "https://www.epa.gov/privatewells/protect-your-homes-water",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Check the cap is secure and the vent screened.",
+              "fields": [
+                "how[0]"
+              ]
+            },
+            {
+              "claim": "Ground slopes away from the well.",
+              "fields": [
+                "how[1]"
+              ]
+            },
+            {
+              "claim": "Keep fuel, fertilizer, pesticides and animal waste away.",
+              "fields": [
+                "how[2]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Slope the ground so runoff drains away, install a well cap or sanitary seal, check for cracked casing or a broken cap, and avoid using fuels, pesticides and fertilizers near the well.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        }
+      ],
       "legacy_sources": [
         {
           "org": "EPA",
@@ -940,8 +1309,78 @@
         "flood_prone"
       ],
       "priority": 3,
-      "safety": true,
-      "sources": [],
+      "safety": false,
+      "sources": [
+        {
+          "publisher": "Government of Nova Scotia (Nova Scotia Environment)",
+          "title": "A Homeowner's Guide to Septic Systems",
+          "url": "https://novascotia.ca/nse/wastewater/docs/homeowners.guide.to.septic.systems.pdf",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Soggy ground, backups or bright green strips are signs of failure; failure can pollute wells.",
+              "fields": [
+                "why",
+                "how[0]",
+                "how_short[0]"
+              ]
+            },
+            {
+              "claim": "Keep vehicles and tree roots off the drain field.",
+              "fields": [
+                "how[1]",
+                "how_short[1]"
+              ]
+            },
+            {
+              "claim": "Call a septic professional about warning signs.",
+              "fields": [
+                "how[2]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "provincial",
+          "audience": "consumer",
+          "paraphrase": "Signs of failure include pooling water or muddy soil, backups and strips of bright green grass over the drainfield; some failures pollute wells and streams unseen. Don't drive or park on any part of the system, and keep roots away. Check with a septic professional if you suspect a problem.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "PDF guide; the title is its cover heading."
+        },
+        {
+          "publisher": "U.S. Environmental Protection Agency (EPA)",
+          "title": "How to Care for Your Septic System",
+          "url": "https://www.epa.gov/septic/how-care-your-septic-system",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Keep vehicles and tree roots off the drain field.",
+              "fields": [
+                "how[1]",
+                "how_short[1]"
+              ]
+            },
+            {
+              "claim": "Keep roof drains and sump water away from the drain field.",
+              "fields": [
+                "how[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Don't park or drive on the drainfield, plant trees far enough away that roots can't reach it, and keep roof drains and sump pumps away from it.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        }
+      ],
       "legacy_sources": [
         {
           "org": "EPA",
@@ -1841,13 +2280,13 @@
       "why": "Older homes may have a lead pipe bringing water in from the street, or lead solder. Lead in drinking water is a health risk, especially for children and during pregnancy.",
       "how": [
         {
-          "text": "Look at the pipe where water enters the house, before the meter. Lead is dull grey, soft, and shows a shiny silver scratch when scraped gently with a key."
+          "text": "Look at the pipe where water enters the house, before the meter. A lead pipe is greyish-black and soft, and dents or scratches easily."
         },
         {
           "text": "Ask your water utility whether your service line is lead; many keep records and offer free or low-cost testing."
         },
         {
-          "text": "Until you know, run the cold tap until it feels colder before drinking, and use only cold water for cooking and drinking."
+          "text": "Until you know, run the cold tap until it's cold before drinking, and use only cold water for cooking and drinking. Boiling doesn't remove lead."
         }
       ],
       "how_short": [
@@ -1883,7 +2322,117 @@
       "climate_boost": [],
       "priority": 4,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "Health Canada",
+          "title": "Reduce your exposure to lead",
+          "url": "https://www.canada.ca/en/health-canada/services/home-garden-safety/reduce-your-exposure-lead.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Lead is a health risk, especially for children and in pregnancy.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "A lead pipe is greyish-black and soft.",
+              "fields": [
+                "how[0]"
+              ]
+            },
+            {
+              "claim": "Run the tap until cold and use only cold water.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Children absorb lead more easily and it passes the placenta. A lead service line is greyish-black, soft and easily dented when scraped with a knife. Let tap water run until it is cold before drinking or cooking, and don't use hot tap water for either.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "Health Canada",
+          "title": "Drinking water: what about lead?",
+          "url": "https://www.canada.ca/en/health-canada/services/environmental-workplace-health/reports-publications/water-quality/what-about-lead.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "A lead pipe is greyish-black and soft.",
+              "fields": [
+                "how[0]",
+                "how_short[0]"
+              ]
+            },
+            {
+              "claim": "Ask your water utility.",
+              "fields": [
+                "how[1]",
+                "how_short[0]"
+              ]
+            },
+            {
+              "claim": "Run the tap until cold and use only cold water.",
+              "fields": [
+                "how[2]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Ask your municipality or utility whether you have a lead service line; you can also look for a greyish-black, soft pipe that dents or scrapes easily with a knife. Run the tap until it is cold before using water that has sat for hours, and use only cold water for drinking and cooking.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "U.S. Environmental Protection Agency (EPA)",
+          "title": "Basic Information about Lead in Drinking Water",
+          "url": "https://www.epa.gov/ground-water-and-drinking-water/basic-information-about-lead-drinking-water",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Ask your water utility.",
+              "fields": [
+                "how[1]"
+              ]
+            },
+            {
+              "claim": "Run the tap until cold and use only cold water.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            },
+            {
+              "claim": "Boiling doesn't remove lead.",
+              "fields": [
+                "how[2]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Find out from your water utility (or a licensed plumber) whether your service line is lead; flush pipes before drinking and use only cold water for drinking, cooking and formula. Boiling does not remove lead.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        }
+      ],
       "legacy_sources": [
         {
           "org": "EPA",
