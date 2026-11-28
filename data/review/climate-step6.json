@@ -287,7 +287,7 @@
       "uses": 49,
       "ca": "ECCC 1981–2010 normals: date with 50% probability that the last spring minimum of 0 °C or lower is on or after it. (1991–2020 pages show no frost dates; the build can recompute 1991–2020 from ECCC daily data.)",
       "us": "NCEI 1991–2020 ANN-TMIN-PRBLST-T32FP50 (50% date for the last 32 °F).",
-      "gate": "Use only where frost happens in at least half of years (US: ANN-TMIN-PRBOCC-LSTH032 ≥ 50; Canada: every populated station I checked has frost every year).",
+      "gate": "Use only where frost happens in at least half of years (US: ANN-TMIN-PRBOCC-LSTH032 ≥ 50; Canada: all five stations checked have frost every year; the build must still apply the gate).",
       "fallback": "Frost-free places (e.g. Miami; Phoenix, where 32 °F happens in 17.5% of years): proposal is to anchor to 1 March. No official basis; decision needed."
     },
     {
@@ -416,7 +416,8 @@
         "heavy_rain",
         "high_humidity",
         "extreme_heat",
-        "high_wind"
+        "high_wind",
+        "humid_season_start"
       ],
       "resolution": "weather station (stations with at least 15 years of data)",
       "years": "1981–2010",
@@ -470,7 +471,8 @@
         "high_humidity",
         "extreme_heat",
         "heavy_rain",
-        "high_wind"
+        "high_wind",
+        "humid_season_start"
       ],
       "resolution": "weather station",
       "years": "full period of record",
@@ -542,12 +544,12 @@
         "high_wind",
         "heavy_snow"
       ],
-      "resolution": "NBC Table C-2 locations",
+      "resolution": "not stated on the page opened",
       "years": "not stated on the page opened",
       "licence": "not stated on the page opened",
       "access": "Web tool.",
       "opened": "2026-11-28",
-      "note": "Gives National Building Code of Canada climatic design values (wind pressures, snow loads). Not a federal agency; the NRC page about it was behind a security check, so I did not cite it."
+      "note": "Page says it gives climatic design variables relevant to the National Building Code of Canada. Not a federal agency; the NRC page about it was behind a security check, so I did not cite it."
     },
     {
       "id": "aafc-cdm",
@@ -684,7 +686,8 @@
       "used_for": [
         "matching",
         "high_wind",
-        "high_humidity"
+        "high_humidity",
+        "humid_season_start"
       ],
       "resolution": "weather station",
       "years": "period of record",
@@ -805,7 +808,8 @@
       "used_for": [
         "tornado_prone",
         "hail_prone",
-        "high_wind"
+        "high_wind",
+        "hail_season_start"
       ],
       "resolution": "individual reports (points and paths)",
       "years": "tornadoes 1950–2025; hail and wind 1955–2025",
@@ -946,9 +950,9 @@
     },
     "heavy_rain": {
       "rule": "At least 5 days a year with 25 mm (1 in) or more of precipitation.",
-      "metric_ca": "Build: ECCC normals \"Days with Precipitation ≥ 25 mm\". Interim in this report: 1981–2010 \"Days with Rainfall ≥ 25 mm\" (rain only).",
-      "metric_us": "NCEI 1991–2020 normals: ANN-PRCP-AVGNDS-GE100HI (≥ 1.00 in); NCEI also publishes a metric ≥ 25 mm version in its by-variable files.",
-      "why": "Both agencies publish a 25 mm / 1 in day count, so the metric matches. 5 days keeps the old project number; no agency publishes a \"heavy rain climate\" threshold I could open. ECCC's old numeric rainfall-warning criteria were replaced by Weather Impact Guides, so I do not cite them.",
+      "metric_ca": "Build: count days with precipitation ≥ 25 mm from ECCC daily data (I did not read the 1981–2010 \"Days with Precipitation\" rows, so I can't say whether a 25 mm bin is published). Interim in this report: 1981–2010 \"Days with Rainfall ≥ 25 mm\" (rain only).",
+      "metric_us": "NCEI 1991–2020 normals: ANN-PRCP-AVGNDS-GE100HI (≥ 1.00 in = 25.4 mm). NCEI's metric bins are 1, 5, 10 and 50 mm, so there is no exact 25 mm count.",
+      "why": "ECCC publishes a 25 mm rainfall count and NCEI a 1 in (25.4 mm) count, so the thresholds agree. 5 days keeps the old project number; no agency publishes a \"heavy rain climate\" threshold I could open. ECCC's old numeric rainfall-warning criteria were replaced by Weather Impact Guides, so I do not cite them.",
       "old_rule": "Old project: annual rainfall ≥ 1000 mm, or ≥ 5 days with ≥ 25 mm.",
       "official": false
     },
@@ -971,8 +975,8 @@
     "high_wind": {
       "rule": "Proposal A (normals): at least 20 days a year with hourly wind of 52 km/h (28 knots, 32 mph) or more. Proposal B (design maps): use a design-wind or strong-wind hazard map in each country.",
       "metric_ca": "A: ECCC 1981–2010 normals \"Days with Winds ≥ 52 km/h\" (principal stations only). B: National Building Code of Canada Table C-2 hourly wind pressures, via the Design Value Explorer.",
-      "metric_us": "A: not in NCEI normals; would need hourly observations. B: FEMA National Risk Index strong-wind rating by county or census tract.",
-      "why": "52 km/h sits inside the NWS wind-advisory band (sustained 30–39 mph) published by the Charleston, WV office. The locked flag file says design wind maps (ASCE 7 / NBC). ASCE 7 maps are not free to use that I could find, so Proposal B swaps in FEMA's National Risk Index for the US.",
+      "metric_us": "A: not in NCEI normals; would need hourly observations. B: FEMA National Risk Index, county or census tract (strong-wind rating to be confirmed).",
+      "why": "52 km/h sits inside the NWS wind-advisory band (sustained 30–39 mph) published by the Charleston, WV office. The locked flag file says design wind maps (ASCE 7 / NBC). ASCE 7 was not searched in this step. Proposal B uses FEMA's National Risk Index for the US; the data.gov record says it covers 18 natural hazards but I did not open the hazard list, so the strong-wind rating still needs checking.",
       "old_rule": "Old project: ≥ 20 days a year with wind ≥ 28 knots (52 km/h).",
       "official": false
     }
@@ -1541,19 +1545,19 @@
     {
       "area": "High wind (US)",
       "country": "US",
-      "problem": "NCEI normals have no wind-day counts. ASCE 7 design wind maps are not freely usable that I could find.",
-      "fallback": "Use FEMA NRI strong-wind rating, or count days from hourly observations. high_wind is boost-only except wind-warning-actions (requires high_wind OR hurricane_prone OR tornado_prone); treat unknown as applies for that task."
+      "problem": "NCEI normals have no wind-day counts. ASCE 7 design wind maps were not searched in this step.",
+      "fallback": "Count days from hourly observations, or use FEMA NRI (strong-wind rating to be confirmed). high_wind only hides wind-warning-actions (requires high_wind OR hurricane_prone OR tornado_prone); treat unknown as applies for that task."
     },
     {
       "area": "Flooding",
       "country": "both",
       "problem": "Flood zones are address-level. A ZIP or FSA mixes flood and non-flood streets. Canada has no national flood map; provinces and municipalities map different areas to different standards (FHIMP is still filling this in to 2028).",
-      "fallback": "Never set flood_prone to false from postal data. Ask the buyer at intake (\"Is your home in or near a mapped flood area, or has it flooded before?\"), and show flood-season-prep (safety) unless they say no. US: FEMA NRI riverine and coastal flood ratings can raise the default."
+      "fallback": "Never set flood_prone to false from postal data. Ask the buyer at intake (\"Is your home in or near a mapped flood area, or has it flooded before?\"), and show flood-season-prep (safety) unless they say no. US: FEMA NRI may help raise the default (its flood ratings still need checking)."
     },
     {
       "area": "Termites",
       "country": "both",
-      "problem": "No federal termite dataset in either country that I could open. The IRC termite map is part of a copyrighted model code and its figure numbering conflicts between editions in what I found. Canadian termite areas are set by provinces and municipalities.",
+      "problem": "No federal termite dataset found in either country. Search results for the IRC termite map pointed to private companies and conflicting figure numbers; I opened none of them. Canadian provincial and municipal termite areas were not searched in this step.",
       "fallback": "termite_zone requires 2 tasks (neither safety) and boosts 8. Proposal: leave it false until a source is chosen, and say so; or ask the buyer. Decision needed."
     },
     {
@@ -1583,7 +1587,7 @@
     {
       "area": "Postal geography",
       "country": "both",
-      "problem": "FSA boundary files and ZCTA files give polygons or internal points but no elevation. ZCTAs do not cover PO-box-only or new ZIPs. Large rural FSAs (first letter of the FSA, second digit 0) cover huge areas with very different climates.",
+      "problem": "FSA boundary files and ZCTA files give polygons or internal points but no elevation. ZCTAs do not cover PO-box-only or new ZIPs. Some rural FSAs cover very large areas with very different climates.",
       "fallback": "Get a population-weighted point for each FSA and ZCTA (2021 dissemination blocks / 2020 census blocks), take elevation from a national elevation model (not yet researched), and map unmatched ZIPs to the nearest ZCTA with a \"low confidence\" mark that turns on the safety defaults above."
     },
     {
@@ -1594,10 +1598,10 @@
     }
   ],
   "matching": [
-    "Point for each postal unit: Canada, the population-weighted centre of each 2021 Census forward sortation area; US, the 2024 Gazetteer internal point of each ZCTA (population-weighted if we use census-block populations). Rural FSAs with a \"0\" second character get split checks (see spot-checks).",
+    "Point for each postal unit: Canada, the population-weighted centre of each 2021 Census forward sortation area; US, the 2024 Gazetteer internal point of each ZCTA (population-weighted if we use census-block populations). Very large FSAs get extra checks (see spot-checks).",
     "Candidate stations: ECCC normals stations (1991–2020, plus 1981–2010 for elements only found there) and NCEI 1991–2020 normals stations. Coordinates and elevation come from the station pages and ghcnd-stations.txt.",
     "Per element, not per place: for each element (frost dates, snowfall, humidex days, wind days, etc.) pick the nearest station that has that element with an acceptable completeness code (ECCC codes A–C; NCEI completeness flags).",
-    "Distance and elevation limits (proposal): nearest within 50 km and within 150 m of elevation of the postal point; widen to 100 km and 300 m if none. 150 m of height is roughly 1 °C of temperature at a standard lapse rate, so frost dates stay within about a week. No official agency limit found; decision needed.",
+    "Distance and elevation limits (proposal): nearest within 50 km and within 150 m of elevation of the postal point; widen to 100 km and 300 m if none. The 150 m figure is my proposal (roughly 1 °C of temperature at a typical lapse rate; not checked against a source in this step). No official agency limit found; decision needed.",
     "Mountains and coasts: never cross a major ridge or move from coast to inland for temperature elements if a same-side station exists within the wider limit (flag by large elevation difference or by crossing a coastline distance threshold).",
     "No good station: mark the place \"low confidence\". Any flag that a safety task requires (alone or as one option in an OR; see section 2) defaults to applies; other flags default to not applies. Dates use the nearest station beyond the limit, labelled as approximate.",
     "Spot-checks: (1) the 10 places in this report must reproduce the station values above; (2) random sample of 50 FSAs and 50 ZCTAs per country, checked by hand against the station map; (3) every FSA/ZCTA where elevation difference > 300 m or distance > 100 km listed for review; (4) compare flag results across neighbouring FSAs/ZIPs and list any isolated \"island\" result; (5) check known cases: Banff vs Calgary (elevation), Whistler vs Vancouver, Denver vs Boulder foothills, Flagstaff vs Phoenix."
@@ -1614,8 +1618,8 @@
   },
   "decisions": [
     "Canadian period: put Canada on 1991–2020 by computing threshold counts from ECCC daily/hourly data (recommended), or accept 1981–2010 normals for those counts?",
-    "hard_freeze: \"at least half of years reach −2 °C / 28 °F\" (recommended; makes Houston yes and Phoenix and Miami no), or the old January-minimum ≤ −5 °C rule (which would make Vancouver and Houston no and hide pipe-freeze-warning there)?",
-    "heavy_snow ≥ 100 cm (39 in) a year, freeze_thaw ≥ 60 days, heavy_rain ≥ 5 days of 25 mm (1 in), extreme_heat ≥ 10 days at 30 °C (86 °F), high_humidity ≥ 20 humidex-30 days: accept these numbers?",
+    "hard_freeze: \"at least half of years reach −2 °C / 28 °F\" (recommended; Houston yes, Phoenix and Miami no, so pipe-freeze-warning is hidden in Phoenix and Miami), or the old January-minimum ≤ −5 °C rule (which would also hide it in Vancouver and Houston)?",
+    "The other numbers (heavy_snow ≥ 100 cm, freeze_thaw ≥ 60 days, heavy_rain ≥ 5 days of 25 mm, extreme_heat ≥ 10 days at 30 °C, high_humidity ≥ 20 humidex-30 days) are old-project numbers with no official basis, never calibrated beyond Calgary. Section 3b shows which safety tasks they hide in the 10 places (for example extreme-heat-prep in Calgary, Halifax and Vancouver; the snow-vent and roof-snow tasks in Vancouver). Accept them, or lower the bar for flags that hide safety tasks?",
     "high_wind: Proposal A (ECCC wind-day normals, plus counts from US hourly data) or Proposal B (NBC design wind pressures in Canada, FEMA National Risk Index strong wind in the US)?",
     "Fallback dates for frost-free and no-heating places (1 March, 1 December, 1 November, 1 April and 1 May as proposed), or another rule?",
     "cooling_season_start: keep \"max reaches 20 °C\" everywhere (gives Phoenix January 19), or use a warmer threshold in hot places?",
@@ -1636,5 +1640,175 @@
     "climatedata.ca freeze-thaw definition (page content did not load)",
     "NWS dew-point comfort bands (only in news articles)",
     "old ECCC numeric warning criteria (archived; replaced by Impact Guides)"
-  ]
+  ],
+  "safety_visibility": {
+    "after-flood": {
+      "Calgary": "unknown",
+      "Halifax": "shown",
+      "Toronto": "unknown",
+      "Vancouver": "shown",
+      "Winnipeg": "unknown",
+      "Phoenix": "unknown",
+      "Miami": "shown",
+      "Denver": "unknown",
+      "Minneapolis": "shown",
+      "Houston": "shown"
+    },
+    "after-heavy-snow-roof": {
+      "Calgary": "shown",
+      "Halifax": "shown",
+      "Toronto": "shown",
+      "Vancouver": "hidden",
+      "Winnipeg": "shown",
+      "Phoenix": "unknown",
+      "Miami": "hidden",
+      "Denver": "unknown",
+      "Minneapolis": "shown",
+      "Houston": "hidden"
+    },
+    "extreme-heat-prep": {
+      "Calgary": "hidden",
+      "Halifax": "hidden",
+      "Toronto": "shown",
+      "Vancouver": "hidden",
+      "Winnipeg": "shown",
+      "Phoenix": "shown",
+      "Miami": "shown",
+      "Denver": "shown",
+      "Minneapolis": "shown",
+      "Houston": "shown"
+    },
+    "flood-season-prep": {
+      "Calgary": "unknown",
+      "Halifax": "unknown",
+      "Toronto": "unknown",
+      "Vancouver": "unknown",
+      "Winnipeg": "unknown",
+      "Phoenix": "unknown",
+      "Miami": "unknown",
+      "Denver": "unknown",
+      "Minneapolis": "unknown",
+      "Houston": "unknown"
+    },
+    "garage-floor-care": {
+      "Calgary": "shown",
+      "Halifax": "shown",
+      "Toronto": "shown",
+      "Vancouver": "hidden",
+      "Winnipeg": "shown",
+      "Phoenix": "unknown",
+      "Miami": "hidden",
+      "Denver": "shown",
+      "Minneapolis": "shown",
+      "Houston": "hidden"
+    },
+    "heating-vents-after-snow": {
+      "Calgary": "shown",
+      "Halifax": "shown",
+      "Toronto": "shown",
+      "Vancouver": "hidden",
+      "Winnipeg": "shown",
+      "Phoenix": "unknown",
+      "Miami": "hidden",
+      "Denver": "unknown",
+      "Minneapolis": "shown",
+      "Houston": "hidden"
+    },
+    "heating-vents-clear": {
+      "Calgary": "shown",
+      "Halifax": "shown",
+      "Toronto": "shown",
+      "Vancouver": "hidden",
+      "Winnipeg": "shown",
+      "Phoenix": "unknown",
+      "Miami": "hidden",
+      "Denver": "unknown",
+      "Minneapolis": "shown",
+      "Houston": "hidden"
+    },
+    "humid-season-humidity-check": {
+      "Calgary": "hidden",
+      "Halifax": "shown",
+      "Toronto": "shown",
+      "Vancouver": "shown",
+      "Winnipeg": "shown",
+      "Phoenix": "unknown",
+      "Miami": "shown",
+      "Denver": "unknown",
+      "Minneapolis": "shown",
+      "Houston": "shown"
+    },
+    "hurricane-season-prep": {
+      "Calgary": "unknown",
+      "Halifax": "unknown",
+      "Toronto": "unknown",
+      "Vancouver": "unknown",
+      "Winnipeg": "unknown",
+      "Phoenix": "unknown",
+      "Miami": "unknown",
+      "Denver": "unknown",
+      "Minneapolis": "unknown",
+      "Houston": "unknown"
+    },
+    "pipe-freeze-warning": {
+      "Calgary": "shown",
+      "Halifax": "shown",
+      "Toronto": "shown",
+      "Vancouver": "shown",
+      "Winnipeg": "shown",
+      "Phoenix": "hidden",
+      "Miami": "hidden",
+      "Denver": "shown",
+      "Minneapolis": "shown",
+      "Houston": "shown"
+    },
+    "tornado-shelter-plan": {
+      "Calgary": "unknown",
+      "Halifax": "unknown",
+      "Toronto": "unknown",
+      "Vancouver": "unknown",
+      "Winnipeg": "unknown",
+      "Phoenix": "unknown",
+      "Miami": "unknown",
+      "Denver": "unknown",
+      "Minneapolis": "unknown",
+      "Houston": "unknown"
+    },
+    "wildfire-defensible-space": {
+      "Calgary": "unknown",
+      "Halifax": "unknown",
+      "Toronto": "unknown",
+      "Vancouver": "unknown",
+      "Winnipeg": "unknown",
+      "Phoenix": "unknown",
+      "Miami": "unknown",
+      "Denver": "unknown",
+      "Minneapolis": "unknown",
+      "Houston": "unknown"
+    },
+    "wildfire-smoke-actions": {
+      "Calgary": "unknown",
+      "Halifax": "unknown",
+      "Toronto": "unknown",
+      "Vancouver": "unknown",
+      "Winnipeg": "unknown",
+      "Phoenix": "unknown",
+      "Miami": "unknown",
+      "Denver": "unknown",
+      "Minneapolis": "unknown",
+      "Houston": "unknown"
+    },
+    "wind-warning-actions": {
+      "Calgary": "shown",
+      "Halifax": "unknown",
+      "Toronto": "shown",
+      "Vancouver": "unknown",
+      "Winnipeg": "unknown",
+      "Phoenix": "unknown",
+      "Miami": "unknown",
+      "Denver": "unknown",
+      "Minneapolis": "unknown",
+      "Houston": "unknown"
+    }
+  }
 }

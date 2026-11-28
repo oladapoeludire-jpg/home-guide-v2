@@ -14,11 +14,11 @@ Already decided: Canada by postal-code prefix (first 3 characters), US by 5-digi
 
 ## 1. Climate dates the tasks use
 
-Counted from every task's `timing` (170 tasks). A task can use more than one date.
+Counted from every task's `timing` (170 tasks). The counts are tasks: no task uses the same date twice, so tasks and timing entries are equal. A task can use more than one date.
 
 | Date | Uses | Offsets (days) | Canada (ECCC) | US (NCEI) | When it doesn't apply / fallback |
 |---|---|---|---|---|---|
-| last_frost | 49 | -14 to 60 | ECCC 1981–2010 normals: date with 50% probability that the last spring minimum of 0 °C or lower is on or after it. (1991–2020 pages show no frost dates; the build can recompute 1991–2020 from ECCC daily data.) | NCEI 1991–2020 ANN-TMIN-PRBLST-T32FP50 (50% date for the last 32 °F). | Use only where frost happens in at least half of years (US: ANN-TMIN-PRBOCC-LSTH032 ≥ 50; Canada: every populated station I checked has frost every year). Frost-free places (e.g. Miami; Phoenix, where 32 °F happens in 17.5% of years): proposal is to anchor to 1 March. No official basis; decision needed. |
+| last_frost | 49 | -14 to 60 | ECCC 1981–2010 normals: date with 50% probability that the last spring minimum of 0 °C or lower is on or after it. (1991–2020 pages show no frost dates; the build can recompute 1991–2020 from ECCC daily data.) | NCEI 1991–2020 ANN-TMIN-PRBLST-T32FP50 (50% date for the last 32 °F). | Use only where frost happens in at least half of years (US: ANN-TMIN-PRBOCC-LSTH032 ≥ 50; Canada: all five stations checked have frost every year; the build must still apply the gate). Frost-free places (e.g. Miami; Phoenix, where 32 °F happens in 17.5% of years): proposal is to anchor to 1 March. No official basis; decision needed. |
 | first_frost | 26 | -30 to 60 | ECCC 1981–2010: 50% date for the first fall minimum of 0 °C or lower. | NCEI ANN-TMIN-PRBFST-T32FP50. | Same gate as last_frost. Frost-free places: proposal is 1 December. No official basis; decision needed. |
 | heating_season_start | 19 | -45 to 0 | Old project rule: date the normal daily mean temperature falls below 10 °C (50 °F), interpolated between mid-month 1991–2020 values. | Same rule on NCEI 1991–2020 monthly means. | Applies where the monthly mean drops below 10 °C. Where it never does (Phoenix, Miami, Houston): proposal is 1 November so heating checks still appear for homes with heat. No official basis. |
 | heating_season_end | 2 | 0 to 14 | Mean rises back above 10 °C. | Same. | As above. Proposal: 1 March. |
@@ -31,7 +31,7 @@ Counted from every task's `timing` (170 tasks). A task can use more than one dat
 | hurricane_season_start | 1 | -30 to -30 | Atlantic season start, June 1 (NHC climatology). | June 1 (NHC). | Only where hurricane_prone applies. None needed. |
 | wildfire_season_start | 1 | -30 to -30 | No official start date found. Proposal: first month the Fire Weather Index normal passes a level to be set from CWFIS data. | No national start date found. Proposal: 1 May where wildfire_risk applies. | Only where wildfire_risk applies. Proposal: 1 May. |
 
-Not climate dates: `flexible` anchors (23) and `next_anchor` rules (9 flexible, 1 heating_season_start). Seasons: heating 2, cooling 3, humid 1, year 4. After-events (no date needed; shown when the event happens): heavy_snow 2, flood 2, freeze_warning 1, heavy_rain 1, power_outage 1, hailstorm 1, high_wind 1, wildfire_smoke 1.
+Not climate dates: `flexible` anchors (23) and `next_anchor` rules on flexible (9). The one `next_anchor` rule on heating_season_start is counted in its 19. Seasons: heating 2, cooling 3, humid 1, year 4. After-events (no date needed; shown when the event happens): heavy_snow 2, flood 2, freeze_warning 1, heavy_rain 1, power_outage 1, hailstorm 1, high_wind 1, wildfire_smoke 1.
 
 The `heating` and `cooling` seasons use the heating and cooling season dates above; `humid` uses humid_season_start; `year` needs no date.
 
@@ -79,9 +79,9 @@ Why: ECCC defines freezing as 0 °C or lower. The count is the locked flag defin
 Old project: ≥ 60 days, using an upper-bound estimate; the subtraction above is exact.
 
 **heavy_rain**: At least 5 days a year with 25 mm (1 in) or more of precipitation.  
-Canada: Build: ECCC normals "Days with Precipitation ≥ 25 mm". Interim in this report: 1981–2010 "Days with Rainfall ≥ 25 mm" (rain only).  
-US: NCEI 1991–2020 normals: ANN-PRCP-AVGNDS-GE100HI (≥ 1.00 in); NCEI also publishes a metric ≥ 25 mm version in its by-variable files.  
-Why: Both agencies publish a 25 mm / 1 in day count, so the metric matches. 5 days keeps the old project number; no agency publishes a "heavy rain climate" threshold I could open. ECCC's old numeric rainfall-warning criteria were replaced by Weather Impact Guides, so I do not cite them.  
+Canada: Build: count days with precipitation ≥ 25 mm from ECCC daily data (I did not read the 1981–2010 "Days with Precipitation" rows, so I can't say whether a 25 mm bin is published). Interim in this report: 1981–2010 "Days with Rainfall ≥ 25 mm" (rain only).  
+US: NCEI 1991–2020 normals: ANN-PRCP-AVGNDS-GE100HI (≥ 1.00 in = 25.4 mm). NCEI's metric bins are 1, 5, 10 and 50 mm, so there is no exact 25 mm count.  
+Why: ECCC publishes a 25 mm rainfall count and NCEI a 1 in (25.4 mm) count, so the thresholds agree. 5 days keeps the old project number; no agency publishes a "heavy rain climate" threshold I could open. ECCC's old numeric rainfall-warning criteria were replaced by Weather Impact Guides, so I do not cite them.  
 Old project: annual rainfall ≥ 1000 mm, or ≥ 5 days with ≥ 25 mm.
 
 **high_humidity**: At least 20 days a year with humidex 30 or more (the start of ECCC's "some discomfort" band), computed the same way in both countries from hourly temperature and dew point.  
@@ -98,8 +98,8 @@ Old project: ≥ 10 days a year above 30 °C.
 
 **high_wind**: Proposal A (normals): at least 20 days a year with hourly wind of 52 km/h (28 knots, 32 mph) or more. Proposal B (design maps): use a design-wind or strong-wind hazard map in each country.  
 Canada: A: ECCC 1981–2010 normals "Days with Winds ≥ 52 km/h" (principal stations only). B: National Building Code of Canada Table C-2 hourly wind pressures, via the Design Value Explorer.  
-US: A: not in NCEI normals; would need hourly observations. B: FEMA National Risk Index strong-wind rating by county or census tract.  
-Why: 52 km/h sits inside the NWS wind-advisory band (sustained 30–39 mph) published by the Charleston, WV office. The locked flag file says design wind maps (ASCE 7 / NBC). ASCE 7 maps are not free to use that I could find, so Proposal B swaps in FEMA's National Risk Index for the US.  
+US: A: not in NCEI normals; would need hourly observations. B: FEMA National Risk Index, county or census tract (strong-wind rating to be confirmed).  
+Why: 52 km/h sits inside the NWS wind-advisory band (sustained 30–39 mph) published by the Charleston, WV office. The locked flag file says design wind maps (ASCE 7 / NBC). ASCE 7 was not searched in this step. Proposal B uses FEMA's National Risk Index for the US; the data.gov record says it covers 18 natural hazards but I did not open the hazard list, so the strong-wind rating still needs checking.  
 Old project: ≥ 20 days a year with wind ≥ 28 knots (52 km/h).
 
 **ice_dam_risk**: heavy_snow and freeze_thaw both apply (locked definition in climate_flags.json).  
@@ -112,81 +112,81 @@ None of these is an official threshold that an agency uses for this purpose; I s
 
 ### Results for the 10 places
 
-"—" means not decided from this station: the value is missing at the station or needs data not in the normals. Canadian counts are 1981–2010 for now (see section 5, first gap).
+"unknown" means not decided from this station: the value is missing there or needs data not in the normals. Canadian counts are 1981–2010 and US counts 1991–2020 for now (see section 5, first gap). Cells marked * are provisional (different metric in the two countries; could flip).
 
 | Place | hard_freeze | heavy_snow | freeze_thaw | heavy_rain | high_humidity | extreme_heat | high_wind | ice_dam_risk |
 |---|---|---|---|---|---|---|---|---|
-| Calgary | yes | yes | yes | no | no | no | yes | yes |
-| Halifax | yes | yes | yes | yes | yes | no | no | yes |
-| Toronto | yes | yes | yes | no | yes | yes | yes | yes |
-| Vancouver | yes | no | no | yes | no | no | no | no |
-| Winnipeg | yes | yes | yes | no | yes | yes | — | yes |
-| Phoenix | no | — | no | no | — | yes | — | no |
-| Miami | no | no | no | yes | — | yes | — | no |
-| Denver | yes | — | yes | no | — | yes | — | — |
-| Minneapolis | yes | yes | yes | yes | — | yes | — | yes |
-| Houston | yes | no | no | yes | — | yes | — | no |
+| Calgary | yes* | yes | yes | no* | no | no | yes | yes |
+| Halifax | yes* | yes | yes | yes* | yes | no | no | yes |
+| Toronto | yes* | yes | yes | no* | yes | yes | yes | yes |
+| Vancouver | yes* | no | no | yes* | no | no | no | no |
+| Winnipeg | yes* | yes | yes | no* | yes | yes | unknown | yes |
+| Phoenix | no | unknown | no | no | unknown | yes | unknown | no |
+| Miami | no | no | no | yes | unknown | yes | unknown | no |
+| Denver | yes | unknown | yes | no | unknown | yes | unknown | unknown |
+| Minneapolis | yes | yes | yes | yes | unknown | yes | unknown | yes |
+| Houston | yes | no | no | yes | unknown | yes | unknown | no |
 
 Values behind each cell:
 
 **Calgary**, CALGARY INTL A (ECCC 3031092/3031093, 1099.1 m)
-- hard_freeze: 163.7 days/yr < −2 °C (1981–2010) → yes (provisional: days, not share of years)
+- hard_freeze: 163.7 days/yr < −2 °C (1981–2010) → yes* (provisional: days, not share of years)
 - heavy_snow: 138.7 cm/yr (1991–2020) → yes
 - freeze_thaw: 135.1 days/yr (1981–2010) → yes
-- heavy_rain: 1.8 days/yr rain ≥ 25 mm (1981–2010) → no (provisional: rain only, not precipitation)
+- heavy_rain: 1.8 days/yr rain ≥ 25 mm (1981–2010) → no* (provisional: rain only, not precipitation)
 - high_humidity: 7.8 days/yr humidex ≥ 30 (1981–2010); July dew point ≈ 9.7 °C from vapour pressure → no
 - extreme_heat: 5.1 days/yr > 30 °C (1981–2010) → no
 - high_wind: 27.7 days/yr ≥ 52 km/h (1981–2010) → yes (Proposal A only)
 - ice_dam_risk: heavy_snow and freeze_thaw → yes
 
 **Halifax**, HALIFAX STANFIELD INT'L A (ECCC 8202250/8202251, 145.4 m)
-- hard_freeze: 118.6 days/yr < −2 °C (1981–2010) → yes (provisional: days, not share of years)
+- hard_freeze: 118.6 days/yr < −2 °C (1981–2010) → yes* (provisional: days, not share of years)
 - heavy_snow: 215.2 cm/yr (1991–2020) → yes
 - freeze_thaw: 97.5 days/yr (1981–2010) → yes
-- heavy_rain: 12.9 days/yr rain ≥ 25 mm (1981–2010) → yes (provisional: rain only, not precipitation)
+- heavy_rain: 12.9 days/yr rain ≥ 25 mm (1981–2010) → yes* (provisional: rain only, not precipitation)
 - high_humidity: 24.5 days/yr humidex ≥ 30 (1981–2010); July dew point ≈ 14.0 °C from vapour pressure → yes
 - extreme_heat: 2.8 days/yr > 30 °C (1981–2010) → no
 - high_wind: 13.3 days/yr ≥ 52 km/h (1981–2010) → no (Proposal A only)
 - ice_dam_risk: heavy_snow and freeze_thaw → yes
 
 **Toronto**, TORONTO PEARSON INT'L A (ECCC 6158731/6158733, 173.4 m)
-- hard_freeze: 106.0 days/yr < −2 °C (1981–2010) → yes (provisional: days, not share of years)
+- hard_freeze: 106.0 days/yr < −2 °C (1981–2010) → yes* (provisional: days, not share of years)
 - heavy_snow: 114.5 cm/yr (1991–2020) → yes
 - freeze_thaw: 83.7 days/yr (1981–2010) → yes
-- heavy_rain: 4.2 days/yr rain ≥ 25 mm (1981–2010) → no (provisional: rain only, not precipitation)
+- heavy_rain: 4.2 days/yr rain ≥ 25 mm (1981–2010) → no* (provisional: rain only, not precipitation)
 - high_humidity: 50.3 days/yr humidex ≥ 30 (1981–2010); July dew point ≈ 15.0 °C from vapour pressure → yes
 - extreme_heat: 15.8 days/yr > 30 °C (1981–2010) → yes
 - high_wind: 22.2 days/yr ≥ 52 km/h (1981–2010) → yes (Proposal A only)
 - ice_dam_risk: heavy_snow and freeze_thaw → yes
 
 **Vancouver**, VANCOUVER INT'L A (ECCC 1108395/1108447, 4.3 m)
-- hard_freeze: 20.5 days/yr < −2 °C (1981–2010) → yes (provisional: days, not share of years)
+- hard_freeze: 20.5 days/yr < −2 °C (1981–2010) → yes* (provisional: days, not share of years)
 - heavy_snow: 36.6 cm/yr (1991–2020) → no
 - freeze_thaw: 37.5 days/yr (1981–2010) → no
-- heavy_rain: 6.6 days/yr rain ≥ 25 mm (1981–2010) → yes (provisional: rain only, not precipitation)
+- heavy_rain: 6.6 days/yr rain ≥ 25 mm (1981–2010) → yes* (provisional: rain only, not precipitation)
 - high_humidity: 5.0 days/yr humidex ≥ 30 (1981–2010); July dew point ≈ 13.0 °C from vapour pressure → no
 - extreme_heat: 0.29 days/yr > 30 °C (1981–2010) → no
 - high_wind: 6.6 days/yr ≥ 52 km/h (1981–2010) → no (Proposal A only)
 - ice_dam_risk: heavy_snow and freeze_thaw → no
 
 **Winnipeg**, WINNIPEG RICHARDSON INT'L A (ECCC 5023222 (and joined stations), 238.7 m)
-- hard_freeze: 171.4 days/yr < −2 °C (1981–2010) → yes (provisional: days, not share of years)
+- hard_freeze: 171.4 days/yr < −2 °C (1981–2010) → yes* (provisional: days, not share of years)
 - heavy_snow: 126.2 cm/yr (1991–2020) → yes
 - freeze_thaw: 80.1 days/yr (1981–2010) → yes
-- heavy_rain: 3.0 days/yr rain ≥ 25 mm (1981–2010) → no (provisional: rain only, not precipitation)
+- heavy_rain: 3.0 days/yr rain ≥ 25 mm (1981–2010) → no* (provisional: rain only, not precipitation)
 - high_humidity: 37.1 days/yr humidex ≥ 30 (1981–2010); July dew point ≈ 15.0 °C from vapour pressure → yes
 - extreme_heat: 13.3 days/yr > 30 °C (1981–2010) → yes
-- high_wind: not available at this station → — (missing)
+- high_wind: not available at this station → unknown (missing)
 - ice_dam_risk: heavy_snow and freeze_thaw → yes
 
 **Phoenix**, PHOENIX SKY HARBOR INTL AP, AZ (NCEI USW00023183, 337.4 m)
 - hard_freeze: 0.8% of years reach 28 °F (1991–2020) → no
-- heavy_snow: not available at this station → — (missing)
+- heavy_snow: not available at this station → unknown (missing)
 - freeze_thaw: 0.6 days/yr (1991–2020) → no
 - heavy_rain: 0.9 days/yr ≥ 1.00 in (1991–2020) → no
-- high_humidity: humidex days not in NCEI normals; warmest-month normal dew point 57.9 °F (14.4 °C, Aug) → — (not computed: needs hourly data)
+- high_humidity: humidex days not in NCEI normals; warmest-month normal dew point 57.9 °F (14.4 °C, Aug) → unknown (not computed: needs hourly data)
 - extreme_heat: 173.4 days/yr ≥ 90 °F (1991–2020; lower bound for ≥ 30 °C) → yes (lower bound for 30 °C, so yes is certain)
-- high_wind: not in NCEI normals → — (not computed: needs hourly data or FEMA NRI)
+- high_wind: not in NCEI normals → unknown (not computed: needs hourly data or FEMA NRI)
 - ice_dam_risk: heavy_snow and freeze_thaw → no
 
 **Miami**, MIAMI INTL AP, FL (NCEI USW00012839, 8.8 m)
@@ -194,29 +194,29 @@ Values behind each cell:
 - heavy_snow: 0.0 in = 0.0 cm/yr (1991–2020) → no
 - freeze_thaw: 0.0 days/yr (1991–2020) → no
 - heavy_rain: 20.6 days/yr ≥ 1.00 in (1991–2020) → yes
-- high_humidity: humidex days not in NCEI normals; warmest-month normal dew point 74.4 °F (23.6 °C, Aug) → — (not computed: needs hourly data)
+- high_humidity: humidex days not in NCEI normals; warmest-month normal dew point 74.4 °F (23.6 °C, Aug) → unknown (not computed: needs hourly data)
 - extreme_heat: 91.4 days/yr ≥ 90 °F (1991–2020; lower bound for ≥ 30 °C) → yes (lower bound for 30 °C, so yes is certain)
-- high_wind: not in NCEI normals → — (not computed: needs hourly data or FEMA NRI)
+- high_wind: not in NCEI normals → unknown (not computed: needs hourly data or FEMA NRI)
 - ice_dam_risk: heavy_snow and freeze_thaw → no
 
 **Denver**, DENVER INTL AP, CO (NCEI USW00003017, 1650.2 m)
 - hard_freeze: 100.0% of years reach 28 °F (1991–2020) → yes
-- heavy_snow: not available at this station → — (missing)
+- heavy_snow: not available at this station → unknown (missing)
 - freeze_thaw: 134.0 days/yr (1991–2020) → yes
 - heavy_rain: 2.0 days/yr ≥ 1.00 in (1991–2020) → no
-- high_humidity: humidex days not in NCEI normals; warmest-month normal dew point 48.6 °F (9.2 °C, Jul) → — (not computed: needs hourly data)
+- high_humidity: humidex days not in NCEI normals; warmest-month normal dew point 48.6 °F (9.2 °C, Jul) → unknown (not computed: needs hourly data)
 - extreme_heat: 46.2 days/yr ≥ 90 °F (1991–2020; lower bound for ≥ 30 °C) → yes (lower bound for 30 °C, so yes is certain)
-- high_wind: not in NCEI normals → — (not computed: needs hourly data or FEMA NRI)
-- ice_dam_risk: heavy_snow and freeze_thaw → — (missing (heavy_snow unknown))
+- high_wind: not in NCEI normals → unknown (not computed: needs hourly data or FEMA NRI)
+- ice_dam_risk: heavy_snow and freeze_thaw → unknown (missing (heavy_snow unknown))
 
 **Minneapolis**, MINNEAPOLIS/ST PAUL AP, MN (NCEI USW00014922, 265.8 m)
 - hard_freeze: 100.0% of years reach 28 °F (1991–2020) → yes
 - heavy_snow: 51.2 in = 130.0 cm/yr (1991–2020) → yes
 - freeze_thaw: 75.0 days/yr (1991–2020) → yes
 - heavy_rain: 6.5 days/yr ≥ 1.00 in (1991–2020) → yes
-- high_humidity: humidex days not in NCEI normals; warmest-month normal dew point 60.8 °F (16.0 °C, Jul) → — (not computed: needs hourly data)
+- high_humidity: humidex days not in NCEI normals; warmest-month normal dew point 60.8 °F (16.0 °C, Jul) → unknown (not computed: needs hourly data)
 - extreme_heat: 12.5 days/yr ≥ 90 °F (1991–2020; lower bound for ≥ 30 °C) → yes (lower bound for 30 °C, so yes is certain)
-- high_wind: not in NCEI normals → — (not computed: needs hourly data or FEMA NRI)
+- high_wind: not in NCEI normals → unknown (not computed: needs hourly data or FEMA NRI)
 - ice_dam_risk: heavy_snow and freeze_thaw → yes
 
 **Houston**, HOUSTON INTERCONT AP, TX (NCEI USW00012960, 29.0 m)
@@ -224,10 +224,33 @@ Values behind each cell:
 - heavy_snow: 0.1 in = 0.3 cm/yr (1991–2020) → no
 - freeze_thaw: 10.0 days/yr (1991–2020) → no
 - heavy_rain: 15.5 days/yr ≥ 1.00 in (1991–2020) → yes
-- high_humidity: humidex days not in NCEI normals; warmest-month normal dew point 73.2 °F (22.9 °C, Jul) → — (not computed: needs hourly data)
+- high_humidity: humidex days not in NCEI normals; warmest-month normal dew point 73.2 °F (22.9 °C, Jul) → unknown (not computed: needs hourly data)
 - extreme_heat: 111.3 days/yr ≥ 90 °F (1991–2020; lower bound for ≥ 30 °C) → yes (lower bound for 30 °C, so yes is certain)
-- high_wind: not in NCEI normals → — (not computed: needs hourly data or FEMA NRI)
+- high_wind: not in NCEI normals → unknown (not computed: needs hourly data or FEMA NRI)
 - ice_dam_risk: heavy_snow and freeze_thaw → no
+
+### 3b. Which safety tasks the cut-offs would hide in the 10 places
+
+Each safety task's full `climate_requires` checked against the grid above (items are ANDed; `a|b` means either). "shown" = flag applies; "hidden" = it doesn't; "unknown" = a needed value is missing, which under the proposed safety default means shown.
+
+| Task | requires | Calgary | Halifax | Toronto | Vancouver | Winnipeg | Phoenix | Miami | Denver | Minneapolis | Houston |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| after-flood | flood_prone|heavy_rain | unknown | shown | unknown | shown | unknown | unknown | shown | unknown | shown | shown |
+| after-heavy-snow-roof | heavy_snow | shown | shown | shown | hidden | shown | unknown | hidden | unknown | shown | hidden |
+| extreme-heat-prep | extreme_heat | hidden | hidden | shown | hidden | shown | shown | shown | shown | shown | shown |
+| flood-season-prep | flood_prone | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| garage-floor-care | heavy_snow|freeze_thaw | shown | shown | shown | hidden | shown | unknown | hidden | shown | shown | hidden |
+| heating-vents-after-snow | heavy_snow | shown | shown | shown | hidden | shown | unknown | hidden | unknown | shown | hidden |
+| heating-vents-clear | heavy_snow | shown | shown | shown | hidden | shown | unknown | hidden | unknown | shown | hidden |
+| humid-season-humidity-check | high_humidity|heavy_rain | hidden | shown | shown | shown | shown | unknown | shown | unknown | shown | shown |
+| hurricane-season-prep | hurricane_prone | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| pipe-freeze-warning | hard_freeze | shown | shown | shown | shown | shown | hidden | hidden | shown | shown | shown |
+| tornado-shelter-plan | tornado_prone | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| wildfire-defensible-space | wildfire_risk | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| wildfire-smoke-actions | wildfire_risk | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| wind-warning-actions | high_wind|hurricane_prone|tornado_prone | shown | unknown | shown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+
+Flags not in the weather grid (flood_prone, hurricane_prone, tornado_prone, wildfire_risk) are counted as unknown here because they come from hazard data, not normals.
 
 ### Dates for the 10 places (proposed rules)
 
@@ -258,7 +281,7 @@ Note: The 1991–2020 pages I opened have no frost dates, threshold-day counts, 
 
 **Climate Normals 1981–2010** (Environment and Climate Change Canada, CA)  
 <https://open.canada.ca/data/en/dataset/746f9469-ab78-5dcc-b165-4b51e8ab8652>  
-Used for: last_frost, first_frost, leaf_drop, hard_freeze, freeze_thaw, heavy_rain, high_humidity, extreme_heat, high_wind. Resolution: weather station (stations with at least 15 years of data). Years: 1981–2010. Licence/terms: Open Government Licence – Canada.  
+Used for: last_frost, first_frost, leaf_drop, hard_freeze, freeze_thaw, heavy_rain, high_humidity, extreme_heat, high_wind, humid_season_start. Resolution: weather station (stations with at least 15 years of data). Years: 1981–2010. Licence/terms: Open Government Licence – Canada.  
 How we'd get it: Station pages (same search form, 1981–2010 tab) and the MSC GeoMet API collection "climate-normals" (https://api.weather.gc.ca/collections/climate-normals?f=html).  
 Note: Has frost dates by probability, days above and below thresholds, days with humidex ≥ 30, relative humidity, vapour pressure and days with winds ≥ 52 km/h at principal stations.
 
@@ -275,7 +298,7 @@ How we'd get it: Read only.
 
 **Daily and Hourly climate data (Display and download historical climate data)** (Environment and Climate Change Canada, CA)  
 <https://www.canada.ca/en/environment-climate-change/services/climate-change/canadian-centre-climate-services/display-download/climate-data.html>  
-Used for: hard_freeze, high_humidity, extreme_heat, heavy_rain, high_wind. Resolution: weather station. Years: full period of record. Licence/terms: Conditions set by "the end-user licence for Environment and Climate Change Canada's data servers" (MSC open data readme).  
+Used for: hard_freeze, high_humidity, extreme_heat, heavy_rain, high_wind, humid_season_start. Resolution: weather station. Years: full period of record. Licence/terms: Conditions set by "the end-user licence for Environment and Climate Change Canada's data servers" (MSC open data readme).  
 How we'd get it: MSC Datamart / GeoMet, described at https://eccc-msc.github.io/open-data/msc-data/climate_obs/readme_climateobs_en ; variables listed at https://www.canada.ca/en/environment-climate-change/services/climate-change/canadian-centre-climate-services/display-download/technical-documentation-hourly-data.html (dew point, relative humidity, wind, humidex).  
 Note: Needed in the build to put Canada on 1991–2020 for counts the 1991–2020 normals pages do not show.
 
@@ -299,9 +322,9 @@ Note: Humidex 30–39: "some discomfort".
 
 **Design Value Explorer** (Pacific Climate Impacts Consortium (University of Victoria), CA)  
 <https://www.uvic.ca/pcic/data-analysis-tools/analysis-tools/design-value-explorer/index.php>  
-Used for: high_wind, heavy_snow. Resolution: NBC Table C-2 locations. Years: not stated on the page opened. Licence/terms: not stated on the page opened.  
+Used for: high_wind, heavy_snow. Resolution: not stated on the page opened. Years: not stated on the page opened. Licence/terms: not stated on the page opened.  
 How we'd get it: Web tool.  
-Note: Gives National Building Code of Canada climatic design values (wind pressures, snow loads). Not a federal agency; the NRC page about it was behind a security check, so I did not cite it.
+Note: Page says it gives climatic design variables relevant to the National Building Code of Canada. Not a federal agency; the NRC page about it was behind a security check, so I did not cite it.
 
 **Canadian Drought Monitor** (Agriculture and Agri-Food Canada, CA)  
 <https://open.canada.ca/data/en/dataset/292646cd-619f-4200-afb1-8b2c52f984a2>  
@@ -346,7 +369,7 @@ Note: Field meanings from https://www.ncei.noaa.gov/data/normals-annualseasonal/
 
 **Global Historical Climatology Network – Daily (station list and data)** (NOAA National Centers for Environmental Information, US)  
 <https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt>  
-Used for: matching, high_wind, high_humidity. Resolution: weather station. Years: period of record. Licence/terms: not stated on the page opened.  
+Used for: matching, high_wind, high_humidity, humid_season_start. Resolution: weather station. Years: period of record. Licence/terms: not stated on the page opened.  
 How we'd get it: ghcnd-stations.txt gives latitude, longitude and elevation (metres) for every station.
 
 **Freeze and Frost Dates** (NOAA National Weather Service (Omaha/Valley office), US)  
@@ -387,7 +410,7 @@ Note: Address-level; a 5-digit ZIP or 3-character FSA is too coarse to say a hom
 
 **Severe Weather GIS (SVRGIS): tornado, hail and wind reports** (NOAA Storm Prediction Center, US)  
 <https://www.spc.noaa.gov/gis/svrgis/>  
-Used for: tornado_prone, hail_prone, high_wind. Resolution: individual reports (points and paths). Years: tornadoes 1950–2025; hail and wind 1955–2025. Licence/terms: not stated on the page opened.  
+Used for: tornado_prone, hail_prone, high_wind, hail_season_start. Resolution: individual reports (points and paths). Years: tornadoes 1950–2025; hail and wind 1955–2025. Licence/terms: not stated on the page opened.  
 How we'd get it: Shapefile download.
 
 **Atlantic hurricane database (HURDAT2)** (NOAA National Hurricane Center, US/CA)  
@@ -425,6 +448,39 @@ Used for: matching. Resolution: ZIP Code Tabulation Area. Years: based on 2020 C
 How we'd get it: Single file download (about 1 MB).  
 Note: Gives an internal point for each ZCTA. ZCTAs are not the same as USPS ZIP codes; PO-box-only and new ZIPs have no ZCTA.
 
+### Source for each flag and date, by country
+
+| Flag or date | Canada | US |
+|---|---|---|
+| hard_freeze | Climate Normals 1981–2010; Daily and Hourly climate data; Adjusted and Homogenized Canadian Climate Data – Daily Temperature and Precipitation | U.S. Climate Normals 1991–2020; Freeze and Frost Dates; Frost-Freeze Climatology/Information |
+| heavy_snow | Canadian Climate Normals 1991–2020; Weather Impact Guides; Design Value Explorer | U.S. Climate Normals 1991–2020; Product Issuance Criteria |
+| freeze_thaw | Climate Normals 1981–2010; Technical documentation: Climate Normals | U.S. Climate Normals 1991–2020 |
+| ice_dam_risk | derived | derived |
+| heavy_rain | Climate Normals 1981–2010; Daily and Hourly climate data; Adjusted and Homogenized Canadian Climate Data – Daily Temperature and Precipitation; Weather Impact Guides | U.S. Climate Normals 1991–2020 |
+| high_humidity | Climate Normals 1981–2010; Daily and Hourly climate data; How to use the Humidex | U.S. Climate Normals 1991–2020; Global Historical Climatology Network – Daily; Climate Zones |
+| flood_prone | Flood Hazard Identification and Mapping Program | National Risk Index; National Flood Hazard Layer |
+| hail_prone | gap | National Risk Index; Severe Weather GIS |
+| hurricane_prone | Atlantic hurricane database | National Risk Index; Atlantic hurricane database |
+| high_wind | Climate Normals 1981–2010; Daily and Hourly climate data; Weather Impact Guides; Design Value Explorer | Global Historical Climatology Network – Daily; Product Issuance Criteria; National Risk Index; Severe Weather GIS |
+| tornado_prone | NTP Dashboard and 1980–2023 tornado data set | National Risk Index; Severe Weather GIS |
+| extreme_heat | Climate Normals 1981–2010; Daily and Hourly climate data; Adjusted and Homogenized Canadian Climate Data – Daily Temperature and Precipitation; Weather Impact Guides | U.S. Climate Normals 1991–2020 |
+| drought | Canadian Drought Monitor | National Risk Index; Comprehensive Statistics |
+| wildfire_risk | Canadian Wildland Fire Information System data catalogue | National Risk Index; Wildfire Risk to Communities: spatial datasets |
+| termite_zone | gap | gap |
+| radon_zone | Cross-Canada Survey of Radon Concentrations in Homes – Final Report | EPA Map of Radon Zones |
+| last_frost | Climate Normals 1981–2010; Technical documentation: Climate Normals | U.S. Climate Normals 1991–2020 |
+| first_frost | Climate Normals 1981–2010; Technical documentation: Climate Normals | U.S. Climate Normals 1991–2020 |
+| heating_season_start | Canadian Climate Normals 1991–2020 | U.S. Climate Normals 1991–2020 |
+| heating_season_end | Canadian Climate Normals 1991–2020 | U.S. Climate Normals 1991–2020 |
+| cooling_season_start | Canadian Climate Normals 1991–2020 | U.S. Climate Normals 1991–2020 |
+| cooling_season_end | Canadian Climate Normals 1991–2020 | U.S. Climate Normals 1991–2020 |
+| snowmelt | Canadian Climate Normals 1991–2020 | U.S. Climate Normals 1991–2020 |
+| leaf_drop | Climate Normals 1981–2010 | U.S. Climate Normals 1991–2020 |
+| humid_season_start | Climate Normals 1981–2010; Daily and Hourly climate data | Global Historical Climatology Network – Daily |
+| hail_season_start | gap | Severe Weather GIS |
+| hurricane_season_start | Tropical Cyclone Climatology | Tropical Cyclone Climatology |
+| wildfire_season_start | Canadian Wildland Fire Information System data catalogue | gap |
+
 Seen in search results but not cited (could not open, or only in news articles): hazards.fema.gov NRI pages (did not open); Statistics Canada catalogue pages (security check); wildfirerisk.org (blocked); CWFIS fire-weather normals pages (404); Canadian Hurricane Centre climatology pages (404); NRC Design Value Explorer story (security check); NOAA AOML hurricane outlook (403); climatedata.ca freeze-thaw definition (page content did not load); NWS dew-point comfort bands (only in news articles); old ECCC numeric warning criteria (archived; replaced by Impact Guides).
 
 ## 5. Gaps and safest fallbacks
@@ -438,13 +494,13 @@ Fallback: Match each element separately to the nearest station that has it (see 
 **Humidity (US)** (US). NCEI normals have no humidex or humid-day count; only hourly dew point normals at first-order stations.  
 Fallback: Compute humidex days from NCEI hourly observations in the build. high_humidity only hides tasks as one option in an OR with heavy_rain (humid-season-humidity-check is safety), so treat unknown as applies for those two tasks.
 
-**High wind (US)** (US). NCEI normals have no wind-day counts. ASCE 7 design wind maps are not freely usable that I could find.  
-Fallback: Use FEMA NRI strong-wind rating, or count days from hourly observations. high_wind is boost-only except wind-warning-actions (requires high_wind OR hurricane_prone OR tornado_prone); treat unknown as applies for that task.
+**High wind (US)** (US). NCEI normals have no wind-day counts. ASCE 7 design wind maps were not searched in this step.  
+Fallback: Count days from hourly observations, or use FEMA NRI (strong-wind rating to be confirmed). high_wind only hides wind-warning-actions (requires high_wind OR hurricane_prone OR tornado_prone); treat unknown as applies for that task.
 
 **Flooding** (both). Flood zones are address-level. A ZIP or FSA mixes flood and non-flood streets. Canada has no national flood map; provinces and municipalities map different areas to different standards (FHIMP is still filling this in to 2028).  
-Fallback: Never set flood_prone to false from postal data. Ask the buyer at intake ("Is your home in or near a mapped flood area, or has it flooded before?"), and show flood-season-prep (safety) unless they say no. US: FEMA NRI riverine and coastal flood ratings can raise the default.
+Fallback: Never set flood_prone to false from postal data. Ask the buyer at intake ("Is your home in or near a mapped flood area, or has it flooded before?"), and show flood-season-prep (safety) unless they say no. US: FEMA NRI may help raise the default (its flood ratings still need checking).
 
-**Termites** (both). No federal termite dataset in either country that I could open. The IRC termite map is part of a copyrighted model code and its figure numbering conflicts between editions in what I found. Canadian termite areas are set by provinces and municipalities.  
+**Termites** (both). No federal termite dataset found in either country. Search results for the IRC termite map pointed to private companies and conflicting figure numbers; I opened none of them. Canadian provincial and municipal termite areas were not searched in this step.  
 Fallback: termite_zone requires 2 tasks (neither safety) and boosts 8. Proposal: leave it false until a source is chosen, and say so; or ask the buyer. Decision needed.
 
 **Hail (Canada)** (CA). No national Canadian hail dataset opened in this step. The old project used ECCC 1981–2010 "days with hail" (principal stations only), which I did not check.  
@@ -459,7 +515,7 @@ Fallback: wildfire-defensible-space and wildfire-smoke-actions are safety and re
 **Radon** (both). EPA says its county map should not decide whether a home is tested, and elevated radon is found in all three zones. Health Canada found high-radon areas across the country; data are by Health Region, which does not line up with FSAs.  
 Fallback: radon_zone is boost-only (2 tasks, both safety). Proposal: set radon_zone true everywhere so radon testing always gets the higher priority, matching the locked flag note that both agencies recommend testing every home.
 
-**Postal geography** (both). FSA boundary files and ZCTA files give polygons or internal points but no elevation. ZCTAs do not cover PO-box-only or new ZIPs. Large rural FSAs (first letter of the FSA, second digit 0) cover huge areas with very different climates.  
+**Postal geography** (both). FSA boundary files and ZCTA files give polygons or internal points but no elevation. ZCTAs do not cover PO-box-only or new ZIPs. Some rural FSAs cover very large areas with very different climates.  
 Fallback: Get a population-weighted point for each FSA and ZCTA (2021 dissemination blocks / 2020 census blocks), take elevation from a national elevation model (not yet researched), and map unmatched ZIPs to the nearest ZCTA with a "low confidence" mark that turns on the safety defaults above.
 
 **Frost-free and no-heating places** (US). last_frost and first_frost anchor 75 task timings; in places like Miami and Phoenix there is no regular frost, and the heating rule never triggers in Phoenix, Miami or Houston.  
@@ -467,10 +523,10 @@ Fallback: Calendar fallbacks proposed in the dates section; decision needed. Tas
 
 ## 6. Matching postal codes and ZIPs to stations
 
-1. Point for each postal unit: Canada, the population-weighted centre of each 2021 Census forward sortation area; US, the 2024 Gazetteer internal point of each ZCTA (population-weighted if we use census-block populations). Rural FSAs with a "0" second character get split checks (see spot-checks).
+1. Point for each postal unit: Canada, the population-weighted centre of each 2021 Census forward sortation area; US, the 2024 Gazetteer internal point of each ZCTA (population-weighted if we use census-block populations). Very large FSAs get extra checks (see spot-checks).
 2. Candidate stations: ECCC normals stations (1991–2020, plus 1981–2010 for elements only found there) and NCEI 1991–2020 normals stations. Coordinates and elevation come from the station pages and ghcnd-stations.txt.
 3. Per element, not per place: for each element (frost dates, snowfall, humidex days, wind days, etc.) pick the nearest station that has that element with an acceptable completeness code (ECCC codes A–C; NCEI completeness flags).
-4. Distance and elevation limits (proposal): nearest within 50 km and within 150 m of elevation of the postal point; widen to 100 km and 300 m if none. 150 m of height is roughly 1 °C of temperature at a standard lapse rate, so frost dates stay within about a week. No official agency limit found; decision needed.
+4. Distance and elevation limits (proposal): nearest within 50 km and within 150 m of elevation of the postal point; widen to 100 km and 300 m if none. The 150 m figure is my proposal (roughly 1 °C of temperature at a typical lapse rate; not checked against a source in this step). No official agency limit found; decision needed.
 5. Mountains and coasts: never cross a major ridge or move from coast to inland for temperature elements if a same-side station exists within the wider limit (flag by large elevation difference or by crossing a coastline distance threshold).
 6. No good station: mark the place "low confidence". Any flag that a safety task requires (alone or as one option in an OR; see section 2) defaults to applies; other flags default to not applies. Dates use the nearest station beyond the limit, labelled as approximate.
 7. Spot-checks: (1) the 10 places in this report must reproduce the station values above; (2) random sample of 50 FSAs and 50 ZCTAs per country, checked by hand against the station map; (3) every FSA/ZCTA where elevation difference > 300 m or distance > 100 km listed for review; (4) compare flag results across neighbouring FSAs/ZIPs and list any isolated "island" result; (5) check known cases: Banff vs Calgary (elevation), Whistler vs Vancouver, Denver vs Boulder foothills, Flagstaff vs Phoenix.
@@ -489,8 +545,8 @@ Proposed validator check: Add to scripts/validate.mjs: find every number followe
 ## 8. Decisions needed
 
 1. Canadian period: put Canada on 1991–2020 by computing threshold counts from ECCC daily/hourly data (recommended), or accept 1981–2010 normals for those counts?
-2. hard_freeze: "at least half of years reach −2 °C / 28 °F" (recommended; makes Houston yes and Phoenix and Miami no), or the old January-minimum ≤ −5 °C rule (which would make Vancouver and Houston no and hide pipe-freeze-warning there)?
-3. heavy_snow ≥ 100 cm (39 in) a year, freeze_thaw ≥ 60 days, heavy_rain ≥ 5 days of 25 mm (1 in), extreme_heat ≥ 10 days at 30 °C (86 °F), high_humidity ≥ 20 humidex-30 days: accept these numbers?
+2. hard_freeze: "at least half of years reach −2 °C / 28 °F" (recommended; Houston yes, Phoenix and Miami no, so pipe-freeze-warning is hidden in Phoenix and Miami), or the old January-minimum ≤ −5 °C rule (which would also hide it in Vancouver and Houston)?
+3. The other numbers (heavy_snow ≥ 100 cm, freeze_thaw ≥ 60 days, heavy_rain ≥ 5 days of 25 mm, extreme_heat ≥ 10 days at 30 °C, high_humidity ≥ 20 humidex-30 days) are old-project numbers with no official basis, never calibrated beyond Calgary. Section 3b shows which safety tasks they hide in the 10 places (for example extreme-heat-prep in Calgary, Halifax and Vancouver; the snow-vent and roof-snow tasks in Vancouver). Accept them, or lower the bar for flags that hide safety tasks?
 4. high_wind: Proposal A (ECCC wind-day normals, plus counts from US hourly data) or Proposal B (NBC design wind pressures in Canada, FEMA National Risk Index strong wind in the US)?
 5. Fallback dates for frost-free and no-heating places (1 March, 1 December, 1 November, 1 April and 1 May as proposed), or another rule?
 6. cooling_season_start: keep "max reaches 20 °C" everywhere (gives Phoenix January 19), or use a warmer threshold in hot places?
