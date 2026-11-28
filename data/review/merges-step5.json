@@ -1,0 +1,484 @@
+{
+  "step": 5,
+  "title": "Merge proposals for near-duplicate tasks (report only)",
+  "date": "2026-11-28",
+  "rules": [
+    "Keep every condition so no home loses a task.",
+    "Keep the higher priority, and safety true if either task had it.",
+    "Combine verified sources without duplicates (name-only legacy sources are combined too).",
+    "Keep the merged \"how\" short; trim instead of merging if it would grow too long.",
+    "Record retired ids in \"replaces\" on the surviving task."
+  ],
+  "groups": [
+    {
+      "group": "G1",
+      "tasks": [
+        "hvac-filter-check",
+        "hvac-filter-check-cooling"
+      ],
+      "known": true,
+      "overlap": "Same filter, same check, same monthly frequency; only the season differs.",
+      "proposal": "merge",
+      "surviving_id": "hvac-filter-check",
+      "merged_task": {
+        "id": "hvac-filter-check",
+        "category": "heating_cooling",
+        "title": "Check the furnace or air handler filter",
+        "why": "A clogged filter makes the system work harder, wastes energy and can shorten the life of the blower and heat exchanger. With central AC or a ducted heat pump, it also hurts cooling and can freeze the indoor coil.",
+        "how": [
+          {
+            "text": "Turn the system off at the thermostat."
+          },
+          {
+            "text": "Slide the filter out and hold it up to a light."
+          },
+          {
+            "text": "If you can't see light through it, replace it with the same size and type. Follow the interval on the filter's packaging."
+          },
+          {
+            "text": "Make sure the airflow arrow on the new filter points toward the blower."
+          }
+        ],
+        "how_short": [
+          "Hold the filter up to a light.",
+          "No light through it? Swap in the same size, arrow toward the blower."
+        ],
+        "minutes": [
+          5,
+          5
+        ],
+        "who": "DIY",
+        "cost": {
+          "USD": [
+            5,
+            40
+          ],
+          "CAD": [
+            8,
+            50
+          ],
+          "label": "per filter",
+          "estimate": true
+        },
+        "frequency": "monthly",
+        "timing": [
+          {
+            "season": "heating"
+          },
+          {
+            "season": "cooling",
+            "if": "cooling_type=central_ac,heat_pump"
+          }
+        ],
+        "conditions": [
+          "has_forced_air"
+        ],
+        "climate_requires": [],
+        "climate_boost": [
+          "extreme_heat",
+          "wildfire_risk"
+        ],
+        "priority": 4,
+        "safety": false,
+        "sources": [],
+        "legacy_sources": [
+          {
+            "org": "energy.gov",
+            "title": "Furnaces and Boilers"
+          },
+          {
+            "org": "energy.gov",
+            "title": "Maintaining Your Air Conditioner"
+          }
+        ],
+        "replaces": [
+          "hvac-filter-check-cooling"
+        ]
+      },
+      "notes": [
+        "The cooling task's conditions (forced air plus central AC or heat pump) are a subset of the survivor's (forced air), so no home loses the task.",
+        "Timing needs one new rule: a second season that only applies when the home has central AC or a heat pump (written as an \"if\" on the cooling season). The engine isn't built yet, so this is a format choice, not a code change.",
+        "Neither task has verified sources yet; the two name-only legacy sources are combined.",
+        "Side effect: the cooling task's priority boosts (extreme heat, wildfire risk) now apply to the whole merged task, including heating-season reminders."
+      ],
+      "decisions": [
+        "Approve the merge.",
+        "Timing: approve the conditional cooling season (recommended), or use year-round monthly checks for every forced-air home (simpler, but homes without AC get summer reminders they don't need)."
+      ]
+    },
+    {
+      "group": "G2",
+      "tasks": [
+        "heating-vents-clear",
+        "heating-vents-after-snow"
+      ],
+      "known": true,
+      "overlap": "Same vents and action. The yearly task already says to check again after every heavy snowfall, which is exactly what the after-storm task does.",
+      "proposal": "trim",
+      "surviving_id": null,
+      "trims": [
+        {
+          "task": "heating-vents-clear",
+          "field": "how[2]",
+          "current": "Check again after every heavy snowfall or drifting storm.",
+          "proposed": null,
+          "reason": "The after-snow task fires after each heavy snowfall, so this line repeats it.",
+          "sources_pointing_here": [
+            "Health Canada: Carbon monoxide: Preventing exposure"
+          ]
+        },
+        {
+          "task": "heating-vents-clear",
+          "field": "how_short[1]",
+          "current": "Brush them clear, and check again after every big snowfall.",
+          "proposed": "Brush them clear of snow, ice and leaves.",
+          "reason": "Same reason.",
+          "sources_pointing_here": [
+            "Health Canada: Carbon monoxide: Preventing exposure",
+            "Government of Ontario: Carbon monoxide safety",
+            "U.S. Consumer Product Safety Commission (CPSC): CPSC Issues Winter Weather Safety Tips to Prevent Fires and Carbon Monoxide Poisoning"
+          ]
+        }
+      ],
+      "keep_reason": "A yearly pre-winter check and an after-storm event task are both needed; only the repeated line goes.",
+      "notes": [
+        "When applied, the sources that cite how[2] will have that field removed from their \"supports\"."
+      ],
+      "decisions": [
+        "Approve the trim."
+      ]
+    },
+    {
+      "group": "G3",
+      "tasks": [
+        "hrv-erv-filters",
+        "hrv-erv-core-hoods"
+      ],
+      "known": true,
+      "overlap": "Same unit, and the yearly core/hood clean falls on the same fall date as the first of the two filter cleanings.",
+      "proposal": "keep",
+      "surviving_id": null,
+      "keep_reason": "Different frequencies (filters twice a year, core and hoods once a year) and no repeated steps. A merged task would need a per-step frequency, which the format doesn't have, and its \"how\" would grow to six steps. Because both land on the same fall date, the PDF and calendar can show them together.",
+      "decisions": [
+        "Approve keeping both."
+      ]
+    },
+    {
+      "group": "G4",
+      "tasks": [
+        "downspout-extensions",
+        "spring-melt-prep"
+      ],
+      "known": true,
+      "overlap": "Same date (a week before snowmelt) for non-condo homes. Both touch downspout extensions, and spring-melt-prep also repeats the sump pump check.",
+      "proposal": "trim",
+      "surviving_id": null,
+      "trims": [
+        {
+          "task": "spring-melt-prep",
+          "field": "how[1]",
+          "current": "Clear ice and snow from downspout outlets and extensions, and from the street drain in front of your home.",
+          "proposed": "Clear ice and snow from downspout outlets and from the street drain in front of your home.",
+          "reason": "Extensions stay with downspout-extensions, which applies to every non-condo home; the melt task keeps the ice clearing.",
+          "sources_pointing_here": []
+        },
+        {
+          "task": "spring-melt-prep",
+          "field": "how[2]",
+          "current": "Check the sump pump runs and its discharge line is clear and not frozen.",
+          "proposed": null,
+          "reason": "sump-pump-test runs a week earlier (two weeks before snowmelt) for every home with a sump pump and already checks the discharge line isn't frozen.",
+          "sources_pointing_here": []
+        }
+      ],
+      "keep_reason": "Not a merge: spring-melt-prep only applies in heavy-snow climates, while downspout-extensions applies everywhere. Climate flags can't be used as step conditions, so a merged task couldn't hide the melt steps from homes without snow.",
+      "decisions": [
+        "Approve both trims."
+      ]
+    },
+    {
+      "group": "G5",
+      "tasks": [
+        "exterior-caulking",
+        "fibre-cement-check"
+      ],
+      "known": true,
+      "overlap": "Same date and the same main action (re-caulking joints at trim and windows); fibre cement adds paint and board-end checks.",
+      "proposal": "merge",
+      "surviving_id": "exterior-caulking",
+      "merged_task": {
+        "id": "exterior-caulking",
+        "category": "exterior",
+        "title": "Re-caulk gaps around windows, doors and wall openings",
+        "why": "Gaps where windows, doors, pipes, vents and wires pass through walls let in rain, drafts and insects. They're cheap to seal and costly to ignore.",
+        "how": [
+          {
+            "text": "Walk around and check caulk where windows, doors, trim, vents, pipes and wires meet the siding."
+          },
+          {
+            "text": "On a dry day within the caulk's temperature range, cut out cracked caulk and fill gaps with exterior-grade sealant."
+          },
+          {
+            "text": "Don't caulk weep holes or the bottom edge of windows meant to drain."
+          },
+          {
+            "text": "On fibre cement siding, also check caulk at board ends and butt joints, touch up chipped or faded paint, and keep boards clear of soil and wet debris. Use the sealant the siding maker recommends.",
+            "if": "siding_material=fibre_cement"
+          }
+        ],
+        "how_short": [
+          "Check caulk around windows, doors, vents and pipes.",
+          "Replace cracked caulk on a dry day; leave drain holes open."
+        ],
+        "minutes": [
+          45,
+          90
+        ],
+        "who": "DIY",
+        "cost": {
+          "USD": [
+            10,
+            40
+          ],
+          "CAD": [
+            12,
+            50
+          ],
+          "label": "for caulk and a gun",
+          "estimate": true
+        },
+        "frequency": "yearly",
+        "timing": [
+          {
+            "anchor": "last_frost",
+            "offset_days": 30
+          }
+        ],
+        "conditions": [
+          "!home_type=condo"
+        ],
+        "climate_requires": [],
+        "climate_boost": [
+          "heavy_rain",
+          "high_wind",
+          "freeze_thaw",
+          "extreme_heat"
+        ],
+        "priority": 3,
+        "safety": false,
+        "sources": [],
+        "legacy_sources": [
+          {
+            "org": "energy.gov",
+            "title": "Caulking"
+          },
+          {
+            "org": "Manufacturer guidance",
+            "title": "Fibre cement siding care and maintenance guide"
+          }
+        ],
+        "condo_note": {
+          "covered_by": "condo-building-walkaround"
+        },
+        "replaces": [
+          "fibre-cement-check"
+        ]
+      },
+      "notes": [
+        "exterior-caulking already applies to every non-condo home, which includes every home that got fibre-cement-check, so no home loses it. The fibre-cement steps show only when the siding is fibre cement.",
+        "The merged \"how\" is four steps.",
+        "Side effect: fibre-cement-check's \"extreme_heat\" priority boost now applies to the caulking task in every hot climate, not just for fibre cement homes.",
+        "Minutes stay at exterior-caulking's 45–90; fibre cement homes lose the separate 20–30 minute slot, which the wider range should cover."
+      ],
+      "decisions": [
+        "Approve the merge.",
+        "Accept the wider extreme-heat boost, or drop it from the merged task."
+      ]
+    },
+    {
+      "group": "G6",
+      "tasks": [
+        "flood-season-prep",
+        "sump-pump-test",
+        "backwater-valve-check"
+      ],
+      "known": false,
+      "overlap": "flood-season-prep's last step (\"Test the sump pump and backup, and check the backwater valve\") repeats two dedicated tasks that run a week later for every home with that equipment.",
+      "proposal": "trim",
+      "surviving_id": null,
+      "trims": [
+        {
+          "task": "flood-season-prep",
+          "field": "how[3]",
+          "current": "Test the sump pump and backup, and check the backwater valve.",
+          "proposed": null,
+          "reason": "sump-pump-test and backwater-valve-check both run two weeks before snowmelt for every home that has the equipment, not only flood-prone ones.",
+          "sources_pointing_here": []
+        }
+      ],
+      "keep_reason": "The flood prep task itself stays; only the repeated step goes.",
+      "decisions": [
+        "Approve the trim."
+      ]
+    },
+    {
+      "group": "G7",
+      "tasks": [
+        "fall-leaf-cleanup",
+        "window-wells-clear",
+        "gutter-clean"
+      ],
+      "known": false,
+      "overlap": "All three fall one week after leaf drop. fall-leaf-cleanup also tells people to clear window wells, which window-wells-clear covers for every home with them.",
+      "proposal": "trim",
+      "surviving_id": null,
+      "trims": [
+        {
+          "task": "fall-leaf-cleanup",
+          "field": "how[1]",
+          "current": "Clear leaves from the street drain in front of your home, window wells, and the base of walls and fences.",
+          "proposed": "Clear leaves from the street drain in front of your home and the base of walls and fences.",
+          "reason": "Window wells have their own task on the same day.",
+          "sources_pointing_here": []
+        }
+      ],
+      "keep_reason": "Gutters (a ladder job) and yard leaves are different work; only the window-well line repeats.",
+      "decisions": [
+        "Approve the trim."
+      ]
+    },
+    {
+      "group": "G8",
+      "tasks": [
+        "supply-pipe-material",
+        "lead-service-line"
+      ],
+      "known": false,
+      "overlap": "Both are one-time checks of the home's water pipes with the same conditions.",
+      "proposal": "keep",
+      "surviving_id": null,
+      "keep_reason": "Different hazards: lead is a health risk with its own safety steps and sources, while polybutylene and galvanized pipes are a leak risk. Merging would bury the lead safety advice.",
+      "decisions": []
+    },
+    {
+      "group": "G9",
+      "tasks": [
+        "pool-open",
+        "pool-safety-check"
+      ],
+      "known": false,
+      "overlap": "Same date (two weeks before cooling season) for homes with a pool.",
+      "proposal": "keep",
+      "surviving_id": null,
+      "keep_reason": "No repeated steps: one is equipment and water start-up, the other is the priority-5 drowning-prevention check. Keeping the safety check separate keeps it visible.",
+      "decisions": []
+    },
+    {
+      "group": "G10",
+      "tasks": [
+        "termite-inspection",
+        "termite-prevention"
+      ],
+      "known": false,
+      "overlap": "Same pest, same climate flag, two weeks apart.",
+      "proposal": "keep",
+      "surviving_id": null,
+      "keep_reason": "One books a professional inspection, the other is the homeowner's own prevention between inspections.",
+      "decisions": []
+    },
+    {
+      "group": "G11",
+      "tasks": [
+        "wood-siding-rot-check",
+        "trim-paint-touchup",
+        "soffit-fascia-check"
+      ],
+      "known": false,
+      "overlap": "All look for peeling paint and soft wood on the outside of the house.",
+      "proposal": "keep",
+      "surviving_id": null,
+      "keep_reason": "Different parts of the house (siding, trim and sills, roof edge) and different conditions (wood siding only vs. all non-condo homes). Overlap is small.",
+      "decisions": []
+    },
+    {
+      "group": "G12",
+      "tasks": [
+        "exterior-vent-hoods",
+        "exterior-caulking"
+      ],
+      "known": false,
+      "overlap": "Both mention sealing around vents.",
+      "proposal": "keep",
+      "surviving_id": null,
+      "keep_reason": "The vent task is about flaps, screens and nests, in fall; caulking is a spring job. One shared phrase isn't worth a trim.",
+      "decisions": []
+    },
+    {
+      "group": "G13",
+      "tasks": [
+        "window-check",
+        "basement-egress-check",
+        "window-wells-clear"
+      ],
+      "known": false,
+      "overlap": "All three mention bedroom windows opening for escape.",
+      "proposal": "keep",
+      "surviving_id": null,
+      "keep_reason": "Each covers a different case (all windows; basement bedrooms; window wells). The repeated escape line is a short safety reminder worth keeping in each.",
+      "decisions": []
+    },
+    {
+      "group": "G14",
+      "tasks": [
+        "fixture-leak-check",
+        "water-meter-leak-test",
+        "appliance-supply-lines"
+      ],
+      "known": false,
+      "overlap": "All are yearly leak checks with flexible timing.",
+      "proposal": "keep",
+      "surviving_id": null,
+      "keep_reason": "Different places (fixtures, hidden pipes via the meter, appliance hoses); the meter test only applies to city water.",
+      "decisions": []
+    },
+    {
+      "group": "G15",
+      "tasks": [
+        "deck-clean",
+        "deck-structure-check"
+      ],
+      "known": false,
+      "overlap": "Same deck, a week apart in spring.",
+      "proposal": "keep",
+      "surviving_id": null,
+      "keep_reason": "Cleaning versus a safety inspection of the structure; merging would hide the priority-4 safety check inside a cleaning task.",
+      "decisions": []
+    },
+    {
+      "group": "G16",
+      "tasks": [
+        "humidifier-startup",
+        "humidifier-shutdown"
+      ],
+      "known": false,
+      "overlap": "Same equipment, opposite seasons.",
+      "proposal": "keep",
+      "surviving_id": null,
+      "keep_reason": "Opposite actions (start-up vs. shut-down). Same for the other seasonal open/close pairs, which were checked and are kept: outdoor-tap-winterize/reopen, sprinkler-winterize/startup, pool-open/close, ac-spring-startup/ac-fall-shutdown.",
+      "decisions": []
+    },
+    {
+      "group": "G17",
+      "tasks": [
+        "basement-moisture-check",
+        "basement-after-heavy-rain"
+      ],
+      "known": false,
+      "overlap": "Same basement, same goal of finding water.",
+      "proposal": "keep",
+      "surviving_id": null,
+      "keep_reason": "A yearly check and an after-storm event task; the event task is the moment water actually shows where it gets in.",
+      "decisions": []
+    }
+  ]
+}
