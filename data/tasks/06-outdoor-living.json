@@ -116,7 +116,70 @@
       ],
       "priority": 4,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "HOME SAFE - OUTDOOR REPAIRS",
+          "url": "https://www.cpsc.gov/s3fs-public/Home_Safe_Outdoor-Repairs_checklist_COVID19_FINAL_0.pdf",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Deck failures injure people.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Check for loose hardware and rot.",
+              "fields": [
+                "how[1]",
+                "how[3]",
+                "how_short[0]"
+              ]
+            },
+            {
+              "claim": "Have the deck professionally inspected.",
+              "fields": [
+                "how[3]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Before using a deck, check for loose nails or screws, rotting boards and eroding foundations; collapses of decks, balconies and porches cause injuries. Have the deck professionally inspected if you can.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "PDF checklist."
+        },
+        {
+          "publisher": "City of Toronto",
+          "title": "Property Standards",
+          "url": "https://www.toronto.ca/city-government/public-notices-bylaws/bylaw-enforcement/property-standards-keep/",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Decks, guards and handrails must be safe and in good repair.",
+              "fields": [
+                "how[2]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "municipal",
+          "audience": "consumer",
+          "paraphrase": "Under Toronto's bylaw, stairs, porches, decks and balconies, with their guards, handrails and supports, must be kept safe and in good repair.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        }
+      ],
       "legacy_sources": [
         {
           "org": "Manufacturer guidance",
@@ -236,7 +299,63 @@
       ],
       "priority": 3,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "City of Toronto",
+          "title": "Property Standards",
+          "url": "https://www.toronto.ca/city-government/public-notices-bylaws/bylaw-enforcement/property-standards-keep/",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Porches, steps, guards and handrails must be safe and in good repair.",
+              "fields": [
+                "how[1]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "municipal",
+          "audience": "consumer",
+          "paraphrase": "Stairs, verandas, porches and similar structures, with their treads, guards and handrails, must be kept safe and in good repair.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "HOME SAFE - OUTDOOR REPAIRS",
+          "url": "https://www.cpsc.gov/s3fs-public/Home_Safe_Outdoor-Repairs_checklist_COVID19_FINAL_0.pdf",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Porch failures injure people.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Check for loose hardware and rot.",
+              "fields": [
+                "how[0]",
+                "how_short[0]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Counts porches with decks and balconies in collapse-related injuries; check for loose hardware and rotting boards.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "PDF checklist."
+        }
+      ],
       "legacy_sources": [
         {
           "org": "Manufacturer guidance",
@@ -292,7 +411,88 @@
       ],
       "priority": 4,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "Canada Mortgage and Housing Corporation (CMHC)",
+          "title": "Condominium Buyer's Guide: Physical Evaluation Checklist (For Resale Units)",
+          "url": "https://www.cmhc-schl.gc.ca/consumers/home-buying/buying-guides/condominium/physical-evaluation-checklist-for-resale-units",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Railings should be rigid and slabs not breaking up.",
+              "fields": [
+                "how[0]",
+                "how[1]",
+                "how_short[0]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "A condo buyer's checklist: balcony railings should be rigid and rust-free, and balcony slabs should not be breaking up.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "Federal Crown corporation."
+        },
+        {
+          "publisher": "City of Toronto",
+          "title": "Property Standards",
+          "url": "https://www.toronto.ca/city-government/public-notices-bylaws/bylaw-enforcement/property-standards-keep/",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Balconies and guards must be kept safe.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Report problems to the property manager in writing.",
+              "fields": [
+                "how[3]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "municipal",
+          "audience": "consumer",
+          "paraphrase": "Balconies and their guards must be kept safe and in good repair; tenants should raise concerns with the landlord or property manager in a written request, then call 311 if it isn't fixed.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "HOME SAFE - OUTDOOR REPAIRS",
+          "url": "https://www.cpsc.gov/s3fs-public/Home_Safe_Outdoor-Repairs_checklist_COVID19_FINAL_0.pdf",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Balcony failures injure people.",
+              "fields": [
+                "why"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Counts balconies with decks and porches in collapse-related injuries.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "PDF checklist."
+        }
+      ],
       "legacy_sources": [
         {
           "org": "Manufacturer guidance",

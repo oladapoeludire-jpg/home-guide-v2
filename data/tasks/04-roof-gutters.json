@@ -633,7 +633,7 @@
       "why": "Clogged gutters overflow at the walls and foundation, rot fascia boards, and in winter feed ice dams. Dry leaves in gutters can also catch wind-blown embers.",
       "how": [
         {
-          "text": "Use a sturdy ladder on firm, level ground, follow its label, and have someone steady it. Hire a pro for second-storey gutters if you're not comfortable."
+          "text": "Use a sturdy ladder on firm, level ground, follow its label, and have someone steady it. Keep the ladder away from power lines, including the line to your house. Hire a pro for second-storey gutters if you're not comfortable."
         },
         {
           "text": "Scoop out leaves and debris, then flush each gutter and downspout with a hose."
@@ -689,7 +689,109 @@
       ],
       "priority": 4,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "Public Safety Canada (Get Prepared)",
+          "title": "Eavestroughs and downspouts",
+          "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/floods/flood-risk/prevent-flood-damage/eavestroughs-and-downspouts.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Don't work alone on a ladder; get help or hire a professional.",
+              "fields": [
+                "how[0]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Check eavestroughs at least twice a year; for safety, don't work alone, ask a friend for help or hire a professional.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "HOME SAFE - OUTDOOR REPAIRS",
+          "url": "https://www.cpsc.gov/s3fs-public/Home_Safe_Outdoor-Repairs_checklist_COVID19_FINAL_0.pdf",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Use a ladder on stable ground with a spotter.",
+              "fields": [
+                "how[0]"
+              ]
+            },
+            {
+              "claim": "Keep the ladder away from power lines.",
+              "fields": [
+                "how[0]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "For gutter cleaning, have someone spot you, set the ladder on stable ground, never stand on the top rung, and keep the ladder away from power lines.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "PDF checklist."
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "Ladders and Electricity Don't Mix",
+          "url": "https://www.cpsc.gov/s3fs-public/Ladders%20and%20Electricity%20Don't%20Mix.pdf",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Keep the ladder away from power lines.",
+              "fields": [
+                "how[0]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "People cleaning gutters use ladders near overhead wires; keep ladders well away from power lines, including the line from the street to the house, and use a non-conductive ladder near wires.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "PDF safety alert."
+        },
+        {
+          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
+          "title": "Ladders - Portable",
+          "url": "https://www.ccohs.ca/oshanswers/safety_haz/ladders/portable.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Use a ladder on stable ground with a spotter.",
+              "fields": [
+                "how[0]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "worker",
+          "paraphrase": "Set the ladder on firm, level footing at the right angle and check for overhead power lines first. Written for workers.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok"
+        }
+      ],
       "legacy_sources": [
         {
           "org": "Manufacturer guidance",
@@ -811,7 +913,7 @@
       "why": "A missing cap lets in rain, animals and debris, and a spark arrestor screen stops embers from landing on your roof. Cracked crowns and failed flashing let water into the chimney and roof.",
       "how": [
         {
-          "text": "From the ground with binoculars, check the cap and spark arrestor screen are in place and undamaged."
+          "text": "From the ground, check the cap and spark arrestor screen are in place and undamaged."
         },
         {
           "text": "Look for cracks in the concrete crown, crumbling mortar, loose bricks or rust on metal chimneys."
@@ -824,7 +926,7 @@
         }
       ],
       "how_short": [
-        "Check the chimney cap and spark screen with binoculars.",
+        "Check the chimney cap and spark screen from the ground.",
         "Look for cracked crowns, loose bricks and flashing gaps."
       ],
       "minutes": [
@@ -868,7 +970,32 @@
       ],
       "priority": 3,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "FireSmart Canada (Canadian Interagency Forest Fire Centre)",
+          "title": "FireSmart Begins at Home Guide",
+          "url": "https://firesmartcanada.ca/wp-content/uploads/2023/04/Begins-at-Home-Guide-WEB.pdf",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "A spark arrestor reduces escaping sparks and embers.",
+              "fields": [
+                "why",
+                "how[0]"
+              ]
+            }
+          ],
+          "tier": "standards_body",
+          "audience": "consumer",
+          "paraphrase": "A spark arrestor on the chimney reduces the chance of sparks and embers escaping and starting fires.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "National wildfire program run by the Canadian Interagency Forest Fire Centre; PDF guide."
+        }
+      ],
       "legacy_sources": [
         {
           "org": "NFPA",

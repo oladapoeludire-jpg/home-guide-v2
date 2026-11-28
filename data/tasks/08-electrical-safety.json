@@ -112,7 +112,11 @@
       "climate_boost": [],
       "priority": 4,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {"publisher": "Electrical Safety Authority (Ontario)", "title": "Homeowner Electrical Safety Handbook: Inside Your Home", "url": "https://esasafe.com/assets/files/esasafe/pdf/Homeowner/ESA_Homeowner-Handbook-INSIDE.pdf", "country": ["CA"], "retrieved": "2026-11-28", "supports": [{"claim": "A faulty GFCI raises the shock risk.", "fields": ["why"]}, {"claim": "Test GFCIs monthly with the test button.", "fields": ["how[1]", "how_short[0]"]}, {"claim": "If power stays on after TEST, the GFCI is defective.", "fields": ["how[2]"]}], "tier": "government", "level": "provincial", "audience": "consumer", "paraphrase": "A faulty GFCI increases the risk of shock. Test GFCI outlets monthly or as the manufacturer says; if power stays on after you press TEST, the GFCI is defective.", "last_checked": "2026-11-28", "link_status": "ok", "note": "Provincial safety authority; PDF handbook."},
+        {"publisher": "Electrical Safety Foundation International (ESFI)", "title": "Ground Fault Circuit Interrupters (GFCI)", "url": "https://www.esfi.org/ground-fault-circuit-interrupters-gfci/", "country": ["US"], "retrieved": "2026-11-28", "supports": [{"claim": "Test GFCIs monthly with the test button.", "fields": ["how[1]", "how_short[0]", "how_short[1]"]}], "tier": "standards_body", "audience": "consumer", "paraphrase": "Test GFCIs every month (press TEST, then RESET); they should be installed by a licensed, qualified electrician.", "last_checked": "2026-11-28", "link_status": "ok", "note": "Read in a browser."},
+        {"publisher": "U.S. Consumer Product Safety Commission (CPSC)", "title": "HOME ELECTRICAL Safety Checklist", "url": "https://www.cpsc.gov/s3fs-public/pdfs/513.pdf", "country": ["US"], "retrieved": "2026-11-28", "supports": [{"claim": "GFCIs can prevent electrocution.", "fields": ["why"]}, {"claim": "Test GFCIs monthly with the test button.", "fields": ["how[1]"]}, {"claim": "Replace a GFCI that fails the test.", "fields": ["how[2]"]}], "tier": "government", "level": "federal", "audience": "consumer", "paraphrase": "Test every GFCI once a month as the manufacturer says, and replace one that fails; GFCIs can prevent electrocutions.", "last_checked": "2026-11-28", "link_status": "ok", "note": "CPSC Publication 513 (PDF, 2008); the title is its cover heading."}
+      ],
       "legacy_sources": [{"org": "Manufacturer guidance", "title": "GFCI receptacle instructions: regular testing"}]
     },
     {
@@ -124,7 +128,7 @@
         {"text": "Without removing the cover, look at the panel for rust, water stains, scorch marks or a burning smell."},
         {"text": "Make sure every breaker is labelled and the area in front of the panel is clear."},
         {"text": "Around the house, note outlets or switches that are warm, buzz or spark, lights that flicker, and breakers that trip repeatedly."},
-        {"text": "Call a licensed electrician about any of these. Never open the panel yourself."}
+        {"text": "Call a licensed electrician about any of these."}
       ],
       "how_short": ["Look at the panel for rust, scorch marks or burning smells.", "Warm outlets, flickering or repeated trips? Call an electrician."],
       "minutes": [15, 20],
@@ -137,14 +141,18 @@
       "climate_boost": ["flood_prone"],
       "priority": 4,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {"publisher": "Electrical Safety Authority (Ontario)", "title": "Homeowner Electrical Safety Handbook: Inside Your Home", "url": "https://esasafe.com/assets/files/esasafe/pdf/Homeowner/ESA_Homeowner-Handbook-INSIDE.pdf", "country": ["CA"], "retrieved": "2026-11-28", "supports": [{"claim": "Warm outlets, flickering lights and repeated trips are warning signs.", "fields": ["why", "how[2]", "how_short[1]"]}, {"claim": "Call a licensed electrician.", "fields": ["how[3]", "how_short[1]"]}], "tier": "government", "level": "provincial", "audience": "consumer", "paraphrase": "Flickering or surging lights can mean a loose connection and a shock or fire risk; overheated plugs or outlets, blown fuses and circuits that trip often point to overloading or faulty wiring. Contact a Licensed Electrical Contractor about any of these.", "last_checked": "2026-11-28", "link_status": "ok", "note": "Provincial safety authority; PDF handbook."},
+        {"publisher": "Electrical Safety Foundation International (ESFI)", "title": "Home Wiring Safety Tips", "url": "https://www.esfi.org/home-wiring-safety-tips/", "country": ["US"], "retrieved": "2026-11-28", "supports": [{"claim": "Warm outlets, flickering lights and repeated trips are warning signs.", "fields": ["how[2]"]}, {"claim": "Call a licensed electrician.", "fields": ["how[3]"]}], "tier": "standards_body", "audience": "consumer", "paraphrase": "Warning signs include breakers that trip often, dim or flickering lights and sizzling or buzzing sounds; if you see any, call a licensed electrician to inspect the wiring.", "last_checked": "2026-11-28", "link_status": "ok", "note": "Read in a browser."},
+        {"publisher": "U.S. Consumer Product Safety Commission (CPSC)", "title": "HOME ELECTRICAL Safety Checklist", "url": "https://www.cpsc.gov/s3fs-public/pdfs/513.pdf", "country": ["US"], "retrieved": "2026-11-28", "supports": [{"claim": "Warm outlets, flickering lights and repeated trips are warning signs.", "fields": ["why", "how[2]"]}, {"claim": "Call a licensed electrician.", "fields": ["how[3]"]}], "tier": "government", "level": "federal", "audience": "consumer", "paraphrase": "Unusually warm outlets or switches may mean a loose connection that can start a fire; stop using them and have an electrician check.", "last_checked": "2026-11-28", "link_status": "ok", "note": "CPSC Publication 513 (PDF, 2008); the title is its cover heading."}
+      ],
       "legacy_sources": [{"org": "NFPA", "title": "Electrical safety in the home"}]
     },
     {
       "id": "old-wiring-inspection",
       "category": "electrical_safety",
       "title": "Have older wiring inspected by an electrician",
-      "why": "Homes from before 1980 may have knob-and-tube wiring, aluminum branch wiring or an undersized panel, which can overheat with today's electrical loads.",
+      "why": "Older homes may have outdated wiring. Aluminum branch wiring, used from the mid-1960s to the late 1970s, can overheat at its connections.",
       "how": [
         {"text": "Book a licensed electrician for a safety inspection of the panel, wiring type, grounding and outlets."},
         {"text": "Ask whether you have knob-and-tube or aluminum branch wiring, and what they recommend."},
@@ -161,7 +169,11 @@
       "climate_boost": [],
       "priority": 4,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {"publisher": "U.S. Consumer Product Safety Commission (CPSC)", "title": "Repairing Aluminum Wiring", "url": "https://www.cpsc.gov/s3fs-public/516.pdf", "country": ["US"], "retrieved": "2026-11-28", "supports": [{"claim": "Aluminum wiring from that era can overheat at connections.", "fields": ["why"]}, {"claim": "Have a qualified electrician check it.", "fields": ["how[0]", "how_short[0]"]}], "tier": "government", "level": "federal", "audience": "consumer", "paraphrase": "Homes wired with aluminum before 1972 were far more likely to have connections reach fire-hazard conditions; aluminum was used in branch circuits from the mid-1960s to the mid-1970s, failing connections give little warning, and a qualified electrician should determine the cause of any problem.", "last_checked": "2026-11-28", "link_status": "ok", "note": "CPSC Publication 516 (PDF, 2011)."},
+        {"publisher": "Electrical Safety Authority (Ontario)", "title": "Flash 22-30-FL: Aluminum wiring in residential installations", "url": "https://esasafe.com/assets/files/esasafe/pdf/Electrical_Safety_Products/Flash_Notices/22-30-FL.pdf", "country": ["CA"], "retrieved": "2026-11-28", "supports": [{"claim": "Aluminum wiring from that era can overheat at connections.", "fields": ["why"]}, {"claim": "Insurers may ask about the wiring.", "fields": ["how[2]"]}], "tier": "government", "level": "provincial", "audience": "consumer", "paraphrase": "Many insurers won't cover homes built from the mid-1960s to the late 1970s with aluminum wiring unless it is inspected and repaired; the wiring is safe with proper terminations and approved devices.", "last_checked": "2026-11-28", "link_status": "ok", "note": "ESA technical notice (PDF, May 2022)."},
+        {"publisher": "Electrical Safety Foundation International (ESFI)", "title": "Home Wiring Safety Tips", "url": "https://www.esfi.org/home-wiring-safety-tips/", "country": ["US"], "retrieved": "2026-11-28", "supports": [{"claim": "Older homes should have their wiring inspected.", "fields": ["why", "how[0]", "how_short[0]"]}], "tier": "standards_body", "audience": "consumer", "paraphrase": "Lists a home 40 or more years old among reasons to have a licensed electrician inspect the wiring.", "last_checked": "2026-11-28", "link_status": "ok", "note": "Read in a browser."}
+      ],
       "legacy_sources": [{"org": "NFPA", "title": "Electrical safety in the home"}]
     },
     {

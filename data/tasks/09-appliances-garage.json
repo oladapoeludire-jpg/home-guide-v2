@@ -185,7 +185,9 @@
       "climate_boost": [],
       "priority": 5,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {"publisher": "U.S. Consumer Product Safety Commission (CPSC)", "title": "Non-Reversing Automatic Garage Door Openers Are a Hazard", "url": "https://www.cpsc.gov/s3fs-public/garage.pdf", "country": ["US"], "retrieved": "2026-11-28", "supports": [{"claim": "A door that doesn't reverse can trap and kill children.", "fields": ["why"]}, {"claim": "Close the door on a 2x4: it should reverse.", "fields": ["how[0]", "how_short[0]"]}, {"claim": "Openers have an electric eye or edge sensor.", "fields": ["how[1]"]}, {"claim": "If it fails, stop using the opener until it's fixed.", "fields": ["how[2]"]}], "tier": "government", "level": "federal", "audience": "consumer", "paraphrase": "Openers that don't reverse have trapped and killed children. Test the reverse by placing a 2x4 in the door's path; if it doesn't reverse, disengage the opener until it is adjusted per the manual, repaired or replaced. Newer openers also have an electric eye or edge sensor.", "last_checked": "2026-11-28", "link_status": "ok", "note": "CPSC Publication 523 (PDF); the title is its heading."}
+      ],
       "legacy_sources": [{"org": "Manufacturer guidance", "title": "Garage door opener owner's manual: monthly safety reverse test"}]
     },
     {
@@ -210,7 +212,10 @@
       "climate_boost": ["hard_freeze"],
       "priority": 3,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {"publisher": "U.S. Consumer Product Safety Commission (CPSC)", "title": "Vote Sheet for Final Rule Garage Door Operators", "url": "https://www.cpsc.gov/s3fs-public/FinalRuleAmendSafetyStandardAutomaticResidentialGarageDoorOperators.pdf", "country": ["US"], "retrieved": "2026-11-28", "supports": [{"claim": "Springs and cables are under high tension; weak springs can let the door fall.", "fields": ["why"]}, {"claim": "Have a qualified service person repair springs and cables.", "fields": ["how[2]", "how_short[1]"]}], "tier": "government", "level": "federal", "audience": "consumer", "paraphrase": "Required opener warnings: have a qualified service person repair cables, spring assemblies and other hardware; weak or broken springs may let the door fall rapidly, causing injury or death.", "last_checked": "2026-11-28", "link_status": "ok", "note": "Long rulemaking PDF; the relevant lines are the required consumer warning text."},
+        {"publisher": "U.S. Consumer Product Safety Commission (CPSC)", "title": "Non-Reversing Automatic Garage Door Openers Are a Hazard", "url": "https://www.cpsc.gov/s3fs-public/garage.pdf", "country": ["US"], "retrieved": "2026-11-28", "supports": [{"claim": "Have a qualified service person repair springs and cables.", "fields": ["how[2]"]}], "tier": "government", "level": "federal", "audience": "consumer", "paraphrase": "Check the springs by moving the door by hand; doors that are unbalanced, bind or stick should be serviced by a professional.", "last_checked": "2026-11-28", "link_status": "ok", "note": "CPSC Publication 523 (PDF); the title is its heading."}
+      ],
       "legacy_sources": [{"org": "Manufacturer guidance", "title": "Garage door and opener owner's manuals: maintenance"}]
     },
     {

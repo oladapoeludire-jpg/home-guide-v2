@@ -857,7 +857,7 @@
           "text": "Check tie-down straps and anchors for rust, slack or damage, and that piers sit firmly on their pads."
         },
         {
-          "text": "Have a licensed installer re-level the home or tension the straps if anything is off. Check again after any severe windstorm."
+          "text": "Have a qualified installer, licensed where your province or state requires it, re-level the home or tension the straps if anything is off. Check again after any severe windstorm."
         }
       ],
       "how_short": [
@@ -893,7 +893,39 @@
       ],
       "priority": 5,
       "safety": true,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "NOAA National Weather Service (Weather-Ready Nation)",
+          "title": "WRN Ambassador Perspective: Why Anchoring Is So Important to Home Safety",
+          "url": "https://www.weather.gov/wrn/ambassador-perspective",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Proper anchoring keeps a manufactured home on its foundation in high winds.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Older or deteriorated anchors fail.",
+              "fields": [
+                "how[1]",
+                "how_short[1]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "After tornado and hurricane damage surveys, the author found anchoring was the main difference between manufactured homes that held and those that slid off their foundations; surface \"pan\" anchors and old, deteriorated soil anchors performed poorly.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "A guest article by a manufactured-housing installation trainer, published on weather.gov."
+        }
+      ],
       "legacy_sources": [
         {
           "org": "Manufacturer guidance",
