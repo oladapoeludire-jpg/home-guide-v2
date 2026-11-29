@@ -529,9 +529,13 @@ def build_us(workers=5):
                 ghcnd_stats(next(c for c in nc if c['id'] == prim['id']))
             except Exception as e:
                 log('  ghcnd failed', prim['id'], str(e)[:80])
-        for key in ['heat30_share', 'snowmelt']:
-            s, val = pick(nc, ghcnd_stats, key, 8)
-            put(V, key, s, val, 'ghcnd')
+        # Cut 1 (Dapo, option A): snowmelt only from the ZIP's main station; 30 C share from it plus up to 2 more.
+        main = [c for c in nc if prim and c['id'] == prim['id']]
+        ordered = main + [c for c in nc if not main or c['id'] != main[0]['id']]
+        s, val = pick(ordered, ghcnd_stats, 'heat30_share', 3)
+        put(V, 'heat30_share', s, val, 'ghcnd')
+        s, val = pick(main or nc[:1], ghcnd_stats, 'snowmelt', 1)
+        put(V, 'snowmelt', s, val, 'ghcnd')
         ic = gi.candidates(p['lat'], p['lon'], el)
         s, val = pick(ic, isd_stats, 'dew18_days', 3)
         put(V, 'dew18_days', s, val, 'isd', by_month=(isd_stats(s)['dew18_by_month'] if s else None))

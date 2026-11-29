@@ -18,7 +18,7 @@ for d in (SUMMARIES, KEEP, POINTS, CHECKPOINTS):
     d.mkdir(parents=True, exist_ok=True)
 
 LOG = FULL / 'download_log.json'
-DOWNLOAD_CAP = 13 * 1024 ** 3   # about 11.5 GB expected; hard stop at 13 GB
+DOWNLOAD_CAP = int(16.5e9)      # Dapo (Step 8, option A): hard stop at 16.5 GB (same GB as reported in the log)
 DISK_WARN = 6 * 1024 ** 3       # Dapo: warn (and stop) at 6 GB
 UA = 'Mozilla/5.0'
 _lock = threading.Lock()
