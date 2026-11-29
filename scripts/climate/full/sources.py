@@ -291,7 +291,16 @@ def cdm_month(points, y, m):
 
 NRI = 'https://services.arcgis.com/XG15cJAlne2vxtgt/ArcGIS/rest/services/National_Risk_Index_Census_Tracts/FeatureServer/0/query'
 NRI_FIELDS = ('TRACTFIPS,STATE,STATEABBRV,NRI_VER,SWND_RISKR,SWND_RISKS,HRCN_RISKR,HRCN_RISKS,TRND_RISKR,TRND_RISKS,HAIL_RISKR,HAIL_RISKS,'
-              'WFIR_RISKR,WFIR_RISKS,DRGT_RISKR,DRGT_RISKS,RFLD_RISKR,CFLD_RISKR,HWAV_RISKR,CWAV_RISKR,WNTW_RISKR')
+              'WFIR_RISKR,WFIR_RISKS,DRGT_RISKR,DRGT_RISKS,IFLD_RISKR,CFLD_RISKR,HWAV_RISKR,CWAV_RISKR,WNTW_RISKR')
+
+
+def nri_check_fields():
+    """Fail early if any requested NRI field is not in the layer (Step 8 fix: RFLD_RISKR does not exist; inland flooding is IFLD)."""
+    d = json.loads(get(NRI.rsplit('/query', 1)[0], dict(f='json')))
+    names = {f['name'] for f in d.get('fields', [])}
+    missing = [f for f in NRI_FIELDS.split(',') if f not in names]
+    if missing:
+        raise SystemExit(f'NRI fields not in the layer: {missing}')
 
 
 def nri_point(lat, lon):

@@ -73,7 +73,7 @@ def downloaded():
 
 
 def get(url, params=None, data=None, binary=False, retries=4, old_cache_name=None, timeout=300):
-    """Fetch into memory (POST when data is given). If the pilot cache has this response, use it once and delete it."""
+    """Fetch into memory (POST when data is given). If the pilot cache has this response, read it from there (the cache is never modified)."""
     if old_cache_name:
         p = OLD_CACHE / old_cache_name
         if p.exists():   # reuse the pilot's copy (the pilot cache is left in place; nothing here deletes files)
@@ -161,3 +161,26 @@ class PointStore:
             self.data[k] = v
             with self.path.open('a') as f:
                 f.write(json.dumps([k, v], separators=(',', ':')) + '\n')
+
+
+class FailGuard:
+    """Stops the build if more than `limit` lookups fail in a row (Dapo, Step 8)."""
+
+    def __init__(self, limit=20):
+        self.limit, self.streak, self.last = limit, 0, ''
+        self.lock = threading.Lock()
+
+    def ok(self):
+        with self.lock:
+            self.streak = 0
+
+    def fail(self, what):
+        with self.lock:
+            self.streak += 1
+            self.last = what
+            if self.streak > self.limit:
+                flush_log()
+                raise SystemExit(f'STOPPED: {self.streak} lookups failed in a row (last: {what}). Fix the cause before restarting.')
+
+
+guard = FailGuard(20)

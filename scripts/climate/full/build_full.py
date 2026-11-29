@@ -12,7 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import stream, sources
-from stream import get, keep_file, KEEP, CHECKPOINTS, PointStore, cached_summary, check_disk, flush_log
+from stream import get, keep_file, KEEP, CHECKPOINTS, PointStore, cached_summary, check_disk, flush_log, guard
 from summarise import daily_summary, hourly_summary, derive_daily, derive_hourly, PERIOD
 from sources import km, overlaps
 
@@ -109,7 +109,8 @@ def zcta_locations():
 
 
 DEP3 = 'https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/getSamples'
-US_BATCH = 60   # 500 points per request failed with a gateway error; 60 tested fine (Step 8)
+US_BATCH = int(os.environ.get('US_BATCH', 60))   # 500 per request failed with a gateway error; 60 tested fine
+ELEV_WORKERS = int(os.environ.get('ELEV_WORKERS', 4))
 
 
 def _clean(v):
@@ -131,16 +132,24 @@ def elevations(points, country, workers=6):
 
         def batch(keys):
             geom = json.dumps(dict(points=[[round(points[k]['lon'], 6), round(points[k]['lat'], 6)] for k in keys], spatialReference=dict(wkid=4326)))
-            try:
-                d = json.loads(get(DEP3, data=dict(geometry=geom, geometryType='esriGeometryMultipoint', returnFirstValueOnly='true', f='json'), timeout=600))
-                vals = {smp.get('locationId'): _clean(smp.get('value')) for smp in d.get('samples', [])}
-            except Exception as e:
-                log('  elevation batch failed', keys[0], str(e)[:80])
-                return
-            for i, k in enumerate(keys):
-                store.put(k, vals.get(i))
+            for attempt in range(5):
+                try:
+                    d = json.loads(get(DEP3, data=dict(geometry=geom, geometryType='esriGeometryMultipoint', returnFirstValueOnly='true', f='json'),
+                                       timeout=600, retries=1))
+                    vals = {smp.get('locationId'): _clean(smp.get('value')) for smp in d.get('samples', [])}
+                    for i, k in enumerate(keys):
+                        store.put(k, vals.get(i))
+                    guard.ok()
+                    return
+                except SystemExit:
+                    raise
+                except Exception as e:
+                    wait = 15 * 2 ** attempt   # 15, 30, 60, 120, 240 seconds
+                    log(f'  elevation batch failed ({keys[0]}…), attempt {attempt + 1}: {str(e)[:60]}; waiting {wait} s')
+                    time.sleep(wait)
+            guard.fail(f'elevation batch {keys[0]}')
 
-        with ThreadPoolExecutor(4) as ex:
+        with ThreadPoolExecutor(ELEV_WORKERS) as ex:
             for i, _ in enumerate(as_completed([ex.submit(batch, b) for b in batches])):
                 if i % 25 == 0:
                     log(f'  us elevations: {min((i + 1) * US_BATCH, len(todo))}/{len(todo)}')
@@ -254,7 +263,9 @@ def pick(cands, getter, key, max_tries):
             raise
         except Exception as e:
             log('  station failed', s['id'], type(e).__name__, str(e)[:120])
+            guard.fail(f"station {s['id']}")
             continue
+        guard.ok()
         if val and val.get(key) is not None and (not isinstance(val[key], tuple) or val[key][0] is not None or key == 'snowmelt'):
             return s, val[key]
     return None, None
@@ -446,10 +457,18 @@ def build_us(workers=5):
     gi = Grid(isd)
     isd_all = sources.isd_stations()
     pct = sources.wrc_percentiles()
+    sources.nri_check_fields()
     nri_store, wrc_store = PointStore('nri'), PointStore('wrc')
     usdm_store = PointStore('usdm_counties')
     ck = CHECKPOINTS / 'us.jsonl'
-    done = {json.loads(l)['key'] for l in ck.read_text().splitlines()} if ck.exists() else set()
+    done = set()
+    if ck.exists():   # a ZIP only counts as done if its record has NRI values (Step 8 fix); later records replace earlier ones
+        for l in ck.read_text().splitlines():
+            r = json.loads(l)
+            if 'nri' in r['values']:
+                done.add(r['key'])
+            else:
+                done.discard(r['key'])
     lock = threading.Lock()
 
     def ghcnd_stats(s):
@@ -521,14 +540,22 @@ def build_us(workers=5):
         if not nri_store.has(code):
             try:
                 nri_store.put(code, sources.nri_point(p['lat'], p['lon']))
+                guard.ok()
+            except SystemExit:
+                raise
             except Exception as e:
                 log('  NRI failed', code, str(e)[:80])
+                guard.fail(f'NRI {code}')
         t = nri_store.get(code)
         if not wrc_store.has(code):
             try:
                 wrc_store.put(code, sources.wrc_point(p['lat'], p['lon']))
-            except Exception:
-                pass
+                guard.ok()
+            except SystemExit:
+                raise
+            except Exception as e:
+                log('  WRC failed', code, str(e)[:80])
+                guard.fail(f'WRC {code}')
         w = wrc_store.get(code)
         if t:
             V['nri'] = dict(value={k: t.get(k) for k in t}, src='fema_nri')
@@ -620,6 +647,8 @@ def assemble():
 if __name__ == '__main__':
     what = sys.argv[1] if len(sys.argv) > 1 else 'all'
     try:
+        if what == 'us-elevations':
+            elevations(zcta_locations(), 'us')
         if what in ('canada', 'all'):
             build_canada()
         if what in ('us', 'all'):
