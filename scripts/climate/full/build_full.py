@@ -562,7 +562,8 @@ def build_us(workers=5):
             for flag, fld, yes in (('high_wind', 'SWND_RISKR', RATING_YES), ('hurricane_prone', 'HRCN_RISKR', RATING_YES), ('tornado_prone', 'TRND_RISKR', TORNADO_YES),
                                    ('hail_prone', 'HAIL_RISKR', RATING_YES), ('wildfire_risk', 'WFIR_RISKR', RATING_YES), ('drought', 'DRGT_RISKR', RATING_YES)):
                 r = t.get(fld)
-                H[flag] = True if r in yes else (False if r in (RATING_NO - yes) else None)
+                no = (RATING_NO - yes) | ({'No Rating'} if flag == 'hurricane_prone' else set())   # Dapo: hurricane No Rating = no (inland)
+                H[flag] = True if r in yes else (False if r in no else None)
             if H['wildfire_risk'] is None and w is not None:
                 state = (t.get('STATE') or '').replace(' ', '')
                 p40 = (pct.get(state) or pct.get('CONUS') or {}).get(0.4)
