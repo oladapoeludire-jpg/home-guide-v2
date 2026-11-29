@@ -14,19 +14,28 @@ PROVINCES = {'British Columbia', 'Alberta', 'Saskatchewan', 'Manitoba', 'Ontario
 NUM = re.compile(r'^-?\d+(\.\d+)?$')
 
 
+PROV_CODE = {'British Columbia': '59', 'Alberta': '48', 'Saskatchewan': '47', 'Manitoba': '46', 'Ontario': '35', 'Quebec': '24',
+             'New Brunswick': '13', 'Nova Scotia': '12', 'Prince Edward Island': '11', 'Newfoundland and Labrador': '10',
+             'Yukon': '60', 'Northwest Territories': '61', 'Nunavut': '62'}
+_current = {'prov': None}
+
+
 def _locations(names):
     out = []
     for n in names:
+        if n in PROVINCES:
+            _current['prov'] = PROV_CODE[n]
+            continue
         if n == 'Region':  # second line of a wrapped region heading, e.g. 'Toronto Metropolitan' / 'Region'
             if out:
                 out.pop()
             continue
         if n in PROVINCES or n.endswith('Region'):
             continue
-        if out and (n.startswith('(') or n[0].islower() or out[-1].count('(') > out[-1].count(')') or n in ('St.)', 'Ave)')):
-            out[-1] = out[-1] + ' ' + n
+        if out and (n.startswith('(') or n[0].islower() or out[-1][0].count('(') > out[-1][0].count(')') or n in ('St.)', 'Ave)')):
+            out[-1] = (out[-1][0] + ' ' + n, out[-1][1])
         else:
-            out.append(n)
+            out.append((n, _current['prov']))
     return out
 
 
@@ -46,17 +55,19 @@ def table_c2():
         first = next((j for j, l in enumerate(body) if NUM.match(l)), None)
         if first is None:
             continue
+        prov_before = _current['prov']
         locs = _locations(body[:first])
         toks = [l for l in body[first:] if NUM.match(l)]
         n = len(toks) // len(COLS)
         if n != len(locs) or len(toks) % len(COLS):
+            _current['prov'] = _current['prov']  # keep province state even when the page is skipped
             continue  # page layout not understood; skipped rather than guessed
-        for k, loc in enumerate(locs):
-            rows[loc] = {c: float(toks[ci * n + k]) for ci, c in enumerate(COLS)} | {'page': i + 1}
+        for k, (loc, prov) in enumerate(locs):
+            rows[f"{loc}|{prov}"] = {c: float(toks[ci * n + k]) for ci, c in enumerate(COLS)} | {'page': i + 1, 'name': loc, 'pruid': prov}
     return rows
 
 
-EXTRACT = RAW / 'nbc2020_table_c2.json'
+EXTRACT = RAW / 'nbc2020_table_c2_v2.json'
 
 
 def load():
