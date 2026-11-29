@@ -108,32 +108,63 @@ def zcta_locations():
     return out
 
 
+DEP3 = 'https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/getSamples'
+US_BATCH = 60   # 500 points per request failed with a gateway error; 60 tested fine (Step 8)
+
+
+def _clean(v):
+    try:
+        v = float(v)
+    except (TypeError, ValueError):
+        return None
+    return None if v < -500 else v
+
+
 def elevations(points, country, workers=6):
     store = PointStore(f'elev_{country}')
-    todo = [k for k in points if not store.has(k)]
-    log(f'elevations {country}: {len(todo)} to fetch')
+    if country == 'us':
+        # Step 8: batched USGS 3DEP lookups (same data as the Elevation Point Query Service), and a re-try of
+        # every earlier lookup that came back empty.
+        todo = [k for k in points if not store.has(k) or store.get(k) is None]
+        log(f'elevations us: {len(todo)} to fetch in batches of {US_BATCH} (includes earlier empty results)')
+        batches = [todo[i:i + US_BATCH] for i in range(0, len(todo), US_BATCH)]
 
-    def one(k):
-        p = points[k]
-        try:
-            if country == 'ca':
+        def batch(keys):
+            geom = json.dumps(dict(points=[[round(points[k]['lon'], 6), round(points[k]['lat'], 6)] for k in keys], spatialReference=dict(wkid=4326)))
+            try:
+                d = json.loads(get(DEP3, data=dict(geometry=geom, geometryType='esriGeometryMultipoint', returnFirstValueOnly='true', f='json'), timeout=600))
+                vals = {smp.get('locationId'): _clean(smp.get('value')) for smp in d.get('samples', [])}
+            except Exception as e:
+                log('  elevation batch failed', keys[0], str(e)[:80])
+                return
+            for i, k in enumerate(keys):
+                store.put(k, vals.get(i))
+
+        with ThreadPoolExecutor(4) as ex:
+            for i, _ in enumerate(as_completed([ex.submit(batch, b) for b in batches])):
+                if i % 25 == 0:
+                    log(f'  us elevations: {min((i + 1) * US_BATCH, len(todo))}/{len(todo)}')
+                    check_disk()
+        empty = sum(1 for k in points if store.get(k) is None)
+        log(f'elevations us done; {empty} still empty')
+    else:
+        todo = [k for k in points if not store.has(k)]
+        log(f'elevations {country}: {len(todo)} to fetch')
+
+        def one(k):
+            p = points[k]
+            try:
                 d = json.loads(get('https://geogratis.gc.ca/services/elevation/cdem/altitude', dict(lat=round(p['lat'], 5), lon=round(p['lon'], 5))))
-                v = d.get('altitude')
-            else:
-                d = json.loads(get('https://epqs.nationalmap.gov/v1/json', dict(x=round(p['lon'], 6), y=round(p['lat'], 6), wkid=4326, units='Meters')))
-                v = d.get('value')
-            v = float(v) if v not in (None, '', '-1000000') else None
-            if v is not None and v < -500:
+                v = _clean(d.get('altitude'))
+            except Exception:
                 v = None
-        except Exception:
-            v = None
-        store.put(k, v)
+            store.put(k, v)
 
-    with ThreadPoolExecutor(workers) as ex:
-        for i, _ in enumerate(as_completed([ex.submit(one, k) for k in todo])):
-            if i % 2000 == 0:
-                log(f'  {country} elevations {i}/{len(todo)}')
-                check_disk()
+        with ThreadPoolExecutor(workers) as ex:
+            for i, _ in enumerate(as_completed([ex.submit(one, k) for k in todo])):
+                if i % 2000 == 0:
+                    log(f'  {country} elevations {i}/{len(todo)}')
+                    check_disk()
     for k in points:
         points[k]['elev'] = store.get(k)
     return points
