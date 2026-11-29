@@ -18,7 +18,7 @@ for d in (SUMMARIES, KEEP, POINTS, CHECKPOINTS):
     d.mkdir(parents=True, exist_ok=True)
 
 LOG = FULL / 'download_log.json'
-DOWNLOAD_CAP = int(18.5e9)      # Dapo: raised from 16.5 to 18.5 GB to finish the last US ZIPs (same GB as reported in the log)
+DOWNLOAD_CAP = int(19.5e9)      # Dapo: raised to 19.5 GB to finish the last US ZIPs and write the lookup table (same GB as reported in the log)
 DISK_WARN = 6 * 1024 ** 3       # Dapo: warn (and stop) at 6 GB
 UA = 'Mozilla/5.0'
 _lock = threading.Lock()
