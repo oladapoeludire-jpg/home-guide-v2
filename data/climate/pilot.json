@@ -30,10 +30,10 @@
   "termite_zone": "Off everywhere until a source is chosen (Step 7 decision 10).",
   "flood_prone": "Decided by the buyer at intake; the flood task shows unless they answer no (Step 7 decision 8).",
   "hail_prone": "US: FEMA NRI hail risk rating Relatively Moderate or higher. Canada: ECCC 1981–2010 normals, at least 1 day a year with hail (Step 7c proposal).",
-  "hurricane_prone": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: not built (Step 7c).",
-  "tornado_prone": "US: FEMA NRI tornado risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
-  "drought": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
-  "wildfire_risk": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: not built (Step 7c)."
+  "hurricane_prone": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: at least 3 Atlantic storms with winds of 34 knots (tropical-storm force) or more, at any stage including post-tropical, passing within 200 km in 1991–2020 (NOAA HURDAT2) (Step 7d proposal).",
+  "tornado_prone": "US: FEMA NRI tornado risk rating Relatively Low or higher (Step 7d). Canada: at least 1 tornado over land within 50 km in the Northern Tornadoes Project record (2017 on) (Step 7d proposal).",
+  "drought": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: Canadian Drought Monitor shows D1 (moderate) drought or worse in at least 10% of months since November 2002 (Step 7d proposal).",
+  "wildfire_risk": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: at least 1 wildfire of 200 ha or more (NRCan's large-fire size) within 50 km in 1991–2020 (CNFDB) (Step 7d proposal)."
  },
  "date_rules": {
   "last_frost": "50% date of the last spring minimum of 0 °C (32 °F) or lower; only where frost happens in at least half of years. Fallback 1 March.",
@@ -57,10 +57,14 @@
   "ghcnd": "NOAA NCEI GHCN-Daily via the Access Data Service (dataset=daily-summaries), 1991–2020, computed in scripts/climate",
   "eccc_normals": "ECCC Canadian Climate Normals 1981–2010, \"Days with hail\" (MSC GeoMet climate-normals, https://api.weather.gc.ca/collections/climate-normals); 1981–2010 is the only period with this element",
   "nbc": "National Building Code of Canada 2020, Division B, Appendix C, Table C-2, hourly wind pressure 1/50 (NR24-28-2020-eng.pdf, saved by Dapo)",
+  "hurdat2": "NOAA National Hurricane Center, Atlantic hurricane database HURDAT2 1851–2025 (https://www.nhc.noaa.gov/data/)",
+  "ntp": "Northern Tornadoes Project (Western University, with ECCC), NTP - Event Summaries stakeholder layer (https://ntpopendata-westernu.opendata.arcgis.com/), CC BY-NC 4.0",
+  "nfdb": "NRCan Canadian National Fire Database fire points, CWFIS WFS public:NFDB_point (listed on the CWFIS catalogue)",
+  "cdm": "AAFC Canadian Drought Monitor ImageServer (https://agriculture.canada.ca/imagery-images/rest/services/canadian_drought_monitor/ImageServer); pixel values read as -1 none, 0 D0 ... 4 D4, 5 not analysed (inferred from the legend order and known drought months; no value table published)",
   "fema_nri": "FEMA National Risk Index, census tract layer on FEMA's ArcGIS Online organisation (https://services.arcgis.com/XG15cJAlne2vxtgt/ArcGIS/rest/services/National_Risk_Index_Census_Tracts/FeatureServer/0)",
   "isd": "NOAA NCEI Global Hourly (ISD) via the Access Data Service (dataset=global-hourly), TMP and DEW, May–Sep 1991–2020; humidex by the ECCC formula"
  },
- "downloaded_mb": 198.3,
+ "downloaded_mb": 205.7,
  "places": {
   "Calgary": {
    "place": "Calgary",
@@ -402,6 +406,35 @@
      "source": "National Building Code of Canada 2020, Division B, Appendix C, Table C-2, hourly wind pressure 1/50 (NR24-28-2020-eng.pdf, saved by Dapo)",
      "location": "Calgary",
      "page": 653
+    },
+    "hurricane_storms_200km": {
+     "value": 0,
+     "storms": [],
+     "source": "NOAA National Hurricane Center, Atlantic hurricane database HURDAT2 1851–2025 (https://www.nhc.noaa.gov/data/)"
+    },
+    "tornadoes_50km": {
+     "value": 6,
+     "years": [
+      2019,
+      2020,
+      2020,
+      2020,
+      2024,
+      2026
+     ],
+     "source": "Northern Tornadoes Project (Western University, with ECCC), NTP - Event Summaries stakeholder layer (https://ntpopendata-westernu.opendata.arcgis.com/), CC BY-NC 4.0"
+    },
+    "large_fires_50km": {
+     "value": 0,
+     "years": [],
+     "agencies": [],
+     "source": "NRCan Canadian National Fire Database fire points, CWFIS WFS public:NFDB_point (listed on the CWFIS catalogue)"
+    },
+    "drought_d1_share": {
+     "value": 28.6,
+     "months": 276,
+     "d0_or_worse": 49.6,
+     "source": "AAFC Canadian Drought Monitor ImageServer (https://agriculture.canada.ca/imagery-images/rest/services/canadian_drought_monitor/ImageServer); pixel values read as -1 none, 0 D0 ... 4 D4, 5 not analysed (inferred from the legend order and known drought months; no value table published)"
     }
    },
    "flags": {
@@ -461,14 +494,14 @@
      "basis": "intake question; shows unless the buyer says no"
     },
     "hurricane_prone": {
-     "value": "unknown",
-     "rule": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: not built (Step 7c).",
-     "basis": "not built: NOAA HURDAT2 (Atlantic tracks, 6.8 MB) would go past the 200 MB download limit"
+     "value": false,
+     "rule": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: at least 3 Atlantic storms with winds of 34 knots (tropical-storm force) or more, at any stage including post-tropical, passing within 200 km in 1991–2020 (NOAA HURDAT2) (Step 7d proposal).",
+     "basis": "0 Atlantic storms with winds of 34 knots or more passed within 200 km, 1991–2020"
     },
     "tornado_prone": {
-     "value": "unknown",
-     "rule": "US: FEMA NRI tornado risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
-     "basis": "not built: Northern Tornadoes Project 1980–2023 data not downloaded (size not checked; download limit)"
+     "value": true,
+     "rule": "US: FEMA NRI tornado risk rating Relatively Low or higher (Step 7d). Canada: at least 1 tornado over land within 50 km in the Northern Tornadoes Project record (2017 on) (Step 7d proposal).",
+     "basis": "6 tornadoes over land within 50 km in the NTP record (2017 on)"
     },
     "hail_prone": {
      "value": true,
@@ -476,14 +509,14 @@
      "basis": "ECCC 1981–2010 normals, days with hail"
     },
     "wildfire_risk": {
-     "value": "unknown",
-     "rule": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
-     "basis": "not built: no confirmed CWFIS product for wildfire exposure near homes (Step 6 gap)"
+     "value": false,
+     "rule": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: at least 1 wildfire of 200 ha or more (NRCan's large-fire size) within 50 km in 1991–2020 (CNFDB) (Step 7d proposal).",
+     "basis": "0 wildfires of 200 ha or more within 50 km, 1991–2020"
     },
     "drought": {
-     "value": "unknown",
-     "rule": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
-     "basis": "not built: AAFC Canadian Drought Monitor monthly maps since 2002 not downloaded (download limit)"
+     "value": true,
+     "rule": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: Canadian Drought Monitor shows D1 (moderate) drought or worse in at least 10% of months since November 2002 (Step 7d proposal).",
+     "basis": "D1 (moderate) drought or worse in 28.6% of 276 months, Nov 2002 to Dec 2025"
     }
    },
    "dates": {
@@ -891,6 +924,56 @@
      "source": "National Building Code of Canada 2020, Division B, Appendix C, Table C-2, hourly wind pressure 1/50 (NR24-28-2020-eng.pdf, saved by Dapo)",
      "location": "Halifax",
      "page": 671
+    },
+    "hurricane_storms_200km": {
+     "value": 19,
+     "storms": [
+      "AL011995",
+      "AL012006",
+      "AL012014",
+      "AL021995",
+      "AL032006",
+      "AL032009",
+      "AL052019",
+      "AL072010",
+      "AL081996",
+      "AL081999",
+      "AL082002",
+      "AL082008",
+      "AL101996",
+      "AL112008",
+      "AL121991",
+      "AL132001",
+      "AL152003",
+      "AL162005",
+      "AL202020"
+     ],
+     "source": "NOAA National Hurricane Center, Atlantic hurricane database HURDAT2 1851–2025 (https://www.nhc.noaa.gov/data/)"
+    },
+    "tornadoes_50km": {
+     "value": 1,
+     "years": [
+      2021
+     ],
+     "source": "Northern Tornadoes Project (Western University, with ECCC), NTP - Event Summaries stakeholder layer (https://ntpopendata-westernu.opendata.arcgis.com/), CC BY-NC 4.0"
+    },
+    "large_fires_50km": {
+     "value": 3,
+     "years": [
+      1992,
+      2008,
+      2009
+     ],
+     "agencies": [
+      "NS"
+     ],
+     "source": "NRCan Canadian National Fire Database fire points, CWFIS WFS public:NFDB_point (listed on the CWFIS catalogue)"
+    },
+    "drought_d1_share": {
+     "value": 1.1,
+     "months": 182,
+     "d0_or_worse": 8.8,
+     "source": "AAFC Canadian Drought Monitor ImageServer (https://agriculture.canada.ca/imagery-images/rest/services/canadian_drought_monitor/ImageServer); pixel values read as -1 none, 0 D0 ... 4 D4, 5 not analysed (inferred from the legend order and known drought months; no value table published)"
     }
    },
    "flags": {
@@ -950,14 +1033,14 @@
      "basis": "intake question; shows unless the buyer says no"
     },
     "hurricane_prone": {
-     "value": "unknown",
-     "rule": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: not built (Step 7c).",
-     "basis": "not built: NOAA HURDAT2 (Atlantic tracks, 6.8 MB) would go past the 200 MB download limit"
+     "value": true,
+     "rule": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: at least 3 Atlantic storms with winds of 34 knots (tropical-storm force) or more, at any stage including post-tropical, passing within 200 km in 1991–2020 (NOAA HURDAT2) (Step 7d proposal).",
+     "basis": "19 Atlantic storms with winds of 34 knots or more passed within 200 km, 1991–2020"
     },
     "tornado_prone": {
-     "value": "unknown",
-     "rule": "US: FEMA NRI tornado risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
-     "basis": "not built: Northern Tornadoes Project 1980–2023 data not downloaded (size not checked; download limit)"
+     "value": true,
+     "rule": "US: FEMA NRI tornado risk rating Relatively Low or higher (Step 7d). Canada: at least 1 tornado over land within 50 km in the Northern Tornadoes Project record (2017 on) (Step 7d proposal).",
+     "basis": "1 tornadoes over land within 50 km in the NTP record (2017 on)"
     },
     "hail_prone": {
      "value": false,
@@ -965,14 +1048,14 @@
      "basis": "ECCC 1981–2010 normals, days with hail"
     },
     "wildfire_risk": {
-     "value": "unknown",
-     "rule": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
-     "basis": "not built: no confirmed CWFIS product for wildfire exposure near homes (Step 6 gap)"
+     "value": true,
+     "rule": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: at least 1 wildfire of 200 ha or more (NRCan's large-fire size) within 50 km in 1991–2020 (CNFDB) (Step 7d proposal).",
+     "basis": "3 wildfires of 200 ha or more within 50 km, 1991–2020"
     },
     "drought": {
-     "value": "unknown",
-     "rule": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
-     "basis": "not built: AAFC Canadian Drought Monitor monthly maps since 2002 not downloaded (download limit)"
+     "value": false,
+     "rule": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: Canadian Drought Monitor shows D1 (moderate) drought or worse in at least 10% of months since November 2002 (Step 7d proposal).",
+     "basis": "D1 (moderate) drought or worse in 1.1% of 182 months, Nov 2002 to Dec 2025"
     }
    },
    "dates": {
@@ -1370,6 +1453,37 @@
      "source": "National Building Code of Canada 2020, Division B, Appendix C, Table C-2, hourly wind pressure 1/50 (NR24-28-2020-eng.pdf, saved by Dapo)",
      "location": "Toronto (City Hall)",
      "page": 665
+    },
+    "hurricane_storms_200km": {
+     "value": 3,
+     "storms": [
+      "AL062004",
+      "AL092008",
+      "AL171995"
+     ],
+     "source": "NOAA National Hurricane Center, Atlantic hurricane database HURDAT2 1851–2025 (https://www.nhc.noaa.gov/data/)"
+    },
+    "tornadoes_50km": {
+     "value": 4,
+     "years": [
+      2020,
+      2020,
+      2021,
+      2022
+     ],
+     "source": "Northern Tornadoes Project (Western University, with ECCC), NTP - Event Summaries stakeholder layer (https://ntpopendata-westernu.opendata.arcgis.com/), CC BY-NC 4.0"
+    },
+    "large_fires_50km": {
+     "value": 0,
+     "years": [],
+     "agencies": [],
+     "source": "NRCan Canadian National Fire Database fire points, CWFIS WFS public:NFDB_point (listed on the CWFIS catalogue)"
+    },
+    "drought_d1_share": {
+     "value": 17.7,
+     "months": 164,
+     "d0_or_worse": 43.3,
+     "source": "AAFC Canadian Drought Monitor ImageServer (https://agriculture.canada.ca/imagery-images/rest/services/canadian_drought_monitor/ImageServer); pixel values read as -1 none, 0 D0 ... 4 D4, 5 not analysed (inferred from the legend order and known drought months; no value table published)"
     }
    },
    "flags": {
@@ -1429,14 +1543,14 @@
      "basis": "intake question; shows unless the buyer says no"
     },
     "hurricane_prone": {
-     "value": "unknown",
-     "rule": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: not built (Step 7c).",
-     "basis": "not built: NOAA HURDAT2 (Atlantic tracks, 6.8 MB) would go past the 200 MB download limit"
+     "value": true,
+     "rule": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: at least 3 Atlantic storms with winds of 34 knots (tropical-storm force) or more, at any stage including post-tropical, passing within 200 km in 1991–2020 (NOAA HURDAT2) (Step 7d proposal).",
+     "basis": "3 Atlantic storms with winds of 34 knots or more passed within 200 km, 1991–2020"
     },
     "tornado_prone": {
-     "value": "unknown",
-     "rule": "US: FEMA NRI tornado risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
-     "basis": "not built: Northern Tornadoes Project 1980–2023 data not downloaded (size not checked; download limit)"
+     "value": true,
+     "rule": "US: FEMA NRI tornado risk rating Relatively Low or higher (Step 7d). Canada: at least 1 tornado over land within 50 km in the Northern Tornadoes Project record (2017 on) (Step 7d proposal).",
+     "basis": "4 tornadoes over land within 50 km in the NTP record (2017 on)"
     },
     "hail_prone": {
      "value": false,
@@ -1444,14 +1558,14 @@
      "basis": "ECCC 1981–2010 normals, days with hail"
     },
     "wildfire_risk": {
-     "value": "unknown",
-     "rule": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
-     "basis": "not built: no confirmed CWFIS product for wildfire exposure near homes (Step 6 gap)"
+     "value": false,
+     "rule": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: at least 1 wildfire of 200 ha or more (NRCan's large-fire size) within 50 km in 1991–2020 (CNFDB) (Step 7d proposal).",
+     "basis": "0 wildfires of 200 ha or more within 50 km, 1991–2020"
     },
     "drought": {
-     "value": "unknown",
-     "rule": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
-     "basis": "not built: AAFC Canadian Drought Monitor monthly maps since 2002 not downloaded (download limit)"
+     "value": true,
+     "rule": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: Canadian Drought Monitor shows D1 (moderate) drought or worse in at least 10% of months since November 2002 (Step 7d proposal).",
+     "basis": "D1 (moderate) drought or worse in 17.7% of 164 months, Nov 2002 to Dec 2025"
     }
    },
    "dates": {
@@ -1849,6 +1963,34 @@
      "source": "National Building Code of Canada 2020, Division B, Appendix C, Table C-2, hourly wind pressure 1/50 (NR24-28-2020-eng.pdf, saved by Dapo)",
      "location": "Vancouver (City Hall)",
      "page": 652
+    },
+    "hurricane_storms_200km": {
+     "value": 0,
+     "storms": [],
+     "source": "NOAA National Hurricane Center, Atlantic hurricane database HURDAT2 1851–2025 (https://www.nhc.noaa.gov/data/)"
+    },
+    "tornadoes_50km": {
+     "value": 1,
+     "years": [
+      2021
+     ],
+     "source": "Northern Tornadoes Project (Western University, with ECCC), NTP - Event Summaries stakeholder layer (https://ntpopendata-westernu.opendata.arcgis.com/), CC BY-NC 4.0"
+    },
+    "large_fires_50km": {
+     "value": 1,
+     "years": [
+      2005
+     ],
+     "agencies": [
+      "BC"
+     ],
+     "source": "NRCan Canadian National Fire Database fire points, CWFIS WFS public:NFDB_point (listed on the CWFIS catalogue)"
+    },
+    "drought_d1_share": {
+     "value": 14.5,
+     "months": 276,
+     "d0_or_worse": 29.7,
+     "source": "AAFC Canadian Drought Monitor ImageServer (https://agriculture.canada.ca/imagery-images/rest/services/canadian_drought_monitor/ImageServer); pixel values read as -1 none, 0 D0 ... 4 D4, 5 not analysed (inferred from the legend order and known drought months; no value table published)"
     }
    },
    "flags": {
@@ -1908,14 +2050,14 @@
      "basis": "intake question; shows unless the buyer says no"
     },
     "hurricane_prone": {
-     "value": "unknown",
-     "rule": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: not built (Step 7c).",
-     "basis": "not built: NOAA HURDAT2 (Atlantic tracks, 6.8 MB) would go past the 200 MB download limit"
+     "value": false,
+     "rule": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: at least 3 Atlantic storms with winds of 34 knots (tropical-storm force) or more, at any stage including post-tropical, passing within 200 km in 1991–2020 (NOAA HURDAT2) (Step 7d proposal).",
+     "basis": "0 Atlantic storms with winds of 34 knots or more passed within 200 km, 1991–2020"
     },
     "tornado_prone": {
-     "value": "unknown",
-     "rule": "US: FEMA NRI tornado risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
-     "basis": "not built: Northern Tornadoes Project 1980–2023 data not downloaded (size not checked; download limit)"
+     "value": true,
+     "rule": "US: FEMA NRI tornado risk rating Relatively Low or higher (Step 7d). Canada: at least 1 tornado over land within 50 km in the Northern Tornadoes Project record (2017 on) (Step 7d proposal).",
+     "basis": "1 tornadoes over land within 50 km in the NTP record (2017 on)"
     },
     "hail_prone": {
      "value": false,
@@ -1923,14 +2065,14 @@
      "basis": "ECCC 1981–2010 normals, days with hail"
     },
     "wildfire_risk": {
-     "value": "unknown",
-     "rule": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
-     "basis": "not built: no confirmed CWFIS product for wildfire exposure near homes (Step 6 gap)"
+     "value": true,
+     "rule": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: at least 1 wildfire of 200 ha or more (NRCan's large-fire size) within 50 km in 1991–2020 (CNFDB) (Step 7d proposal).",
+     "basis": "1 wildfires of 200 ha or more within 50 km, 1991–2020"
     },
     "drought": {
-     "value": "unknown",
-     "rule": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
-     "basis": "not built: AAFC Canadian Drought Monitor monthly maps since 2002 not downloaded (download limit)"
+     "value": true,
+     "rule": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: Canadian Drought Monitor shows D1 (moderate) drought or worse in at least 10% of months since November 2002 (Step 7d proposal).",
+     "basis": "D1 (moderate) drought or worse in 14.5% of 276 months, Nov 2002 to Dec 2025"
     }
    },
    "dates": {
@@ -2368,6 +2510,42 @@
      "source": "National Building Code of Canada 2020, Division B, Appendix C, Table C-2, hourly wind pressure 1/50 (NR24-28-2020-eng.pdf, saved by Dapo)",
      "location": "Winnipeg",
      "page": 657
+    },
+    "hurricane_storms_200km": {
+     "value": 0,
+     "storms": [],
+     "source": "NOAA National Hurricane Center, Atlantic hurricane database HURDAT2 1851–2025 (https://www.nhc.noaa.gov/data/)"
+    },
+    "tornadoes_50km": {
+     "value": 8,
+     "years": [
+      2022,
+      2022,
+      2024,
+      2025,
+      2025,
+      2026,
+      2026,
+      2026
+     ],
+     "source": "Northern Tornadoes Project (Western University, with ECCC), NTP - Event Summaries stakeholder layer (https://ntpopendata-westernu.opendata.arcgis.com/), CC BY-NC 4.0"
+    },
+    "large_fires_50km": {
+     "value": 2,
+     "years": [
+      2008,
+      2018
+     ],
+     "agencies": [
+      "MB"
+     ],
+     "source": "NRCan Canadian National Fire Database fire points, CWFIS WFS public:NFDB_point (listed on the CWFIS catalogue)"
+    },
+    "drought_d1_share": {
+     "value": 22.8,
+     "months": 276,
+     "d0_or_worse": 40.6,
+     "source": "AAFC Canadian Drought Monitor ImageServer (https://agriculture.canada.ca/imagery-images/rest/services/canadian_drought_monitor/ImageServer); pixel values read as -1 none, 0 D0 ... 4 D4, 5 not analysed (inferred from the legend order and known drought months; no value table published)"
     }
    },
    "flags": {
@@ -2427,14 +2605,14 @@
      "basis": "intake question; shows unless the buyer says no"
     },
     "hurricane_prone": {
-     "value": "unknown",
-     "rule": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: not built (Step 7c).",
-     "basis": "not built: NOAA HURDAT2 (Atlantic tracks, 6.8 MB) would go past the 200 MB download limit"
+     "value": false,
+     "rule": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: at least 3 Atlantic storms with winds of 34 knots (tropical-storm force) or more, at any stage including post-tropical, passing within 200 km in 1991–2020 (NOAA HURDAT2) (Step 7d proposal).",
+     "basis": "0 Atlantic storms with winds of 34 knots or more passed within 200 km, 1991–2020"
     },
     "tornado_prone": {
-     "value": "unknown",
-     "rule": "US: FEMA NRI tornado risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
-     "basis": "not built: Northern Tornadoes Project 1980–2023 data not downloaded (size not checked; download limit)"
+     "value": true,
+     "rule": "US: FEMA NRI tornado risk rating Relatively Low or higher (Step 7d). Canada: at least 1 tornado over land within 50 km in the Northern Tornadoes Project record (2017 on) (Step 7d proposal).",
+     "basis": "8 tornadoes over land within 50 km in the NTP record (2017 on)"
     },
     "hail_prone": {
      "value": false,
@@ -2442,14 +2620,14 @@
      "basis": "ECCC 1981–2010 normals, days with hail"
     },
     "wildfire_risk": {
-     "value": "unknown",
-     "rule": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
-     "basis": "not built: no confirmed CWFIS product for wildfire exposure near homes (Step 6 gap)"
+     "value": true,
+     "rule": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: at least 1 wildfire of 200 ha or more (NRCan's large-fire size) within 50 km in 1991–2020 (CNFDB) (Step 7d proposal).",
+     "basis": "2 wildfires of 200 ha or more within 50 km, 1991–2020"
     },
     "drought": {
-     "value": "unknown",
-     "rule": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
-     "basis": "not built: AAFC Canadian Drought Monitor monthly maps since 2002 not downloaded (download limit)"
+     "value": true,
+     "rule": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: Canadian Drought Monitor shows D1 (moderate) drought or worse in at least 10% of months since November 2002 (Step 7d proposal).",
+     "basis": "D1 (moderate) drought or worse in 22.8% of 276 months, Nov 2002 to Dec 2025"
     }
    },
    "dates": {
@@ -2852,12 +3030,12 @@
     },
     "hurricane_prone": {
      "value": false,
-     "rule": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: not built (Step 7c).",
+     "rule": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: at least 3 Atlantic storms with winds of 34 knots (tropical-storm force) or more, at any stage including post-tropical, passing within 200 km in 1991–2020 (NOAA HURDAT2) (Step 7d proposal).",
      "basis": "FEMA NRI HRCN_RISKR 'Very Low' for tract 04013113100 (December 2025)"
     },
     "tornado_prone": {
      "value": false,
-     "rule": "US: FEMA NRI tornado risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "rule": "US: FEMA NRI tornado risk rating Relatively Low or higher (Step 7d). Canada: at least 1 tornado over land within 50 km in the Northern Tornadoes Project record (2017 on) (Step 7d proposal).",
      "basis": "FEMA NRI TRND_RISKR 'Very Low' for tract 04013113100 (December 2025)"
     },
     "hail_prone": {
@@ -2867,12 +3045,12 @@
     },
     "wildfire_risk": {
      "value": "unknown",
-     "rule": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "rule": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: at least 1 wildfire of 200 ha or more (NRCan's large-fire size) within 50 km in 1991–2020 (CNFDB) (Step 7d proposal).",
      "basis": "FEMA NRI WFIR_RISKR 'No Rating' for tract 04013113100 (December 2025)"
     },
     "drought": {
      "value": "unknown",
-     "rule": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "rule": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: Canadian Drought Monitor shows D1 (moderate) drought or worse in at least 10% of months since November 2002 (Step 7d proposal).",
      "basis": "FEMA NRI DRGT_RISKR 'No Rating' for tract 04013113100 (December 2025)"
     }
    },
@@ -3247,12 +3425,12 @@
     },
     "hurricane_prone": {
      "value": true,
-     "rule": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: not built (Step 7c).",
+     "rule": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: at least 3 Atlantic storms with winds of 34 knots (tropical-storm force) or more, at any stage including post-tropical, passing within 200 km in 1991–2020 (NOAA HURDAT2) (Step 7d proposal).",
      "basis": "FEMA NRI HRCN_RISKR 'Relatively Moderate' for tract 12086003605 (December 2025)"
     },
     "tornado_prone": {
-     "value": false,
-     "rule": "US: FEMA NRI tornado risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "value": true,
+     "rule": "US: FEMA NRI tornado risk rating Relatively Low or higher (Step 7d). Canada: at least 1 tornado over land within 50 km in the Northern Tornadoes Project record (2017 on) (Step 7d proposal).",
      "basis": "FEMA NRI TRND_RISKR 'Relatively Low' for tract 12086003605 (December 2025)"
     },
     "hail_prone": {
@@ -3262,12 +3440,12 @@
     },
     "wildfire_risk": {
      "value": "unknown",
-     "rule": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "rule": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: at least 1 wildfire of 200 ha or more (NRCan's large-fire size) within 50 km in 1991–2020 (CNFDB) (Step 7d proposal).",
      "basis": "FEMA NRI WFIR_RISKR 'No Rating' for tract 12086003605 (December 2025)"
     },
     "drought": {
      "value": "unknown",
-     "rule": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "rule": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: Canadian Drought Monitor shows D1 (moderate) drought or worse in at least 10% of months since November 2002 (Step 7d proposal).",
      "basis": "FEMA NRI DRGT_RISKR 'No Rating' for tract 12086003605 (December 2025)"
     }
    },
@@ -3671,12 +3849,12 @@
     },
     "hurricane_prone": {
      "value": false,
-     "rule": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: not built (Step 7c).",
+     "rule": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: at least 3 Atlantic storms with winds of 34 knots (tropical-storm force) or more, at any stage including post-tropical, passing within 200 km in 1991–2020 (NOAA HURDAT2) (Step 7d proposal).",
      "basis": "FEMA NRI HRCN_RISKR 'Not Applicable' for tract 08031001704 (December 2025)"
     },
     "tornado_prone": {
      "value": true,
-     "rule": "US: FEMA NRI tornado risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "rule": "US: FEMA NRI tornado risk rating Relatively Low or higher (Step 7d). Canada: at least 1 tornado over land within 50 km in the Northern Tornadoes Project record (2017 on) (Step 7d proposal).",
      "basis": "FEMA NRI TRND_RISKR 'Relatively High' for tract 08031001704 (December 2025)"
     },
     "hail_prone": {
@@ -3686,12 +3864,12 @@
     },
     "wildfire_risk": {
      "value": "unknown",
-     "rule": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "rule": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: at least 1 wildfire of 200 ha or more (NRCan's large-fire size) within 50 km in 1991–2020 (CNFDB) (Step 7d proposal).",
      "basis": "FEMA NRI WFIR_RISKR 'No Rating' for tract 08031001704 (December 2025)"
     },
     "drought": {
      "value": "unknown",
-     "rule": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "rule": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: Canadian Drought Monitor shows D1 (moderate) drought or worse in at least 10% of months since November 2002 (Step 7d proposal).",
      "basis": "FEMA NRI DRGT_RISKR 'No Rating' for tract 08031001704 (December 2025)"
     }
    },
@@ -4095,12 +4273,12 @@
     },
     "hurricane_prone": {
      "value": false,
-     "rule": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: not built (Step 7c).",
+     "rule": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: at least 3 Atlantic storms with winds of 34 knots (tropical-storm force) or more, at any stage including post-tropical, passing within 200 km in 1991–2020 (NOAA HURDAT2) (Step 7d proposal).",
      "basis": "FEMA NRI HRCN_RISKR 'Not Applicable' for tract 27053126202 (December 2025)"
     },
     "tornado_prone": {
      "value": true,
-     "rule": "US: FEMA NRI tornado risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "rule": "US: FEMA NRI tornado risk rating Relatively Low or higher (Step 7d). Canada: at least 1 tornado over land within 50 km in the Northern Tornadoes Project record (2017 on) (Step 7d proposal).",
      "basis": "FEMA NRI TRND_RISKR 'Relatively Moderate' for tract 27053126202 (December 2025)"
     },
     "hail_prone": {
@@ -4110,12 +4288,12 @@
     },
     "wildfire_risk": {
      "value": "unknown",
-     "rule": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "rule": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: at least 1 wildfire of 200 ha or more (NRCan's large-fire size) within 50 km in 1991–2020 (CNFDB) (Step 7d proposal).",
      "basis": "FEMA NRI WFIR_RISKR 'No Rating' for tract 27053126202 (December 2025)"
     },
     "drought": {
      "value": "unknown",
-     "rule": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "rule": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: Canadian Drought Monitor shows D1 (moderate) drought or worse in at least 10% of months since November 2002 (Step 7d proposal).",
      "basis": "FEMA NRI DRGT_RISKR 'No Rating' for tract 27053126202 (December 2025)"
     }
    },
@@ -4519,12 +4697,12 @@
     },
     "hurricane_prone": {
      "value": true,
-     "rule": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: not built (Step 7c).",
+     "rule": "US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: at least 3 Atlantic storms with winds of 34 knots (tropical-storm force) or more, at any stage including post-tropical, passing within 200 km in 1991–2020 (NOAA HURDAT2) (Step 7d proposal).",
      "basis": "FEMA NRI HRCN_RISKR 'Very High' for tract 48201980700 (December 2025)"
     },
     "tornado_prone": {
      "value": true,
-     "rule": "US: FEMA NRI tornado risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "rule": "US: FEMA NRI tornado risk rating Relatively Low or higher (Step 7d). Canada: at least 1 tornado over land within 50 km in the Northern Tornadoes Project record (2017 on) (Step 7d proposal).",
      "basis": "FEMA NRI TRND_RISKR 'Relatively High' for tract 48201980700 (December 2025)"
     },
     "hail_prone": {
@@ -4534,12 +4712,12 @@
     },
     "wildfire_risk": {
      "value": "unknown",
-     "rule": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "rule": "US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: at least 1 wildfire of 200 ha or more (NRCan's large-fire size) within 50 km in 1991–2020 (CNFDB) (Step 7d proposal).",
      "basis": "FEMA NRI WFIR_RISKR 'No Rating' for tract 48201980700 (December 2025)"
     },
     "drought": {
      "value": "unknown",
-     "rule": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: not built (Step 7c).",
+     "rule": "US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: Canadian Drought Monitor shows D1 (moderate) drought or worse in at least 10% of months since November 2002 (Step 7d proposal).",
      "basis": "FEMA NRI DRGT_RISKR 'No Rating' for tract 48201980700 (December 2025)"
     }
    },

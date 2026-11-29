@@ -2,7 +2,7 @@
 
 Raw downloads are cached outside the repo, in CLIMATE_RAW (default ~/home-guide-climate-raw).
 Every download is logged with its size; the build stops if the running total passes the cap
-(200 MB, Dapo's limit from Step 7b) so we can ask before going further.
+(300 MB, Dapo's limit from Step 7d) so we can ask before going further.
 """
 import hashlib, json, math, os, time, urllib.parse, urllib.request
 from pathlib import Path
@@ -11,7 +11,7 @@ REPO = Path(__file__).resolve().parents[2]
 RAW = Path(os.environ.get('CLIMATE_RAW', Path.home() / 'home-guide-climate-raw'))
 RAW.mkdir(parents=True, exist_ok=True)
 LOG = RAW / 'download_log.json'
-CAP_BYTES = 200 * 1024 * 1024  # raised from 100 MB by Dapo in Step 7b
+CAP_BYTES = 300 * 1024 * 1024  # Dapo: 100 MB (Step 7), 200 MB (Step 7b), 300 MB (Step 7d)
 UA = 'Mozilla/5.0'
 
 PERIOD = (1991, 2020)
