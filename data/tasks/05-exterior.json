@@ -598,7 +598,7 @@
       "frequency": "yearly",
       "timing": [
         {
-          "anchor": "first_frost",
+          "anchor": "first_frost_prep",
           "offset_days": -30
         }
       ],
@@ -791,7 +791,7 @@
       "frequency": "yearly",
       "timing": [
         {
-          "anchor": "first_frost",
+          "anchor": "first_frost_prep",
           "offset_days": -30
         }
       ],

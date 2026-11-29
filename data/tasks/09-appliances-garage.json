@@ -207,7 +207,7 @@
       "who": "DIY",
       "cost": {"USD": [10, 20], "CAD": [12, 25], "label": "for lubricant (a pro tune-up costs more)", "estimate": true},
       "frequency": "twice_yearly",
-      "timing": [{"anchor": "last_frost", "offset_days": 14}, {"anchor": "first_frost", "offset_days": -14}],
+      "timing": [{"anchor": "last_frost", "offset_days": 14}, {"anchor": "first_frost_prep", "offset_days": -14}],
       "conditions": ["has_garage"],
       "climate_requires": [],
       "climate_boost": ["hard_freeze"],

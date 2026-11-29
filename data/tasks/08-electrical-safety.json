@@ -303,7 +303,7 @@
       "who": "DIY or Pro",
       "cost": {"USD": [150, 350], "CAD": [175, 400], "label": "for a standby generator service", "estimate": true},
       "frequency": "yearly",
-      "timing": [{"anchor": "first_frost", "offset_days": -30}],
+      "timing": [{"anchor": "first_frost_prep", "offset_days": -30}],
       "conditions": ["has_generator"],
       "climate_requires": [],
       "climate_boost": ["heavy_snow", "hurricane_prone", "high_wind", "extreme_heat"],
