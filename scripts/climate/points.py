@@ -31,6 +31,7 @@ def fsa_points(codes):
         parts = [ring_centroid(r) for r in f['geometry']['rings']]
         tot = sum(p[2] for p in parts)
         out[f['attributes']['CFSAUID']] = dict(lon=sum(p[0] * p[2] for p in parts) / tot, lat=sum(p[1] * p[2] for p in parts) / tot,
+                                              pruid=f['attributes']['PRUID'],
                                               method='area centroid of the 2021 Census FSA polygon (cartographic boundary file)')
     return out
 

@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from common import PLACES, PERIOD, TIERS, YEAR_COMPLETE, MIN_YEARS, REPO, km, tier_of, downloaded_total
-import points, eccc, ncei, fema, nbc, hazards_ca
+import points, eccc, ncei, fema, nbc, hazards_ca, us_hazards
 
 YEARS = list(range(PERIOD[0], PERIOD[1] + 1))
 DEW_C = 18.0  # 65 °F: NWS La Crosse 'lots of moisture in the air, becoming oppressive'
@@ -32,9 +32,9 @@ RULES = {
     'flood_prone': 'Decided by the buyer at intake; the flood task shows unless they answer no (Step 7 decision 8).',
     'hail_prone': 'US: FEMA NRI hail risk rating Relatively Moderate or higher. Canada: ECCC 1981–2010 normals, at least 1 day a year with hail (Step 7c proposal).',
     'hurricane_prone': 'US: FEMA NRI hurricane risk rating Relatively Moderate or higher (Not Applicable = no). Canada: at least 3 Atlantic storms with winds of 34 knots (tropical-storm force) or more, at any stage including post-tropical, passing within 200 km in 1991–2020 (NOAA HURDAT2) (Step 7d proposal).',
-    'tornado_prone': 'US: FEMA NRI tornado risk rating Relatively Low or higher (Step 7d). Canada: at least 1 tornado over land within 50 km in the Northern Tornadoes Project record (2017 on) (Step 7d proposal).',
-    'drought': 'US: FEMA NRI drought risk rating Relatively Moderate or higher. Canada: Canadian Drought Monitor shows D1 (moderate) drought or worse in at least 10% of months since November 2002 (Step 7d proposal).',
-    'wildfire_risk': 'US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Canada: at least 1 wildfire of 200 ha or more (NRCan\'s large-fire size) within 50 km in 1991–2020 (CNFDB) (Step 7d proposal).',
+    'tornado_prone': 'US: FEMA NRI tornado risk rating Relatively Low or higher (Step 7d). Canada: by province or territory: applies in AB, SK, MB, ON, QC and NB, the provinces Get Prepared (Public Safety Canada) names as where tornadoes are most common (Step 7e).',
+    'drought': 'US: FEMA NRI drought risk rating Relatively Moderate or higher; where FEMA gives No Rating, U.S. Drought Monitor: D1 or worse over at least half the county in at least 10% of weeks since 2000 (Step 7e). Canada: Canadian Drought Monitor shows D1 (moderate) drought or worse in at least 10% of months since November 2002 (Step 7d proposal).',
+    'wildfire_risk': 'US: FEMA NRI wildfire risk rating Relatively Moderate or higher. Where FEMA gives No Rating: Forest Service Wildfire Risk to Communities Risk to Homes class 1 or more at the ZIP point = yes; class 0 (meaning not published) = unknown (Step 7e). Canada: at least 1 wildfire of 200 ha or more within 50 km in 1991–2020 (CNFDB); if no wildfire of any size is recorded within 50 km, unknown (a reporting gap) (Step 7e).',
 }
 DATE_RULES = {
     'last_frost': '50% date of the last spring minimum of 0 °C (32 °F) or lower; only where frost happens in at least half of years. Fallback 1 March.',
@@ -76,7 +76,9 @@ SRC = {
     'eccc_normals': 'ECCC Canadian Climate Normals 1981–2010, "Days with hail" (MSC GeoMet climate-normals, https://api.weather.gc.ca/collections/climate-normals); 1981–2010 is the only period with this element',
     'nbc': 'National Building Code of Canada 2020, Division B, Appendix C, Table C-2, hourly wind pressure 1/50 (NR24-28-2020-eng.pdf, saved by Dapo)',
     'hurdat2': 'NOAA National Hurricane Center, Atlantic hurricane database HURDAT2 1851–2025 (https://www.nhc.noaa.gov/data/)',
-    'ntp': 'Northern Tornadoes Project (Western University, with ECCC), NTP - Event Summaries stakeholder layer (https://ntpopendata-westernu.opendata.arcgis.com/), CC BY-NC 4.0',
+    'getprepared': 'Get Prepared (Public Safety Canada), Tornadoes - Get prepared (https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/tornados/how-prepare.html)',
+    'wrc': 'USDA Forest Service Wildfire Risk to Communities, Risk to Potential Structures (Risk to Homes) image service on the federal GeoPlatform (https://imagery.geoplatform.gov/iipp/rest/services/Fire_Aviation/USFS_EDW_RMRS_WRC_RiskToPotentialStructures/ImageServer), class value at the point',
+    'usdm': 'U.S. Drought Monitor county statistics web service (https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent), weekly 2000–2025',
     'nfdb': 'NRCan Canadian National Fire Database fire points, CWFIS WFS public:NFDB_point (listed on the CWFIS catalogue)',
     'cdm': 'AAFC Canadian Drought Monitor ImageServer (https://agriculture.canada.ca/imagery-images/rest/services/canadian_drought_monitor/ImageServer); pixel values read as -1 none, 0 D0 ... 4 D4, 5 not analysed (inferred from the legend order and known drought months; no value table published)',
     'fema_nri': 'FEMA National Risk Index, census tract layer on FEMA\'s ArcGIS Online organisation (https://services.arcgis.com/XG15cJAlne2vxtgt/ArcGIS/rest/services/National_Risk_Index_Census_Tracts/FeatureServer/0)',
@@ -480,7 +482,19 @@ def derive(rec):
                 r = nri.get(field)
                 yes = TORNADO_YES if k == 'tornado_prone' else WIND_YES
                 v = True if r in yes else (False if r in HAZ_NO - yes else None)
-                flag(k, v, f"FEMA NRI {field} '{r}' for tract {nri['TRACTFIPS']} ({nri['NRI_VER']})")
+                basis = f"FEMA NRI {field} '{r}' for tract {nri['TRACTFIPS']} ({nri['NRI_VER']})"
+                if v is None and k == 'wildfire_risk':
+                    c = us_hazards.wrc_rps_class(rec['point']['lat'], rec['point']['lon'])
+                    rec['values']['wrc_rps_class'] = dict(value=c, source=SRC['wrc'])
+                    v = True if (c is not None and c >= 1) else None
+                    basis += (f"; fallback (Step 7e): Wildfire Risk to Communities Risk to Homes class {c} at the ZIP point"
+                              + (' (class 0 is not explained in the service, so it is treated as unknown)' if c == 0 else ''))
+                if v is None and k == 'drought':
+                    sh = us_hazards.usdm_county_share(nri['TRACTFIPS'][:5])
+                    rec['values']['usdm_d1_share'] = dict(value=sh['share'] if sh else None, weeks=sh['weeks'] if sh else None, county=nri['TRACTFIPS'][:5], source=SRC['usdm'])
+                    v = None if not sh else sh['share'] >= 10
+                    basis += (f"; fallback (Step 7e): U.S. Drought Monitor, D1 or worse over at least half the county in {sh['share']}% of {sh['weeks']} weeks, 2000–2025" if sh else '; USDM fallback failed')
+                flag(k, v, basis)
             else:
                 flag(k, None, 'FEMA NRI tract not found')
         elif k == 'hail_prone':
@@ -494,16 +508,21 @@ def derive(rec):
                 V['hurricane_storms_200km'] = dict(value=len(st), storms=st, source=SRC['hurdat2'])
                 flag(k, len(st) >= 3, f'{len(st)} Atlantic storms with winds of 34 knots or more passed within 200 km, 1991–2020')
             elif k == 'tornado_prone':
-                t = hazards_ca.ntp_tornadoes(lat, lon)
-                if t is None:
-                    flag(k, None, 'Northern Tornadoes Project query failed')
-                else:
-                    V['tornadoes_50km'] = dict(value=t['count'], years=t['years'], source=SRC['ntp'])
-                    flag(k, t['count'] >= 1, f"{t['count']} tornadoes over land within 50 km in the NTP record (2017 on)")
+                prov = hazards_ca.PRUID.get(rec['point'].get('pruid'))
+                V['province'] = dict(value=prov, source='Statistics Canada 2021 FSA boundary (PRUID)')
+                flag(k, None if prov is None else prov in hazards_ca.TORNADO_PROVINCES,
+                     f"province {prov}: " + ('named by Get Prepared as a province where tornadoes are most common' if prov in hazards_ca.TORNADO_PROVINCES
+                                              else 'tornadoes recorded but not named as most common by Get Prepared'))
             elif k == 'wildfire_risk':
                 f = hazards_ca.nfdb_large_fires(lat, lon)
-                V['large_fires_50km'] = dict(value=f['count'], years=f['years'], agencies=f['agencies'], source=SRC['nfdb'])
-                flag(k, f['count'] >= 1, f"{f['count']} wildfires of 200 ha or more within 50 km, 1991–2020")
+                anyf = hazards_ca.nfdb_large_fires(lat, lon, min_ha=0)
+                V['large_fires_50km'] = dict(value=f['count'], years=f['years'], agencies=f['agencies'], any_size=anyf['count'], source=SRC['nfdb'])
+                if f['count'] >= 1:
+                    flag(k, True, f"{f['count']} wildfires of 200 ha or more within 50 km, 1991–2020")
+                elif anyf['count'] >= 1:
+                    flag(k, False, f"{anyf['count']} smaller wildfires recorded within 50 km, none of 200 ha or more, 1991–2020")
+                else:
+                    flag(k, None, 'no wildfire of any size recorded within 50 km in 1991–2020: treated as a gap in agency reporting, not as no risk (Step 7e)')
             elif k == 'drought':
                 ser = hazards_ca.drought_series(lat, lon)
                 vals = [int(x['value']) for x in ser.values() if x['value'] is not None and int(x['value']) <= 4]  # 5 = drought not analysed
