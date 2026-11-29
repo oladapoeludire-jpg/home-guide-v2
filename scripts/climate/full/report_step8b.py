@@ -54,7 +54,7 @@ def main():
         a = normals[sid]['ann']
         print(f"- {k}: {normals[sid]['name']} ({round(normals[sid]['elev'])} m): {a['ANN-TMIN-PRBLST-T32FP50'].replace('/', '-')} / {a['ANN-TMIN-PRBFST-T32FP50'].replace('/', '-')}")
     # unknown counts before and after
-    old = json.loads(subprocess.run(['git', 'show', 'HEAD:data/climate/lookup.json'], cwd=REPO, capture_output=True, text=True, check=True).stdout)
+    old = json.loads(subprocess.run(['git', 'show', 'd093022:data/climate/lookup.json'], cwd=REPO, capture_output=True, text=True, check=True).stdout)
     print('\n| Flag | CA before | CA now | US before | US now |')
     print('|---|---|---|---|---|')
     for fl in FLAGS:

@@ -83,12 +83,16 @@ def recent_shift(summ):
     if not summ or not summ.get('years'):
         return None
     Y = summ['years']
-    ok = [y for y, e in Y.items() if e['n']['tmin'] >= YEAR_COMPLETE * ndays(int(y)) and e['frost_fall']['0']]
-    full = [Y[y]['frost_fall']['0'] for y in ok]
-    rec = [Y[y]['frost_fall']['0'] for y in ok if RECENT[0] <= int(y) <= RECENT[1]]
+    # complete years with no fall frost count as "after 31 December" (day 400), so warm years are not dropped
+    ok = [y for y, e in Y.items() if e['n']['tmin'] >= YEAR_COMPLETE * ndays(int(y))]
+    full = [Y[y]['frost_fall']['0'] or 400 for y in ok]
+    rec = [Y[y]['frost_fall']['0'] or 400 for y in ok if RECENT[0] <= int(y) <= RECENT[1]]
     if len(full) < 20 or len(rec) < RECENT_MIN_YEARS:
         return None
-    return round(statistics.median(rec) - statistics.median(full))
+    a, b = statistics.median(full), statistics.median(rec)
+    if a > 366 or b > 366:   # no regular fall frost in one of the periods
+        return None
+    return round(b - a)
 
 
 def eccc_group_summary(s, joinable):
@@ -167,6 +171,8 @@ def frost_fix(recs, normals, eccc, fixes, stats):
              and float(r['ann'].get('ANN-TMIN-PRBOCC-LSTH032', 0)) >= 50]
     ca_st = [s for s in eccc if overlaps(s['dly'], s['dly_end'])]
     joinable = Grid(ca_st)
+    # for estimates, only stations whose record can reach 20 years inside 1991-2020 (others can never qualify), no try limit
+    ca_long = [s for s in ca_st if min(int(s['dly_end']), 2020) - max(int(s['dly']), 1991) + 1 >= 20]
 
     def neighbour(p):
         best = None
@@ -199,7 +205,7 @@ def frost_fix(recs, normals, eccc, fixes, stats):
             d, x = nb
             src = recs[x['id']]
             lf, ff = src['dates']['last_frost'][0], src['dates']['first_frost'][0]
-            how = f"estimated: borrowed from {x['id']} ({d:.0f} km, {0 if p['elev'] is None or x['elev'] is None else x['elev'] - p['elev']:+.0f} m)"
+            how = f"estimated: borrowed from {x['id']} ({d:.0f} km, {'elevation unknown' if p['elev'] is None or x['elev'] is None else f"{x['elev'] - p['elev']:+.0f} m"})"
             prep_from = ('postal', x['id'])
             fx['values']['frost_estimate'] = dict(method='neighbour', key=x['id'], km=round(d, 1),
                                                   dz=None if p['elev'] is None or x['elev'] is None else round(x['elev'] - p['elev'], 1))
@@ -211,11 +217,7 @@ def frost_fix(recs, normals, eccc, fixes, stats):
                     found = (d, s, s['lf'], s['ff'], None)
                     break
             else:
-                tries = 0
-                for d, s in by_distance(p, ca_st):
-                    tries += 1
-                    if tries > 40:
-                        break
+                for d, s in by_distance(p, ca_long):
                     try:
                         summ = eccc_group_summary(s, joinable)
                     except SystemExit:
@@ -240,7 +242,7 @@ def frost_fix(recs, normals, eccc, fixes, stats):
                 continue
             d, s, lf, ff, summ = found
             dz = None if p['elev'] is None else s['elev'] - p['elev']
-            how = f"estimated: station {s['id']} {s['name']} ({d:.0f} km, {0 if dz is None else dz:+.0f} m)"
+            how = f"estimated: station {s['id']} {s['name']} ({d:.0f} km, {'elevation of the place unknown' if dz is None else f'{dz:+.0f} m'})"
             prep_from = ('station', s['id'], r['country'])
             fx['values']['frost_estimate'] = dict(method='station', st=dict(id=s['id'], name=s['name'], km=round(d, 1), dz=None if dz is None else round(dz, 1)))
             stats['frost: from the nearest station (no neighbouring postal code)'] += 1
@@ -333,7 +335,8 @@ def prep_fix(recs, fixes, stats):
             stats['prep: 1991-2020 earlier or same'] += 1
         else:
             val, h = ff, ('unknown (first frost unknown)' if ff is None else ('same as first_frost (too few recent years)' if how != 'fallback' else 'same as first_frost (fallback)'))
-            stats['prep: no recent data, same as first frost'] += 1
+            reason = 'first frost unknown' if ff is None else ('frost-free fallback' if how == 'fallback' else 'no station with enough recent years')
+            stats[f'prep: kept first frost ({reason})'] += 1
         fixes.setdefault(k, dict(flags={}, dates={}, values={}))['dates']['first_frost_prep'] = (val, h)
 
 
