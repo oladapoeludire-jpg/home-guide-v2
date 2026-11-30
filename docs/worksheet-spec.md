@@ -369,7 +369,6 @@ One input object per buyer. All of it is **[new]** as a v2 contract, even where 
 7. All lifespans get their own sourcing step before the writer step.
 8. My home skips the roof row for condos, leaves out window units and evaporative coolers, and uses the same three colours.
 9. Propane gets its own rows at launch, worded to match the sources: S8 for Canada, S9 for the US.
-
 10. Propane rows keep the tank-valve step, as the sources say (approved). Both rows start with leaving and avoiding flames and switches.
 11. Gas type screen 13a is added to the intake spec, shown only for homes with gas.
 12. The Canadian name-shortening rule is approved. Where GeoNames has no name, the City line falls back to the province or state.
