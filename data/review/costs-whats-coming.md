@@ -105,3 +105,31 @@ US metal roof: no range until the Angi page is confirmed (decision 3).
 - **Sump pump:** keep $300–$1,200, because the forecast is about replacing a pump the buyer already has.
 - **"Well above" rule:** add the big-city note only when the cross-check top is 30% or more above ours; that covers Canada furnace and roof, not US furnace (HomeGuide $12,000 is 20% above $10,000).
 - **US gaps (boiler, tankless, cedar shake, flat roof):** take them from Angi if it unlocks, otherwise HomeGuide, matching decision 1, and drop the This Old House stand-ins.
+
+## US switched to HomeGuide (2026-11-30, later)
+
+Angi is skipped. HomeGuide is the US primary for every system and This Old House is the cross-check. Same rules: main cost table, and "can run higher in big cities" where the cross-check's top is 30% or more above ours. The earlier Angi rows stay in the JSON marked `skipped_by_decision`; the earlier This Old House and HomeGuide stand-ins were replaced by the rows below.
+
+| System (US) | PDF range (HomeGuide) | Note | HomeGuide page | This Old House cross-check |
+|---|---|---|---|---|
+| Water heater, tank | $600–$3,100 | | [water heater](https://homeguide.com/costs/water-heater-installation-cost), main table (40–50 gal) | $600–$1,800 for 40–50 gal ([page](https://www.thisoldhouse.com/plumbing/water-heater-installation-cost)) |
+| Water heater, tankless | $1,400–$5,600 | | [tankless](https://homeguide.com/costs/tankless-water-heater-installation-cost) | $1,200–$3,500 ([page](https://www.thisoldhouse.com/plumbing/tankless-water-heater-installation-cost)) |
+| Furnace, gas | $3,800–$12,000 | | [gas furnace](https://homeguide.com/costs/gas-furnace-prices) | $3,800–$10,000, but based on HomeAdvisor ([page](https://www.thisoldhouse.com/heating-cooling/furnace-cost)) |
+| Roof, asphalt | $7,500–$14,000 | | [roof replacement](https://homeguide.com/costs/roof-replacement-cost), by-type table | $10,319 average, 2,000 sq ft ([page](https://www.thisoldhouse.com/roofing/new-roof-cost)) |
+| Roof, metal | $7,500–$40,000 | | same table (metal page agrees) | $38,593 average |
+| Roof, cedar shake | $12,900–$28,200 | | same table | $26,302 average |
+| Roof, flat | $4,000–$16,800 | can run higher in big cities | [flat roof](https://homeguide.com/costs/flat-roof-replacement-cost) | $11,311–$37,709 ([page](https://www.thisoldhouse.com/roofing/flat-roof-replacement-cost)) |
+| Central AC | $5,000–$8,300 | | [AC](https://homeguide.com/costs/install-ac-unit-cost), main table, entry-level row | $6,345–$10,575 ([page](https://www.thisoldhouse.com/heating-cooling/air-conditioner-costs)), 27% above |
+| Sump pump | $400–$700 | can run higher in big cities | [sump pump](https://homeguide.com/costs/sump-pump-installation-cost), replacement section | $350–$1,000, credits Fixr and Angi ([page](https://www.thisoldhouse.com/plumbing/sump-pump-cost)) |
+| Boiler | $3,200–$9,000 | | [boiler](https://homeguide.com/costs/boiler-replacement-cost), installation cost table | $4,500–$10,000 ([page](https://www.thisoldhouse.com/heating-cooling/boiler-replacement-cost)) |
+
+Flags:
+- **US cedar shake:** HomeGuide contradicts itself. Its roof table says $12,900–$28,200, but its own cedar page says real cedar costs $25–$30 per sq ft, which is $50,000–$60,000 for a 2,000 sq ft roof.
+- **US sump pump:** the HomeGuide page was written in August 2023, the oldest in the set.
+- **US AC:** the main table's entry-level row is used. The same page lists central AC by type at $5,300–$10,500.
+
+My recommendations (one line each):
+- **US cedar shake:** show no range, same as Canada ("Costs vary widely. Get a quote from a licensed pro."), because HomeGuide's two pages disagree by about double.
+- **US sump pump note:** drop the big-city note, since the only cross-check above it leans on Angi data.
+- **AC at 27% above:** keep it without a note, unless you want the line at 25%.
+- **US heat pump:** not on your US list; if the PDF needs one, HomeGuide's AC page gives air-source $8,000–$15,000 installed.
