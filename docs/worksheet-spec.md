@@ -47,8 +47,8 @@ Each column says which field fills it, with a status tag:
   | readme.txt | 2,893 bytes | fff60148da20f4d182859d926518efa5b0f3949f3c3273a284901325f1f8f008 | licence text |
 
 - **Coverage against the climate lookup:** 1,630 of 1,643 FSAs and 33,642 of 33,791 ZCTAs have a GeoNames name. Canada is FSA-level only, which matches the lookup.
-- **Matching:** names are looked up by the buyer's own postal code, not by the climate lookup key. When there's no match, the City line shows the postal code's first part instead, e.g. "near T0A" (**Proposed**).
-- **Shortening (why the credit says "shortened"):** Canadian names often list neighbourhoods or regions. Examples: "Calgary (Penbrooke Meadows / Marlborough)", "Eastern Alberta (St. Paul)", "Outer Nunavut (Iqaluit)", "Downtown Toronto (Ryerson)". 540 of the 1,657 Canadian names have brackets. **Proposed rule:**
+- **Matching:** names are looked up by the buyer's own postal code, not by the climate lookup key. When GeoNames has no name (13 FSAs and 149 ZCTAs in the lookup), the City line falls back to the province or state, e.g. "in Nunavut" (decided). The province or state comes from the postal code's first letter in Canada and from the ZIP in the US; the source for that mapping is picked at the writer step.
+- **Shortening (why the credit says "shortened"):** Canadian names often list neighbourhoods or regions. Examples: "Calgary (Penbrooke Meadows / Marlborough)", "Eastern Alberta (St. Paul)", "Outer Nunavut (Iqaluit)", "Downtown Toronto (Ryerson)". 540 of the 1,657 Canadian names have brackets. **Rule (decided):**
   - Before the bracket is a city: keep the city ("near Calgary, AB").
   - Before the bracket is a region (Eastern, Central, Outer, Region and so on): use the first place in the bracket ("near St. Paul, AB").
   - Drop words like "Downtown".
@@ -249,7 +249,7 @@ Every "How" and "Where to look" line below comes from a page I opened and read o
 | Shutoff | Shows when | Where it is | How (one line) | Where to look |
 |---|---|---|---|---|
 | Main water shutoff | always | blank | "Close the main valve all the way. If it's stuck or won't close fully, have it replaced." (S4; S2 says to learn how to shut off your water) | "Where the main water line comes into the house. It's not the street valve in the box at the curb, which needs a special tool." (S4) In a condo, add: "Ask your building manager." |
-| Gas | `has_gas` **[new]** (any gas appliance: worked out from `heating_type`, `boiler_fuel`, `water_heater_type`, `has_gas_fireplace`, `has_gas_range` **[v2]**) and `gas_fuel` **[new]** is natural gas or not sure | blank | "If you smell gas or hear hissing, leave right away, leaving the door open behind you if you can do it without delay. Don't use phones, switches or lights. Once you're safely away, call your gas company's emergency line or 911." (S5) | "Your main gas valve is usually near the gas meter. If the gas is ever shut off, only a qualified professional should turn it back on." (S6, S4) |
+| Gas | `has_gas` **[new]** (any gas appliance: worked out from `heating_type`, `boiler_fuel`, `water_heater_type`, `has_gas_fireplace`, `has_gas_range` **[v2]**) and `gas_fuel` **[v2]** is natural gas or not sure | blank | "If you smell gas or hear hissing, leave right away, leaving the door open behind you if you can do it without delay. Don't use phones, switches or lights. Once you're safely away, call your gas company's emergency line or 911." (S5) | "Your main gas valve is usually near the gas meter. If the gas is ever shut off, only a qualified professional should turn it back on." (S6, S4) |
 | Propane, Canada | `has_gas` and `gas_fuel` is propane or not sure, Canadian buyers | blank | "If you smell propane: put out flames and don't use electronic devices. Get everyone out, and don't go back in until experts say it's safe. If it's safe to do so, shut off the main supply valve on your propane tank. Call your propane retailer; if you can't reach them, call fire services." (S8) | "On your propane tank. Ask your propane supplier how and where to shut off the outdoor supply and your indoor appliances." (S8) |
 | Propane, US | same, US buyers | blank | "If you smell propane: put out all flames. Get everyone out without using electric switches, appliances, thermostats or phones. Close the shutoff valve on the propane tank. Call your propane supplier or fire department from a cellphone or a neighbour's phone. Don't turn the propane back on or go back in until a propane technician or emergency crew says it's safe." (S9) | "On your propane tank. If you don't know how to shut it off, ask your propane supplier." (S9) |
 | Electrical panel | always | blank | "To cut all power, switch off each breaker first, then the main one. Never touch the panel with wet hands, on a damp floor, or if there's any water nearby." (S4, S2, S3) | "Write down where it is as part of your emergency plan." (S1) |
@@ -265,7 +265,7 @@ So, by the same rule as the gas line (match the source), the propane rows keep t
 - **Other sources checked:** TSSA (Ontario) and Technical Safety BC have no homeowner page on propane leaks, and npga.org has none either. propane.com (the US Propane Education & Research Council) sits behind a bot check, so I didn't read or cite it.
 - **The Texas source:** S9 is a state agency's homeowner pamphlet. It's the only US government source I found.
 
-**Natural gas or propane.** The intake can't tell the two apart: screen 4 says "gas/propane furnace", and the water heater, fireplace and stove answers just say "gas". **Proposed:** a follow-up intake screen, shown when the home has any gas appliance: "Is your gas natural gas or propane?" (natural gas, propane, not sure). That makes `gas_fuel` **[new]**. "Not sure" shows both the gas and the propane row. This changes [intake-stage1.md](intake-stage1.md), which I haven't edited.
+**Natural gas or propane.** The intake can't tell the two apart: screen 4 says "gas/propane furnace", and the water heater, fireplace and stove answers just say "gas". **Decided:** intake screen 13a, "Is your gas natural gas or propane?" (natural gas, propane, not sure). It only shows when the buyer chose gas heating, a gas water heater, a gas fireplace or a gas stove (see [intake-stage1.md](intake-stage1.md)). It feeds `gas_fuel` **[v2]**, and "not sure" shows both the gas and the propane row.
 
 ### Sources for the Emergency tab
 
@@ -370,7 +370,9 @@ One input object per buyer. All of it is **[new]** as a v2 contract, even where 
 8. My home skips the roof row for condos, leaves out window units and evaporative coolers, and uses the same three colours.
 9. Propane gets its own rows at launch, worded to match the sources: S8 for Canada, S9 for the US.
 
+10. Propane rows keep the tank-valve step, as the sources say (approved). Both rows start with leaving and avoiding flames and switches.
+11. Gas type screen 13a is added to the intake spec, shown only for homes with gas.
+12. The Canadian name-shortening rule is approved. Where GeoNames has no name, the City line falls back to the province or state.
+
 **Open, for Dapo:**
-10. **Propane rows include closing the tank valve,** because both propane sources say to. CPA adds "if it is safe to do so"; Texas doesn't. OK as written?
-11. **New intake screen** "Is your gas natural gas or propane?", so the right row shows. "Not sure" shows both. OK to add it to the Stage 1 intake spec?
-12. **Shortening Canadian GeoNames names** with the rule under [Place names](#place-names-geonames), plus a list of the names the rule can't handle for review. OK?
+13. **Another US propane source** (reported, US row not changed yet). The Mississippi State Fire Marshal's site hosts a homeowner sheet, "Propane Safety Information" (https://www.mid.ms.gov/sfm/pdf/PropaneSafetyInformation.pdf, read 2026-11-30). It says: put out flames, and don't operate lights, appliances or phones; leave the area immediately; turn off the main supply valve on the propane tank "if it is safe to do so"; call your propane retailer from a neighbour's home, or 911 or the fire department; don't return until the retailer says it's safe. The sheet is © 2005 Propane Education & Research Council: the state fire marshal publishes it, but the industry wrote it. Switch the US row to this source?

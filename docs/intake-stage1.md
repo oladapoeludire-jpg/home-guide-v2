@@ -1,6 +1,6 @@
 # Intake spec: Stage 1 (before the guide)
 
-Spec only; no form is built yet. Carried over from the Stage 1 intake approved in the old guide project (PRODUCT.md §12, approved 2026-11-09), updated in Step 7 (flood question moved here from Stage 2) and on 2026-11-28 (roof moved here from Stage 2, tick-box lists split into 7 grouped screens, email taken from Stripe checkout).
+Spec only; no form is built yet. Carried over from the Stage 1 intake approved in the old guide project (PRODUCT.md §12, approved 2026-11-09), updated in Step 7 (flood question moved here from Stage 2) and on 2026-11-28 (roof moved here from Stage 2, tick-box lists split into 7 grouped screens, email taken from Stripe checkout) and on 2026-11-30 (gas type follow-up 13a, for the worksheet's Emergency tab).
 
 ## Form rules
 - "Takes about 2 minutes" at the top, with a progress bar.
@@ -11,6 +11,8 @@ Spec only; no form is built yet. Carried over from the Stage 1 intake approved i
 ### Stage 1: before the guide (target under 2 minutes; updated 2026-11-28)
 
 One question or one group per screen. Every tick-box screen has a large "None of these" button. Email comes from Stripe checkout and isn't asked again.
+
+**Screen count:** 18 screens everyone sees (1–17 plus first name), and up to 3 follow-ups that show only when relevant (4a, 7a, 13a). That's 18 to 21 screens.
 
 | # | Screen | Answers | Feeds |
 |---|--------|---------|-------|
@@ -29,6 +31,7 @@ One question or one group per screen. Every tick-box screen has a large "None of
 | 11 | Heating and fire | wood fireplace, gas fireplace, wood stove, chimney, generator | `has_*` |
 | 12 | Air and water safety | whole-house humidifier, dehumidifier, radon system, water leak sensors | `has_*` |
 | 13 | Kitchen and laundry | dishwasher, garbage disposal, gas stove, clothes dryer | `has_*` |
+| 13a | *Only if the home has gas:* Is your gas natural gas or propane? | natural gas, propane, not sure | `gas_fuel` |
 | 14 | Roof and garage | gutters, skylights, attached garage | `has_*` |
 | 15 | Outdoor living | deck (wood / composite), porch, balcony, patio (concrete / pavers / stone), pergola or gazebo, gas grill | `has_*`, `deck_material`, `patio_material` |
 | 16 | Yard | lawn or garden, sprinkler system, fence, shed, retaining wall, trees that could reach the house or power lines | `has_*` |
@@ -46,3 +49,16 @@ Unticked well and septic mean city water and city sewer. Stage 2 no longer asks 
 
 ## Safe default
 Flood unanswered or "Not sure": treated as yes (the flood task shows). This replaces the old Stage 2 default ("region-level flood flag only").
+
+## Gas type question (screen 13a): when it shows and how the answer is used
+- **Shows only if** any of these was chosen:
+  - gas heating: gas/propane furnace on screen 4, or boiler with gas fuel on 4a;
+  - a gas water heater: gas tank or gas tankless on screen 6;
+  - a ticked gas appliance: gas fireplace on screen 11, or gas stove on screen 13.
+- It comes after screen 13, so every gas appliance has already been asked.
+- **The gas grill (screen 15) doesn't trigger it.** A grill usually runs on its own cylinder, not the home's gas supply.
+- **Feeds** `gas_fuel`, which the worksheet's Emergency tab uses (see [worksheet-spec.md](worksheet-spec.md)):
+  - natural gas → the Gas row;
+  - propane → the Propane row;
+  - not sure, or skipped → both rows.
+- Homes with no gas appliance never see the screen and get neither row.
