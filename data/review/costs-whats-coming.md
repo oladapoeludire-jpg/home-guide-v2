@@ -1,0 +1,81 @@
+# What's coming: cost range sources
+
+Report only. Pages read 2026-11-30. Machine-readable version: [`data/costs/whats-coming-sources.json`](../costs/whats-coming-sources.json). Nothing in `data/tasks/`, `data/raw/` or the worksheet spec changed. Cost ranges stay in the PDF only.
+
+There was no cost data in v2 before this (the old project's `systems.json` has different, unsourced numbers and wasn't used), so this is a new file.
+
+## Headline
+
+- **Canada (HomeStars):** all 5 figures you listed are on their pages, but every page also gives other, higher figures somewhere else on the same page. The biggest gap is AC and heat pump.
+- **US (Angi):** none verified. Every Angi page shows a Cloudflare "Verify you are human" check, in the browser and with curl. I didn't try to get past it. The URLs below are exactly as search results gave them.
+- **Cross-checks:** Canada furnace (Home Depot Canada) and roof (IKO) and US furnace (HomeGuide) and roof (This Old House) found. US metal roof shows a big difference.
+
+## Canada (CAD, HomeStars)
+
+All pages say "Updated on 21/08/2026".
+
+| System | Your figure | Page quote | Status | Same page also says |
+|---|---|---|---|---|
+| Water heater, tank | $1,200–$2,800+ | "a standard hot water tank replacement typically costs $1,200 to $2,800+" ([page](https://www.homestars.com/heating/price-guides/hot-water-tank-replacement-cost)) | on page, conflict | tables: $1,100 to $3,000+ |
+| Water heater, tankless | $3,500–$6,500+ | "tankless systems generally run $3,500 to $6,500+" (same page) | on page, conflict | tables: $3,000 to $6,500+ |
+| Furnace | $4,000–$6,750 | "The average total cost ranges between $4,000 and $6,750" ([page](https://www.homestars.com/heating/price-guides/furnace-replacement-cost)) | on page, conflict | intro "around $4,000 and $7,000+"; installation section "between $4,000 and $7,500"; not gas-specific |
+| Roof, asphalt | $5,000–$15,000 | "between $5,000 and $15,000" ([page](https://www.homestars.com/roofing/price-guides/roofing-cost)) | on page, conflict | per-size table, national average: $10,000–$24,000 for 2,000 sq ft |
+| Roof, metal | $10,000–$30,000 | "ranging from $10,000 to $30,000" (same page) | on page, conflict | per-size table: $13,000–$28,000 for 2,000 sq ft |
+| Central AC | $3,000–$7,000 | "Central air conditioners usually cost $3,000 to $7,000" ([page](https://www.homestars.com/heating/price-guides/heating-cooling-cost)) | FAQ only | **cost table: $5,000 – $8,000** |
+| Heat pump | $4,000–$8,000 | "heat pumps typically run $4,000 to $8,000" (same page) | FAQ only | **cost table: $7,500 – $15,000+** |
+| Sump pump | $300–$1,200 | "The sump pump replacement cost in Canada ranges from $300 to $1,200" ([page](https://www.homestars.com/home-constructions-renovations/price-guides/sump-pump-cost)) | on page | this is replacement; new installs $700–$2,000; headline "around $1,200" |
+
+The sump pump page lives under `home-constructions-renovations/`, not `heating/`.
+
+## US (USD, Angi): not verified
+
+All blocked by the bot check. Nothing below was read.
+
+| System | Your figure | URL from search |
+|---|---|---|
+| Water heater | $881–$1,827 | https://angi.com/articles/how-much-does-water-heater-installation-cost.htm |
+| Furnace, gas | $3,800–$10,000 | https://www.angi.com/articles/common-gas-furnace-prices.htm |
+| Roof, overall | $5,910–$13,392 | https://www.angi.com/articles/how-much-does-roof-replacement-cost.htm |
+| Roof, metal | $6,043–$18,345 | https://www.angi.com/articles/how-much-does-metal-roofing-cost.htm |
+| Roof, asphalt | (you asked if it exists) | https://www.angi.com/articles/how-much-does-shingle-roof-cost.htm (yes, a separate shingle page exists) |
+| AC | $3,887–$8,073; ductwork $3,000–$7,500 | https://www.angi.com/articles/how-much-does-installing-new-ac-cost.htm |
+| Sump pump | $309–$755 | https://www.angi.com/articles/how-much-does-sump-pump-replacement-cost.htm |
+| Boiler (gap) | – | https://www.angi.com/articles/how-much-does-boiler-installation-cost.htm |
+| Tankless (gap) | – | https://www.angi.com/articles/how-much-does-tankless-water-heater-cost.htm |
+| Cedar shake (gap) | – | https://www.angi.com/articles/how-much-does-cedar-shake-roof-cost.htm |
+| Flat roof (gap) | – | https://www.angi.com/articles/how-much-does-flat-roof-replacement-cost.htm |
+
+Unverified hint: search snippets for the water heater page showed $883–$1,807 (labelled 2024 data), and a sister page showed $881–$1,826. Your $881–$1,827 may have moved slightly. Needs the live page.
+
+## Gaps
+
+| Gap | Country | Source | Figure | Note |
+|---|---|---|---|---|
+| Boiler | CA | [Enercare 2026 Boilers Buyer's Guide](https://www.enercare.ca/ontario/heating/buyers-guide-boilers) | "starts at approximately $11,750" | One Ontario installer's starting price, not a range. HomeStars has no boiler price guide. |
+| Cedar shake | CA | [HomeStars new roof cost](https://www.homestars.com/roofing/price-guides/new-roof-cost) | $14 – $20 per sq ft | Per sq ft only. HomeStars' [roof replacement page](https://www.homestars.com/roofing/price-guides/roof-replacement) says $7 - $15. I didn't multiply into totals. |
+| Flat roof | CA | HomeStars new roof cost (above) | $7 – $12+ per sq ft (EPDM/TPO) | Per sq ft only. |
+| Boiler | US | [HomeGuide](https://homeguide.com/costs/boiler-replacement-cost) | $3,200 to $9,000 | Readable stand-in while Angi is blocked. |
+| Tankless | US | [HomeGuide](https://homeguide.com/costs/tankless-water-heater-installation-cost) | $1,400 to $5,600 | Gas $2,100–$5,600, electric $1,400–$3,000. Stand-in. |
+| Cedar shake | US | [This Old House](https://www.thisoldhouse.com/roofing/new-roof-cost) | $26,302 average (2,000 sq ft) | Average only. Stand-in. |
+| Flat roof | US | [This Old House](https://www.thisoldhouse.com/roofing/flat-roof-replacement-cost) | $11,311 to $37,709 (2,000 sq ft) | Stand-in. Angi snippet (unverified) was far lower, $3,332–$11,558. |
+
+## Cross-checks (independent of Angi Inc.)
+
+HomeStars, Angi and HomeAdvisor are all Angi Inc. brands, so I rejected any second source that credits one of them (list in the JSON).
+
+| System | Country | Source | Figure | Versus your figure |
+|---|---|---|---|---|
+| Furnace | CA | [Home Depot Canada](https://www.homedepot.ca/en/home/ideas-how-to/heating-and-cooling/cost-install-gas-furnace.html) | $4,100 to $9,500 installed, average $6,800 | High end $2,750 above HomeStars' $6,750. |
+| Roof | CA | [IKO](https://www.iko.com/na/blog/how-much-does-a-new-roof-cost/) | city ranges: Toronto $7,000–$31,000, B.C. $7,000–$26,000, Calgary $6,000–$21,000, Montreal $6,000–$26,000 CAD | **High ends roughly double** HomeStars' $15,000 asphalt top. Material not stated for Canada. |
+| Furnace | US | [HomeGuide](https://homeguide.com/costs/gas-furnace-prices) | $3,800 to $12,000 installed | Same low end, high end $2,000 above. |
+| Roof | US | [This Old House](https://www.thisoldhouse.com/roofing/new-roof-cost) (Homewyse data) | averages for 2,000 sq ft: asphalt $10,319, metal $38,593 | Asphalt fits inside Angi's listed range. **Metal average is about double** the top of Angi's listed $6,043–$18,345. |
+
+Rejected as not independent: Carrier Canada furnace and HVAC pages (credit HomeAdvisor; the CAD figures are the US $3,800–$10,000 × 1.35), Carrier Canada boiler (US This Old House figure, no currency), Carrier US furnace pages, and This Old House's furnace page (all HomeAdvisor-based).
+
+## Your decisions
+
+1. **Angi:** you could tick the "Verify you are human" box yourself in the browser pane, then I can read the pages; or save them from Safari, as with the StatCan file; or drop Angi for HomeGuide / This Old House.
+2. **HomeStars conflicts:** keep your intro/FAQ figures, or use the table figures (AC $5,000–$8,000, heat pump $7,500–$15,000+)?
+3. **Roof spread:** IKO's Canadian and This Old House's US metal figures are well above the current ranges. Widen, or keep and footnote?
+4. **Cedar shake and flat roof in Canada:** only per-sq-ft rates exist. Show a per-sq-ft line, or work out a total for a typical roof size?
+5. **Canadian boiler:** one Ontario starting price only. Use it, or leave boiler without a cost?
