@@ -244,14 +244,14 @@ One printable page: portrait, fit to one page, print area set, gridlines off. Bl
 
 ### Shutoffs
 
-Every "How" and "Where to look" line below comes from a page I opened and read on 2026-11-30 (sources S1–S9 in the next table). The lines say only what the sources say. Where no source covers something, the line gives no instructions and points the buyer to someone who can show them.
+Every "How" and "Where to look" line below comes from a page I opened and read on 2026-11-30 (sources S1–S10 in the next table). The lines say only what the sources say. Where no source covers something, the line gives no instructions and points the buyer to someone who can show them.
 
 | Shutoff | Shows when | Where it is | How (one line) | Where to look |
 |---|---|---|---|---|
 | Main water shutoff | always | blank | "Close the main valve all the way. If it's stuck or won't close fully, have it replaced." (S4; S2 says to learn how to shut off your water) | "Where the main water line comes into the house. It's not the street valve in the box at the curb, which needs a special tool." (S4) In a condo, add: "Ask your building manager." |
 | Gas | `has_gas` **[new]** (any gas appliance: worked out from `heating_type`, `boiler_fuel`, `water_heater_type`, `has_gas_fireplace`, `has_gas_range` **[v2]**) and `gas_fuel` **[v2]** is natural gas or not sure | blank | "If you smell gas or hear hissing, leave right away, leaving the door open behind you if you can do it without delay. Don't use phones, switches or lights. Once you're safely away, call your gas company's emergency line or 911." (S5) | "Your main gas valve is usually near the gas meter. If the gas is ever shut off, only a qualified professional should turn it back on." (S6, S4) |
 | Propane, Canada | `has_gas` and `gas_fuel` is propane or not sure, Canadian buyers | blank | "If you smell propane: put out flames and don't use electronic devices. Get everyone out, and don't go back in until experts say it's safe. If it's safe to do so, shut off the main supply valve on your propane tank. Call your propane retailer; if you can't reach them, call fire services." (S8) | "On your propane tank. Ask your propane supplier how and where to shut off the outdoor supply and your indoor appliances." (S8) |
-| Propane, US | same, US buyers | blank | "If you smell propane: put out all flames. Get everyone out without using electric switches, appliances, thermostats or phones. Close the shutoff valve on the propane tank. Call your propane supplier or fire department from a cellphone or a neighbour's phone. Don't turn the propane back on or go back in until a propane technician or emergency crew says it's safe." (S9) | "On your propane tank. If you don't know how to shut it off, ask your propane supplier." (S9) |
+| Propane, US | same, US buyers | blank | "If you smell propane: no flames or sparks. Put out all smoking materials and open flames, and don't operate lights, appliances or phones. Leave the area immediately and get everyone out. Turn off the main supply valve on your propane tank if it is safe to do so. From a neighbour's home, call your propane retailer; if you can't reach them, call 911 or the fire department. Don't go back until your propane retailer says it's safe." (S10; S9 agrees) | "On your propane tank. If you don't know how to shut it off, ask your propane supplier." (S9) |
 | Electrical panel | always | blank | "To cut all power, switch off each breaker first, then the main one. Never touch the panel with wet hands, on a damp floor, or if there's any water nearby." (S4, S2, S3) | "Write down where it is as part of your emergency plan." (S1) |
 | Furnace switch | `heating_type` = gas, oil or electric furnace **[v2]**. Boilers are left out: no source covers a boiler switch. | blank | "Turn this switch off before opening the furnace, and close the access panel before turning it back on." (S7) | "Ask your heating technician to show you at the next service." (no source gives a location) |
 
@@ -261,7 +261,7 @@ Every "How" and "Where to look" line below comes from a page I opened and read o
 - **Canadian Propane Association (S8):** "if it is safe to do so".
 - **Railroad Commission of Texas (S9):** without that condition.
 
-So, by the same rule as the gas line (match the source), the propane rows keep the valve step, worded as each source words it. Canada uses S8 and the US uses S9.
+So, by the same rule as the gas line (match the source), the propane rows keep the valve step, worded as each source words it. Canada uses S8. The US uses S10, the Mississippi State Fire Marshal sheet (main source, with "if it is safe to do so"), and S9, Texas, as a second source (decided).
 - **Other sources checked:** TSSA (Ontario) and Technical Safety BC have no homeowner page on propane leaks, and npga.org has none either. propane.com (the US Propane Education & Research Council) sits behind a bot check, so I didn't read or cite it.
 - **The Texas source:** S9 is a state agency's homeowner pamphlet. It's the only US government source I found.
 
@@ -282,6 +282,7 @@ All retrieved 2026-11-30. When the writer step is built, each one goes into the 
 | S7 | Enbridge Gas | Heating With Gas \| Ontario \| Enbridge Gas | https://www.enbridgegas.com/ontario/using-natural-gas/heating-with-gas | CA | Always turn off the power switch before opening your furnace; close the access panel before switching it back on. |
 | S8 | Canadian Propane Association | Wildfires Safety For Propane Users (fact sheet, PDF, 2023) | https://propane.ca/wp-content/uploads/2023/06/CPA_Wildfires-Safety-Fact-Sheet-2023.pdf | CA | "Any time you smell propane": flames out; people out, don't go back in until experts say it is safe; propane off if it is safe to do so, at the main supply valve on the tank; call your propane retailer, or fire services if you can't reach them; don't use the system until a qualified inspector checks it. Also: know how and where to shut off the outdoor propane supply and indoor appliances; ask your propane supplier. |
 | S9 | Railroad Commission of Texas, Alternative Fuels Research & Education Division | Propane Safety Tips for the Home (pamphlet, PDF) | https://www.rrc.texas.gov/media/rtyfcsh0/homesafehome.pdf | US | "What to do if you smell gas": put out flames; everyone leaves without using electric switches, appliances, thermostats or telephones; close the gas shutoff valve on the propane tank or cylinder; call your propane supplier and/or fire department from a cellphone or a neighbour's phone; don't reopen the supply valve or re-enter until a technician or emergency personnel say it's safe. Also: know how to shut off the gas supply from your tank; ask your propane supplier if you don't. |
+| S10 | Mississippi Insurance Department, State Fire Marshal (publisher); written by the Propane Education & Research Council (© 2005, PRC 003121) | Propane Safety Information (PDF) | https://www.mid.ms.gov/sfm/pdf/PropaneSafetyInformation.pdf | US | "If you smell gas": no flames or sparks (put out smoking materials and open flames; don't operate lights, appliances, telephones or cell phones); leave the area immediately, get everyone out; turn off the main gas supply valve on your propane tank if it is safe to do so; from a neighbour's home call your propane retailer, or 911 or the local fire department; don't return until the retailer says it's safe; get the system checked before using appliances. **Note:** an industry body (PERC) wrote the sheet, and the state fire marshal publishes it. |
 
 ### Who to call
 
@@ -368,10 +369,11 @@ One input object per buyer. All of it is **[new]** as a v2 contract, even where 
 6. The task page column is hidden until task pages exist.
 7. All lifespans get their own sourcing step before the writer step.
 8. My home skips the roof row for condos, leaves out window units and evaporative coolers, and uses the same three colours.
-9. Propane gets its own rows at launch, worded to match the sources: S8 for Canada, S9 for the US.
+9. Propane gets its own rows at launch, worded to match the sources: S8 for Canada; for the US, S10 (Mississippi State Fire Marshal, main) with S9 (Texas) second.
 10. Propane rows keep the tank-valve step, as the sources say (approved). Both rows start with leaving and avoiding flames and switches.
 11. Gas type screen 13a is added to the intake spec, shown only for homes with gas.
 12. The Canadian name-shortening rule is approved. Where GeoNames has no name, the City line falls back to the province or state.
 
-**Open, for Dapo:**
-13. **Another US propane source** (reported, US row not changed yet). The Mississippi State Fire Marshal's site hosts a homeowner sheet, "Propane Safety Information" (https://www.mid.ms.gov/sfm/pdf/PropaneSafetyInformation.pdf, read 2026-11-30). It says: put out flames, and don't operate lights, appliances or phones; leave the area immediately; turn off the main supply valve on the propane tank "if it is safe to do so"; call your propane retailer from a neighbour's home, or 911 or the fire department; don't return until the retailer says it's safe. The sheet is © 2005 Propane Education & Research Council: the state fire marshal publishes it, but the industry wrote it. Switch the US row to this source?
+13. The US propane row uses the Mississippi State Fire Marshal sheet (S10) as the main source, worded as the sheet says, with Texas (S9) kept as a second source.
+
+Nothing is open on this spec.
