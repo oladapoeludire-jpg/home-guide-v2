@@ -1,6 +1,6 @@
 # Worksheet spec: the buyer's Google Sheet and Excel file
 
-Spec only; nothing is built yet. Written 2026-11-30 after the climate step was approved (0efb724). Updated the same day with Dapo's decisions: a seasonal repeat type, after-storm tasks kept off My tasks, GeoNames place names (licence checked, not yet used), and sourced Emergency lines.
+Spec only; nothing is built yet. Written 2026-11-30 after the climate step was approved (0efb724). Updated the same day with two rounds of Dapo's decisions: a seasonal repeat type, after-storm tasks kept off My tasks, GeoNames place names (approved and downloaded), sourced Emergency lines including propane, and my four recommendations (approved).
 
 The buyer gets one workbook in two formats, a Google Sheet and an Excel (.xlsx) file, with the same tabs, columns, formulas and colours in both. Anything marked **Proposed** is my default for a case the brief doesn't cover; each one is listed under [Decisions and open questions](#decisions-and-open-questions).
 
@@ -35,12 +35,26 @@ Each column says which field fills it, with a status tag:
 - **Currency** shows in the Service log cost column heading, "Cost (CAD)" or "Cost (USD)", with the number format `$#,##0.00`.
 - **Temperatures:** no column holds one today, because no task title or field has a temperature. The rule covers any temperature the Start here text uses.
 
-**Place names (GeoNames).** <a id="place-names-geonames"></a>The City line on Start here shows "near [place]". The place comes from the GeoNames postal code files.
-- **Licence:** the GeoNames postal code readme (https://download.geonames.org/export/zip/readme.txt, read 2026-11-30) says the data is under a Creative Commons Attribution 4.0 licence (CC BY 4.0). CC BY 4.0 allows commercial use.
-- **Credit needed:** credit GeoNames. The readme says a link to www.geonames.org is enough. CC BY 4.0 also asks for a link to the licence and a note if the data was changed. Proposed credit, at the foot of Start here and in the PDF: "Place names from GeoNames (www.geonames.org), CC BY 4.0, shortened for display."
-- **What it covers:** the main file has only the first three characters of Canadian postal codes (the FSA), which matches the climate lookup. Full Canadian codes are in a separate file, which we don't need. US rows are 5-digit ZIPs.
-- **Matching:** names are looked up by the buyer's own postal code, not by the climate lookup key. When there's no match, the City line shows the postal code's first part instead (**Proposed**).
-- The data comes "as is", with no promise of accuracy. **Not downloaded or used yet**, as Dapo asked.
+**Place names (GeoNames).** <a id="place-names-geonames"></a>The City line on Start here shows "near [place]". The place comes from the GeoNames postal code files (approved by Dapo 2026-11-30).
+- **Licence:** the GeoNames postal code readme (https://download.geonames.org/export/zip/readme.txt, read 2026-11-30) says the data is under a Creative Commons Attribution 4.0 licence (CC BY 4.0), which allows commercial use. The data comes "as is", with no promise of accuracy.
+- **Credit (decided):** on a credits page on the website and at the foot of the Start here tab: "Place names from [GeoNames](https://www.geonames.org), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Names have been shortened." In the sheet, the two links use HYPERLINK.
+- **Downloaded 2026-11-30** to `~/home-guide-climate-raw/geonames/`, outside the repo with the other raw data. The files:
+
+  | File | Size | SHA-256 | Rows |
+  |---|---|---|---|
+  | CA.zip | 37,561 bytes | 8bb994c38dd017d7850998d99f9c8191d84387f887cccc70f3696210f1748d0f | 1,657 rows covering 1,653 FSAs |
+  | US.zip | 634,328 bytes | eed15db228d5765a4ebdeecc09f6bec18dad13ba15d7564bd2aab92329368699 | 41,490 rows covering 41,488 ZIPs |
+  | readme.txt | 2,893 bytes | fff60148da20f4d182859d926518efa5b0f3949f3c3273a284901325f1f8f008 | licence text |
+
+- **Coverage against the climate lookup:** 1,630 of 1,643 FSAs and 33,642 of 33,791 ZCTAs have a GeoNames name. Canada is FSA-level only, which matches the lookup.
+- **Matching:** names are looked up by the buyer's own postal code, not by the climate lookup key. When there's no match, the City line shows the postal code's first part instead, e.g. "near T0A" (**Proposed**).
+- **Shortening (why the credit says "shortened"):** Canadian names often list neighbourhoods or regions. Examples: "Calgary (Penbrooke Meadows / Marlborough)", "Eastern Alberta (St. Paul)", "Outer Nunavut (Iqaluit)", "Downtown Toronto (Ryerson)". 540 of the 1,657 Canadian names have brackets. **Proposed rule:**
+  - Before the bracket is a city: keep the city ("near Calgary, AB").
+  - Before the bracket is a region (Eastern, Central, Outer, Region and so on): use the first place in the bracket ("near St. Paul, AB").
+  - Drop words like "Downtown".
+  - Add the province or state code.
+  - The writer step builds this as a reviewed name table, with a list of the names the rule can't handle for a person to check.
+  - US names are single places ("Akutan, AK") and only need the state code.
 
 **Labels.** Plain English and sentence case, with no codes or field names visible. Each tab freezes its header row and puts a filter on it.
 
@@ -58,12 +72,14 @@ Each column says which field fills it, with a status tag:
 5. Fill in the Emergency tab and print it. Keep it near your main water shutoff or on the fridge.
 6. Add your contractors once. Their names and numbers show up on the Emergency tab.
 
+**Credits** (foot of the tab): the GeoNames credit above.
+
 **Your home:**
 
 | Label | Shows | Field |
 |---|---|---|
 | First name | e.g. "Dana" | intake "First name" (no key in the v2 spec yet; propose `first_name`) **[new]** |
-| City | "near [place]", e.g. "near Calgary, AB" | `place_name` **[new]**, from GeoNames postal code data (see [Place names](#place-names-geonames)). Not downloaded or used yet. |
+| City | "near [place]", e.g. "near Calgary, AB" | `place_name` **[new]**, from GeoNames postal code data (see [Place names](#place-names-geonames)). |
 | Home type | Detached, Townhouse, Condo, Mobile home | `home_type` **[v2]**. "Not sure" shows as Detached, the old default (`intake.py`) **[old]**. |
 | Year built | Before 1950, 1950–79, 1980–99, 2000–14, 2015 or later, Not sure | `year_built` **[v2]** (range label, not a year) |
 
@@ -86,7 +102,7 @@ One row per task the plan selected, never repeated by month. Rows are sorted by 
 | E | Last done | **yes** (date, warning only) | blank at build | — |
 | F | Next due | no | formula | uses K–Y |
 | G | Status | no | formula | uses D, E, F |
-| H | Task page | no | `=HYPERLINK(url,"Open")` | `task_url` **[new]**. No task pages exist yet. |
+| H | Task page | no | `=HYPERLINK(url,"Open")` | `task_url` **[new]**. Hidden until task pages exist (decided); the writer shows it once `task_url` is filled in. |
 | I | Notes | **yes** | blank at build | — |
 | J | (hidden) Task ID | no | text | `id` **[v2]** |
 | K | (hidden) Plan date 1 | no | date | the plan's first upcoming date for this task: `Occurrence.date` / `Task.once_date` **[old]** |
@@ -115,7 +131,7 @@ How each `frequency` value maps when the file is built:
 |---|---|---|
 | `once` (10) | any | One time |
 | `yearly` (91) | climate anchor | Climate event |
-| `yearly` (22) | flexible | **Proposed:** Every 365 days |
+| `yearly` (22) | flexible | Every 365 days (decided) |
 | `twice_yearly` (17) | two anchors | Climate event (two plan dates in K and L) |
 | `every_n_years` (10) | climate anchor | Climate event, every N years (N = `every_years`) |
 | `every_n_years` (1, wh-anode-check) | flexible | Every 1095 days (N × 365) |
@@ -174,13 +190,13 @@ One row per big system the home has. There are no cost ranges here; they stay in
 
 | System | Shows when | Type field |
 |---|---|---|
-| Roof | any home except condo (**Proposed**: condo owners rarely own the roof) | `roof_material` **[v2]** |
+| Roof | any home except condo (decided) | `roof_material` **[v2]** |
 | Heating | `heating_type` isn't "not sure" or "other" | `heating_type` **[v2]**, `boiler_fuel` **[v2]** |
 | Water heater | `water_heater_type` isn't "not sure" | `water_heater_type` **[v2]** |
 | Air conditioning | `cooling_type` = central AC, or a heat pump or mini-split for cooling when heating isn't the same unit | `cooling_type` **[v2]** |
 | Sump pump | `has_sump_pump` | `has_sump_pump` **[v2]** |
 
-A heat pump or mini-split used for both heating and cooling gets one row (Heating), as in the old engine. Window units and evaporative coolers get no row (**Proposed**).
+A heat pump or mini-split used for both heating and cooling gets one row (Heating), as in the old engine. Window units and evaporative coolers get no row (decided).
 
 ### Columns
 
@@ -205,7 +221,7 @@ F2  =IF(OR(D2="",K2=""),"",IF(D2>=K2,"Plan to replace",IF(OR(D2>=0.6*K2,AND(B2=I
 
 That is the old engine's rule (`build_systems`): age at or past the low end of the life means "Plan to replace", at least 60% of it means "Watch", and a system assumed to have been replaced is at least Watch. The Watch floor drops away once the buyer types a different year, and Source then switches to "You told us".
 
-**Proposed colours:** OK green, Watch yellow, Plan to replace red, using the same fills as My tasks.
+**Colours (decided):** OK green, Watch yellow, Plan to replace red, using the same fills as My tasks.
 
 ### Year installed rule (filled at build)
 
@@ -218,7 +234,7 @@ That is the old engine's rule (`build_systems`): age at or past the low end of t
 
 ### Lifespan gaps
 
-v2 has no systems file. The old `systems.json` (unsourced) and PRODUCT §6.1 cover gas furnace, oil furnace, boiler, heat pump/mini-split, central AC, gas and electric tank water heaters, tankless water heater (§6.1 only) and the five roof types (§6.1; `systems.json` has asphalt only). There's no figure anywhere for electric furnace, electric baseboard, in-floor heating, wood stove, heat pump water heater or sump pump. A v2 `data/systems.json` **[new]** with verified sources is needed before the writer step. Until a system has a figure, Typical life and Status stay blank.
+v2 has no systems file. The old `systems.json` (unsourced) and PRODUCT §6.1 cover gas furnace, oil furnace, boiler, heat pump/mini-split, central AC, gas and electric tank water heaters, tankless water heater (§6.1 only) and the five roof types (§6.1; `systems.json` has asphalt only). There's no figure anywhere for electric furnace, electric baseboard, in-floor heating, wood stove, heat pump water heater or sump pump. A v2 `data/systems.json` **[new]** with verified sources for every lifespan, including the ones already listed, is its own step before the writer step (decided). Until a system has a figure, Typical life and Status stay blank.
 
 ---
 
@@ -228,18 +244,28 @@ One printable page: portrait, fit to one page, print area set, gridlines off. Bl
 
 ### Shutoffs
 
-Every "How" and "Where to look" line below comes from a page I opened and read on 2026-11-30 (sources S1–S7 in the next table). The lines say only what the sources say. Where no source covers something, the line gives no instructions and points the buyer to someone who can show them.
+Every "How" and "Where to look" line below comes from a page I opened and read on 2026-11-30 (sources S1–S9 in the next table). The lines say only what the sources say. Where no source covers something, the line gives no instructions and points the buyer to someone who can show them.
 
 | Shutoff | Shows when | Where it is | How (one line) | Where to look |
 |---|---|---|---|---|
 | Main water shutoff | always | blank | "Close the main valve all the way. If it's stuck or won't close fully, have it replaced." (S4; S2 says to learn how to shut off your water) | "Where the main water line comes into the house. It's not the street valve in the box at the curb, which needs a special tool." (S4) In a condo, add: "Ask your building manager." |
-| Gas | the home has natural gas: a gas furnace, gas boiler, gas water heater, gas fireplace or gas stove. That's `has_gas` **[new]**, worked out from `heating_type`, `boiler_fuel`, `water_heater_type`, `has_gas_fireplace` and `has_gas_range` **[v2]**. | blank | "If you smell gas or hear hissing, leave right away, leaving the door open behind you if you can do it without delay. Don't use phones, switches or lights. Once you're safely away, call your gas company's emergency line or 911." (S5) | "Your main gas valve is usually near the gas meter. If the gas is ever shut off, only a qualified professional should turn it back on." (S6, S4) |
+| Gas | `has_gas` **[new]** (any gas appliance: worked out from `heating_type`, `boiler_fuel`, `water_heater_type`, `has_gas_fireplace`, `has_gas_range` **[v2]**) and `gas_fuel` **[new]** is natural gas or not sure | blank | "If you smell gas or hear hissing, leave right away, leaving the door open behind you if you can do it without delay. Don't use phones, switches or lights. Once you're safely away, call your gas company's emergency line or 911." (S5) | "Your main gas valve is usually near the gas meter. If the gas is ever shut off, only a qualified professional should turn it back on." (S6, S4) |
+| Propane, Canada | `has_gas` and `gas_fuel` is propane or not sure, Canadian buyers | blank | "If you smell propane: put out flames and don't use electronic devices. Get everyone out, and don't go back in until experts say it's safe. If it's safe to do so, shut off the main supply valve on your propane tank. Call your propane retailer; if you can't reach them, call fire services." (S8) | "On your propane tank. Ask your propane supplier how and where to shut off the outdoor supply and your indoor appliances." (S8) |
+| Propane, US | same, US buyers | blank | "If you smell propane: put out all flames. Get everyone out without using electric switches, appliances, thermostats or phones. Close the shutoff valve on the propane tank. Call your propane supplier or fire department from a cellphone or a neighbour's phone. Don't turn the propane back on or go back in until a propane technician or emergency crew says it's safe." (S9) | "On your propane tank. If you don't know how to shut it off, ask your propane supplier." (S9) |
 | Electrical panel | always | blank | "To cut all power, switch off each breaker first, then the main one. Never touch the panel with wet hands, on a damp floor, or if there's any water nearby." (S4, S2, S3) | "Write down where it is as part of your emergency plan." (S1) |
 | Furnace switch | `heating_type` = gas, oil or electric furnace **[v2]**. Boilers are left out: no source covers a boiler switch. | blank | "Turn this switch off before opening the furnace, and close the access panel before turning it back on." (S7) | "Ask your heating technician to show you at the next service." (no source gives a location) |
 
 **The gas line on purpose leaves out turning the valve.** Enbridge Gas (S5) says to leave and call once you're safely away, and not to try to deal with the leak yourself. Ready.gov (S4) and PG&E (S6) do tell people to turn the gas off at the outside valve if they can. Following Dapo's rule, the line follows the leave-and-call advice and never tells people to turn the valve. Enbridge serves Ontario, Quebec and several US states, so the same line works in both countries.
 
-**Propane** isn't covered. S5 is about natural gas, and the intake lumps "gas/propane furnace" together. Until a propane source is found, the Gas row shows only for natural gas appliances, and propane homes get no gas row (open item below).
+**Propane follows its sources, and they say to close the tank valve.** Unlike Enbridge's natural gas advice, both official propane sources tell people to shut off the tank:
+- **Canadian Propane Association (S8):** "if it is safe to do so".
+- **Railroad Commission of Texas (S9):** without that condition.
+
+So, by the same rule as the gas line (match the source), the propane rows keep the valve step, worded as each source words it. Canada uses S8 and the US uses S9.
+- **Other sources checked:** TSSA (Ontario) and Technical Safety BC have no homeowner page on propane leaks, and npga.org has none either. propane.com (the US Propane Education & Research Council) sits behind a bot check, so I didn't read or cite it.
+- **The Texas source:** S9 is a state agency's homeowner pamphlet. It's the only US government source I found.
+
+**Natural gas or propane.** The intake can't tell the two apart: screen 4 says "gas/propane furnace", and the water heater, fireplace and stove answers just say "gas". **Proposed:** a follow-up intake screen, shown when the home has any gas appliance: "Is your gas natural gas or propane?" (natural gas, propane, not sure). That makes `gas_fuel` **[new]**. "Not sure" shows both the gas and the propane row. This changes [intake-stage1.md](intake-stage1.md), which I haven't edited.
 
 ### Sources for the Emergency tab
 
@@ -254,13 +280,16 @@ All retrieved 2026-11-30. When the writer step is built, each one goes into the 
 | S5 | Enbridge Gas | Smell Natural Gas \| Enbridge Gas | https://www.enbridgegas.com/safety/smell-gas | CA, US | Leave immediately, leaving doors and windows open if you can do so safely without delay; once safely away, call the emergency line or 911; don't use phones, switches or electronics, or turn lights or appliances on or off; don't search for the leak. |
 | S6 | PG&E | Gas Safety \| PG&E | https://www.pge.com/en/outages-and-safety/safety/gas-safety.html | US | The main gas shutoff valve is normally near the gas meter. |
 | S7 | Enbridge Gas | Heating With Gas \| Ontario \| Enbridge Gas | https://www.enbridgegas.com/ontario/using-natural-gas/heating-with-gas | CA | Always turn off the power switch before opening your furnace; close the access panel before switching it back on. |
+| S8 | Canadian Propane Association | Wildfires Safety For Propane Users (fact sheet, PDF, 2023) | https://propane.ca/wp-content/uploads/2023/06/CPA_Wildfires-Safety-Fact-Sheet-2023.pdf | CA | "Any time you smell propane": flames out; people out, don't go back in until experts say it is safe; propane off if it is safe to do so, at the main supply valve on the tank; call your propane retailer, or fire services if you can't reach them; don't use the system until a qualified inspector checks it. Also: know how and where to shut off the outdoor propane supply and indoor appliances; ask your propane supplier. |
+| S9 | Railroad Commission of Texas, Alternative Fuels Research & Education Division | Propane Safety Tips for the Home (pamphlet, PDF) | https://www.rrc.texas.gov/media/rtyfcsh0/homesafehome.pdf | US | "What to do if you smell gas": put out flames; everyone leaves without using electric switches, appliances, thermostats or telephones; close the gas shutoff valve on the propane tank or cylinder; call your propane supplier and/or fire department from a cellphone or a neighbour's phone; don't reopen the supply valve or re-enter until a technician or emergency personnel say it's safe. Also: know how to shut off the gas supply from your tank; ask your propane supplier if you don't. |
 
 ### Who to call
 
 | Who | Number | Where to find it |
 |---|---|---|
 | Fire, police, ambulance | 911 (pre-filled) | — |
-| Gas emergency line (only with `has_gas`) | blank | "On your gas bill or your gas company's website." (S5 shows the line on the gas company's site) |
+| Gas emergency line (with the Gas row) | blank | "On your gas bill or your gas company's website." (S5 shows the line on the gas company's site) |
+| Propane supplier (with a Propane row) | blank | "Write down your propane supplier's name and number." (S9) |
 | Power company | blank | "On your electricity bill." |
 | Home insurer | blank, plus a blank for the policy number | "On your policy documents or your insurer's app." |
 | Neighbour with a key | blank for the name, blank for the phone | — |
@@ -330,17 +359,18 @@ One input object per buyer. All of it is **[new]** as a v2 contract, even where 
 
 ## Decisions and open questions
 
-**Decided by Dapo (2026-11-30):**
-1. Seasonal monthly tasks get a "Seasonal, every N days" rule that counts only inside the season window, jumps to the next window's start, and gives no reminders in the off-season. Done in Tab 2.
-2. After-storm tasks stay off My tasks. Done.
-3. City uses GeoNames, shown as "near [place]". The licence is checked (CC BY 4.0, commercial use allowed, credit and a link to geonames.org). **Waiting for Dapo's go-ahead before downloading or using it.**
-4. Every Emergency "How" line is sourced (S1–S7). The gas line follows the leave-and-call advice and never tells people to turn the valve. Done in Tab 4.
+**Decided by Dapo (2026-11-30, two rounds):**
+1. Seasonal monthly tasks get a "Seasonal, every N days" rule that counts only inside the season window, jumps to the next window's start, and gives no reminders in the off-season.
+2. After-storm tasks stay off My tasks.
+3. City uses GeoNames, shown as "near [place]", credited on the site's credits page and the Start here tab. Downloaded.
+4. Every Emergency line is sourced. The gas line keeps Enbridge's wording with no valve step.
+5. Flexible yearly tasks repeat every 365 days.
+6. The task page column is hidden until task pages exist.
+7. All lifespans get their own sourcing step before the writer step.
+8. My home skips the roof row for condos, leaves out window units and evaporative coolers, and uses the same three colours.
+9. Propane gets its own rows at launch, worded to match the sources: S8 for Canada, S9 for the US.
 
-**My recommendation on the other four (Dapo to decide):**
-5. **Flexible yearly tasks:** use "Every 365 days" from last done. The engine only picks their month to spread the load, so there's no climate date to keep.
-6. **Task page links:** keep column H in the layout but hidden until task pages exist. The writer shows it once `task_url` is filled in.
-7. **Lifespans:** research all of them, including the existing unsourced ones, as their own sourced step before the writer step. Typical life and Status stay blank until then.
-8. **My home extras:** yes to all three. Skip the roof row for condos, skip window units and evaporative coolers, and use the same red, yellow and green as My tasks.
-
-**New open item:**
-9. **Propane:** no source yet for a propane leak or tank shutoff, so propane homes get no gas row. I recommend adding a propane source (a propane supplier's or provincial or state safety page) in the same sourcing pass as item 7.
+**Open, for Dapo:**
+10. **Propane rows include closing the tank valve,** because both propane sources say to. CPA adds "if it is safe to do so"; Texas doesn't. OK as written?
+11. **New intake screen** "Is your gas natural gas or propane?", so the right row shows. "Not sure" shows both. OK to add it to the Stage 1 intake spec?
+12. **Shortening Canadian GeoNames names** with the rule under [Place names](#place-names-geonames), plus a list of the names the rule can't handle for review. OK?
