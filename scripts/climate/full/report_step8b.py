@@ -37,6 +37,7 @@ def main():
             if by_letter[L] and len(pick) < 10:
                 pick.append(by_letter[L].pop(0))
         i += 1
+    pick = ['A0K', 'B0C', 'G0G', 'J0M', 'L0B', 'N0K', 'P0L', 'R0A', 'T0H', 'V0B']   # same 10 rural FSAs as the first fixes report
     keys = FIXED + [k for k in pick if k not in FIXED]
     print(f'Rural FSAs in the estimated set: {len(rural)}; picked: {", ".join(pick)}\n')
     print('| Place | Point (lat, lon, elev) | Frost before | Frost now (last / first) | First frost for fall prep | How | Freeze | Heat |')
