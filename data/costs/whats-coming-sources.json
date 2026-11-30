@@ -10,7 +10,9 @@
     "unit": "installed_total, per_sq_ft, or average_2000_sq_ft_roof / installed_total_2000_sq_ft_roof.",
     "status": "confirmed; confirmed_with_conflict (figure is on the page but the same page gives other figures); partial (single figure, no range); not_verified_bot_check.",
     "role": "primary (Dapo's list), gap_fill, cross_check.",
-    "page_updated": "The page's own updated or published date, where it shows one."
+    "page_updated": "The page's own updated or published date, where it shows one.",
+    "pdf_low/pdf_high": "The range the PDF shows after Dapo's decisions. null = no range; show pdf_note instead. pdf_quote is the page text for that range when it differs from quote.",
+    "pdf_note": "Extra line for the PDF, e.g. \"can run higher in big cities\"."
   },
   "entries": [
     {
@@ -33,7 +35,13 @@
       "unit": "installed_total",
       "link_status": "ok",
       "status": "confirmed_with_conflict",
-      "note": "Figure is in the intro. The page's own tables say $1,100 to $3,000+ for a standard tank."
+      "note": "Figure is in the intro. The page's own tables say $1,100 to $3,000+ for a standard tank.",
+      "pdf_low": 1100,
+      "pdf_high": 3000,
+      "pdf_open_ended": true,
+      "pdf_note": null,
+      "pdf_basis": "main cost table",
+      "pdf_quote": "Standard Hot Water Tank\t$1,100 to $3,000+"
     },
     {
       "retrieved": "2026-11-30",
@@ -55,7 +63,13 @@
       "unit": "installed_total",
       "link_status": "ok",
       "status": "confirmed_with_conflict",
-      "note": "Figure is in the intro. The page's own tables say $3,000 to $6,500+ for tankless."
+      "note": "Figure is in the intro. The page's own tables say $3,000 to $6,500+ for tankless.",
+      "pdf_low": 3000,
+      "pdf_high": 6500,
+      "pdf_open_ended": true,
+      "pdf_note": null,
+      "pdf_basis": "main cost table",
+      "pdf_quote": "Tankless Water Heater\t$3,000 to $6,500+"
     },
     {
       "retrieved": "2026-11-30",
@@ -77,7 +91,13 @@
       "unit": "installed_total",
       "link_status": "ok",
       "status": "confirmed_with_conflict",
-      "note": "Same page also says 'around $4,000 and $7,000+' (intro), 'between $4,000 and $7,500' (installation section), basic models $3,000–$4,500+, high-efficiency $4,000–$6,750+, and a gas-furnace table of $2,500–$6,000. Not specific to gas."
+      "note": "Same page also says 'around $4,000 and $7,000+' (intro), 'between $4,000 and $7,500' (installation section), basic models $3,000–$4,500+, high-efficiency $4,000–$6,750+, and a gas-furnace table of $2,500–$6,000. Not specific to gas.",
+      "pdf_low": 4000,
+      "pdf_high": 6750,
+      "pdf_open_ended": true,
+      "pdf_note": "can run higher in big cities",
+      "pdf_basis": "main cost table (High-Efficiency Furnace row; Basic Furnace Models row is $3,000 – $4,500+)",
+      "pdf_quote": "High-Efficiency Furnace\t$4,000 – $6,750+"
     },
     {
       "retrieved": "2026-11-30",
@@ -99,7 +119,12 @@
       "unit": "installed_total",
       "link_status": "ok",
       "status": "confirmed_with_conflict",
-      "note": "Average given as around $9,000. The page's per-size tables run higher: national average asphalt $10,000–$24,000 for a 2,000 sq ft roof."
+      "note": "Average given as around $9,000. The page's per-size tables run higher: national average asphalt $10,000–$24,000 for a 2,000 sq ft roof.",
+      "pdf_low": 5000,
+      "pdf_high": 15000,
+      "pdf_open_ended": false,
+      "pdf_note": "can run higher in big cities",
+      "pdf_basis": "stated range (the page's tables are by roof size, not one range)"
     },
     {
       "retrieved": "2026-11-30",
@@ -121,7 +146,12 @@
       "unit": "installed_total",
       "link_status": "ok",
       "status": "confirmed_with_conflict",
-      "note": "Average given as $20,000. Per-size table: national average metal $13,000–$28,000 (2,000 sq ft), $19,500–$42,000 (3,000 sq ft)."
+      "note": "Average given as $20,000. Per-size table: national average metal $13,000–$28,000 (2,000 sq ft), $19,500–$42,000 (3,000 sq ft).",
+      "pdf_low": 10000,
+      "pdf_high": 30000,
+      "pdf_open_ended": false,
+      "pdf_note": "can run higher in big cities",
+      "pdf_basis": "stated range (the page's tables are by roof size, not one range)"
     },
     {
       "retrieved": "2026-11-30",
@@ -143,7 +173,13 @@
       "unit": "installed_total",
       "link_status": "ok",
       "status": "confirmed_with_conflict",
-      "note": "Only in the FAQ. The cost table on the same page says Central Air Conditioning $5,000 – $8,000."
+      "note": "Only in the FAQ. The cost table on the same page says Central Air Conditioning $5,000 – $8,000.",
+      "pdf_low": 5000,
+      "pdf_high": 8000,
+      "pdf_open_ended": false,
+      "pdf_note": null,
+      "pdf_basis": "main cost table",
+      "pdf_quote": "Central Air Conditioning\t$5,000 – $8,000"
     },
     {
       "retrieved": "2026-11-30",
@@ -165,7 +201,13 @@
       "unit": "installed_total",
       "link_status": "ok",
       "status": "confirmed_with_conflict",
-      "note": "Only in the FAQ. The cost table on the same page says Heat Pump $7,500 – $15,000+, nearly double."
+      "note": "Only in the FAQ. The cost table on the same page says Heat Pump $7,500 – $15,000+, nearly double.",
+      "pdf_low": 7500,
+      "pdf_high": 15000,
+      "pdf_open_ended": true,
+      "pdf_note": null,
+      "pdf_basis": "main cost table",
+      "pdf_quote": "Heat Pump\t$7,500 – $15,000+"
     },
     {
       "retrieved": "2026-11-30",
@@ -187,7 +229,12 @@
       "unit": "installed_total",
       "link_status": "ok",
       "status": "confirmed_with_conflict",
-      "note": "Replacement of an existing pump, unit plus installation. The headline says installing a sump pump costs around $1,200; new installs $700–$2,000 (complex $2,500–$5,500). The slug is under home-constructions-renovations/, not heating/."
+      "note": "Replacement of an existing pump, unit plus installation. The headline says installing a sump pump costs around $1,200; new installs $700–$2,000 (complex $2,500–$5,500). The slug is under home-constructions-renovations/, not heating/.",
+      "pdf_low": 300,
+      "pdf_high": 1200,
+      "pdf_open_ended": false,
+      "pdf_note": null,
+      "pdf_basis": "stated replacement range (no single-range table)"
     },
     {
       "retrieved": "2026-11-30",
@@ -209,7 +256,12 @@
       "unit": "per_sq_ft",
       "link_status": "ok",
       "status": "confirmed_with_conflict",
-      "note": "Per square foot only; no whole-roof total on any HomeStars page found. HomeStars' roof-replacement guide gives Wood Shake $7 - $15 per sq ft."
+      "note": "Per square foot only; no whole-roof total on any HomeStars page found. HomeStars' roof-replacement guide gives Wood Shake $7 - $15 per sq ft.",
+      "pdf_low": null,
+      "pdf_high": null,
+      "pdf_open_ended": false,
+      "pdf_note": "Costs vary widely. Get a quote from a licensed pro.",
+      "pdf_basis": "decision 4: no range at launch"
     },
     {
       "retrieved": "2026-11-30",
@@ -231,7 +283,12 @@
       "unit": "per_sq_ft",
       "link_status": "ok",
       "status": "confirmed_with_conflict",
-      "note": "Conflicts with $14–$20 on the new-roof-cost page. This page also repeats asphalt $5,000–$15,000 and metal $10,000–$30,000."
+      "note": "Conflicts with $14–$20 on the new-roof-cost page. This page also repeats asphalt $5,000–$15,000 and metal $10,000–$30,000.",
+      "pdf_low": null,
+      "pdf_high": null,
+      "pdf_open_ended": false,
+      "pdf_note": "Costs vary widely. Get a quote from a licensed pro.",
+      "pdf_basis": "decision 4: no range at launch"
     },
     {
       "retrieved": "2026-11-30",
@@ -253,7 +310,12 @@
       "unit": "per_sq_ft",
       "link_status": "ok",
       "status": "confirmed",
-      "note": "Per square foot only. No HomeStars flat-roof total found."
+      "note": "Per square foot only. No HomeStars flat-roof total found.",
+      "pdf_low": null,
+      "pdf_high": null,
+      "pdf_open_ended": false,
+      "pdf_note": "Costs vary widely. Get a quote from a licensed pro.",
+      "pdf_basis": "decision 4: no range at launch"
     },
     {
       "retrieved": "2026-11-30",
@@ -275,7 +337,12 @@
       "unit": "installed_total",
       "link_status": "ok",
       "status": "partial",
-      "note": "Starting price from one Ontario installer, not a range or a national figure. HomeStars has no boiler price guide (two searches; only city repair-pro pages)."
+      "note": "Starting price from one Ontario installer, not a range or a national figure. HomeStars has no boiler price guide (two searches; only city repair-pro pages).",
+      "pdf_low": null,
+      "pdf_high": null,
+      "pdf_open_ended": false,
+      "pdf_note": "Costs vary widely. Get a quote from a licensed pro.",
+      "pdf_basis": "decision 4: no range at launch"
     },
     {
       "retrieved": "2026-11-30",
@@ -407,7 +474,12 @@
       "unit": "installed_total",
       "link_status": null,
       "status": "not_verified_bot_check",
-      "note": "Cloudflare 'Performing security verification' page with a 'Verify you are human' checkbox, in the browser and with curl. Not read. URL is exactly as search results gave it."
+      "note": "Cloudflare 'Performing security verification' page with a 'Verify you are human' checkbox, in the browser and with curl. Not read. URL is exactly as search results gave it.",
+      "pdf_low": null,
+      "pdf_high": null,
+      "pdf_open_ended": false,
+      "pdf_note": "No range until the Angi page is confirmed.",
+      "pdf_basis": "decision 3"
     },
     {
       "retrieved": "2026-11-30",
@@ -737,5 +809,13 @@
       "url": "https://reliancehomecomfort.com/learning-centre/furnace-cost-canada/",
       "reason": "Cloudflare block on fetch; not tried further."
     }
-  ]
+  ],
+  "decisions": {
+    "date": "2026-11-30",
+    "by": "Dapo",
+    "1": "Read Angi after Dapo ticks the human check once in the browser pane; if it won't unlock, HomeGuide is the US primary (not Angi-owned).",
+    "2": "When a page gives two ranges, use its main cost table, not the FAQ or intro.",
+    "3": "Keep the primary range. Where an independent cross-check is well above it, add the note \"can run higher in big cities\". US metal roof: no range until the Angi page is confirmed.",
+    "4": "Cedar shake, flat roof and boilers (Canada): no range at launch; show \"Costs vary widely. Get a quote from a licensed pro.\""
+  }
 }

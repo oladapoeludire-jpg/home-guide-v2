@@ -79,3 +79,29 @@ Rejected as not independent: Carrier Canada furnace and HVAC pages (credit HomeA
 3. **Roof spread:** IKO's Canadian and This Old House's US metal figures are well above the current ranges. Widen, or keep and footnote?
 4. **Cedar shake and flat roof in Canada:** only per-sq-ft rates exist. Show a per-sq-ft line, or work out a total for a typical roof size?
 5. **Canadian boiler:** one Ontario starting price only. Use it, or leave boiler without a cost?
+
+## Decisions applied (2026-11-30)
+
+The JSON now has `pdf_low` / `pdf_high` / `pdf_note` on each entry: the range and note the PDF shows.
+
+| System (Canada) | PDF range | Note | Why |
+|---|---|---|---|
+| Water heater, tank | $1,100–$3,000+ | | main cost table (decision 2) |
+| Water heater, tankless | $3,000–$6,500+ | | main cost table |
+| Furnace | $4,000–$6,750+ | can run higher in big cities | table's High-Efficiency row; Home Depot Canada goes to $9,500 |
+| Roof, asphalt | $5,000–$15,000 | can run higher in big cities | stated range (tables are by roof size); IKO city ranges go to $21,000–$31,000 |
+| Roof, metal | $10,000–$30,000 | can run higher in big cities | as above |
+| Central AC | $5,000–$8,000 | | main cost table (was FAQ $3,000–$7,000) |
+| Heat pump | $7,500–$15,000+ | | main cost table (was FAQ $4,000–$8,000) |
+| Sump pump | $300–$1,200 | | stated replacement range |
+| Cedar shake, flat roof, boiler | none | Costs vary widely. Get a quote from a licensed pro. | decision 4 |
+
+US metal roof: no range until the Angi page is confirmed (decision 3).
+
+## My recommendations on the rest (one line each)
+
+- **Furnace and water heater tables:** use the table rows as above (the furnace High-Efficiency row only adds a "+" to your figure).
+- **Canadian roof:** keep the stated ranges, since the page's tables are priced by roof size and don't give one comparable range.
+- **Sump pump:** keep $300–$1,200, because the forecast is about replacing a pump the buyer already has.
+- **"Well above" rule:** add the big-city note only when the cross-check top is 30% or more above ours; that covers Canada furnace and roof, not US furnace (HomeGuide $12,000 is 20% above $10,000).
+- **US gaps (boiler, tankless, cedar shake, flat roof):** take them from Angi if it unlocks, otherwise HomeGuide, matching decision 1, and drop the This Old House stand-ins.
