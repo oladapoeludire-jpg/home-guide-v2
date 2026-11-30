@@ -1,8 +1,8 @@
 # Worksheet spec: the buyer's Google Sheet and Excel file
 
-Spec only; nothing is built yet. Written 2026-11-30 after the climate step was approved (0efb724).
+Spec only; nothing is built yet. Written 2026-11-30 after the climate step was approved (0efb724). Updated the same day with Dapo's decisions: a seasonal repeat type, after-storm tasks kept off My tasks, GeoNames place names (licence checked, not yet used), and sourced Emergency lines.
 
-The buyer gets one workbook in two formats, a Google Sheet and an Excel (.xlsx) file, with the same tabs, columns, formulas and colours in both. Anything marked **Proposed** is my default for a case the brief doesn't cover; each one is listed under [Questions for Dapo](#questions-for-dapo).
+The buyer gets one workbook in two formats, a Google Sheet and an Excel (.xlsx) file, with the same tabs, columns, formulas and colours in both. Anything marked **Proposed** is my default for a case the brief doesn't cover; each one is listed under [Decisions and open questions](#decisions-and-open-questions).
 
 ## How fields are marked
 
@@ -19,7 +19,7 @@ Each column says which field fills it, with a status tag:
 ## Workbook-wide rules
 
 **Formulas.** Every formula sits in its own row (no array formulas), so it works in Google Sheets and Excel 2016 or later.
-- **Allowed:** IF, AND, OR, NOT, IFERROR, ISNUMBER, DATE, YEAR, MONTH, DAY, TODAY, MIN, MAX, LEFT, MID, FIND, VALUE, COUNTIF, INDEX, MATCH, HYPERLINK.
+- **Allowed:** IF, AND, OR, NOT, IFERROR, ISNUMBER, INT, MOD, DATE, YEAR, MONTH, DAY, TODAY, MIN, MAX, LEFT, MID, FIND, VALUE, COUNTIF, INDEX, MATCH, HYPERLINK.
 - **Not allowed:** ARRAYFORMULA, QUERY, FILTER, SORT, UNIQUE, SPARKLINE, IFS, SWITCH, XLOOKUP, MAXIFS, MINIFS, LET, LAMBDA, IMPORTRANGE, GOOGLEFINANCE, structured table references, Google Sheets tick boxes, and TEXT with a date or number format string (format codes differ by locale).
 - **Dates:** formulas always build dates with DATE() and never parse date text. Date cells use the format `mmm d, yyyy` (for example "Apr 12, 2027"). That way 03/04 can't be read as two different days.
 - **Blank cells:** a reference to another tab that might be blank adds `&""`, so an empty cell shows nothing instead of 0.
@@ -34,6 +34,13 @@ Each column says which field fills it, with a status tag:
 - **Canada:** CAD and °C. **US:** USD and °F.
 - **Currency** shows in the Service log cost column heading, "Cost (CAD)" or "Cost (USD)", with the number format `$#,##0.00`.
 - **Temperatures:** no column holds one today, because no task title or field has a temperature. The rule covers any temperature the Start here text uses.
+
+**Place names (GeoNames).** <a id="place-names-geonames"></a>The City line on Start here shows "near [place]". The place comes from the GeoNames postal code files.
+- **Licence:** the GeoNames postal code readme (https://download.geonames.org/export/zip/readme.txt, read 2026-11-30) says the data is under a Creative Commons Attribution 4.0 licence (CC BY 4.0). CC BY 4.0 allows commercial use.
+- **Credit needed:** credit GeoNames. The readme says a link to www.geonames.org is enough. CC BY 4.0 also asks for a link to the licence and a note if the data was changed. Proposed credit, at the foot of Start here and in the PDF: "Place names from GeoNames (www.geonames.org), CC BY 4.0, shortened for display."
+- **What it covers:** the main file has only the first three characters of Canadian postal codes (the FSA), which matches the climate lookup. Full Canadian codes are in a separate file, which we don't need. US rows are 5-digit ZIPs.
+- **Matching:** names are looked up by the buyer's own postal code, not by the climate lookup key. When there's no match, the City line shows the postal code's first part instead (**Proposed**).
+- The data comes "as is", with no promise of accuracy. **Not downloaded or used yet**, as Dapo asked.
 
 **Labels.** Plain English and sentence case, with no codes or field names visible. Each tab freezes its header row and puts a filter on it.
 
@@ -56,7 +63,7 @@ Each column says which field fills it, with a status tag:
 | Label | Shows | Field |
 |---|---|---|
 | First name | e.g. "Dana" | intake "First name" (no key in the v2 spec yet; propose `first_name`) **[new]** |
-| City | e.g. "Calgary, AB" | `place_name` **[new]**. The climate lookup has no place names. Needs a source (see questions). |
+| City | "near [place]", e.g. "near Calgary, AB" | `place_name` **[new]**, from GeoNames postal code data (see [Place names](#place-names-geonames)). Not downloaded or used yet. |
 | Home type | Detached, Townhouse, Condo, Mobile home | `home_type` **[v2]**. "Not sure" shows as Detached, the old default (`intake.py`) **[old]**. |
 | Year built | Before 1950, 1950–79, 1980–99, 2000–14, 2015 or later, Not sure | `year_built` **[v2]** (range label, not a year) |
 
@@ -66,7 +73,7 @@ Each column says which field fills it, with a status tag:
 
 One row per task the plan selected, never repeated by month. Rows are sorted by **Next due** when the file is built, then by priority (highest first), then by task name.
 
-**After-storm tasks** (`frequency: "as_needed"`, 10 tasks) have no due date. **Proposed:** leave them out of this tab. They stay on the PDF's "After a storm" page.
+**After-storm tasks** (`frequency: "as_needed"`, 10 tasks) are left out of this tab (decided). They live on the PDF's "After a storm" page.
 
 ### Columns
 
@@ -77,7 +84,7 @@ One row per task the plan selected, never repeated by month. Rows are sorted by 
 | C | Due month | no | text from the plan, e.g. "April", "April and October", "Monthly, October to April" | months of the plan's scheduled dates: `Task.slots` / `Task.months` **[old]**. The label is `due_month_label` **[new]**. |
 | D | Repeat rule | **yes** (drop-down, warning only) | text, see [Repeat rules](#repeat-rules) | from `frequency`, `every_years`, `timing` **[v2]** |
 | E | Last done | **yes** (date, warning only) | blank at build | — |
-| F | Next due | no | formula | uses K–P |
+| F | Next due | no | formula | uses K–Y |
 | G | Status | no | formula | uses D, E, F |
 | H | Task page | no | `=HYPERLINK(url,"Open")` | `task_url` **[new]**. No task pages exist yet. |
 | I | Notes | **yes** | blank at build | — |
@@ -88,10 +95,19 @@ One row per task the plan selected, never repeated by month. Rows are sorted by 
 | N | (hidden) Count from | no | formula | last done plus a gap, see below |
 | O | (hidden) Candidate 1 | no | formula | |
 | P | (hidden) Candidate 2 | no | formula | |
+| Q | (hidden) Season 1 start | no | number, month and day as MMDD (e.g. 1001) | seasonal tasks only: `season_windows` **[new]**, from the climate lookup dates `heating_season_start`, `cooling_season_start`, `humid_season_start` **[v2]** |
+| R | (hidden) Season 1 end | no | number, MMDD (e.g. 430) | `heating_season_end`, `cooling_season_end` **[v2]**. The humid season has no end date in the lookup; the old engine used 4 months from the start and fell back to the cooling season when there was no humid season **[old]**. |
+| S | (hidden) Season 2 start | no | MMDD or blank | a second window, for a task with two seasons (hvac-filter-check: heating, plus cooling when there's central AC or a heat pump) |
+| T | (hidden) Season 2 end | no | MMDD or blank | |
+| U | (hidden) Seasonal count | no | formula | last done + N, for seasonal rules |
+| V | (hidden) Count in season | no | formula | TRUE if U falls inside a window |
+| W | (hidden) Next start 1 | no | formula | next start of window 1 after U |
+| X | (hidden) Next start 2 | no | formula | next start of window 2 after U |
+| Y | (hidden) Today in season | no | formula | TRUE if today falls inside a window |
 
 ### Repeat rules
 
-The drop-down offers: `One time`, `Climate event`, `Climate event, every 2 years` up to `every 6 years`, and `Every 7 days`, `Every 30 days`, `Every 90 days`, `Every 180 days`, `Every 365 days`, `Every 730 days`, `Every 1095 days`. Because it only warns, a buyer can also type their own, like "Every 45 days".
+The drop-down offers: `One time`, `Seasonal, every 30 days` (only on rows that have a season window), `Climate event`, `Climate event, every 2 years` up to `every 6 years`, and `Every 7 days`, `Every 30 days`, `Every 90 days`, `Every 180 days`, `Every 365 days`, `Every 730 days`, `Every 1095 days`. Because it only warns, a buyer can also type their own, like "Every 45 days".
 
 How each `frequency` value maps when the file is built:
 
@@ -103,10 +119,11 @@ How each `frequency` value maps when the file is built:
 | `twice_yearly` (17) | two anchors | Climate event (two plan dates in K and L) |
 | `every_n_years` (10) | climate anchor | Climate event, every N years (N = `every_years`) |
 | `every_n_years` (1, wh-anode-check) | flexible | Every 1095 days (N × 365) |
-| `monthly` (9) | a season or all year | **Proposed:** Every 30 days |
+| `monthly` (5) | heating, cooling or humid season | Seasonal, every 30 days (decided): mini-split-filters, dehumidifier-maintain, wood-burning-ash-check, pool-water-check, hvac-filter-check (two windows) |
+| `monthly` (4) | all year (`season: "year"`) | Every 30 days: garage-door-safety-test, hot-tub-filter, softener-salt, alarm-test-monthly |
 | `as_needed` (10) | after an event | not listed (see above) |
 
-Monthly tasks are mostly seasonal (for example, heating season only). "Every 30 days" keeps counting through the off-season, and the Due month column shows the season. This is a question for Dapo.
+Seasonal tasks count every N days inside the task's season window only. When the next count would land outside the window, Next due jumps to the start of the next window. In the off-season the row shows "Off season", with no colour and no reminder.
 
 ### Formulas (row 2; copy down)
 
@@ -115,8 +132,13 @@ M2  =IF(LEFT(D2,21)="Climate event, every ",VALUE(MID(D2,22,FIND(" ",D2,22)-22))
 N2  =IF(E2="","",E2+IF(L2="",365*M2-183,45))
 O2  =IF(N2="","",IF(DATE(YEAR(N2),MONTH(K2),DAY(K2))>N2,DATE(YEAR(N2),MONTH(K2),DAY(K2)),DATE(YEAR(N2)+1,MONTH(K2),DAY(K2))))
 P2  =IF(OR(N2="",L2=""),"",IF(DATE(YEAR(N2),MONTH(L2),DAY(L2))>N2,DATE(YEAR(N2),MONTH(L2),DAY(L2)),DATE(YEAR(N2)+1,MONTH(L2),DAY(L2))))
-F2  =IFERROR(IF(E2="",K2,IF(D2="One time","",IF(LEFT(D2,6)="Every ",E2+VALUE(MID(D2,7,FIND(" ",D2,7)-7)),IF(P2="",O2,MIN(O2,P2))))),"Check last done")
-G2  =IF(AND(D2="One time",E2<>""),"Done",IF(NOT(ISNUMBER(F2)),"",IF(F2<TODAY(),"Overdue",IF(F2<=TODAY()+30,"Due soon",IF(E2<>"","Up to date","Not due yet")))))
+U2  =IF(OR(E2="",LEFT(D2,10)<>"Seasonal, "),"",E2+VALUE(MID(D2,17,FIND(" ",D2,17)-17)))
+V2  =IF(U2="","",OR(IF(Q2<=R2,AND(MONTH(U2)*100+DAY(U2)>=Q2,MONTH(U2)*100+DAY(U2)<=R2),OR(MONTH(U2)*100+DAY(U2)>=Q2,MONTH(U2)*100+DAY(U2)<=R2)),AND(S2<>"",IF(S2<=T2,AND(MONTH(U2)*100+DAY(U2)>=S2,MONTH(U2)*100+DAY(U2)<=T2),OR(MONTH(U2)*100+DAY(U2)>=S2,MONTH(U2)*100+DAY(U2)<=T2)))))
+W2  =IF(U2="","",IF(DATE(YEAR(U2),INT(Q2/100),MOD(Q2,100))>U2,DATE(YEAR(U2),INT(Q2/100),MOD(Q2,100)),DATE(YEAR(U2)+1,INT(Q2/100),MOD(Q2,100))))
+X2  =IF(OR(U2="",S2=""),"",IF(DATE(YEAR(U2),INT(S2/100),MOD(S2,100))>U2,DATE(YEAR(U2),INT(S2/100),MOD(S2,100)),DATE(YEAR(U2)+1,INT(S2/100),MOD(S2,100))))
+Y2  =IF(Q2="","",OR(IF(Q2<=R2,AND(MONTH(TODAY())*100+DAY(TODAY())>=Q2,MONTH(TODAY())*100+DAY(TODAY())<=R2),OR(MONTH(TODAY())*100+DAY(TODAY())>=Q2,MONTH(TODAY())*100+DAY(TODAY())<=R2)),AND(S2<>"",IF(S2<=T2,AND(MONTH(TODAY())*100+DAY(TODAY())>=S2,MONTH(TODAY())*100+DAY(TODAY())<=T2),OR(MONTH(TODAY())*100+DAY(TODAY())>=S2,MONTH(TODAY())*100+DAY(TODAY())<=T2)))))
+F2  =IFERROR(IF(E2="",K2,IF(D2="One time","",IF(LEFT(D2,10)="Seasonal, ",IF(V2,U2,IF(X2="",W2,MIN(W2,X2))),IF(LEFT(D2,6)="Every ",E2+VALUE(MID(D2,7,FIND(" ",D2,7)-7)),IF(P2="",O2,MIN(O2,P2)))))),"Check last done or repeat rule")
+G2  =IF(AND(D2="One time",E2<>""),"Done",IF(NOT(ISNUMBER(F2)),"",IF(AND(LEFT(D2,10)="Seasonal, ",Y2=FALSE),"Off season",IF(F2<TODAY(),"Overdue",IF(F2<=TODAY()+30,"Due soon",IF(E2<>"","Up to date","Not due yet"))))))
 ```
 
 
@@ -124,9 +146,10 @@ What they do:
 - **No last done yet:** Next due is the plan's date (K).
 - **One time:** once last done is filled in, Next due goes blank and Status says Done.
 - **Every N days:** Next due is last done + N.
+- **Seasonal, every N days:** Next due is last done + N if that date falls inside a season window. Otherwise it's the start of the next window (the earlier one, for a task with two windows). Windows can run across New Year (for example, heating season Oct 1 to Apr 30 is stored as 1001 to 430). Before any last-done date, Next due is the plan's first in-season date (K).
 - **Climate event:** Next due is the next plan date (same month and day as the plan) that falls at least half a cycle after last done. That gap is 182 days for a yearly task, N × 365 − 183 days for every N years, and 45 days between the two dates of a twice-yearly task. Without the gap, "next year's date" breaks at the year end. For example, a January task done late, on December 20, would come up again in three weeks.
 - **Plan dates fall on Saturdays** (from the engine), and later years keep the same month and day, so they won't always fall on a Saturday. A plan date of Feb 29 rolls to Mar 1 in other years, the same in both apps.
-- **Typed text** in Last done that isn't a date shows "Check last done" instead of an error.
+- **Typed text** in Last done that isn't a date, or a seasonal rule on a row with no season window, shows "Check last done or repeat rule" instead of an error.
 
 ### Status colours (conditional formatting on G)
 
@@ -136,6 +159,7 @@ What they do:
 | Due soon | yellow | next due is today or within 30 days |
 | Done | green | one-time task with a last-done date |
 | Up to date | green | done before, and next due is more than 30 days away |
+| Off season | none | seasonal task, and today is outside its season windows. No reminder until the window opens. This check comes before Overdue, so a seasonal task missed at the end of its season stays quiet in the off-season and shows Overdue when the next season opens. |
 | Not due yet | none | never done, and the plan's date is more than 30 days away. The brief's three colours don't cover this case. |
 
 A task whose plan date is a catch-up date (the old engine's `catch_up` occurrences **[old]**) starts with that date in K, so it shows yellow or red until it's done.
@@ -204,21 +228,39 @@ One printable page: portrait, fit to one page, print area set, gridlines off. Bl
 
 ### Shutoffs
 
+Every "How" and "Where to look" line below comes from a page I opened and read on 2026-11-30 (sources S1–S7 in the next table). The lines say only what the sources say. Where no source covers something, the line gives no instructions and points the buyer to someone who can show them.
+
 | Shutoff | Shows when | Where it is | How (one line) | Where to look |
 |---|---|---|---|---|
-| Main water shutoff | always | blank | *draft* "Turn the handle clockwise until it stops. A lever turns a quarter turn so it sits across the pipe." | "Where the water pipe comes in, often on a basement or front wall. In a condo, ask the building manager." |
-| Gas shutoff | the home has gas: a gas furnace, gas boiler, gas water heater, gas fireplace or gas stove. That's `has_gas` **[new]**, worked out from `heating_type`, `boiler_fuel`, `water_heater_type`, `has_gas_fireplace` and `has_gas_range` **[v2]**. | blank | *draft* "If you smell gas, don't touch the valve or any switches. Get everyone out and call from outside." | "At the gas meter, on the pipe going into it." |
-| Electrical panel | always | blank | *draft* "To cut all power, switch the main breaker (usually the largest, at the top) to off. Only do it if the floor is dry." | "Often in the basement, garage, laundry room or a hall closet." |
-| Furnace or boiler switch | `heating_type` = gas, oil or electric furnace, or boiler **[v2]** (the old engine's `has_forced_air` plus boiler) | blank | *draft* "A light-style switch on or near the unit. Switch it off before changing the filter or opening the unit." | "On the furnace, or on the wall at the top of the basement stairs." |
+| Main water shutoff | always | blank | "Close the main valve all the way. If it's stuck or won't close fully, have it replaced." (S4; S2 says to learn how to shut off your water) | "Where the main water line comes into the house. It's not the street valve in the box at the curb, which needs a special tool." (S4) In a condo, add: "Ask your building manager." |
+| Gas | the home has natural gas: a gas furnace, gas boiler, gas water heater, gas fireplace or gas stove. That's `has_gas` **[new]**, worked out from `heating_type`, `boiler_fuel`, `water_heater_type`, `has_gas_fireplace` and `has_gas_range` **[v2]**. | blank | "If you smell gas or hear hissing, leave right away, leaving the door open behind you if you can do it without delay. Don't use phones, switches or lights. Once you're safely away, call your gas company's emergency line or 911." (S5) | "Your main gas valve is usually near the gas meter. If the gas is ever shut off, only a qualified professional should turn it back on." (S6, S4) |
+| Electrical panel | always | blank | "To cut all power, switch off each breaker first, then the main one. Never touch the panel with wet hands, on a damp floor, or if there's any water nearby." (S4, S2, S3) | "Write down where it is as part of your emergency plan." (S1) |
+| Furnace switch | `heating_type` = gas, oil or electric furnace **[v2]**. Boilers are left out: no source covers a boiler switch. | blank | "Turn this switch off before opening the furnace, and close the access panel before turning it back on." (S7) | "Ask your heating technician to show you at the next service." (no source gives a location) |
 
-The "How" lines are safety claims, and this repo only ships verified ones. They're placeholders until each line has a verified source in the house format (`data/schema/source.schema.json`). The `shutoffs-test` task has no sources yet either.
+**The gas line on purpose leaves out turning the valve.** Enbridge Gas (S5) says to leave and call once you're safely away, and not to try to deal with the leak yourself. Ready.gov (S4) and PG&E (S6) do tell people to turn the gas off at the outside valve if they can. Following Dapo's rule, the line follows the leave-and-call advice and never tells people to turn the valve. Enbridge serves Ontario, Quebec and several US states, so the same line works in both countries.
+
+**Propane** isn't covered. S5 is about natural gas, and the intake lumps "gas/propane furnace" together. Until a propane source is found, the Gas row shows only for natural gas appliances, and propane homes get no gas row (open item below).
+
+### Sources for the Emergency tab
+
+All retrieved 2026-11-30. When the writer step is built, each one goes into the house source format (`data/schema/source.schema.json`).
+
+| # | Publisher | Page title | URL | Country | Backs |
+|---|---|---|---|---|---|
+| S1 | Public Safety Canada (Get Prepared) | Make an Emergency Plan - Canada.ca | https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/make-plan.html | CA | An emergency plan records where the water valve, electrical panel and gas valve are. |
+| S2 | Public Safety Canada (Get Prepared) | Power outages - Get prepared - Canada.ca | https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/power-outages/how-prepare.html | CA | Learn how to shut off your water; don't touch the breaker or fuse panel with wet hands or while standing on a damp floor. |
+| S3 | Public Safety Canada (Get Prepared) | Floods – Get prepared - Canada.ca | https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/floods/how-prepare.html | CA | Don't try to shut off electricity if any water is present. |
+| S4 | FEMA (Ready.gov) | Safety Skills \| Ready.gov | https://www.ready.gov/safety-skills | US | The main water valve is where the line enters the house, not the street valve; close it fully and replace it if it won't close. Shut off individual circuits before the main. If you smell gas, get everyone out and call from a neighbour's home; only a qualified professional can turn gas back on. |
+| S5 | Enbridge Gas | Smell Natural Gas \| Enbridge Gas | https://www.enbridgegas.com/safety/smell-gas | CA, US | Leave immediately, leaving doors and windows open if you can do so safely without delay; once safely away, call the emergency line or 911; don't use phones, switches or electronics, or turn lights or appliances on or off; don't search for the leak. |
+| S6 | PG&E | Gas Safety \| PG&E | https://www.pge.com/en/outages-and-safety/safety/gas-safety.html | US | The main gas shutoff valve is normally near the gas meter. |
+| S7 | Enbridge Gas | Heating With Gas \| Ontario \| Enbridge Gas | https://www.enbridgegas.com/ontario/using-natural-gas/heating-with-gas | CA | Always turn off the power switch before opening your furnace; close the access panel before switching it back on. |
 
 ### Who to call
 
 | Who | Number | Where to find it |
 |---|---|---|
 | Fire, police, ambulance | 911 (pre-filled) | — |
-| Gas emergency line (only with `has_gas`) | blank | "On your gas bill or your gas company's website." |
+| Gas emergency line (only with `has_gas`) | blank | "On your gas bill or your gas company's website." (S5 shows the line on the gas company's site) |
 | Power company | blank | "On your electricity bill." |
 | Home insurer | blank, plus a blank for the policy number | "On your policy documents or your insurer's app." |
 | Neighbour with a key | blank for the name, blank for the phone | — |
@@ -286,13 +328,19 @@ One input object per buyer. All of it is **[new]** as a v2 contract, even where 
 
 ---
 
-## Questions for Dapo
+## Decisions and open questions
 
-1. **Monthly tasks** (9, mostly seasonal): "Every 30 days" ignores the season (proposed). The other option is to jump to the next season's start, which needs the season dates in hidden columns.
-2. **After-storm tasks** (10): leave them off My tasks (proposed), or list them with no due date?
-3. **Flexible yearly tasks** (22): "Every 365 days" from last done (proposed), or "Climate event" using the month the engine picked?
-4. **Task page links:** no task pages exist yet. Hide column H until they do?
-5. **City:** v2 has no place names for postal codes or ZIPs. Options: a public FSA/ZIP place-name list (needs a source), or show the postal code instead.
-6. **Lifespans:** electric furnace, baseboard, in-floor, wood stove, heat pump water heater and sump pump have no figure, and the existing ones were never sourced. Research them as a separate step?
-7. **My home extras:** skip the roof row for condos, skip window units and evaporative coolers, and use the same red, yellow and green on My home status (all proposed)?
-8. **Emergency "How" lines:** OK to source these the same way as the safety tasks before the writer step? Should propane homes get a propane-tank line instead of the gas-meter one?
+**Decided by Dapo (2026-11-30):**
+1. Seasonal monthly tasks get a "Seasonal, every N days" rule that counts only inside the season window, jumps to the next window's start, and gives no reminders in the off-season. Done in Tab 2.
+2. After-storm tasks stay off My tasks. Done.
+3. City uses GeoNames, shown as "near [place]". The licence is checked (CC BY 4.0, commercial use allowed, credit and a link to geonames.org). **Waiting for Dapo's go-ahead before downloading or using it.**
+4. Every Emergency "How" line is sourced (S1–S7). The gas line follows the leave-and-call advice and never tells people to turn the valve. Done in Tab 4.
+
+**My recommendation on the other four (Dapo to decide):**
+5. **Flexible yearly tasks:** use "Every 365 days" from last done. The engine only picks their month to spread the load, so there's no climate date to keep.
+6. **Task page links:** keep column H in the layout but hidden until task pages exist. The writer shows it once `task_url` is filled in.
+7. **Lifespans:** research all of them, including the existing unsourced ones, as their own sourced step before the writer step. Typical life and Status stay blank until then.
+8. **My home extras:** yes to all three. Skip the roof row for condos, skip window units and evaporative coolers, and use the same red, yellow and green as My tasks.
+
+**New open item:**
+9. **Propane:** no source yet for a propane leak or tank shutoff, so propane homes get no gas row. I recommend adding a propane source (a propane supplier's or provincial or state safety page) in the same sourcing pass as item 7.
