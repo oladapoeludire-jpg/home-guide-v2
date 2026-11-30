@@ -18,7 +18,7 @@ for d in (SUMMARIES, KEEP, POINTS, CHECKPOINTS):
     d.mkdir(parents=True, exist_ok=True)
 
 LOG = FULL / 'download_log.json'
-DOWNLOAD_CAP = int(19.5e9)      # Dapo: raised to 19.5 GB to finish the last US ZIPs and write the lookup table (same GB as reported in the log)
+DOWNLOAD_CAP = int(21e9)        # Dapo (2026-11-30): raised to 21 GB to rebuild the places moved to population-weighted points
 DISK_WARN = 6 * 1024 ** 3       # Dapo: warn (and stop) at 6 GB
 UA = 'Mozilla/5.0'
 _lock = threading.Lock()
@@ -58,6 +58,10 @@ def _account(n):
         _state['files'] += 1
         if _state['files'] % 200 == 0:
             LOG.write_text(json.dumps({k: _state[k] for k in ('bytes', 'files')}))
+        stop_at = int(os.environ.get('STOP_AT_BYTES', 0))   # optional lower limit for one task (never raises the cap)
+        if stop_at and _state['bytes'] > stop_at:
+            LOG.write_text(json.dumps({k: _state[k] for k in ('bytes', 'files')}))
+            raise SystemExit(f"Task download limit reached ({_state['bytes'] / 1e9:.3f} GB in the log). Ask Dapo before going further.")
         if _state['bytes'] > DOWNLOAD_CAP:
             LOG.write_text(json.dumps({k: _state[k] for k in ('bytes', 'files')}))
             raise SystemExit(f"Download cap reached ({_state['bytes'] / 1e9:.2f} GB). Ask Dapo before going further.")

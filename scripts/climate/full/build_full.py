@@ -63,6 +63,10 @@ class Grid:
         return sorted(out, key=lambda s: (s['tier'], s['dist_km']))
 
 
+def _same_point(rec, p):
+    return abs(rec['point']['lat'] - p['lat']) < 1e-3 and abs(rec['point']['lon'] - p['lon']) < 1e-3
+
+
 def ref(s, **extra):
     r = dict(id=s['id'], name=s.get('name'), km=s['dist_km'], dz=s['delev_m'], tier=s['tier'])
     r.update(extra)
@@ -70,7 +74,21 @@ def ref(s, **extra):
 
 
 # ------------------------------------------------------------------ locations
-def fsa_locations():
+def overrides():
+    """Population-weighted points from scripts/climate/full/pop_points.py (Dapo, Step 8 fixes)."""
+    p = REPO / 'data' / 'climate' / 'points_override.json'
+    return json.loads(p.read_text())['points'] if p.exists() else {}
+
+
+def _apply(out, use):
+    if use:
+        for k, o in overrides().items():
+            if k in out:
+                out[k].update(lat=o['lat'], lon=o['lon'], pw=True, pw_elev=o.get('elev'))
+    return out
+
+
+def fsa_locations(override=True):
     p = KEEP / 'fsa_2021_cartographic.json'
     if not p.exists():
         feats, off = [], 0
@@ -95,17 +113,17 @@ def fsa_locations():
         if a == 0:
             continue
         out[f['attributes']['CFSAUID']] = dict(lat=cy / (3 * a), lon=cx / (3 * a), pruid=f['attributes']['PRUID'], area_deg2=abs(a) / 2)
-    return out
+    return _apply(out, override)
 
 
-def zcta_locations():
+def zcta_locations(override=True):
     p = keep_file('2024_Gaz_zcta_national.zip', 'https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_zcta_national.zip')
     z = zipfile.ZipFile(p)
     out = {}
     for line in z.read(z.namelist()[0]).decode().splitlines()[1:]:
         q = line.split('\t')
         out[q[0].strip()] = dict(lat=float(q[5]), lon=float(q[6]), land_sqmi=float(q[3]))
-    return out
+    return _apply(out, override)
 
 
 DEP3 = 'https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/getSamples'
@@ -126,7 +144,7 @@ def elevations(points, country, workers=6):
     if country == 'us':
         # Step 8: batched USGS 3DEP lookups (same data as the Elevation Point Query Service), and a re-try of
         # every earlier lookup that came back empty.
-        todo = [k for k in points if not store.has(k) or store.get(k) is None]
+        todo = [k for k in points if not points[k].get('pw') and (not store.has(k) or store.get(k) is None)]
         log(f'elevations us: {len(todo)} to fetch in batches of {US_BATCH} (includes earlier empty results)')
         batches = [todo[i:i + US_BATCH] for i in range(0, len(todo), US_BATCH)]
 
@@ -157,7 +175,7 @@ def elevations(points, country, workers=6):
         empty = sum(1 for k in points if store.get(k) is None)
         log(f'elevations us done; {empty} still empty')
     else:
-        todo = [k for k in points if not store.has(k)]
+        todo = [k for k in points if not points[k].get('pw') and not store.has(k)]
         log(f'elevations {country}: {len(todo)} to fetch')
 
         def one(k):
@@ -174,8 +192,8 @@ def elevations(points, country, workers=6):
                 if i % 2000 == 0:
                     log(f'  {country} elevations {i}/{len(todo)}')
                     check_disk()
-    for k in points:
-        points[k]['elev'] = store.get(k)
+    for k in points:   # a moved (population-weighted) point uses the elevation looked up for it in pop_points.py
+        points[k]['elev'] = points[k]['pw_elev'] if points[k].get('pw') else store.get(k)
     return points
 
 
@@ -293,7 +311,14 @@ def build_canada(workers=4):
     nbc_grid = Grid(nbc)
     drought = canada_drought(fsa)
     ck = CHECKPOINTS / 'canada.jsonl'
-    done = {json.loads(l)['key'] for l in ck.read_text().splitlines()} if ck.exists() else set()
+    done = set()
+    if ck.exists():   # a moved FSA is only done once its record has the new point
+        for l in ck.read_text().splitlines():
+            r = json.loads(l)
+            if r['key'] in fsa and _same_point(r, fsa[r['key']]):
+                done.add(r['key'])
+            else:
+                done.discard(r['key'])
     lock = threading.Lock()
 
     def group(s, grid):
@@ -382,7 +407,8 @@ def build_canada(workers=4):
         else:
             V['nbc_wind_q50'] = dict(value=None, src='nbc2020'); H['high_wind'] = None
         F, D = derive(V, H)
-        rec = dict(key=code, country='CA', province=prov, point=dict(lat=round(p['lat'], 4), lon=round(p['lon'], 4), elev=p['elev']),
+        rec = dict(key=code, country='CA', province=prov, point=dict(lat=round(p['lat'], 4), lon=round(p['lon'], 4), elev=p['elev'],
+                                                                    src='population-weighted (StatCan 2021 GAF)' if p.get('pw') else 'FSA area centroid'),
                    flags=F, dates=D, values=V)
         with lock:
             with ck.open('a') as f:
@@ -427,9 +453,13 @@ def canada_drought(fsa):
     store = PointStore('cdm_months')
     codes = sorted(fsa)
     pts = [(fsa[c]['lat'], fsa[c]['lon']) for c in codes]
+    # the cache is positional: a set with moved points (or a subset) gets its own key so it never reuses other points' values
+    import hashlib
+    tag = f'{len(codes)}' if not any(fsa[c].get('pw') for c in codes) and not os.environ.get('ONLY') else \
+        f"{len(codes)}-{hashlib.md5(json.dumps([[round(a, 4), round(b, 4)] for a, b in pts]).encode()).hexdigest()[:8]}"
     y, m = 2002, 11
     while (y, m) <= (2025, 12):
-        key = f'{len(codes)}:{y}-{m:02d}'
+        key = f'{tag}:{y}-{m:02d}'
         if not store.has(key):
             try:
                 store.put(key, sources.cdm_month(pts, y, m))
@@ -438,7 +468,7 @@ def canada_drought(fsa):
         y, m = (y + (m == 12), m % 12 + 1)
     out = defaultdict(list)
     for key, vals in sorted(store.data.items()):
-        if key.startswith(f'{len(codes)}:') and vals and len(vals) == len(codes):
+        if key.startswith(f'{tag}:') and vals and len(vals) == len(codes):
             for c, x in zip(codes, vals):
                 out[c].append(x)
     return out
@@ -465,7 +495,7 @@ def build_us(workers=5):
     if ck.exists():   # a ZIP only counts as done if its record has NRI values (Step 8 fix); later records replace earlier ones
         for l in ck.read_text().splitlines():
             r = json.loads(l)
-            if 'nri' in r['values']:
+            if 'nri' in r['values'] and r['key'] in z and _same_point(r, z[r['key']]):
                 done.add(r['key'])
             else:
                 done.discard(r['key'])
@@ -541,26 +571,27 @@ def build_us(workers=5):
         put(V, 'dew18_days', s, val, 'isd', by_month=(isd_stats(s)['dew18_by_month'] if s else None))
         # hazards
         H = {}
-        if not nri_store.has(code):
+        pk = code + '@pw' if p.get('pw') else code   # moved points get their own NRI and WRC lookups
+        if not nri_store.has(pk):
             try:
-                nri_store.put(code, sources.nri_point(p['lat'], p['lon']))
+                nri_store.put(pk, sources.nri_point(p['lat'], p['lon']))
                 guard.ok()
             except SystemExit:
                 raise
             except Exception as e:
                 log('  NRI failed', code, str(e)[:80])
                 guard.fail(f'NRI {code}')
-        t = nri_store.get(code)
-        if not wrc_store.has(code):
+        t = nri_store.get(pk)
+        if not wrc_store.has(pk):
             try:
-                wrc_store.put(code, sources.wrc_point(p['lat'], p['lon']))
+                wrc_store.put(pk, sources.wrc_point(p['lat'], p['lon']))
                 guard.ok()
             except SystemExit:
                 raise
             except Exception as e:
                 log('  WRC failed', code, str(e)[:80])
                 guard.fail(f'WRC {code}')
-        w = wrc_store.get(code)
+        w = wrc_store.get(pk)
         if t:
             V['nri'] = dict(value={k: t.get(k) for k in t}, src='fema_nri')
             for flag, fld, yes in (('high_wind', 'SWND_RISKR', RATING_YES), ('hurricane_prone', 'HRCN_RISKR', RATING_YES), ('tornado_prone', 'TRND_RISKR', TORNADO_YES),
@@ -584,7 +615,8 @@ def build_us(workers=5):
             for flag in ('high_wind', 'hurricane_prone', 'tornado_prone', 'hail_prone', 'wildfire_risk', 'drought'):
                 H[flag] = None
         F, D = derive(V, H)
-        rec = dict(key=code, country='US', state=(t or {}).get('STATEABBRV'), point=dict(lat=round(p['lat'], 4), lon=round(p['lon'], 4), elev=p['elev']),
+        rec = dict(key=code, country='US', state=(t or {}).get('STATEABBRV'), point=dict(lat=round(p['lat'], 4), lon=round(p['lon'], 4), elev=p['elev'],
+                   src='population-weighted (Census 2020 block-group centres)' if p.get('pw') else 'Census Gazetteer internal point'),
                    flags=F, dates=D, values=V)
         with lock:
             with ck.open('a') as f:
