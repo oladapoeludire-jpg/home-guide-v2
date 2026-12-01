@@ -1,6 +1,6 @@
 # Climate Step 9: frost groups, hot-place heating, season borrowing and termites
 
-Built 2026-12-01 from Dapo's approval of 9f009d1. **The new step hasn't been run on the real lookup yet.** Every count below comes from a check run that wrote to a scratch folder. `data/climate/lookup.json` in the repo is still the Step 8b version until Dapo runs the command at the end.
+Built 2026-12-01 from Dapo's approval of 9f009d1. **Applied 2026-12-01:** Dapo ran `fix_step9.py`, and the new `lookup.json` and `provenance.jsonl.gz` are byte-identical to the check run that the counts below come from.
 
 ## What was built
 
@@ -106,6 +106,6 @@ Dates are month-day. "none" means no such date here.
    Decision 7 asked for the hot-place rule for cooling too, but no fix was proposed for these, so they're unchanged.
 4. **5 Texas places** with real frost dates that happen to be 1 March / 1 December (78070, 78132, 78133, 78623, 78676) are unchanged. They still need a second look.
 
-## To make it real
+## Applied
 
-Dapo runs the command in the thread reply. It rewrites `data/climate/lookup.json` and `provenance.jsonl.gz` in about 5 seconds, with no downloads. The new files are then checked against these numbers and committed in the next step.
+Dapo ran `python3 scripts/climate/full/fix_step9.py` on 2026-12-01. Both output files match the check run exactly. Note: `scripts/checks/frost_free_check.py` describes the Step 8b backups, so it now reports 0 places on backup frost dates, as expected.
