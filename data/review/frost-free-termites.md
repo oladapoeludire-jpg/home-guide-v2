@@ -121,3 +121,150 @@ Miami is already calculated with the hot-place rule: cooling 20 May to 16 Octobe
 - **6b.** If the booklet doesn't work out: ask ICC for permission, or look for another source (for example, state extension termite maps)?
 - **6c.** Which bands count as "termite zone"? My recommendation: very heavy and moderate to heavy. Decided once the source is settled.
 - **6d.** Hawaii, Puerto Rico and the territories aren't on the IRC map. Hawaii has termites (it's one of the 49 states in the booklet's "all 50 States except Alaska"). How should they be handled?
+
+---
+
+# Round 2: Dapo's decisions on 07c1634 (2026-12-01)
+
+Still a report and proposal only. No data, task or climate script was changed. The check script now also prints the heating proposal counts.
+
+## Termites: Home and Garden Bulletin 64
+
+### What I read
+
+- **File:** *Subterranean Termites: Their Prevention and Control in Buildings*, USDA Forest Service, Home and Garden Bulletin 64, revised October 2006.
+  - Downloaded 2026-12-01 from https://research.fs.usda.gov/download/treesearch/26674.pdf (the PDF link on the Treesearch page, with Dapo's approval).
+  - 3,529,924 bytes, 38 pages. SHA-256 bc03dc93eaa8c31dd0f1c41547614128f4e3a3b81643780d9f853950ad90daff.
+  - Saved in `~/home-guide-climate-raw/termites/`, outside the repo.
+- **Authors:** Chris Peterson, Terence L. Wagner, Joseph E. Mulrooney and Thomas G. Shelton, "USDA Forest Service, Wood Products Insect Research Unit, Starkville, MS".
+- **The map is Figure 1**, "Relative hazard of subterranean termite infestations in the United States" (page 1).
+  - It has the same four bands as the IRC map: Region I Very Heavy, Region II Moderate to Heavy, Region III Slight to Moderate, Region IV None to Slight.
+  - Unlike the IRC figure, it also covers **Hawaii (Region I)** and **Alaska (Region IV)**.
+  - Puerto Rico and the territories aren't shown.
+  - The IRC figure looks like this map with Alaska and Hawaii cropped out. Neither document says so.
+- **Miami: Region I, Very Heavy** (by eye; the whole Florida peninsula is Region I).
+
+### Is it free to use?
+
+**Very likely yes, for the bands; I'd not reuse the image itself.**
+
+- **No copyright notice and no limits on reuse.** The bulletin has no copyright notice, no "all rights reserved" and no statement limiting reuse. I read the whole extracted text.
+- **Written by federal employees.** The authors are listed as Forest Service staff. Under US law (17 U.S.C. § 105), works by federal employees in their official duties aren't protected by copyright.
+- **Forest Service statements.** Archived Treesearch "About" pages describe Treesearch as delivering "public domain publications" by Forest Service scientists. A Forest Service copyright FAQ says the same about work written on official time.
+  - These come from search results and archived copies, so they're background, not the main evidence.
+- **One caveat.** The acknowledgments say "Colorized line drawings were prepared or redrawn by Beth Dishongh, Mississippi State University", a state university, not a federal agency.
+  - Figure 1 is probably one of those drawings. The drawing itself may not be public domain, even though the bands it shows are the Forest Service's.
+  - So I propose using **our own traced boundaries**, credited to the Forest Service, and never showing or copying the image.
+
+Proposed credit, on the credits page: "Termite zones adapted from USDA Forest Service, *Subterranean Termites: Their Prevention and Control in Buildings*, Home and Garden Bulletin 64 (2006), Figure 1."
+
+### Proposal: mapping the bands to US places (not done)
+
+1. **Trace the three boundary lines** (I/II, II/III, III/IV) by hand into a small GeoJSON file.
+   - Line the figure up with Census state boundaries at about 20 control points (state corners and coast points), then follow the band edges.
+   - The figure is about 900 pixels wide for the lower 48, roughly 5 km per pixel. The bands are hand-drawn and approximate, so the traced lines are only as good as the drawing.
+2. **Give each place a band** from its postal point: the same point the climate lookup uses, including the population-weighted overrides.
+3. **Near a line, take the higher band.** Within 25 km of a band edge, the place gets the higher band. That errs toward showing the termite tasks.
+4. **Which bands count as "termite zone":** Regions I and II = yes, III and IV = no (my 6c recommendation, applied).
+5. **Outside the lower 48:**
+   - Hawaii: Region I, yes.
+   - Alaska: Region IV, no.
+   - Puerto Rico and the territories: not on the map, so the flag is unknown, and the unknown-flag rule (open item 1 in docs/architecture.md) decides.
+6. **Canada stays "no"** at launch.
+7. **A check report** before anything is used:
+   - counts by band and state;
+   - a list of places within 25 km of a line, for you to spot-check;
+   - a side-by-side with the IRC figure.
+8. **Where the result goes.** The flag lands in the climate lookup through a new overlay step in the climate build, like the Step 8 fixes. That adds a file to `scripts/climate/full/` and a line to the assemble step, so it **needs your OK**, because you asked me not to change the climate build.
+
+### Termite tasks in frost-free places
+
+`termite-inspection` and `termite-prevention` anchor to `last_frost`. Where there are no frost dates, they get the fixed spring date below (decided), not a frost date.
+- In Miami: `termite-prevention` around **15 March**, `termite-inspection` around **31 March**.
+- Both before Saturday levelling.
+
+## Frost-free and freeze-some-years places
+
+### Three groups (by the share of years with a frost, NCEI 1991–2020)
+
+| Group | Share of years with a frost | Places | What happens |
+|---|---|---|---|
+| Never freezes | 0% | 439 (+ up to 43 ZIP3 keys, unsplit) | No frost dates. Freeze-only tasks off. Everything else stays, safety always. |
+| Freezes some years | more than 0%, under 50% | 873 | No frost dates. Freeze tasks stay, triggered by a freeze warning, not the calendar. |
+| Freezes most years | 50% or more | all other places | No change: real frost dates. |
+
+My 7a recommendation (frost-free = under 10%) **doesn't fit** your "never freezes" wording, so it's dropped. "Never freezes" is 0%.
+
+The lookup will need a frost group per place, in place of the backup dates. It gets there through the climate build's own steps, which means a new lookup version. Not done.
+
+### Tasks that use frost only as a date: fixed fallback dates (decided)
+
+- **Which tasks:** 80 tasks anchor to a frost date (`last_frost`, `first_frost`, `first_frost_prep`, `snowmelt` or `leaf_drop`) only as a spring or fall marker. That's the 84 frost-anchored tasks minus the four freeze-only ones below.
+- **Their dates in both no-frost groups:**
+  - **Spring anchor: 1 March** (for `last_frost` and `snowmelt`).
+  - **Fall anchor: 1 December** (for `first_frost`, `first_frost_prep` and `leaf_drop`).
+  - Each task's own offset still applies.
+- **Why these dates:** they're the same days as today's backups, so no buyer's date moves. The difference is that the plan never calls them frost dates. They're labelled as fixed dates for places without frost.
+- **Tell me if you want other dates.** Neither date has an official basis (Step 6 said so).
+
+My 7b recommendation (re-date from the cooling season) **doesn't fit** your fixed-date rule, so it's dropped.
+
+### Freeze tasks
+
+- **Freeze-only tasks:** the 7 tasks that require `hard_freeze`:
+  - ac-fall-shutdown, winter-humidity-check, pool-close;
+  - outdoor-tap-winterize and outdoor-tap-reopen;
+  - pipe-insulate, sprinkler-winterize.
+
+  None is a safety task. All 7 are hidden today in both no-frost groups, because `hard_freeze` is "no" there.
+- **Never-freezes group:** they stay off.
+- **Freezes-some-years group:** proposal:
+  - **outdoor-tap-winterize, pipe-insulate, sprinkler-winterize and pool-close** become "when a freeze warning is issued" items. They go on a short PDF list beside "After a storm", with no calendar date and no row on My tasks (the same treatment as the after-storm tasks).
+  - **outdoor-tap-reopen** becomes "after the freeze passes" on the same list.
+  - **ac-fall-shutdown and winter-humidity-check** stay off. Neither is something you do because a freeze warning came.
+  - Remember outdoor-tap-winterize and outdoor-tap-reopen also need `has_outdoor_tap`, which the form never asks (open item 6 in docs/architecture.md).
+- **Where warnings come from:** the guide doesn't watch the weather. The engine has no network, and a live weather feed would be a paid service. The buyer acts on their local freeze warning, and a monthly email in the coldest months can remind them. A live feed could be a later option, and it comes back to you first.
+- **Conflict with your safety rule:** `pipe-freeze-warning` is a safety task. It's already triggered by a freeze warning and has no climate rule, so today it shows everywhere, including Miami.
+  - "Never hide a safety task" keeps it in never-freeze places.
+  - "Freeze-only tasks are off" would remove it.
+  - Under your safety rule it **stays**. Say if you want it off in the 439 never-freeze places.
+
+## Heating season: hot-place rule (proposal)
+
+Today the heating season runs while the normal monthly mean is below 10 °C. Where it never gets that cold, the build uses the backup 1 November to 1 March. That covers 3,484 warm-all-year places.
+
+**Proposal, like the cooling rule:**
+- **Which places:** where the monthly mean is 10 °C or more all year.
+- **The rule:** the heating season runs while the normal monthly mean is below **18 °C**. 18 °C is the base Environment and Climate Change Canada uses for heating degree-days: its climate glossary counts degrees below 18 °C. I saw that in a search result, not on the page itself; I'll open the page at the build step. NOAA uses 65 °F, about the same.
+- **Source data:** the same NCEI and ECCC normals the build already uses.
+- **Other places:** unchanged.
+
+| Result in the 3,484 warm-all-year places | Places |
+|---|---|
+| Get a real heating season from local normals | 2,917 (Houston 9 Nov–19 Mar, New Orleans 8 Nov–20 Mar, Phoenix 17 Nov–7 Mar, Orlando 12 Dec–16 Feb, Los Angeles 8 Nov–25 Apr) |
+| Mean 18 °C or more all year: no heating season | 497 (Miami, Honolulu, most of Puerto Rico) |
+| Mean below 18 °C all year (cool coasts, such as San Francisco 94103) | 70 |
+
+**Heating-tied tasks where the rule finds no season** (the 497 and the 70): my 7c recommendation, applied.
+- They're dated from the **end of the cooling season**: Miami about 16 October, San Francisco about 24 October.
+- Where there's no cooling end either (the 62 places hot all year), they use a fixed **1 November**. No official basis; tell me if you want another date.
+- No safety task is hidden. Equipment tasks still show only when the home has that equipment.
+
+**Seasonal monthly tasks** (filter checks, ash checks) where there's no heating season have no heating window. hvac-filter-check still runs in its cooling window.
+
+**7d (applied as a recommendation):** fix the 275 places with no monthly data or cold all year (mostly Alaska) in the same build step. Today they also get the 1 November to 1 March backup, which is wrong for a cold place. The fix will be proposed with that step.
+
+## How my 6a–7d recommendations fit your rules
+
+| # | My recommendation | Result |
+|---|---|---|
+| 6a | Read the Forest Service bulletin | Done. Very likely free to use for the bands (see the caveat above). |
+| 6b | Ask ICC or find another source if 6a fails | Not needed. |
+| 6c | Regions I and II = termite zone | Applied in the mapping proposal. |
+| 6d | Hawaii, Puerto Rico, territories | Hawaii is on the Forest Service map (Region I = yes). Puerto Rico and territories = unknown, so open item 1 decides. |
+| 7a | Frost-free = under 10% of years | **Doesn't fit** "never freezes". Dropped: frost-free = 0%. |
+| 7b | Re-date frost-only tasks from the cooling season | **Doesn't fit** your fixed fallback date rule. Dropped: fixed 1 March and 1 December. |
+| 7c | Heating-tied tasks from the end of the cooling season | Fits, as the fallback when the hot-place heating rule finds no season. |
+| 7d | Fix the Alaska and no-data places in the same step | Applied. |
+
+**Needs your OK before building:** the termite overlay, the frost group, the hot-place heating rule and the Alaska fix all go into the climate lookup. That means adding a new overlay step to the climate build, in the same way the Step 8 fixes were added.

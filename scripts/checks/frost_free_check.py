@@ -11,6 +11,19 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 
 
+def crossing(values, threshold, direction):
+    """Same interpolation as the climate build's crossing() (copied, so this check imports nothing from the build)."""
+    from datetime import date, timedelta
+    for m in range(12):
+        a, b = values[m], values[(m + 1) % 12]
+        if (direction == 'down' and a >= threshold > b) or (direction == 'up' and a < threshold <= b):
+            frac = (a - threshold) / (a - b)
+            d0 = date(2001, m + 1, 15)
+            d1 = date(2001 if m < 11 else 2002, (m + 1) % 12 + 1, 15)
+            return (d0 + timedelta(days=round((d1 - d0).days * frac))).strftime('%m-%d')
+    return None
+
+
 def load():
     recs = {}
     with gzip.open(REPO / 'data/climate/provenance.jsonl.gz', 'rt') as f:
@@ -86,6 +99,25 @@ def main():
         CS[why][r.get('state') or '(no state)'] += 1
     for w, n in C.most_common():
         print(f'- {w}: {n:,} (' + ', '.join(f'{s} {c}' for s, c in CS[w].most_common(8)) + ')')
+
+    print('\n## Proposed hot-place heating rule (warm-all-year places only; proposal, not applied)')
+    print('Heating season = while the normal monthly mean is below 18 °C (the ECCC heating degree-day base).')
+    P = Counter()
+    for r in recs.values():
+        if r['dates']['heating_season_start'][1] != 'fallback':
+            continue
+        m = (r['values'].get('monthly_mean_c') or {}).get('value')
+        if not m or min(m) < 10:
+            continue
+        s, e = crossing(m, 18, 'down'), crossing(m, 18, 'up')
+        if s and e:
+            P['gets an 18 °C heating season'] += 1
+        elif min(m) >= 18:
+            P['mean 18 °C or more all year: no heating season'] += 1
+        else:
+            P['mean below 18 °C all year: no crossing'] += 1
+    for w, n in P.most_common():
+        print(f'- {w}: {n:,}')
 
     print('\n## Sample places')
     for k in ['33133', '85004', '32801', '90012', '96813', '94103', '77002']:
