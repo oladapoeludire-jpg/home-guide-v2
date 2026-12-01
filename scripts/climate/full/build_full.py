@@ -694,6 +694,8 @@ if __name__ == '__main__':
             assemble()
             import fix_step8   # Step 8 fixes overlay and the short lookup format (replaces what assemble() just wrote)
             fix_step8.main()
+            import fix_step9   # Step 9 overlay: frost groups, hot-place heating, season borrowing, termites (replaces it again)
+            fix_step9.main([])
     finally:
         flush_log()
         log(f'downloaded this build: {stream.downloaded() / 1e9:.2f} GB; data folder {stream.disk_used() / 1e9:.2f} GB')

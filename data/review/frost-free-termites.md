@@ -126,6 +126,8 @@ Miami is already calculated with the hot-place rule: cooling 20 May to 16 Octobe
 
 # Round 2: Dapo's decisions on 07c1634 (2026-12-01)
 
+**Approved by Dapo on 9f009d1 (2026-12-01).** `pipe-freeze-warning` stays everywhere. Built as Step 9: see [climate-step9.md](climate-step9.md).
+
 Still a report and proposal only. No data, task or climate script was changed. The check script now also prints the heating proposal counts.
 
 ## Termites: Home and Garden Bulletin 64
