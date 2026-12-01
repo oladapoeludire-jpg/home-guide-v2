@@ -1,8 +1,8 @@
 # Architecture: how home-guide-v2 is organised
 
-Plan only. Nothing has been moved or built. Written 2026-11-30 from what is in the repo at f9a79c2.
+Plan only. Nothing has been moved or built. Written 2026-11-30 from what is in the repo at f9a79c2. Updated 2026-12-01 with Dapo's decisions on f8c4293 (see [Decisions](#decisions-2026-12-01)) and the frost-free and termite checks in [data/review/frost-free-termites.md](../data/review/frost-free-termites.md).
 
-This splits the project into six blocks with one-way connections between them. Each block has a short list of what it may read and what it must never touch. Where something isn't decided, it's listed under [Open questions](#open-questions-for-dapo) with my recommendation; nothing below assumes an answer to those.
+This splits the project into six blocks with one-way connections between them. Each block has a short list of what it may read and what it must never touch. Where something isn't decided, it's listed under [Still open](#still-open-safety-money-or-privacy-for-you-to-decide) with my recommendation; nothing below assumes an answer to those.
 
 ---
 
@@ -49,7 +49,7 @@ Read-only files. The engine reads them; nothing in the product writes to them. B
 | `data/tasks/*.json` | 170 tasks in 10 category files: text, how-to steps (30 steps have an `if` rule), timing, conditions, climate rules, cost, priority, safety, sources | Exists. Ready, apart from the vocabulary gaps below. |
 | `data/climate/lookup.json` | 36,330 places (1,643 FSAs, 33,791 ZCTAs, 896 ZIP3 fallbacks): 16 flags, 13 dates, confidence, "estimated" mark, in the short string format. `version: step8b` | Exists. Ready. |
 | `data/systems.json` | 14 systems: typical life, life text, status rule, tips, sources | Exists. Ready. |
-| `data/costs/whats-coming-sources.json` | What's coming replacement-cost ranges. `pdf_low`, `pdf_high` and `pdf_note` are what the PDF shows | Exists, but it's a sources report, not an engine file. See open question 6. |
+| `data/costs/whats-coming-sources.json` | What's coming replacement-cost ranges. `pdf_low`, `pdf_high` and `pdf_note` are what the PDF shows | Exists. A sources report; the engine reads its `pdf_*` fields directly (decided). |
 | `data/places.json` | Short place name per postal code ("near Calgary, AB"), with the province or state fallback | **[new]** Only the raw GeoNames files exist, outside the repo, in `~/home-guide-climate-raw/geonames/`. A build tool makes this file (see Block 6). |
 | `data/emergency.json` | Shutoff rows, "who to call" rows and contractor trades, each with its "shows when" rule and sources S1–S10 in the house source format | **[new]** The rows and sources exist only as prose and tables in [worksheet-spec.md](worksheet-spec.md). |
 | `data/vocab.json` | Every intake key and its allowed values, safe defaults, derived keys (how `has_forced_air`, `has_gas` and the like are worked out), category labels ("Heating & cooling"), province and state codes | **[new]** Today the key list is only in `data/raw/old-reference/conditions.json` (read-only, old project) and [intake-stage1.md](intake-stage1.md). Category labels exist only in the old project. |
@@ -100,7 +100,12 @@ Today `scripts/validate.mjs` checks task sources only. The full validator adds:
 
 ### What it does (order of steps)
 
-1. **Check and fill the answers.** Validate them against the answers schema, apply the safe defaults from `data/vocab.json` ("not sure" home type means detached, flood "not sure" means yes, and so on) and work out the derived keys (`has_gas`, `has_forced_air`, `fuel_burning_heat`, `has_co_source`, `country`).
+1. **Check and fill the answers.** Validate them against the answers schema, apply the safe defaults from `data/vocab.json` ("not sure" home type means detached, flood "not sure" means yes, and so on) and work out the derived keys (`has_gas`, `has_forced_air`, `fuel_burning_heat`, `has_co_source`, `country`). **Keys the form never asks** take the "Not sure" behaviour (decided):
+   - How steps with an `if` rule on such a key are dropped, so the general version shows.
+   - Safety tasks are never hidden.
+   - Equipment-specific tasks that need such a key are left out.
+
+   Today that leaves out `outdoor-tap-winterize` and `outdoor-tap-reopen`, `attic-inspect` and `attic-insulation-level`, the softener, water filter and HRV/ERV tasks, the five siding tasks and `asphalt-driveway-seal`. `after-heavy-snow-roof` and `wildfire-smoke-actions` (safety) stay, with general steps. `data/vocab.json` marks each key as asked or never asked.
 2. **Climate.** Look up the postal code (FSA, then ZCTA, then ZIP3 fallback), decode the flags and dates, and set the flood flag from the answer, not the lookup.
 3. **Tasks.** Pick the tasks whose conditions and climate rules match. Resolve the how-step `if` rules. Apply `climate_boost` to priority.
 4. **Dates.** Schedule each task from its anchor and offset, or its season window. Saturdays, levelling, catch-ups and the First 90 days start belong in a separate engine spec; this plan doesn't settle them.
@@ -111,7 +116,7 @@ Today `scripts/validate.mjs` checks task sources only. The full validator adds:
 
 ### Language
 
-I recommend TypeScript for the engine, the plan format and the writers (open question 1). The website runs on Vercel, the validator is already Node, and a future app or API can use the same package. Python stays where it is, for build tools only.
+TypeScript for the engine, the plan format and the writers (decided 2026-12-01). Python stays where it is, for build tools only.
 
 ---
 
@@ -145,7 +150,7 @@ This matches the list under "What the writer step needs from the engine" in [wor
   - **Patch:** wording in the schema's descriptions only.
 - Each writer says which major version it accepts and refuses any other with a clear error.
 - A `CHANGELOG.md` next to the schema records every version.
-- Stored plans keep the version they were made with (see open question 4 on storing plans).
+- Stored plans keep the version they were made with. Each buyer's plan is stored and rebuilt only on request or after a flagged data change (decided).
 
 ---
 
@@ -155,10 +160,10 @@ Each writer takes a plan (and, for some, the stored notes) and makes one output.
 
 | Writer | Makes | Notes |
 |---|---|---|
-| PDF | the personalized guide: next 30 days, month by month, emergency first five minutes, What's coming, After a storm | Library not chosen yet (open question 9). |
+| PDF | the personalized guide: next 30 days, month by month, emergency first five minutes, What's coming, After a storm | Library chosen at the PDF writer step. A paid library comes back to you first (S3). |
 | Phone plan page | a mobile web page of the buyer's plan, reached from their buyer link | Rendered by the website from the stored plan. It's a writer, so it follows the same rule. |
 | Calendar file | a yearly-repeating `.ics` | Event ids come from task id + date, so a regenerated file updates events instead of duplicating them. |
-| Google Sheet and Excel | the six-tab workbook in [worksheet-spec.md](worksheet-spec.md) | Both built from one in-memory description of the workbook, so the two can't drift apart. The Google Sheet needs a Google account to create and share from (open question 10). |
+| Google Sheet and Excel | the six-tab workbook in [worksheet-spec.md](worksheet-spec.md) | Both built from one in-memory description of the workbook, so the two can't drift apart. The Google Sheet needs a Google account to create and share from (P1). |
 | Emails | delivery email, then monthly emails | Sent through Resend by the website. The writer only makes the subject and body. |
 
 ### The Claude API: notes only
@@ -167,7 +172,7 @@ Each writer takes a plan (and, for some, the stored notes) and makes one output.
 - **Notes never state facts.** No dates, costs, counts, safety steps or task instructions come from the API. Those all come from the plan. A note that contains a number, or that fails a length check, is thrown away and a fixed fallback line is used.
 - **Notes are made once and stored** with the plan, so rebuilding a PDF never changes its wording.
 - If the API fails, the fallback line is used and delivery goes ahead.
-- Per CLAUDE.md, no paid API call is made until you say so.
+- Per CLAUDE.md, no paid API call is made until you say so. Which plan fields are sent to the API is listed for you to decide (P2).
 
 ### Dependency rule
 
@@ -192,7 +197,7 @@ A Next.js app on Vercel, with Supabase, Stripe and Resend as in CLAUDE.md.
 
 **What Supabase holds:** orders, answers (with their version), plans (the plan JSON with its three version stamps), notes, the email schedule, Dave video links, and pointers to stored files.
 
-**Task pages and the "plan only" rule.** Task pages aren't about one buyer, so there's no plan to read. They read task text through the core package's public functions (open question 5). The buyer's plan links to a task page by `task_url`, so writers never need video links: the task page shows whichever video is current.
+**Task pages and the "plan only" rule.** Task pages aren't about one buyer, so there's no plan to read. They read task text through the core package's public functions (decided). The buyer's plan links to a task page by `task_url`, so writers never need video links: the task page shows whichever video is current.
 
 ---
 
@@ -205,9 +210,10 @@ Scripts that make or check Data. They run on the Mac by hand, never in the produ
 | `scripts/climate/full/` | the full climate build, fixes, population-weighted points, report | Exists. **Not changed by this plan.** Raw data and checkpoints stay in `~/home-guide-climate-raw/`. |
 | `scripts/climate/` (top level) | the 10-place pilot build and its modules, Step 7 reports | Exists. The full build doesn't import any of it. Tidy candidate, unchanged until you decide. |
 | `scripts/places/` | builds `data/places.json` from GeoNames with the approved shortening rule, and writes a list of names the rule can't handle for review | **[new]** |
-| `scripts/emergency/` or by hand | turns the worksheet spec's Emergency tables into `data/emergency.json` | **[new]** Could just be a one-time hand edit (open question 7). |
+| `scripts/emergency/` or by hand | turns the worksheet spec's Emergency tables into `data/emergency.json` | **[new]** A one-time hand edit from the worksheet spec (decided), checked by you because the rows are safety text (S2). |
 | data pack | copies the engine-read files into the core package with a manifest (file, size, sha256) and works out `data_version` | **[new]** |
 | data validator | the checks listed under Block 1 | Today `scripts/validate.mjs` (sources only). Moves into the core package (see below). |
+| `scripts/checks/frost_free_check.py` | prints the frost-free and season-fallback counts in `data/review/frost-free-termites.md` | **[new, 2026-12-01]** Report only: reads the lookup and provenance, imports nothing from the climate build, changes no data. |
 
 ---
 
@@ -238,7 +244,7 @@ home-guide-v2/
   docs/
 ```
 
-Package names are placeholders until you choose (open question 2).
+Package names stay neutral (`plan`, `core`) for launch; a Sustane name is decided at the Sustane step (decided).
 
 ---
 
@@ -249,13 +255,13 @@ Package names are placeholders until you choose (open question 2).
 | `data/tasks/*.json` | Data | Stays. |
 | `data/climate/lookup.json` | Data | Stays. Packed into core. |
 | `data/systems.json` | Data | Stays. Packed into core. |
-| `data/costs/whats-coming-sources.json` | Data | Stays. The engine reads `pdf_*` fields, or a lean file made from it (open question 6). |
+| `data/costs/whats-coming-sources.json` | Data | Stays. The engine reads its `pdf_low`, `pdf_high` and `pdf_note` fields directly (decided). |
 | `data/costs/lifespan-sources.json` | Data (evidence) | Stays. Not packed. |
 | `data/schema/` | Data | Stays. The validator reads it. |
 | `data/review/` | Data (history) | Stays. Not packed. |
 | `data/raw/` | Data (read-only) | Stays. Read once by hand to write `data/vocab.json`; never read by the product. |
 | `data/climate/provenance.jsonl.gz`, `points_override.json`, `SUMMARY-COVERAGE.md` | Build tools' inputs and evidence | Stay. Not packed. |
-| Emergency tables in `docs/worksheet-spec.md` | Data | Become `data/emergency.json`. |
+| Emergency tables in `docs/worksheet-spec.md` | Data | Become `data/emergency.json`, written by hand (decided). |
 | GeoNames in `~/home-guide-climate-raw/geonames/` | Build tools | Become `data/places.json` through `scripts/places/`. |
 | `scripts/validate.mjs` | Build tools | Moves into `packages/core/src/validate/` and grows into the full validator. One root command (`npm run validate`) runs it. |
 | `scripts/climate/full/` | Build tools | Unchanged. |
@@ -285,14 +291,14 @@ All tests run with one command (`npm test`) and need no network.
 
 ### Engine tests on sample homes
 
-Each home is an answers file plus a fixed as-of date (I propose 2027-03-01 for all five, so the next-30-days window and catch-ups are the same every run). Each has a golden plan file: the full expected plan, reviewed by you once, then compared byte for byte on every run. A change to the engine or data that moves a date or adds a task shows up as a diff to review.
+Each home is an answers file plus a fixed as-of date (2027-03-01 for all five, so the next-30-days window and catch-ups are the same every run). Each has a golden plan file: the full expected plan, reviewed by you once, then compared byte for byte on every run. A change to the engine or data that moves a date or adds a task shows up as a diff to review.
 
 | Home | Postal code (lookup key) | Main answers | Checks beyond the golden plan |
 |---|---|---|---|
 | Calgary house | T2E | detached, 1980–99, gas furnace, central AC, gas tank water heater, finished basement with sump pump, asphalt roof, gutters, attached garage, wood deck, lawn, natural gas | Gas row and gas fitter present, no propane row. Hail tasks in (hail flag yes). No hurricane tasks. Furnace switch row present. Frost-anchored fall tasks land around Sept 21 (`first_frost_prep` 0921). CAD and °C. |
 | Toronto condo | M5V | condo, 2000–14, electric baseboard, no gas, foundation "not sure" | No roof row. None of the 24 tasks marked "not for condos". Condo notes shown. Main water "Ask your building manager" line. Condo manager in Contractors. No gas or propane rows and no gas fitter. Baseboard shows "No typical life on record". The lookup marks Toronto hurricane-prone (HURDAT2 rule), so hurricane tasks are expected; the golden plan will show which. |
-| Rural propane home | K0L (proposed: rural Ontario near Peterborough; open question 11) | detached, before 1950, gas/propane furnace, propane on 13a, private well, septic, wood stove and chimney, generator, unfinished basement, metal roof | Canadian propane row (S8) and propane supplier line, no Gas row and no gas emergency line. Well, septic and chimney tasks and trades present. Pre-1950 age checks present. Unknown roof age gives the "estimated from year built" system row. |
-| Miami house | 33133 | detached, slab, central AC, electric tank water heater, no gas | No hard-freeze tasks. Hurricane tasks anchored to June 1. USD and °F. **Known data edges:** the lookup gives Miami the frost-free fallback dates (Mar 1 / Dec 1) and a fallback heating season (Nov 1 to Mar 1). Termite flag is "no" in every one of the 36,330 places (open question 13), so no termite tasks show. The golden plan shows exactly what a Miami buyer gets today. |
+| Rural propane home | K0L (rural Ontario near Peterborough; decided) | detached, before 1950, gas/propane furnace, propane on 13a, private well, septic, wood stove and chimney, generator, unfinished basement, metal roof | Canadian propane row (S8) and propane supplier line, no Gas row and no gas emergency line. Well, septic and chimney tasks and trades present. Pre-1950 age checks present. Unknown roof age gives the "estimated from year built" system row. |
+| Miami house | 33133 | detached, slab, central AC, electric tank water heater, no gas | No hard-freeze tasks. Hurricane tasks anchored to June 1. Cooling season from the hot-place rule (May 20 to Oct 16). USD and °F. **No frost dates** (decision 7): the plan has no frost dates and no backup Mar 1 / Dec 1 dates. Which frost-anchored and heating-anchored tasks are hidden or re-dated waits on questions 7b and 7c in [frost-free-termites.md](../data/review/frost-free-termites.md). **Termites on** for the US (decision 6): Miami is in the IRC map's "very heavy" band, so the termite tasks show once the source question (6a) is settled. The golden plan is written after those answers, not from today's backup dates. |
 | Fairbanks house | 99709 | detached, 1980–99, oil furnace, no cooling, tank water heater, crawl space, asphalt roof | Heating season from Aug 26 to May 22. Wildfire tasks in (wildfire flag yes). Oil furnace tasks and furnace switch row. The lookup says extreme heat is yes (NCEI normals: at least 0.1 days a year at 32 °C / 90 °F), so heat tasks show. |
 
 ### Engine rule tests (on top of the golden plans)
@@ -317,32 +323,45 @@ Each home is an answers file plus a fixed as-of date (I propose 2027-03-01 for a
 
 ---
 
-## Open questions for Dapo
+## Decisions (2026-12-01)
 
-Each has my recommendation. Nothing in the plan depends on an answer yet.
+Dapo's decisions on f8c4293:
 
-1. **Engine language.** TypeScript (recommended: same language as the website and writers, runs on Vercel, the validator is already Node, easy for a future app or API), or Python (the climate build's language).
-2. **Package names.** Placeholders are `plan` and `core`. Should the published core package carry a Sustane name now, or stay home-guide for launch and be renamed when a Sustane app needs it? Recommendation: neutral names now, decide at the Sustane step.
-3. **Answers as a second versioned contract.** The form's answers are the engine's other input. Recommendation: yes, an answers schema with its own version in the core package, so old stored answers can still be read after the form changes.
-4. **Store plans or rebuild them.** Recommendation: store each plan at purchase and have monthly emails read the stored plan. A data fix then never moves a buyer's dates without warning. Rebuild only on purpose (the buyer changes answers, or you decide to re-issue).
-5. **Website reading task data.** Task pages are generic, so there's no plan to read. Recommendation: the website reads task text through the core package's public functions (`getTask`, `listTasks`), never the raw files. The "plan only" rule stays strict for writers.
-6. **What's coming costs for the engine.** Read `pdf_low`, `pdf_high` and `pdf_note` straight from `whats-coming-sources.json` (recommended: one file, no copy to drift), or have a build tool write a lean `data/costs/whats-coming.json`.
-7. **Emergency rows.** Hand-write `data/emergency.json` once from the worksheet spec (recommended), or write a script for it.
-8. **Unknown climate flags (`?`).** Flood is "?" everywhere (it comes from the form), and other flags are "?" in some places (Calgary: drought and wildfire). Recommendation: an unknown flag counts as yes for `climate_requires`, so the task shows, matching your flood "not sure counts as yes" rule. It counts as no for `climate_boost`. The climate box says which flags were unknown.
-9. **PDF library.** Decided at the PDF writer step. Recommendation: pick one that runs on Vercel without a headless browser, if it handles the layout.
-10. **Google Sheet account.** The Sheet has to be created from a Google account and shared with the buyer (or copied by them from a template link). Decided at the workbook writer step.
-11. **The rural propane sample home.** Where should it be? I proposed K0L (rural Ontario), which tests the Canadian propane row. A US rural propane home would test the S10 row instead. Recommendation: K0L now, and add a US one later if you want both rows covered.
-12. **Keys with no Stage 1 screen.** Tasks use `has_attic`, `has_outdoor_tap`, `has_softener`, `has_water_filter`, `siding_material`, `driveway_material`, `ventilation` and `roof_age` conditions that Stage 1 doesn't ask (or only partly asks). Derived keys `has_forced_air`, `fuel_burning_heat`, `has_co_source` and `has_gas` need written rules too. Also unnamed in the intake spec: `first_name`, the ownership answer (screen 10), `heating_age`, `water_heater_age`. Recommendation: list every one in `data/vocab.json` with its default for buyers who weren't asked (the old project's defaults as the starting point), for you to approve as a table before the engine step.
-13. **Termites.** `termite_zone` is "no" in all 36,330 places (Step 6 decision 10 is still open), so the termite inspection never shows, even in Miami. Not an architecture question, but the Miami test will show it.
-14. **Scheduling rules.** Saturdays, levelling, catch-ups and the First 90 days start were rules in the old engine. Recommendation: a short engine spec of its own, before any engine code, so you approve the rules first.
-15. **Follow-up to the worksheet spec.** It says the "writer step" builds the place-name table and puts the Emergency sources into the source format. Under this plan, both happen in the Data block instead (`data/places.json`, `data/emergency.json`). Recommendation: update that wording once you approve this plan. I haven't edited it.
+1. **TypeScript** for the engine, plan format and writers.
+2. **Store each buyer's plan.** Rebuild only on request or after a flagged data change. Keep the version stamps.
+3. **Rural propane sample home:** K0L.
+4. **Keys the form never asks** take the "Not sure" behaviour: the general version shows, safety tasks are never hidden, and equipment-specific tasks are left out (see Engine step 1).
+5. **The other recommendations are approved**, except those touching safety, money or privacy, which are listed below for you to decide. Approved:
+   - neutral package names until the Sustane step;
+   - answers are a second versioned contract;
+   - the website reads task text through the core package's functions;
+   - the engine reads `pdf_*` cost fields directly;
+   - Emergency rows are hand-written (the text itself is S2 below);
+   - a separate engine spec for scheduling before any engine code;
+   - the worksheet spec's wording on place names and Emergency sources gets updated (a follow-up; not edited yet).
+6. **Termites:** on for the US from the IRC termite infestation probability map; Canada off at launch. Source and licence checked in [frost-free-termites.md](../data/review/frost-free-termites.md): **the IRC map is © ICC, all rights reserved, and isn't county-based.** No flag has been set. Questions 6a–6d are there.
+7. **Frost-free places:** no frost dates at all; hide frost-tied tasks; use the hot-place rule for the heating and cooling seasons. Checked in the same report:
+   - 1,312 places get backup frost dates, all in the US. 439 are truly frost-free (no frost in any year).
+   - Hiding every frost-anchored task would hide 25 safety tasks in Miami's climate, which conflicts with decision 4.
+   - There's no hot-place rule for heating (3,484 warm-all-year places).
+   - Questions 7a–7d are there. The lookup needs a "no frost" state later, through the climate build's own steps; nothing has been changed.
+
+## Still open: safety, money or privacy (for you to decide)
+
+- **S1. Unknown climate flags (`?`)** (safety). Flood is "?" everywhere (it comes from the form). Some other flags are "?" in some places; Calgary has drought and wildfire "?". My recommendation: an unknown flag counts as yes for `climate_requires`, so the task shows. It counts as no for `climate_boost`. The climate box says which flags were unknown.
+- **S2. Emergency row text** (safety). `data/emergency.json` copies the sourced lines from the worksheet spec word for word. My recommendation: you check the file once against the spec before the engine uses it.
+- **S3. PDF library** (money). My recommendation: a free library that runs on Vercel without a headless browser. Any paid option comes back to you.
+- **P1. Google Sheet account** (privacy). The Sheet is created from a Google account and either shared to the buyer's email or copied by the buyer from a link. Sharing sends the buyer's email to Google. My recommendation: decide at the workbook writer step, with both options laid out.
+- **P2. What goes to the Claude API for notes** (privacy and money). My recommendation: no first name, place name or email. Only the month and the task titles in that month's list, so a note can be warm without personal data. Every call stays off until you approve the paid API.
+- **P3. Decision 4's effect on outdoor taps and attics** (money). With "never asked" keys left out, nobody gets `outdoor-tap-winterize` or `outdoor-tap-reopen` (burst pipes are costly), `attic-inspect` or `attic-insulation-level`. My recommendation: add outdoor taps and attic to the intake later, or treat those two keys as "yes" in cold places. Your call.
+- **Q1. "Flagged data change"** (decision 2). Who flags it? My recommendation: you do, per data commit, with a note of which buyers it affects. The engine never rebuilds stored plans on its own.
 
 ---
 
 ## Suggested order after approval
 
-1. Answer the open questions above.
-2. Data: `data/vocab.json`, `data/emergency.json`, `data/places.json`, and the full validator.
+1. Answer S1–S3, P1–P3, Q1, and questions 6a–6d and 7a–7d in the frost and termite report.
+2. Data: `data/vocab.json`, `data/emergency.json`, `data/places.json`, termites and the "no frost" state (through the climate build's own steps), and the full validator.
 3. Plan format v1.0.0.
 4. Engine spec (scheduling rules), then the engine with the five sample homes.
 5. Writers, one at a time, starting with the workbook (fully specified already).
