@@ -104,7 +104,7 @@ Dates are month-day. "none" means no such date here.
    - 62 places at 29 °C or more all year.
 
    Decision 7 asked for the hot-place rule for cooling too, but no fix was proposed for these, so they're unchanged.
-4. **5 Texas places** with real frost dates that happen to be 1 March / 1 December (78070, 78132, 78133, 78623, 78676) are unchanged. They still need a second look.
+4. ~~5 Texas places with 1 March / 1 December frost dates~~ **Closed 2026-12-01:** they're real NCEI data from Canyon Dam, TX, not backups. No change. See [texas-frost-check.md](texas-frost-check.md).
 
 ## Applied
 
