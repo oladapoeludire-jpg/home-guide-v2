@@ -182,6 +182,18 @@
     "why": "No federal or DOE source. City of Calgary and Wawanesa both say about 10 years; InterNACHI 7; Zoeller 7-10. Only Zoeller gives a range.",
     "decision": true
    }
+  },
+  {
+   "system": "mini_split",
+   "old_unsourced": null,
+   "recommended": {
+    "low": 12,
+    "high": 15,
+    "source": "doe-mini-split",
+    "both": "CA,US",
+    "why": "Dapo's decision 2026-12-01: DOE chart figure.",
+    "decision": false
+   }
   }
  ],
  "entries": [
@@ -1158,6 +1170,32 @@
    "link_status": "ok",
    "status": "confirmed",
    "note": "On a case-study page about a 31-year-old pump in a septic system; the line answers the general question of how long a pump should last."
+  },
+  {
+   "retrieved": "2026-11-30",
+   "last_checked": "2026-11-30",
+   "id": "doe-mini-split",
+   "system": "mini_split",
+   "applies_to": [
+    "CA",
+    "US"
+   ],
+   "role": "primary",
+   "publisher": "US Department of Energy (Energy Saver)",
+   "title": "Energy Saver 101: Everything You Need to Know About Home Cooling (infographic)",
+   "url": "https://www.energy.gov/sites/prod/files/2016/11/f34/Energy%20Saver%20101%20Infographic%20Home%20Cooling_0.pdf",
+   "page_updated": "2016-11 (file path; no date printed)",
+   "tier": "2_doe_energystar",
+   "fetch": "curl (PDF), text read with pypdf; row checked by text position",
+   "quote": "DUCTLESS, MINI-SPLIT ... LIFE SPAN: 12-15 years",
+   "row_label": null,
+   "low": 12,
+   "high": 15,
+   "open_ended": false,
+   "unit": "years",
+   "link_status": "ok",
+   "status": "confirmed",
+   "note": "Same DOE cooling infographic as central AC (read 2026-11-30); figure matched to its heading by text position. Added at Dapo's request 2026-12-01."
   }
  ]
 }

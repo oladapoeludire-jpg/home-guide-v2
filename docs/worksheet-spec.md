@@ -217,10 +217,10 @@ A heat pump or mini-split used for both heating and cooling gets one row (Heatin
 | M | (hidden) Life high | no | number, or blank when the source gives no upper figure | `life_high` **[new]** |
 
 ```
-F2  =IF(OR(D2="",K2=""),"",IF(AND(M2<>"",D2>M2),"Plan to replace",IF(OR(D2>=K2,AND(B2=I2,L2="Yes")),"Watch","OK")))
+F2  =IF(K2="","No typical life on record. Ask a pro at your next service.",IF(D2="","",IF(AND(M2<>"",D2>M2),"Plan to replace",IF(OR(D2>=K2,AND(B2=I2,L2="Yes")),"Watch","OK"))))
 ```
 
-Status rule (decided 2026-11-30, replaces the old engine's 60% rule): age below the low end of the typical life is "OK", from the low end to the high end is "Watch", and past the high end is "Plan to replace". When the source gives no upper figure (tankless "20+ years", sump pump "about 10 years"), Watch starts at the stated number and the row never reaches Plan to replace. A system the rule assumes was replaced once is still at least Watch (old engine rule, kept). That floor drops away once the buyer types a different year, and Source then switches to "You told us". The same rule sets the status on the PDF's What's coming page.
+Status rule (decided 2026-11-30, replaces the old engine's 60% rule): age below the low end of the typical life is "OK", from the low end to the high end is "Watch", and past the high end is "Plan to replace". When the source gives no upper figure (tankless "20+ years", sump pump "about 10 years"), Watch starts at the stated number and the row never reaches Plan to replace. A system the rule assumes was replaced once is still at least Watch (old engine rule, kept). That floor drops away once the buyer types a different year, and Source then switches to "You told us". The same rule sets the status on the PDF's What's coming page. A system with no figure on record (Life low blank) shows "No typical life on record. Ask a pro at your next service." in Status, on My home and What's coming (decided 2026-12-01); Typical life stays blank and the cell has no fill colour.
 
 **Colours (decided):** OK green, Watch yellow, Plan to replace red, using the same fills as My tasks.
 
@@ -242,6 +242,7 @@ Every figure is quoted from a source read on 2026-11-30 (`data/costs/lifespan-so
 | Heating | gas/propane, oil or electric furnace | 15–30 years | US DOE (one figure for all furnace fuels) |
 | Heating | boiler (any fuel) | 15–30 years | US DOE |
 | Heating, or AC when it only cools | heat pump | 15–20 years | Natural Resources Canada (air-source) |
+| Heating, or AC when it only cools | ductless mini-split | 12–15 years | US DOE cooling chart |
 | Air conditioning | central AC | 15–20 years | US DOE; NRCan says "15 years or longer" |
 | Water heater | gas or electric tank | 10–15 years | US DOE |
 | Water heater | gas or electric tankless | 20+ years | US DOE ("more than 20"); ENERGY STAR (20) |
@@ -253,7 +254,7 @@ Every figure is quoted from a source read on 2026-11-30 (`data/costs/lifespan-so
 
 The same figures go to both countries. Canada has federal figures only for heat pumps and central AC, so the US federal figures stand for the rest (decided).
 
-**No figure yet** (Typical life and Status stay blank): ductless mini-split, electric baseboard, in-floor (radiant) heating, wood stove, heat pump water heater, tile/slate roof. `electric_furnace` is a new `heating_type` key; no task uses it yet.
+**No figure on record:** electric baseboard, in-floor (radiant) heating, wood stove, heat pump water heater, tile/slate roof. Typical life stays blank and Status says "No typical life on record. Ask a pro at your next service." When the buyer says "not sure" on age, Year installed stays blank (the estimate needs a life figure). `electric_furnace` is a new `heating_type` key; no task uses it yet.
 
 ---
 
@@ -395,6 +396,7 @@ One input object per buyer. All of it is **[new]** as a v2 contract, even where 
 
 13. The US propane row uses the Mississippi State Fire Marshal sheet (S10) as the main source, worded as the sheet says, with Texas (S9) kept as a second source.
 14. Lifespans come from `data/systems.json` (sourced 2026-11-30): asphalt roof 15–30 (Allstate Canada), flat roof 15–25 (EPDM), open-ended figures shown as the source says ("20+ years", "about 10 years"), DOE figures stand where NRCan has none.
-15. Status rule for My home and What's coming: OK below the low end, Watch from the low end to the high end, Plan to replace past the high end; open-ended figures are Watch from the stated number.
+15. Status rule for My home and What's coming: OK below the low end, Watch from the low end to the high end, Plan to replace past the high end; open-ended figures are Watch from the stated number. A system estimated as replaced once is at least Watch; an open-ended estimate uses half the stated number (approved).
+16. Mini-split uses the DOE chart's 12–15 years. Systems with no figure show "No typical life on record. Ask a pro at your next service." in Status (My home and What's coming).
 
 Nothing is open on this spec.

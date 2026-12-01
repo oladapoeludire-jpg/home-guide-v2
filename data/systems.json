@@ -1,12 +1,13 @@
 {
   "about": "Typical lifespans for the My home tab and the PDF's What's coming page. Every figure is quoted from a source in data/costs/lifespan-sources.json (read 2026-11-30); see data/review/lifespans-whats-coming.md for the comparison and Dapo's decisions. Costs are not here (PDF only, data/costs/whats-coming-sources.json). Tips are carried over from the old project (how-to text, not re-sourced).",
-  "status_rule": "Dapo 2026-11-30: age < life_low = OK; life_low <= age <= life_high = Watch; age > life_high = Plan to replace. When life_high is null (open-ended), Watch from life_low and never Plan to replace. A system estimated as replaced once is at least Watch (old engine rule, kept).",
+  "status_rule": "Dapo 2026-11-30: age < life_low = OK; life_low <= age <= life_high = Watch; age > life_high = Plan to replace. When life_high is null (open-ended), Watch from life_low and never Plan to replace. A system estimated as replaced once is at least Watch (old engine rule, kept). Systems with no figure (life_low null) show status_text instead: \"No typical life on record. Ask a pro at your next service.\" (Dapo 2026-12-01), in My home and What's coming.",
   "fields": {
     "row": "My home row: heating, air_conditioning, water_heater, roof, sump_pump.",
     "conditions": "Intake key=value (comma = any of), same style as data/tasks.",
-    "life_low/life_high": "Years, from the source's own words. life_high null = open-ended.",
+    "life_low/life_high": "Years, from the source's own words. life_high null = open-ended. Both null = no figure on record.",
     "life_text": "What the Typical life column and the PDF show, worded as the source says.",
-    "sources": "Copied from data/costs/lifespan-sources.json entries (id is the entry id)."
+    "sources": "Copied from data/costs/lifespan-sources.json entries (id is the entry id).",
+    "status_text": "Set only when there's no figure: the Status text shown instead of OK/Watch/Plan."
   },
   "systems": [
     {
@@ -118,6 +119,28 @@
       ],
       "tip": "Check the label on the outdoor unit for the manufacture date or serial number.",
       "note": "NRCan figure is for air-source heat pumps. Used for the Heating row, or the Air conditioning row when the heat pump only cools."
+    },
+    {
+      "id": "mini_split",
+      "name": "Ductless mini-split",
+      "row": "heating",
+      "conditions": [
+        "heating_type=mini_split"
+      ],
+      "life_low": 12,
+      "life_high": 15,
+      "life_text": "12–15 years",
+      "sources": [
+        {
+          "id": "doe-mini-split",
+          "publisher": "US Department of Energy (Energy Saver)",
+          "url": "https://www.energy.gov/sites/prod/files/2016/11/f34/Energy%20Saver%20101%20Infographic%20Home%20Cooling_0.pdf",
+          "quote": "DUCTLESS, MINI-SPLIT ... LIFE SPAN: 12-15 years",
+          "retrieved": "2026-11-30"
+        }
+      ],
+      "tip": "Check the label on the outdoor unit for the manufacture date or serial number.",
+      "note": "Dapo's decision 2026-12-01. Used for the Heating row, or the Air conditioning row when the mini-split only cools (cooling_type=mini_split)."
     },
     {
       "id": "central_ac",
@@ -337,47 +360,81 @@
       ],
       "tip": null,
       "note": "Open-ended: 'about 10 years' as the sources say. No Plan to replace status. No tip yet (old project had none)."
-    }
-  ],
-  "no_figure": [
-    {
-      "conditions": [
-        "heating_type=mini_split"
-      ],
-      "cooling_also": [
-        "cooling_type=mini_split"
-      ],
-      "note": "No sourced figure. DOE's cooling infographic (already read) says 'DUCTLESS, MINI-SPLIT ... LIFE SPAN: 12-15 years' if Dapo wants it."
     },
     {
+      "id": "electric_baseboard",
+      "name": "Electric baseboard",
+      "row": "heating",
       "conditions": [
         "heating_type=electric_baseboard"
       ],
-      "note": "No figure. DOE heating infographic gives 'Electric heating ... 20+ years' (resistance heating in general)."
+      "life_low": null,
+      "life_high": null,
+      "life_text": null,
+      "status_text": "No typical life on record. Ask a pro at your next service.",
+      "sources": [],
+      "tip": null,
+      "note": "No sourced figure. DOE heating infographic gives 'Electric heating ... 20+ years' (resistance heating in general)."
     },
     {
+      "id": "radiant_floor",
+      "name": "In-floor heating",
+      "row": "heating",
       "conditions": [
         "heating_type=radiant_floor"
       ],
-      "note": "No figure."
+      "life_low": null,
+      "life_high": null,
+      "life_text": null,
+      "status_text": "No typical life on record. Ask a pro at your next service.",
+      "sources": [],
+      "tip": null,
+      "note": "No sourced figure. "
     },
     {
+      "id": "wood_stove",
+      "name": "Wood stove",
+      "row": "heating",
       "conditions": [
         "heating_type=wood_stove"
       ],
-      "note": "No figure."
+      "life_low": null,
+      "life_high": null,
+      "life_text": null,
+      "status_text": "No typical life on record. Ask a pro at your next service.",
+      "sources": [],
+      "tip": null,
+      "note": "No sourced figure. "
     },
     {
+      "id": "wh_heat_pump",
+      "name": "Heat pump water heater",
+      "row": "water_heater",
       "conditions": [
         "water_heater_type=heat_pump"
       ],
-      "note": "No figure."
+      "life_low": null,
+      "life_high": null,
+      "life_text": null,
+      "status_text": "No typical life on record. Ask a pro at your next service.",
+      "sources": [],
+      "tip": null,
+      "note": "No sourced figure. "
     },
     {
+      "id": "roof_tile_slate",
+      "name": "Tile or slate roof",
+      "row": "roof",
       "conditions": [
         "roof_material=tile_slate"
       ],
-      "note": "Not sourced in this step. InterNACHI lists 'Clay/Concrete 100+' and 'Slate 60 to 150'."
+      "life_low": null,
+      "life_high": null,
+      "life_text": null,
+      "status_text": "No typical life on record. Ask a pro at your next service.",
+      "sources": [],
+      "tip": null,
+      "note": "No sourced figure. Not sourced in this step. InterNACHI lists 'Clay/Concrete 100+' and 'Slate 60 to 150'."
     }
   ]
 }
