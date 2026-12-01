@@ -1,0 +1,383 @@
+{
+  "about": "Typical lifespans for the My home tab and the PDF's What's coming page. Every figure is quoted from a source in data/costs/lifespan-sources.json (read 2026-11-30); see data/review/lifespans-whats-coming.md for the comparison and Dapo's decisions. Costs are not here (PDF only, data/costs/whats-coming-sources.json). Tips are carried over from the old project (how-to text, not re-sourced).",
+  "status_rule": "Dapo 2026-11-30: age < life_low = OK; life_low <= age <= life_high = Watch; age > life_high = Plan to replace. When life_high is null (open-ended), Watch from life_low and never Plan to replace. A system estimated as replaced once is at least Watch (old engine rule, kept).",
+  "fields": {
+    "row": "My home row: heating, air_conditioning, water_heater, roof, sump_pump.",
+    "conditions": "Intake key=value (comma = any of), same style as data/tasks.",
+    "life_low/life_high": "Years, from the source's own words. life_high null = open-ended.",
+    "life_text": "What the Typical life column and the PDF show, worded as the source says.",
+    "sources": "Copied from data/costs/lifespan-sources.json entries (id is the entry id)."
+  },
+  "systems": [
+    {
+      "id": "furnace_gas",
+      "name": "Gas furnace",
+      "row": "heating",
+      "conditions": [
+        "heating_type=gas_furnace"
+      ],
+      "life_low": 15,
+      "life_high": 30,
+      "life_text": "15–30 years",
+      "sources": [
+        {
+          "id": "doe-furnace_gas",
+          "publisher": "US Department of Energy (Energy Saver)",
+          "url": "https://www.energy.gov/sites/prod/files/2014/01/f6/homeHeating.pdf",
+          "quote": "FURNACES ... LIFE EXPECTANCY 15-30 years ... FUEL Natural gas, propane, heating oil, electricity",
+          "retrieved": "2026-11-30"
+        }
+      ],
+      "tip": "Look on the rating plate inside the furnace door. The manufacture date is often printed there or hidden in the serial number.",
+      "note": "DOE gives one figure for all furnaces (fuel line: natural gas, propane, heating oil, electricity). Covers gas and propane."
+    },
+    {
+      "id": "furnace_oil",
+      "name": "Oil furnace",
+      "row": "heating",
+      "conditions": [
+        "heating_type=oil_furnace"
+      ],
+      "life_low": 15,
+      "life_high": 30,
+      "life_text": "15–30 years",
+      "sources": [
+        {
+          "id": "doe-furnace_oil",
+          "publisher": "US Department of Energy (Energy Saver)",
+          "url": "https://www.energy.gov/sites/prod/files/2014/01/f6/homeHeating.pdf",
+          "quote": "FURNACES ... LIFE EXPECTANCY 15-30 years ... FUEL Natural gas, propane, heating oil, electricity",
+          "retrieved": "2026-11-30"
+        }
+      ],
+      "tip": "Look on the rating plate inside the furnace door. The manufacture date is often printed there or hidden in the serial number.",
+      "note": "Same DOE furnace figure."
+    },
+    {
+      "id": "furnace_electric",
+      "name": "Electric furnace",
+      "row": "heating",
+      "conditions": [
+        "heating_type=electric_furnace"
+      ],
+      "life_low": 15,
+      "life_high": 30,
+      "life_text": "15–30 years",
+      "sources": [
+        {
+          "id": "doe-furnace_electric",
+          "publisher": "US Department of Energy (Energy Saver)",
+          "url": "https://www.energy.gov/sites/prod/files/2014/01/f6/homeHeating.pdf",
+          "quote": "FURNACES ... LIFE EXPECTANCY 15-30 years ... FUEL Natural gas, propane, heating oil, electricity",
+          "retrieved": "2026-11-30"
+        }
+      ],
+      "tip": "Look on the rating plate inside the furnace door. The manufacture date is often printed there or hidden in the serial number.",
+      "note": "Same DOE furnace figure. electric_furnace is a new key: no task uses it yet."
+    },
+    {
+      "id": "boiler",
+      "name": "Boiler",
+      "row": "heating",
+      "conditions": [
+        "heating_type=boiler"
+      ],
+      "life_low": 15,
+      "life_high": 30,
+      "life_text": "15–30 years",
+      "sources": [
+        {
+          "id": "doe-boiler",
+          "publisher": "US Department of Energy (Energy Saver)",
+          "url": "https://www.energy.gov/sites/prod/files/2014/01/f6/homeHeating.pdf",
+          "quote": "BOILERS ... LIFE EXPECTANCY 15-30 years",
+          "retrieved": "2026-11-30"
+        }
+      ],
+      "tip": "Look on the boiler's rating plate for the manufacture date or serial number.",
+      "note": "Any fuel (DOE fuel line: natural gas, propane, heating oil, biodiesel blends, electricity)."
+    },
+    {
+      "id": "heat_pump",
+      "name": "Heat pump",
+      "row": "heating",
+      "conditions": [
+        "heating_type=heat_pump"
+      ],
+      "life_low": 15,
+      "life_high": 20,
+      "life_text": "15–20 years",
+      "sources": [
+        {
+          "id": "nrcan-heat-pump",
+          "publisher": "Natural Resources Canada",
+          "url": "https://natural-resources.canada.ca/energy-efficiency/energy-star/heating-cooling-heat-pump",
+          "quote": "Air-source heat pumps have a service life of between 15 and 20 years.",
+          "retrieved": "2026-11-30"
+        }
+      ],
+      "tip": "Check the label on the outdoor unit for the manufacture date or serial number.",
+      "note": "NRCan figure is for air-source heat pumps. Used for the Heating row, or the Air conditioning row when the heat pump only cools."
+    },
+    {
+      "id": "central_ac",
+      "name": "Central AC",
+      "row": "air_conditioning",
+      "conditions": [
+        "cooling_type=central_ac"
+      ],
+      "life_low": 15,
+      "life_high": 20,
+      "life_text": "15–20 years",
+      "sources": [
+        {
+          "id": "doe-central-ac",
+          "publisher": "US Department of Energy (Energy Saver)",
+          "url": "https://www.energy.gov/sites/prod/files/2016/11/f34/Energy%20Saver%20101%20Infographic%20Home%20Cooling_0.pdf",
+          "quote": "CENTRAL ... LIFE SPAN: 15-20 years",
+          "retrieved": "2026-11-30"
+        },
+        {
+          "id": "nrcan-central-ac",
+          "publisher": "Natural Resources Canada",
+          "url": "https://natural-resources.canada.ca/energy-efficiency/energy-star/air-conditioning-your-home",
+          "quote": "The life expectancy of a central air conditioner is 15 years or longer.",
+          "retrieved": "2026-11-30"
+        }
+      ],
+      "tip": "Check the label on the side of the outdoor unit for the manufacture date or serial number.",
+      "note": "NRCan (Canada) says '15 years or longer', which DOE's 15-20 fits inside."
+    },
+    {
+      "id": "wh_tank_gas",
+      "name": "Gas tank water heater",
+      "row": "water_heater",
+      "conditions": [
+        "water_heater_type=tank_gas"
+      ],
+      "life_low": 10,
+      "life_high": 15,
+      "life_text": "10–15 years",
+      "sources": [
+        {
+          "id": "doe-wh-tank",
+          "publisher": "US Department of Energy (Energy Saver)",
+          "url": "https://www.energy.gov/sites/default/files/2022-08/energy-saver-guide-2022.pdf",
+          "quote": "Most storage water heaters last 10-15 years",
+          "retrieved": "2026-11-30"
+        }
+      ],
+      "tip": "Check the label on the side of the tank. Most brands put the year and month in the first characters of the serial number.",
+      "note": null
+    },
+    {
+      "id": "wh_tank_electric",
+      "name": "Electric tank water heater",
+      "row": "water_heater",
+      "conditions": [
+        "water_heater_type=tank_electric"
+      ],
+      "life_low": 10,
+      "life_high": 15,
+      "life_text": "10–15 years",
+      "sources": [
+        {
+          "id": "doe-wh-tank",
+          "publisher": "US Department of Energy (Energy Saver)",
+          "url": "https://www.energy.gov/sites/default/files/2022-08/energy-saver-guide-2022.pdf",
+          "quote": "Most storage water heaters last 10-15 years",
+          "retrieved": "2026-11-30"
+        }
+      ],
+      "tip": "Check the label on the side of the tank. Most brands put the year and month in the first characters of the serial number.",
+      "note": null
+    },
+    {
+      "id": "wh_tankless",
+      "name": "Tankless water heater",
+      "row": "water_heater",
+      "conditions": [
+        "water_heater_type=tankless_gas,tankless_electric"
+      ],
+      "life_low": 20,
+      "life_high": null,
+      "life_text": "20+ years",
+      "sources": [
+        {
+          "id": "doe-wh-tankless",
+          "publisher": "US Department of Energy (Energy Saver)",
+          "url": "https://www.energy.gov/sites/default/files/2022-08/energy-saver-guide-2022.pdf",
+          "quote": "tankless water heaters can last more than 20 years",
+          "retrieved": "2026-11-30"
+        },
+        {
+          "id": "es-wh-tankless",
+          "publisher": "ENERGY STAR (US EPA)",
+          "url": "https://www.energystar.gov/products/whole_home_tankless_gas_water_heaters/benefits-savings",
+          "quote": "Tankless water heaters have a life expectancy of 20 years",
+          "retrieved": "2026-11-30"
+        }
+      ],
+      "tip": "Check the label on the side of the unit for the manufacture date or serial number.",
+      "note": "Open-ended: DOE says 'can last more than 20 years'. No Plan to replace status."
+    },
+    {
+      "id": "roof_asphalt",
+      "name": "Asphalt shingle roof",
+      "row": "roof",
+      "conditions": [
+        "roof_material=asphalt_shingle"
+      ],
+      "life_low": 15,
+      "life_high": 30,
+      "life_text": "15–30 years",
+      "sources": [
+        {
+          "id": "allstate-roof-asphalt",
+          "publisher": "Allstate Canada (insurer)",
+          "url": "https://www.allstate.ca/resources/at-home/recognize-the-signs-to-replace-your-roof",
+          "quote": "Asphalt shingles last anywhere from 15 to 30 years, depending on type (basic vs. architectural)",
+          "retrieved": "2026-11-30"
+        }
+      ],
+      "tip": "Check your home inspection report or closing documents, look up re-roofing permits with your city, or ask a roofer to estimate during a routine inspection.",
+      "note": "Dapo's decision 2026-11-30: Allstate Canada's own range."
+    },
+    {
+      "id": "roof_metal",
+      "name": "Metal roof",
+      "row": "roof",
+      "conditions": [
+        "roof_material=metal"
+      ],
+      "life_low": 40,
+      "life_high": 80,
+      "life_text": "40–80 years",
+      "sources": [
+        {
+          "id": "nachi-roof-metal",
+          "publisher": "InterNACHI (International Association of Certified Home Inspectors)",
+          "url": "https://www.nachi.org/life-expectancy.htm",
+          "quote": "Metal\t40 to 80",
+          "retrieved": "2026-11-30"
+        }
+      ],
+      "tip": "Check your home inspection report or closing documents, look up re-roofing permits with your city, or ask a roofer to estimate during a routine inspection.",
+      "note": null
+    },
+    {
+      "id": "roof_wood_shake",
+      "name": "Cedar shake roof",
+      "row": "roof",
+      "conditions": [
+        "roof_material=wood_shake"
+      ],
+      "life_low": 30,
+      "life_high": 40,
+      "life_text": "30–40 years",
+      "sources": [
+        {
+          "id": "cssb-roof-cedar",
+          "publisher": "Cedar Shake & Shingle Bureau (trade association for cedar manufacturers)",
+          "url": "https://www.cedarbureau.org/literature-education/product-faq/",
+          "quote": "The average life span is approximately 30 – 40 years.",
+          "retrieved": "2026-11-30"
+        }
+      ],
+      "tip": "Check your home inspection report or closing documents, look up re-roofing permits with your city, or ask a roofer to estimate during a routine inspection.",
+      "note": "CSSB figure is for cedar roofs in general."
+    },
+    {
+      "id": "roof_flat",
+      "name": "Flat roof",
+      "row": "roof",
+      "conditions": [
+        "roof_material=flat"
+      ],
+      "life_low": 15,
+      "life_high": 25,
+      "life_text": "15–25 years",
+      "sources": [
+        {
+          "id": "nachi-roof-flat-epdm",
+          "publisher": "InterNACHI (International Association of Certified Home Inspectors)",
+          "url": "https://www.nachi.org/life-expectancy.htm",
+          "quote": "EPDM (ethylene propylene diene monomer) Rubber\t15 to 25",
+          "retrieved": "2026-11-30"
+        }
+      ],
+      "tip": "Check your home inspection report or closing documents, look up re-roofing permits with your city, or ask a roofer to estimate during a routine inspection.",
+      "note": "Dapo's decision 2026-11-30: InterNACHI's EPDM row, shown as 'flat roof'."
+    },
+    {
+      "id": "sump_pump",
+      "name": "Sump pump",
+      "row": "sump_pump",
+      "conditions": [
+        "has_sump_pump"
+      ],
+      "life_low": 10,
+      "life_high": null,
+      "life_text": "about 10 years",
+      "sources": [
+        {
+          "id": "calgary-sump",
+          "publisher": "City of Calgary",
+          "url": "https://www.calgary.ca/environment/resources/climate-ready-measures-drainage-and-water-management.html",
+          "quote": "Replace your pump every 10 years, or sooner.",
+          "retrieved": "2026-11-30"
+        },
+        {
+          "id": "wawanesa-sump",
+          "publisher": "Wawanesa Insurance (Canada)",
+          "url": "https://www.wawanesa.com/canada/blog/sump-pump-basics",
+          "quote": "Sump pumps have a life expectancy of approximately 10 years.",
+          "retrieved": "2026-11-30"
+        }
+      ],
+      "tip": null,
+      "note": "Open-ended: 'about 10 years' as the sources say. No Plan to replace status. No tip yet (old project had none)."
+    }
+  ],
+  "no_figure": [
+    {
+      "conditions": [
+        "heating_type=mini_split"
+      ],
+      "cooling_also": [
+        "cooling_type=mini_split"
+      ],
+      "note": "No sourced figure. DOE's cooling infographic (already read) says 'DUCTLESS, MINI-SPLIT ... LIFE SPAN: 12-15 years' if Dapo wants it."
+    },
+    {
+      "conditions": [
+        "heating_type=electric_baseboard"
+      ],
+      "note": "No figure. DOE heating infographic gives 'Electric heating ... 20+ years' (resistance heating in general)."
+    },
+    {
+      "conditions": [
+        "heating_type=radiant_floor"
+      ],
+      "note": "No figure."
+    },
+    {
+      "conditions": [
+        "heating_type=wood_stove"
+      ],
+      "note": "No figure."
+    },
+    {
+      "conditions": [
+        "water_heater_type=heat_pump"
+      ],
+      "note": "No figure."
+    },
+    {
+      "conditions": [
+        "roof_material=tile_slate"
+      ],
+      "note": "Not sourced in this step. InterNACHI lists 'Clay/Concrete 100+' and 'Slate 60 to 150'."
+    }
+  ]
+}

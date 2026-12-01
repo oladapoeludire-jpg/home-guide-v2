@@ -206,20 +206,21 @@ A heat pump or mini-split used for both heating and cooling gets one row (Heatin
 | B | Year installed | **yes** | number, see rule below | see rule |
 | C | Source | no | formula | `=IF(B2=I2,J2,"You told us")` |
 | D | Age (years) | no | formula | `=IF(B2="","",YEAR(TODAY())-B2)` |
-| E | Typical life | no | text, e.g. "15–20 years" | `life` **[old]** (`systems.json`); see gaps |
+| E | Typical life | no | text, e.g. "15–30 years", "20+ years", "about 10 years" | `life_text` **[new]** (`data/systems.json`); see lifespans below |
 | F | Status | no | formula | below |
 | G | Make, model, serial | **yes** | blank | — |
 | H | Notes | **yes** | blank, or the "find the real age" tip for estimated rows | `tip` **[old]** |
 | I | (hidden) Plan year | no | number | year from the rule below |
 | J | (hidden) Plan source | no | "You told us" or "Estimated from year built" | |
-| K | (hidden) Life low | no | number | `life[0]` **[old]** |
+| K | (hidden) Life low | no | number | `life_low` **[new]** |
 | L | (hidden) Watch at least | no | "Yes" or blank | set when the rule assumes the system was replaced once **[old]** |
+| M | (hidden) Life high | no | number, or blank when the source gives no upper figure | `life_high` **[new]** |
 
 ```
-F2  =IF(OR(D2="",K2=""),"",IF(D2>=K2,"Plan to replace",IF(OR(D2>=0.6*K2,AND(B2=I2,L2="Yes")),"Watch","OK")))
+F2  =IF(OR(D2="",K2=""),"",IF(AND(M2<>"",D2>M2),"Plan to replace",IF(OR(D2>=K2,AND(B2=I2,L2="Yes")),"Watch","OK")))
 ```
 
-That is the old engine's rule (`build_systems`): age at or past the low end of the life means "Plan to replace", at least 60% of it means "Watch", and a system assumed to have been replaced is at least Watch. The Watch floor drops away once the buyer types a different year, and Source then switches to "You told us".
+Status rule (decided 2026-11-30, replaces the old engine's 60% rule): age below the low end of the typical life is "OK", from the low end to the high end is "Watch", and past the high end is "Plan to replace". When the source gives no upper figure (tankless "20+ years", sump pump "about 10 years"), Watch starts at the stated number and the row never reaches Plan to replace. A system the rule assumes was replaced once is still at least Watch (old engine rule, kept). That floor drops away once the buyer types a different year, and Source then switches to "You told us". The same rule sets the status on the PDF's What's coming page.
 
 **Colours (decided):** OK green, Watch yellow, Plan to replace red, using the same fills as My tasks.
 
@@ -229,12 +230,30 @@ That is the old engine's rule (`build_systems`): age at or past the low end of t
   - Age fields: `roof_age` **[v2]**. Heating and water heater ages are asked on screens 4 and 6, but the v2 spec doesn't name their keys. The old engine read `heating.age` and `water_heater.age` **[old]**; I propose `heating_age` and `water_heater_age` **[new]**.
 - **Buyer said "not sure", or wasn't asked** (AC and sump pump have no age question): this follows PRODUCT §6.1 and the old engine.
   - Home younger than the low end of the life: assume it's original. Year = build year, the middle of the `year_built` range (`YEAR_MID` **[old]**: 1940, 1965, 1990, 2007, 2019).
-  - Home older than that, or build year not sure: assume it was replaced once. Age = (low + high) ÷ 4, and "Watch at least" = Yes.
+  - Home older than that, or build year not sure: assume it was replaced once. Age = (low + high) ÷ 4, and "Watch at least" = Yes. When there's no high figure, age = low ÷ 2 (PRODUCT §6.1: "about half the typical lifespan").
   - Source: "Estimated from year built" in both cases. That label is a little off when the build year is also unknown, but it's one of the two labels the brief gives.
 
-### Lifespan gaps
+### Lifespans (`data/systems.json`)
 
-v2 has no systems file. The old `systems.json` (unsourced) and PRODUCT §6.1 cover gas furnace, oil furnace, boiler, heat pump/mini-split, central AC, gas and electric tank water heaters, tankless water heater (§6.1 only) and the five roof types (§6.1; `systems.json` has asphalt only). There's no figure anywhere for electric furnace, electric baseboard, in-floor heating, wood stove, heat pump water heater or sump pump. A v2 `data/systems.json` **[new]** with verified sources for every lifespan, including the ones already listed, is its own step before the writer step (decided). Until a system has a figure, Typical life and Status stay blank.
+Every figure is quoted from a source read on 2026-11-30 (`data/costs/lifespan-sources.json`; comparison and decisions in `data/review/lifespans-whats-coming.md`). The old unsourced figures are no longer used.
+
+| My home row | Type | Typical life | Source |
+|---|---|---|---|
+| Heating | gas/propane, oil or electric furnace | 15–30 years | US DOE (one figure for all furnace fuels) |
+| Heating | boiler (any fuel) | 15–30 years | US DOE |
+| Heating, or AC when it only cools | heat pump | 15–20 years | Natural Resources Canada (air-source) |
+| Air conditioning | central AC | 15–20 years | US DOE; NRCan says "15 years or longer" |
+| Water heater | gas or electric tank | 10–15 years | US DOE |
+| Water heater | gas or electric tankless | 20+ years | US DOE ("more than 20"); ENERGY STAR (20) |
+| Roof | asphalt shingle | 15–30 years | Allstate Canada |
+| Roof | metal | 40–80 years | InterNACHI |
+| Roof | wood shake | 30–40 years | Cedar Shake & Shingle Bureau |
+| Roof | flat | 15–25 years | InterNACHI (EPDM row, shown as "flat roof") |
+| Sump pump | — | about 10 years | City of Calgary; Wawanesa |
+
+The same figures go to both countries. Canada has federal figures only for heat pumps and central AC, so the US federal figures stand for the rest (decided).
+
+**No figure yet** (Typical life and Status stay blank): ductless mini-split, electric baseboard, in-floor (radiant) heating, wood stove, heat pump water heater, tile/slate roof. `electric_furnace` is a new `heating_type` key; no task uses it yet.
 
 ---
 
@@ -375,5 +394,7 @@ One input object per buyer. All of it is **[new]** as a v2 contract, even where 
 12. The Canadian name-shortening rule is approved. Where GeoNames has no name, the City line falls back to the province or state.
 
 13. The US propane row uses the Mississippi State Fire Marshal sheet (S10) as the main source, worded as the sheet says, with Texas (S9) kept as a second source.
+14. Lifespans come from `data/systems.json` (sourced 2026-11-30): asphalt roof 15–30 (Allstate Canada), flat roof 15–25 (EPDM), open-ended figures shown as the source says ("20+ years", "about 10 years"), DOE figures stand where NRCan has none.
+15. Status rule for My home and What's coming: OK below the low end, Watch from the low end to the high end, Plan to replace past the high end; open-ended figures are Watch from the stated number.
 
 Nothing is open on this spec.

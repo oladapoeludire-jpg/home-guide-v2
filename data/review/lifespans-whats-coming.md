@@ -90,3 +90,7 @@ Notes on the sources:
 - **Not read:** NRCan's [Heating with Gas](https://natural-resources.canada.ca/sites/nrcan/files/energy/pdf/energystar/Heating_With_Gas.pdf) and [Water Heater Guide](https://natural-resources.canada.ca/sites/nrcan/files/oee/files/pdf/equipment/WaterHeaterGuide_e.pdf) PDFs. NRCan's bot check stops curl, and opening PDFs in the browser pane isn't an option. Search snippets don't show a lifespan in either. If you'd like them checked, save them from Safari into `~/home-guide-climate-raw/` and I'll read them.
 - **Furnace by fuel:** no source gives separate gas, oil or electric figures.
 - **Not asked for, still no figure:** electric baseboard, in-floor heating, wood stove, heat pump water heater (listed as gaps in the worksheet spec). DOE's heating infographic does give "Electric heating: 20+ years" if you want it later.
+
+## Decisions applied (Dapo, 2026-11-30)
+
+Asphalt 15–30 (Allstate Canada); flat roof 15–25 (EPDM, shown as "flat roof"); open-ended figures shown as the source says ("20+ years" tankless, "about 10 years" sump pump); NRCan PDFs skipped, DOE figures stand; my other recommendations applied (tank 10–15, boiler 15–30, central AC 15–20, metal 40–80, cedar 30–40). Status rule: OK below the low end, Watch from low to high, Plan to replace past the high end; open-ended figures are Watch from the stated number. Written to `data/systems.json`; worksheet spec updated.
