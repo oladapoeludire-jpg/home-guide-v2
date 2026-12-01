@@ -133,3 +133,13 @@ My recommendations (one line each):
 - **US sump pump note:** drop the big-city note, since the only cross-check above it leans on Angi data.
 - **AC at 27% above:** keep it without a note, unless you want the line at 25%.
 - **US heat pump:** not on your US list; if the PDF needs one, HomeGuide's AC page gives air-source $8,000–$15,000 installed.
+
+## Final decisions (2026-11-30)
+
+- **US cedar shake:** no range; show "Costs vary widely. Get a quote from a licensed pro."
+- **US metal roof:** no range (too wide to help); same message.
+- **US sump pump:** $400–$700, no big-city note; source page dated 2023-08-26 (noted in the JSON).
+- **US furnace:** $3,800–$12,000; no independent cross-check yet (This Old House's figure is HomeAdvisor-based).
+- **US AC:** no note (under the 30% rule, now confirmed).
+
+US flat roof keeps its big-city note. Cost sources task closed.

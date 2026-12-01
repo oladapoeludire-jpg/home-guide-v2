@@ -705,11 +705,12 @@
       "high": 12000,
       "status": "confirmed",
       "pdf_basis": "headline; equals the span of the main table (Standard $3,800 – $6,200, Moderate $5,200 – $8,800, High $7,500 – $12,000)",
-      "note": "HomeGuide credits its own research and costs reported by HomeGuide members; no Angi or HomeAdvisor credit.",
+      "note": "HomeGuide credits its own research and costs reported by HomeGuide members; no Angi or HomeAdvisor credit. No independent cross-check yet: This Old House's furnace figure is based on HomeAdvisor (Angi Inc.).",
       "pdf_low": 3800,
       "pdf_high": 12000,
       "pdf_open_ended": false,
-      "pdf_note": null
+      "pdf_note": null,
+      "independent_cross_check": false
     },
     {
       "country": "US",
@@ -758,12 +759,12 @@
       "low": 7500,
       "high": 40000,
       "status": "confirmed",
-      "pdf_basis": "'Roof cost estimates by type' table",
+      "pdf_basis": "decision 2026-11-30: no range (too wide to help)",
       "note": "HomeGuide's metal roof page (https://homeguide.com/costs/metal-roof-cost, 2025-11-21) gives the same: '$7,500 – $40,000 average total cost (1,500 – 2,500 SF)'. Replaces the earlier 'no US metal range until Angi is confirmed'.",
-      "pdf_low": 7500,
-      "pdf_high": 40000,
+      "pdf_low": null,
+      "pdf_high": null,
       "pdf_open_ended": false,
-      "pdf_note": null
+      "pdf_note": "Costs vary widely. Get a quote from a licensed pro."
     },
     {
       "country": "US",
@@ -785,12 +786,12 @@
       "low": 12900,
       "high": 28200,
       "status": "confirmed_with_conflict",
-      "pdf_basis": "'Roof cost estimates by type' table",
+      "pdf_basis": "decision 2026-11-30: no range (HomeGuide's pages disagree)",
       "note": "Conflict: HomeGuide's own cedar shake page (https://homeguide.com/costs/cedar-shake-roof-cost, 2025-11-23) says real cedar costs $25 – $30 per sq ft installed, $50,000 – $60,000 for a 2,000 sq ft roof; synthetic $12 – $20 per sq ft.",
-      "pdf_low": 12900,
-      "pdf_high": 28200,
+      "pdf_low": null,
+      "pdf_high": null,
       "pdf_open_ended": false,
-      "pdf_note": null
+      "pdf_note": "Costs vary widely. Get a quote from a licensed pro."
     },
     {
       "country": "US",
@@ -866,9 +867,9 @@
       "low": 400,
       "high": 700,
       "status": "confirmed",
-      "pdf_note": "can run higher in big cities",
+      "pdf_note": null,
       "pdf_basis": "replacement section text (the page's tables are for new installs: $600 to $2,500)",
-      "note": "Oldest page in the set (written 2023-08-26 despite the 2026 title). This Old House replacement range tops out at $1,000, but that page credits Fixr and Angi.",
+      "note": "Page written 2023-08-26 (despite the 2026 title); oldest source in the set. This Old House replacement range tops out at $1,000, but that page credits Fixr and Angi, so no big-city note.",
       "pdf_low": 400,
       "pdf_high": 700,
       "pdf_open_ended": false
@@ -1074,7 +1075,7 @@
       "open_ended": false,
       "unit": "installed_total",
       "status": "confirmed",
-      "note": "Homewyse data. Top 27% above HomeGuide's $8,300: under the 30% line, so no note (Dapo's call)."
+      "note": "Homewyse data. Top 27% above HomeGuide's $8,300: under the 30% line, so no note (decided 2026-11-30)."
     },
     {
       "id": "us-toh-sump-pump",
@@ -1096,7 +1097,7 @@
       "open_ended": false,
       "unit": "installed_total",
       "status": "confirmed",
-      "note": "Credits Fixr and Angi, so only partly independent. Top 43% above HomeGuide's $700: big-city note added under the rule."
+      "note": "Credits Fixr and Angi, so only partly independent. Top 43% above HomeGuide's $700; big-city note not used (decision 2026-11-30)."
     },
     {
       "id": "us-toh-boiler",
@@ -1171,6 +1172,7 @@
     "3": "Keep the primary range. Where an independent cross-check is well above it, add the note \"can run higher in big cities\". US metal roof: no range until the Angi page is confirmed.",
     "4": "Cedar shake, flat roof and boilers (Canada): no range at launch; show \"Costs vary widely. Get a quote from a licensed pro.\"",
     "5": "2026-11-30 (later): skip Angi; HomeGuide is the US primary for every system, This Old House the cross-check; same rules (main cost table, big-city note where the cross-check is well above).",
-    "well_above": "Applied as: cross-check top 30% or more above our top (my recommendation; not yet confirmed by Dapo)."
+    "well_above": "Cross-check top 30% or more above our top (confirmed by Dapo 2026-11-30).",
+    "6": "2026-11-30 final: US cedar shake and US metal roof show no range ('Costs vary widely. Get a quote from a licensed pro.'); sump pump keeps $400–$700 with no big-city note; furnace keeps $3,800–$12,000 with no independent cross-check yet; AC no note."
   }
 }
