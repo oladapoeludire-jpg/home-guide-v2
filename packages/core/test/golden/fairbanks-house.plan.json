@@ -1,8 +1,8 @@
 {
   "meta": {
     "plan_version": "1.1.0",
-    "engine_version": "0.3.0",
-    "data_version": "4c3d7acc76c0",
+    "engine_version": "0.4.0",
+    "data_version": "6533765b3938",
     "lookup_version": "step9",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
@@ -1104,6 +1104,218 @@
       "due_month_label": "May and September"
     },
     {
+      "id": "garage-door-tuneup",
+      "title": "Tune up the garage door",
+      "category": "appliances_garage",
+      "category_label": "Appliances & garage",
+      "why": "A little lubrication and tightening keeps the door quiet and reduces strain on the opener. Springs and cables are under high tension and can cause serious injury if they fail.",
+      "how": [
+        "Spray garage-door lubricant on rollers, hinges and springs (not on the tracks).",
+        "Tighten loose bolts on hinges and brackets, and check the bottom weather seal.",
+        "Look at springs and cables for rust, gaps or fraying, but never adjust or remove them yourself; call a garage door technician.",
+        "Replace remote batteries, and check the opener's battery backup and manual release work.",
+        "Never run a car or fuel-powered equipment inside the garage, even with the door open."
+      ],
+      "how_short": [
+        "Lubricate rollers, hinges and springs; tighten loose bolts.",
+        "Worn springs or cables? Call a technician; never adjust them yourself.",
+        "Never run engines in the garage, even with the door open."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": {
+        "low": 10,
+        "high": 20,
+        "currency": "USD",
+        "label": "for lubricant (a pro tune-up costs more)",
+        "estimate": true
+      },
+      "priority": 4,
+      "safety": true,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "Vote Sheet for Final Rule Garage Door Operators",
+          "url": "https://www.cpsc.gov/s3fs-public/FinalRuleAmendSafetyStandardAutomaticResidentialGarageDoorOperators.pdf"
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "Non-Reversing Automatic Garage Door Openers Are a Hazard",
+          "url": "https://www.cpsc.gov/s3fs-public/garage.pdf"
+        },
+        {
+          "publisher": "Health Canada",
+          "title": "Carbon monoxide: Preventing exposure",
+          "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html"
+        },
+        {
+          "publisher": "Government of Ontario",
+          "title": "Carbon monoxide safety",
+          "url": "https://www.ontario.ca/page/carbon-monoxide-safety"
+        },
+        {
+          "publisher": "U.S. Centers for Disease Control and Prevention (CDC)",
+          "title": "Carbon Monoxide (CO) Poisoning Basics",
+          "url": "https://www.cdc.gov/carbon-monoxide/about/index.html"
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "Carbon-Monoxide-Questions-and-Answers",
+          "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers"
+        },
+        {
+          "publisher": "U.S. Environmental Protection Agency (EPA)",
+          "title": "Carbon Monoxide Poisoning: Protect Your Family and Yourself Factsheet",
+          "url": "https://www.epa.gov/indoor-air-quality-iaq/carbon-monoxide-poisoning-protect-your-family-and-yourself-factsheet"
+        }
+      ],
+      "task_url": null,
+      "frequency": "twice_yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-05-29",
+        "2027-08-14"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "May and August"
+    },
+    {
+      "id": "soffit-fascia-check",
+      "title": "Check soffits and fascia boards",
+      "category": "roof_gutters",
+      "category_label": "Roof & gutters",
+      "why": "Overflowing gutters and roof leaks rot the boards along the roof edge, and gaps there let birds, bats and insects into the attic.",
+      "how": [
+        "Walk around the house and look along the roof edge for peeling paint, dark stains, soft or sagging fascia boards and missing soffit panels.",
+        "For a closer look, set a ladder on firm, level ground, keep three points of contact, and keep the ladder away from power lines. Press suspicious wood with a screwdriver; soft wood is rot.",
+        "Look for nests, droppings or holes, and have damaged sections repaired before the next rainy season."
+      ],
+      "how_short": [
+        "Look along the roof edge for stains, soft boards and missing soffits.",
+        "Repair rot and seal holes that let animals into the attic."
+      ],
+      "minutes": [
+        15,
+        20
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 3,
+      "safety": true,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
+          "title": "Ladders - Portable",
+          "url": "https://www.ccohs.ca/oshanswers/safety_haz/ladders/portable.html"
+        },
+        {
+          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
+          "title": "Ladders - Climbing Up and Down Safely",
+          "url": "https://www.ccohs.ca/oshanswers/safety_haz/ladders/climbing_safely.html"
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "HOME SAFE - OUTDOOR REPAIRS",
+          "url": "https://www.cpsc.gov/s3fs-public/Home_Safe_Outdoor-Repairs_checklist_COVID19_FINAL_0.pdf"
+        },
+        {
+          "publisher": "Electrical Safety Foundation International (ESFI)",
+          "title": "Power Lines Safety Tips",
+          "url": "https://www.esfi.org/power-lines-safety-tips/"
+        }
+      ],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-05-29"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "May"
+    },
+    {
+      "id": "firewood-prepare",
+      "title": "Stack firewood to dry for next winter",
+      "category": "heating_cooling",
+      "category_label": "Heating & cooling",
+      "why": "Wet wood smokes more, burns less heat and builds creosote faster. Wood stacked against the house invites insects and carries fire to the walls.",
+      "how": [
+        "Buy or split wood early so it can dry through the summer.",
+        "Stack it off the ground, away from the house, with the top covered and the sides open to air.",
+        "Burn only dry, seasoned wood. A moisture meter is a cheap way to check."
+      ],
+      "how_short": [
+        "Stack wood off the ground and away from the house.",
+        "Cover the top, leave the sides open, burn only dry wood."
+      ],
+      "minutes": [
+        60,
+        180
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 3,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-05-29"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "May"
+    },
+    {
+      "id": "foundation-crack-check",
+      "title": "Check the foundation for cracks and settling",
+      "category": "foundation_structure",
+      "category_label": "Foundation & structure",
+      "why": "Small cracks are common, but new or widening ones, or doors that suddenly stick, can mean settling or water pressure that's cheaper to deal with early.",
+      "how": [
+        "Walk around the outside of the foundation, and inside along any exposed basement or crawl space walls.",
+        "Mark the ends of each crack with a pencil and the date, and take a photo so you can tell next year if it has grown.",
+        "Note doors or windows that stick, or new cracks above door frames.",
+        "Call a structural engineer or foundation specialist if a crack is growing, wider than a coin's edge, letting water in, or one side is offset from the other."
+      ],
+      "how_short": [
+        "Walk the foundation inside and out; mark and photograph cracks.",
+        "Growing, leaking or offset cracks? Call a specialist."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 4,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-06-05"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "June"
+    },
+    {
       "id": "outdoor-tap-reopen",
       "title": "Turn outdoor taps back on and check for leaks",
       "category": "water_plumbing",
@@ -1125,6 +1337,42 @@
       "who": "DIY",
       "cost": null,
       "priority": 3,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-06-05"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "June"
+    },
+    {
+      "id": "carpenter-ant-check",
+      "title": "Check for carpenter ants",
+      "category": "foundation_structure",
+      "category_label": "Foundation & structure",
+      "why": "Carpenter ants tunnel into damp or rotting wood. Large black ants indoors in spring often mean a nest in the house.",
+      "how": [
+        "Watch for large black ants indoors, especially in spring, and small piles of fine sawdust near baseboards, window frames or the attic.",
+        "Trim tree branches that touch the roof or walls, and fix leaks that keep wood damp.",
+        "If you find signs of a nest, call a pest control company; the nest is often hidden in a wall."
+      ],
+      "how_short": [
+        "Watch for big black ants and fine sawdust piles indoors.",
+        "Trim branches touching the house and fix damp wood."
+      ],
+      "minutes": [
+        15,
+        20
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 2,
       "safety": false,
       "condo_note": null,
       "sources": [],
@@ -1288,43 +1536,6 @@
       "due_month_label": "June and October"
     },
     {
-      "id": "foundation-crack-check",
-      "title": "Check the foundation for cracks and settling",
-      "category": "foundation_structure",
-      "category_label": "Foundation & structure",
-      "why": "Small cracks are common, but new or widening ones, or doors that suddenly stick, can mean settling or water pressure that's cheaper to deal with early.",
-      "how": [
-        "Walk around the outside of the foundation, and inside along any exposed basement or crawl space walls.",
-        "Mark the ends of each crack with a pencil and the date, and take a photo so you can tell next year if it has grown.",
-        "Note doors or windows that stick, or new cracks above door frames.",
-        "Call a structural engineer or foundation specialist if a crack is growing, wider than a coin's edge, letting water in, or one side is offset from the other."
-      ],
-      "how_short": [
-        "Walk the foundation inside and out; mark and photograph cracks.",
-        "Growing, leaking or offset cracks? Call a specialist."
-      ],
-      "minutes": [
-        20,
-        30
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 4,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-06-12"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "June"
-    },
-    {
       "id": "humid-season-humidity-check",
       "title": "Keep indoor humidity in check during humid months",
       "category": "heating_cooling",
@@ -1379,88 +1590,6 @@
       "due_month_label": "June"
     },
     {
-      "id": "garage-door-tuneup",
-      "title": "Tune up the garage door",
-      "category": "appliances_garage",
-      "category_label": "Appliances & garage",
-      "why": "A little lubrication and tightening keeps the door quiet and reduces strain on the opener. Springs and cables are under high tension and can cause serious injury if they fail.",
-      "how": [
-        "Spray garage-door lubricant on rollers, hinges and springs (not on the tracks).",
-        "Tighten loose bolts on hinges and brackets, and check the bottom weather seal.",
-        "Look at springs and cables for rust, gaps or fraying, but never adjust or remove them yourself; call a garage door technician.",
-        "Replace remote batteries, and check the opener's battery backup and manual release work.",
-        "Never run a car or fuel-powered equipment inside the garage, even with the door open."
-      ],
-      "how_short": [
-        "Lubricate rollers, hinges and springs; tighten loose bolts.",
-        "Worn springs or cables? Call a technician; never adjust them yourself.",
-        "Never run engines in the garage, even with the door open."
-      ],
-      "minutes": [
-        20,
-        30
-      ],
-      "who": "DIY",
-      "cost": {
-        "low": 10,
-        "high": 20,
-        "currency": "USD",
-        "label": "for lubricant (a pro tune-up costs more)",
-        "estimate": true
-      },
-      "priority": 4,
-      "safety": true,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
-          "title": "Vote Sheet for Final Rule Garage Door Operators",
-          "url": "https://www.cpsc.gov/s3fs-public/FinalRuleAmendSafetyStandardAutomaticResidentialGarageDoorOperators.pdf"
-        },
-        {
-          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
-          "title": "Non-Reversing Automatic Garage Door Openers Are a Hazard",
-          "url": "https://www.cpsc.gov/s3fs-public/garage.pdf"
-        },
-        {
-          "publisher": "Health Canada",
-          "title": "Carbon monoxide: Preventing exposure",
-          "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html"
-        },
-        {
-          "publisher": "Government of Ontario",
-          "title": "Carbon monoxide safety",
-          "url": "https://www.ontario.ca/page/carbon-monoxide-safety"
-        },
-        {
-          "publisher": "U.S. Centers for Disease Control and Prevention (CDC)",
-          "title": "Carbon Monoxide (CO) Poisoning Basics",
-          "url": "https://www.cdc.gov/carbon-monoxide/about/index.html"
-        },
-        {
-          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
-          "title": "Carbon-Monoxide-Questions-and-Answers",
-          "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers"
-        },
-        {
-          "publisher": "U.S. Environmental Protection Agency (EPA)",
-          "title": "Carbon Monoxide Poisoning: Protect Your Family and Yourself Factsheet",
-          "url": "https://www.epa.gov/indoor-air-quality-iaq/carbon-monoxide-poisoning-protect-your-family-and-yourself-factsheet"
-        }
-      ],
-      "task_url": null,
-      "frequency": "twice_yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-06-12",
-        "2027-08-14"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "June and August"
-    },
-    {
       "id": "septic-drainfield-care",
       "title": "Walk the septic drain field",
       "category": "water_plumbing",
@@ -1496,42 +1625,6 @@
           "url": "https://www.epa.gov/septic/how-care-your-septic-system"
         }
       ],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-06-12"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "June"
-    },
-    {
-      "id": "carpenter-ant-check",
-      "title": "Check for carpenter ants",
-      "category": "foundation_structure",
-      "category_label": "Foundation & structure",
-      "why": "Carpenter ants tunnel into damp or rotting wood. Large black ants indoors in spring often mean a nest in the house.",
-      "how": [
-        "Watch for large black ants indoors, especially in spring, and small piles of fine sawdust near baseboards, window frames or the attic.",
-        "Trim tree branches that touch the roof or walls, and fix leaks that keep wood damp.",
-        "If you find signs of a nest, call a pest control company; the nest is often hidden in a wall."
-      ],
-      "how_short": [
-        "Watch for big black ants and fine sawdust piles indoors.",
-        "Trim branches touching the house and fix damp wood."
-      ],
-      "minutes": [
-        15,
-        20
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 2,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
       "task_url": null,
       "frequency": "yearly",
       "every_years": null,
@@ -1584,6 +1677,147 @@
       "frequency": "yearly",
       "every_years": null,
       "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-06-19"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "June"
+    },
+    {
+      "id": "deck-clean",
+      "title": "Clean the deck",
+      "category": "outdoor_living",
+      "category_label": "Outdoor living",
+      "why": "Leaves, dirt and mildew trap moisture on deck boards, which leads to rot on wood and stains and slippery spots on composite.",
+      "how": [
+        "Sweep the deck and clear debris from the gaps between boards with a putty knife.",
+        "Scrub with a deck cleaner made for your deck type and rinse with a garden hose.",
+        "If you use a pressure washer on wood, keep it on a low setting with a wide tip and follow the grain, so you don't gouge the boards."
+      ],
+      "how_short": [
+        "Sweep and clear debris from between the boards.",
+        "Scrub with a cleaner made for your deck and rinse."
+      ],
+      "minutes": [
+        60,
+        120
+      ],
+      "who": "DIY",
+      "cost": {
+        "low": 20,
+        "high": 60,
+        "currency": "USD",
+        "label": "for deck cleaner",
+        "estimate": true
+      },
+      "priority": 2,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-06-19"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "June"
+    },
+    {
+      "id": "window-tracks-weep-holes",
+      "title": "Clean window and sliding-door tracks and weep holes",
+      "category": "exterior",
+      "category_label": "Exterior",
+      "why": "Weep holes are small drain slots at the bottom of window and patio-door frames. If they clog, water collects in the frame and can leak inside.",
+      "how": [
+        "Vacuum window and sliding-door tracks.",
+        "Clear the small slots on the outside bottom of the frames with a pipe cleaner, then pour a little water in the track to check it drains outside.",
+        "Check screens for tears while you're there."
+      ],
+      "how_short": [
+        "Vacuum window and sliding-door tracks.",
+        "Clear the drain slots and check water drains outside."
+      ],
+      "minutes": [
+        30,
+        45
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 2,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-06-19"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "June"
+    },
+    {
+      "id": "roof-pro-inspection",
+      "title": "Have a roofer inspect the roof",
+      "category": "roof_gutters",
+      "category_label": "Roof & gutters",
+      "why": "A roofer can safely check flashing, sealants and decking up close and spot wear you can't see from the ground, before it becomes a leak.",
+      "how": [
+        "Book a roofer for an inspection (not a sales visit). Make sure they are insured, and licensed where your province or state requires it. Ask for photos and a written condition report.",
+        "Ask them to reseal flashing and vent boots as needed and clear valleys.",
+        "Note the roof's estimated remaining life in your tracker."
+      ],
+      "how_short": [
+        "Book an insured roofer for an inspection with photos.",
+        "Have flashing and vent boots resealed as needed."
+      ],
+      "minutes": [
+        15,
+        15
+      ],
+      "who": "Pro",
+      "cost": {
+        "low": 150,
+        "high": 400,
+        "currency": "USD",
+        "label": "inspection",
+        "estimate": true
+      },
+      "priority": 2,
+      "safety": true,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "U.S. Federal Trade Commission (FTC)",
+          "title": "How To Avoid a Home Improvement Scam",
+          "url": "https://consumer.ftc.gov/articles/how-avoid-home-improvement-scam"
+        },
+        {
+          "publisher": "Government of Alberta",
+          "title": "Hiring a contractor",
+          "url": "https://www.alberta.ca/hiring-contractor"
+        },
+        {
+          "publisher": "Régie du bâtiment du Québec (RBQ)",
+          "title": "Choosing a contractor",
+          "url": "https://www.rbq.gouv.qc.ca/en/you-are/citizen/renovation-work/choosing-a-contractor/"
+        },
+        {
+          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
+          "title": "CCOHS: Health and Safety Report - Past Issues",
+          "url": "https://www.ccohs.ca/newsletters/hsreport/issues/2016/08/ezine.html"
+        }
+      ],
+      "task_url": null,
+      "frequency": "every_n_years",
+      "every_years": 3,
+      "repeat_rule": "Climate event, every 3 years",
       "plan_dates": [
         "2027-06-19"
       ],
@@ -1835,11 +2069,11 @@
       "every_years": null,
       "repeat_rule": "Climate event",
       "plan_dates": [
-        "2027-06-26"
+        "2027-07-03"
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "June"
+      "due_month_label": "July"
     },
     {
       "id": "crawlspace-inspect",
@@ -1893,11 +2127,11 @@
       "every_years": null,
       "repeat_rule": "Climate event",
       "plan_dates": [
-        "2027-06-26"
+        "2027-07-03"
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "June"
+      "due_month_label": "July"
     },
     {
       "id": "fire-escape-drill",
@@ -1945,12 +2179,12 @@
       "every_years": null,
       "repeat_rule": "Climate event",
       "plan_dates": [
-        "2027-06-26",
+        "2027-07-03",
         "2027-10-02"
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "June and October"
+      "due_month_label": "July and October"
     },
     {
       "id": "exterior-caulking",
@@ -1988,245 +2222,11 @@
       "every_years": null,
       "repeat_rule": "Climate event",
       "plan_dates": [
-        "2027-06-26"
+        "2027-07-03"
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "June"
-    },
-    {
-      "id": "soffit-fascia-check",
-      "title": "Check soffits and fascia boards",
-      "category": "roof_gutters",
-      "category_label": "Roof & gutters",
-      "why": "Overflowing gutters and roof leaks rot the boards along the roof edge, and gaps there let birds, bats and insects into the attic.",
-      "how": [
-        "Walk around the house and look along the roof edge for peeling paint, dark stains, soft or sagging fascia boards and missing soffit panels.",
-        "For a closer look, set a ladder on firm, level ground, keep three points of contact, and keep the ladder away from power lines. Press suspicious wood with a screwdriver; soft wood is rot.",
-        "Look for nests, droppings or holes, and have damaged sections repaired before the next rainy season."
-      ],
-      "how_short": [
-        "Look along the roof edge for stains, soft boards and missing soffits.",
-        "Repair rot and seal holes that let animals into the attic."
-      ],
-      "minutes": [
-        15,
-        20
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 3,
-      "safety": true,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
-          "title": "Ladders - Portable",
-          "url": "https://www.ccohs.ca/oshanswers/safety_haz/ladders/portable.html"
-        },
-        {
-          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
-          "title": "Ladders - Climbing Up and Down Safely",
-          "url": "https://www.ccohs.ca/oshanswers/safety_haz/ladders/climbing_safely.html"
-        },
-        {
-          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
-          "title": "HOME SAFE - OUTDOOR REPAIRS",
-          "url": "https://www.cpsc.gov/s3fs-public/Home_Safe_Outdoor-Repairs_checklist_COVID19_FINAL_0.pdf"
-        },
-        {
-          "publisher": "Electrical Safety Foundation International (ESFI)",
-          "title": "Power Lines Safety Tips",
-          "url": "https://www.esfi.org/power-lines-safety-tips/"
-        }
-      ],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-06-26"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "June"
-    },
-    {
-      "id": "firewood-prepare",
-      "title": "Stack firewood to dry for next winter",
-      "category": "heating_cooling",
-      "category_label": "Heating & cooling",
-      "why": "Wet wood smokes more, burns less heat and builds creosote faster. Wood stacked against the house invites insects and carries fire to the walls.",
-      "how": [
-        "Buy or split wood early so it can dry through the summer.",
-        "Stack it off the ground, away from the house, with the top covered and the sides open to air.",
-        "Burn only dry, seasoned wood. A moisture meter is a cheap way to check."
-      ],
-      "how_short": [
-        "Stack wood off the ground and away from the house.",
-        "Cover the top, leave the sides open, burn only dry wood."
-      ],
-      "minutes": [
-        60,
-        180
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 3,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-06-26"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "June"
-    },
-    {
-      "id": "deck-clean",
-      "title": "Clean the deck",
-      "category": "outdoor_living",
-      "category_label": "Outdoor living",
-      "why": "Leaves, dirt and mildew trap moisture on deck boards, which leads to rot on wood and stains and slippery spots on composite.",
-      "how": [
-        "Sweep the deck and clear debris from the gaps between boards with a putty knife.",
-        "Scrub with a deck cleaner made for your deck type and rinse with a garden hose.",
-        "If you use a pressure washer on wood, keep it on a low setting with a wide tip and follow the grain, so you don't gouge the boards."
-      ],
-      "how_short": [
-        "Sweep and clear debris from between the boards.",
-        "Scrub with a cleaner made for your deck and rinse."
-      ],
-      "minutes": [
-        60,
-        120
-      ],
-      "who": "DIY",
-      "cost": {
-        "low": 20,
-        "high": 60,
-        "currency": "USD",
-        "label": "for deck cleaner",
-        "estimate": true
-      },
-      "priority": 2,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-06-26"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "June"
-    },
-    {
-      "id": "window-tracks-weep-holes",
-      "title": "Clean window and sliding-door tracks and weep holes",
-      "category": "exterior",
-      "category_label": "Exterior",
-      "why": "Weep holes are small drain slots at the bottom of window and patio-door frames. If they clog, water collects in the frame and can leak inside.",
-      "how": [
-        "Vacuum window and sliding-door tracks.",
-        "Clear the small slots on the outside bottom of the frames with a pipe cleaner, then pour a little water in the track to check it drains outside.",
-        "Check screens for tears while you're there."
-      ],
-      "how_short": [
-        "Vacuum window and sliding-door tracks.",
-        "Clear the drain slots and check water drains outside."
-      ],
-      "minutes": [
-        30,
-        45
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 2,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-06-26"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "June"
-    },
-    {
-      "id": "roof-pro-inspection",
-      "title": "Have a roofer inspect the roof",
-      "category": "roof_gutters",
-      "category_label": "Roof & gutters",
-      "why": "A roofer can safely check flashing, sealants and decking up close and spot wear you can't see from the ground, before it becomes a leak.",
-      "how": [
-        "Book a roofer for an inspection (not a sales visit). Make sure they are insured, and licensed where your province or state requires it. Ask for photos and a written condition report.",
-        "Ask them to reseal flashing and vent boots as needed and clear valleys.",
-        "Note the roof's estimated remaining life in your tracker."
-      ],
-      "how_short": [
-        "Book an insured roofer for an inspection with photos.",
-        "Have flashing and vent boots resealed as needed."
-      ],
-      "minutes": [
-        15,
-        15
-      ],
-      "who": "Pro",
-      "cost": {
-        "low": 150,
-        "high": 400,
-        "currency": "USD",
-        "label": "inspection",
-        "estimate": true
-      },
-      "priority": 2,
-      "safety": true,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "U.S. Federal Trade Commission (FTC)",
-          "title": "How To Avoid a Home Improvement Scam",
-          "url": "https://consumer.ftc.gov/articles/how-avoid-home-improvement-scam"
-        },
-        {
-          "publisher": "Government of Alberta",
-          "title": "Hiring a contractor",
-          "url": "https://www.alberta.ca/hiring-contractor"
-        },
-        {
-          "publisher": "Régie du bâtiment du Québec (RBQ)",
-          "title": "Choosing a contractor",
-          "url": "https://www.rbq.gouv.qc.ca/en/you-are/citizen/renovation-work/choosing-a-contractor/"
-        },
-        {
-          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
-          "title": "CCOHS: Health and Safety Report - Past Issues",
-          "url": "https://www.ccohs.ca/newsletters/hsreport/issues/2016/08/ezine.html"
-        }
-      ],
-      "task_url": null,
-      "frequency": "every_n_years",
-      "every_years": 3,
-      "repeat_rule": "Climate event, every 3 years",
-      "plan_dates": [
-        "2027-06-26"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "June"
+      "due_month_label": "July"
     },
     {
       "id": "chimney-inspect-sweep",
@@ -2380,6 +2380,142 @@
       "repeat_rule": "Climate event",
       "plan_dates": [
         "2027-07-10"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "July"
+    },
+    {
+      "id": "driveway-walkway-check",
+      "title": "Check the driveway and walkways",
+      "category": "yard_grounds",
+      "category_label": "Yard & grounds",
+      "why": "Cracks let water under the surface where freezing heaves it, and lifted slabs and loose stones are trip hazards.",
+      "how": [
+        "Look for cracks, heaved or sunken slabs, potholes and loose pavers or stones on the driveway, walkways and steps.",
+        "Fill small cracks before winter, and mark or fix trip hazards."
+      ],
+      "how_short": [
+        "Look for cracks, heaved slabs and trip hazards.",
+        "Fill small cracks before winter."
+      ],
+      "minutes": [
+        20,
+        60
+      ],
+      "who": "DIY",
+      "cost": {
+        "low": 20,
+        "high": 60,
+        "currency": "USD",
+        "label": "for crack filler",
+        "estimate": true
+      },
+      "priority": 3,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-07-17"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "July"
+    },
+    {
+      "id": "pipe-insulate",
+      "title": "Insulate pipes in cold spots",
+      "category": "water_plumbing",
+      "category_label": "Water & plumbing",
+      "why": "Pipes in garages, crawl spaces, unheated rooms and outside walls are the first to freeze and burst.",
+      "how": [
+        "Look for exposed water pipes in the garage, crawl space, attic, under sinks on outside walls and near vents to the outdoors.",
+        "Fit foam pipe insulation and seal drafts near the pipes.",
+        "For pipes that froze before, ask a plumber about heat cable or rerouting."
+      ],
+      "how_short": [
+        "Find exposed pipes in cold spots like the garage or crawl space.",
+        "Fit foam pipe insulation and seal nearby drafts."
+      ],
+      "minutes": [
+        30,
+        90
+      ],
+      "who": "DIY",
+      "cost": {
+        "low": 10,
+        "high": 50,
+        "currency": "USD",
+        "label": "for foam insulation",
+        "estimate": true
+      },
+      "priority": 3,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-07-17"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "July"
+    },
+    {
+      "id": "rodent-proofing",
+      "title": "Seal gaps to keep mice and rats out",
+      "category": "foundation_structure",
+      "category_label": "Foundation & structure",
+      "why": "Mice need only a tiny gap to get in as the weather cools. They chew wiring and insulation, and their droppings carry disease.",
+      "how": [
+        "Look for gaps around pipes, cables, vents, garage doors and the foundation; check under sinks and behind appliances too.",
+        "Pack gaps with steel wool and seal with caulk; fit door sweeps where daylight shows.",
+        "If you find droppings, don't sweep or vacuum them. Wear gloves and soak them with disinfectant first, then wipe them up."
+      ],
+      "how_short": [
+        "Seal gaps around pipes, vents and doors with steel wool and caulk.",
+        "Found droppings? Wet them with disinfectant before cleaning up."
+      ],
+      "minutes": [
+        30,
+        60
+      ],
+      "who": "DIY",
+      "cost": {
+        "low": 10,
+        "high": 40,
+        "currency": "USD",
+        "label": "for steel wool, caulk and door sweeps",
+        "estimate": true
+      },
+      "priority": 3,
+      "safety": true,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "Public Health Agency of Canada",
+          "title": "Hantavirus: Spread, prevention and risks",
+          "url": "https://www.canada.ca/en/public-health/services/diseases/hantaviruses/prevention-hantavirus-infection.html"
+        },
+        {
+          "publisher": "Government of Alberta",
+          "title": "Reducing the risk of hantavirus",
+          "url": "https://www.alberta.ca/reducing-the-risk-of-hantavirus"
+        }
+      ],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-07-17"
       ],
       "catch_up_date": null,
       "season_windows": [],
@@ -2554,6 +2690,42 @@
       "due_month_label": "July"
     },
     {
+      "id": "exterior-vent-hoods",
+      "title": "Check outside vent hoods and wall openings",
+      "category": "exterior",
+      "category_label": "Exterior",
+      "why": "Stuck flaps, missing screens and nests in bathroom, kitchen and other exhaust hoods block airflow and let animals into the walls.",
+      "how": [
+        "Walk around and find each vent hood (bathroom, kitchen, HRV and others) on the outside walls.",
+        "Check flaps open when the fan runs and close when it stops, and screens or guards are intact.",
+        "Remove nests (outside nesting season where required), and seal gaps around the hood with exterior caulk."
+      ],
+      "how_short": [
+        "Check each outside vent flap opens with the fan and closes after.",
+        "Clear nests and seal gaps around the hood."
+      ],
+      "minutes": [
+        15,
+        20
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 2,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-07-24"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "July"
+    },
+    {
       "id": "window-check",
       "title": "Check every window opens, closes and seals",
       "category": "exterior",
@@ -2691,178 +2863,6 @@
       "due_month_label": "July"
     },
     {
-      "id": "driveway-walkway-check",
-      "title": "Check the driveway and walkways",
-      "category": "yard_grounds",
-      "category_label": "Yard & grounds",
-      "why": "Cracks let water under the surface where freezing heaves it, and lifted slabs and loose stones are trip hazards.",
-      "how": [
-        "Look for cracks, heaved or sunken slabs, potholes and loose pavers or stones on the driveway, walkways and steps.",
-        "Fill small cracks before winter, and mark or fix trip hazards."
-      ],
-      "how_short": [
-        "Look for cracks, heaved slabs and trip hazards.",
-        "Fill small cracks before winter."
-      ],
-      "minutes": [
-        20,
-        60
-      ],
-      "who": "DIY",
-      "cost": {
-        "low": 20,
-        "high": 60,
-        "currency": "USD",
-        "label": "for crack filler",
-        "estimate": true
-      },
-      "priority": 3,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-07-31"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "July"
-    },
-    {
-      "id": "pipe-insulate",
-      "title": "Insulate pipes in cold spots",
-      "category": "water_plumbing",
-      "category_label": "Water & plumbing",
-      "why": "Pipes in garages, crawl spaces, unheated rooms and outside walls are the first to freeze and burst.",
-      "how": [
-        "Look for exposed water pipes in the garage, crawl space, attic, under sinks on outside walls and near vents to the outdoors.",
-        "Fit foam pipe insulation and seal drafts near the pipes.",
-        "For pipes that froze before, ask a plumber about heat cable or rerouting."
-      ],
-      "how_short": [
-        "Find exposed pipes in cold spots like the garage or crawl space.",
-        "Fit foam pipe insulation and seal nearby drafts."
-      ],
-      "minutes": [
-        30,
-        90
-      ],
-      "who": "DIY",
-      "cost": {
-        "low": 10,
-        "high": 50,
-        "currency": "USD",
-        "label": "for foam insulation",
-        "estimate": true
-      },
-      "priority": 3,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-07-31"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "July"
-    },
-    {
-      "id": "rodent-proofing",
-      "title": "Seal gaps to keep mice and rats out",
-      "category": "foundation_structure",
-      "category_label": "Foundation & structure",
-      "why": "Mice need only a tiny gap to get in as the weather cools. They chew wiring and insulation, and their droppings carry disease.",
-      "how": [
-        "Look for gaps around pipes, cables, vents, garage doors and the foundation; check under sinks and behind appliances too.",
-        "Pack gaps with steel wool and seal with caulk; fit door sweeps where daylight shows.",
-        "If you find droppings, don't sweep or vacuum them. Wear gloves and soak them with disinfectant first, then wipe them up."
-      ],
-      "how_short": [
-        "Seal gaps around pipes, vents and doors with steel wool and caulk.",
-        "Found droppings? Wet them with disinfectant before cleaning up."
-      ],
-      "minutes": [
-        30,
-        60
-      ],
-      "who": "DIY",
-      "cost": {
-        "low": 10,
-        "high": 40,
-        "currency": "USD",
-        "label": "for steel wool, caulk and door sweeps",
-        "estimate": true
-      },
-      "priority": 3,
-      "safety": true,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Public Health Agency of Canada",
-          "title": "Hantavirus: Spread, prevention and risks",
-          "url": "https://www.canada.ca/en/public-health/services/diseases/hantaviruses/prevention-hantavirus-infection.html"
-        },
-        {
-          "publisher": "Government of Alberta",
-          "title": "Reducing the risk of hantavirus",
-          "url": "https://www.alberta.ca/reducing-the-risk-of-hantavirus"
-        }
-      ],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-07-31"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "July"
-    },
-    {
-      "id": "exterior-vent-hoods",
-      "title": "Check outside vent hoods and wall openings",
-      "category": "exterior",
-      "category_label": "Exterior",
-      "why": "Stuck flaps, missing screens and nests in bathroom, kitchen and other exhaust hoods block airflow and let animals into the walls.",
-      "how": [
-        "Walk around and find each vent hood (bathroom, kitchen, HRV and others) on the outside walls.",
-        "Check flaps open when the fan runs and close when it stops, and screens or guards are intact.",
-        "Remove nests (outside nesting season where required), and seal gaps around the hood with exterior caulk."
-      ],
-      "how_short": [
-        "Check each outside vent flap opens with the fan and closes after.",
-        "Clear nests and seal gaps around the hood."
-      ],
-      "minutes": [
-        15,
-        20
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 2,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-07-31"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "July"
-    },
-    {
       "id": "heating-clearance",
       "title": "Clear space around the furnace or boiler",
       "category": "heating_cooling",
@@ -2908,6 +2908,42 @@
           "url": "https://www.cpsc.gov/Newsroom/News-Releases/2023/CPSC-Promotes-Fuel-Container-Safety-During-National-Consumer-Protection-Week-March-5-11"
         }
       ],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-08-07"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "August"
+    },
+    {
+      "id": "thermostat-check",
+      "title": "Check the thermostat before heating season",
+      "category": "heating_cooling",
+      "category_label": "Heating & cooling",
+      "why": "Dead batteries can leave you without heat, and an old schedule wastes energy.",
+      "how": [
+        "Replace the batteries if your thermostat uses them.",
+        "Check the heating schedule still fits your routine; set back the temperature when you're asleep or away.",
+        "Switch it to heat and confirm the system starts."
+      ],
+      "how_short": [
+        "Replace thermostat batteries if it has them.",
+        "Update the schedule and confirm the heat starts."
+      ],
+      "minutes": [
+        10,
+        10
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 1,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
       "task_url": null,
       "frequency": "yearly",
       "every_years": null,
@@ -3025,42 +3061,6 @@
         "estimate": true
       },
       "priority": 2,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-08-14"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "August"
-    },
-    {
-      "id": "thermostat-check",
-      "title": "Check the thermostat before heating season",
-      "category": "heating_cooling",
-      "category_label": "Heating & cooling",
-      "why": "Dead batteries can leave you without heat, and an old schedule wastes energy.",
-      "how": [
-        "Replace the batteries if your thermostat uses them.",
-        "Check the heating schedule still fits your routine; set back the temperature when you're asleep or away.",
-        "Switch it to heat and confirm the system starts."
-      ],
-      "how_short": [
-        "Replace thermostat batteries if it has them.",
-        "Update the schedule and confirm the heat starts."
-      ],
-      "minutes": [
-        10,
-        10
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 1,
       "safety": false,
       "condo_note": null,
       "sources": [],

@@ -1,8 +1,8 @@
 {
   "meta": {
     "plan_version": "1.1.0",
-    "engine_version": "0.3.0",
-    "data_version": "4c3d7acc76c0",
+    "engine_version": "0.4.0",
+    "data_version": "6533765b3938",
     "lookup_version": "step9",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
@@ -489,43 +489,6 @@
       "due_month_label": "March"
     },
     {
-      "id": "dishwasher-clean",
-      "title": "Clean the dishwasher filter and spray arms",
-      "category": "appliances_garage",
-      "category_label": "Appliances & garage",
-      "why": "A clogged filter leaves food on dishes and causes odours, and a small leak under the dishwasher can rot the floor unseen.",
-      "how": [
-        "Twist out the filter at the bottom of the tub and rinse it under the tap.",
-        "Clear food from the spray arm holes with a toothpick.",
-        "Look under the sink and at the base of the dishwasher for drips or swollen flooring."
-      ],
-      "how_short": [
-        "Rinse the filter at the bottom of the tub.",
-        "Clear spray-arm holes and look for leaks underneath."
-      ],
-      "minutes": [
-        15,
-        20
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 1,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "twice_yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-03-06",
-        "2028-01-01"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "January and March"
-    },
-    {
       "id": "disposal-clean",
       "title": "Clean the garbage disposal and check for leaks",
       "category": "appliances_garage",
@@ -746,6 +709,79 @@
       "due_month_label": "February"
     },
     {
+      "id": "dishwasher-clean",
+      "title": "Clean the dishwasher filter and spray arms",
+      "category": "appliances_garage",
+      "category_label": "Appliances & garage",
+      "why": "A clogged filter leaves food on dishes and causes odours, and a small leak under the dishwasher can rot the floor unseen.",
+      "how": [
+        "Twist out the filter at the bottom of the tub and rinse it under the tap.",
+        "Clear food from the spray arm holes with a toothpick.",
+        "Look under the sink and at the base of the dishwasher for drips or swollen flooring."
+      ],
+      "how_short": [
+        "Rinse the filter at the bottom of the tub.",
+        "Clear spray-arm holes and look for leaks underneath."
+      ],
+      "minutes": [
+        15,
+        20
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 1,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "twice_yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-03-13",
+        "2027-11-27"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "March and November"
+    },
+    {
+      "id": "lawn-spring-cleanup",
+      "title": "Do a spring yard cleanup",
+      "category": "yard_grounds",
+      "category_label": "Yard & grounds",
+      "why": "Matted leaves and winter debris smother grass and beds, and spring is when you spot low spots and winter damage.",
+      "how": [
+        "Rake up leaves, twigs and debris from the lawn and beds.",
+        "Note soggy low spots and bare patches to fix with soil and seed.",
+        "Pull mulch and plants back so there's a gap between them and the siding."
+      ],
+      "how_short": [
+        "Rake leaves and debris off the lawn and beds.",
+        "Note low spots and keep mulch back from the siding."
+      ],
+      "minutes": [
+        60,
+        180
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 1,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-03-13"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "March"
+    },
+    {
       "id": "grading-check",
       "title": "Check the ground slopes away from the house",
       "category": "foundation_structure",
@@ -956,11 +992,100 @@
       "every_years": null,
       "repeat_rule": "Climate event",
       "plan_dates": [
-        "2027-03-20"
+        "2027-03-27"
       ],
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "March"
+    },
+    {
+      "id": "patio-check",
+      "title": "Check the patio for settling and trip hazards",
+      "category": "outdoor_living",
+      "category_label": "Outdoor living",
+      "why": "Heaved or sunken slabs and pavers are trip hazards, and a patio that slopes toward the house sends water at the foundation.",
+      "how": [
+        "Look for cracks, heaved or sunken sections, and edges that catch your foot.",
+        "After rain, check water runs away from the house, not toward it.",
+        "Pull weeds from joints and cracks before roots widen them."
+      ],
+      "how_short": [
+        "Look for heaved or sunken sections that could trip someone.",
+        "Check water runs away from the house."
+      ],
+      "minutes": [
+        15,
+        20
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 3,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-03-27"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "March"
+    },
+    {
+      "id": "fire-escape-drill",
+      "title": "Practise your home fire escape plan",
+      "category": "electrical_safety",
+      "category_label": "Electrical & safety",
+      "why": "In a fire you may have very little time to get out. Practising means everyone knows two ways out of each room and where to meet.",
+      "how": [
+        "Walk through the home with everyone and find two ways out of every room.",
+        "Agree on a meeting place outside, and make sure windows and doors on escape routes open easily.",
+        "Practise the drill, including at night if you can, and teach children how to escape on their own."
+      ],
+      "how_short": [
+        "Find two ways out of every room and pick a meeting place.",
+        "Practise the drill with everyone in the home."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 3,
+      "safety": true,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "Government of Ontario (Office of the Fire Marshal)",
+          "title": "Fire safety at home",
+          "url": "https://www.ontario.ca/page/fire-safety-home"
+        },
+        {
+          "publisher": "FEMA / Ready.gov",
+          "title": "Practice Your Home Fire Escape Plan",
+          "url": "https://www.ready.gov/home-fire-escape-plan"
+        },
+        {
+          "publisher": "U.S. Fire Administration (FEMA)",
+          "title": "Home Fire Escape Plans",
+          "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/"
+        }
+      ],
+      "task_url": null,
+      "frequency": "twice_yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-03-27",
+        "2028-01-01"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "January and March"
     },
     {
       "id": "sprinkler-startup",
@@ -993,43 +1118,7 @@
       "every_years": null,
       "repeat_rule": "Climate event",
       "plan_dates": [
-        "2027-03-20"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "March"
-    },
-    {
-      "id": "lawn-spring-cleanup",
-      "title": "Do a spring yard cleanup",
-      "category": "yard_grounds",
-      "category_label": "Yard & grounds",
-      "why": "Matted leaves and winter debris smother grass and beds, and spring is when you spot low spots and winter damage.",
-      "how": [
-        "Rake up leaves, twigs and debris from the lawn and beds.",
-        "Note soggy low spots and bare patches to fix with soil and seed.",
-        "Pull mulch and plants back so there's a gap between them and the siding."
-      ],
-      "how_short": [
-        "Rake leaves and debris off the lawn and beds.",
-        "Note low spots and keep mulch back from the siding."
-      ],
-      "minutes": [
-        60,
-        180
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 1,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-03-20"
+        "2027-03-27"
       ],
       "catch_up_date": null,
       "season_windows": [],
@@ -1172,6 +1261,42 @@
       "due_month_label": "April"
     },
     {
+      "id": "window-tracks-weep-holes",
+      "title": "Clean window and sliding-door tracks and weep holes",
+      "category": "exterior",
+      "category_label": "Exterior",
+      "why": "Weep holes are small drain slots at the bottom of window and patio-door frames. If they clog, water collects in the frame and can leak inside.",
+      "how": [
+        "Vacuum window and sliding-door tracks.",
+        "Clear the small slots on the outside bottom of the frames with a pipe cleaner, then pour a little water in the track to check it drains outside.",
+        "Check screens for tears while you're there."
+      ],
+      "how_short": [
+        "Vacuum window and sliding-door tracks.",
+        "Clear the drain slots and check water drains outside."
+      ],
+      "minutes": [
+        30,
+        45
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 3,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-04-03"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "April"
+    },
+    {
       "id": "soffit-fascia-check",
       "title": "Check soffits and fascia boards",
       "category": "roof_gutters",
@@ -1222,79 +1347,7 @@
       "every_years": null,
       "repeat_rule": "Climate event",
       "plan_dates": [
-        "2027-04-03"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "April"
-    },
-    {
-      "id": "patio-check",
-      "title": "Check the patio for settling and trip hazards",
-      "category": "outdoor_living",
-      "category_label": "Outdoor living",
-      "why": "Heaved or sunken slabs and pavers are trip hazards, and a patio that slopes toward the house sends water at the foundation.",
-      "how": [
-        "Look for cracks, heaved or sunken sections, and edges that catch your foot.",
-        "After rain, check water runs away from the house, not toward it.",
-        "Pull weeds from joints and cracks before roots widen them."
-      ],
-      "how_short": [
-        "Look for heaved or sunken sections that could trip someone.",
-        "Check water runs away from the house."
-      ],
-      "minutes": [
-        15,
-        20
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 3,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-04-03"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "April"
-    },
-    {
-      "id": "window-tracks-weep-holes",
-      "title": "Clean window and sliding-door tracks and weep holes",
-      "category": "exterior",
-      "category_label": "Exterior",
-      "why": "Weep holes are small drain slots at the bottom of window and patio-door frames. If they clog, water collects in the frame and can leak inside.",
-      "how": [
-        "Vacuum window and sliding-door tracks.",
-        "Clear the small slots on the outside bottom of the frames with a pipe cleaner, then pour a little water in the track to check it drains outside.",
-        "Check screens for tears while you're there."
-      ],
-      "how_short": [
-        "Vacuum window and sliding-door tracks.",
-        "Clear the drain slots and check water drains outside."
-      ],
-      "minutes": [
-        30,
-        45
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 3,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-04-03"
+        "2027-04-10"
       ],
       "catch_up_date": null,
       "season_windows": [],
@@ -1357,64 +1410,11 @@
       "every_years": 3,
       "repeat_rule": "Climate event, every 3 years",
       "plan_dates": [
-        "2027-04-03"
+        "2027-04-10"
       ],
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "April"
-    },
-    {
-      "id": "fire-escape-drill",
-      "title": "Practise your home fire escape plan",
-      "category": "electrical_safety",
-      "category_label": "Electrical & safety",
-      "why": "In a fire you may have very little time to get out. Practising means everyone knows two ways out of each room and where to meet.",
-      "how": [
-        "Walk through the home with everyone and find two ways out of every room.",
-        "Agree on a meeting place outside, and make sure windows and doors on escape routes open easily.",
-        "Practise the drill, including at night if you can, and teach children how to escape on their own."
-      ],
-      "how_short": [
-        "Find two ways out of every room and pick a meeting place.",
-        "Practise the drill with everyone in the home."
-      ],
-      "minutes": [
-        20,
-        30
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 3,
-      "safety": true,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Government of Ontario (Office of the Fire Marshal)",
-          "title": "Fire safety at home",
-          "url": "https://www.ontario.ca/page/fire-safety-home"
-        },
-        {
-          "publisher": "FEMA / Ready.gov",
-          "title": "Practice Your Home Fire Escape Plan",
-          "url": "https://www.ready.gov/home-fire-escape-plan"
-        },
-        {
-          "publisher": "U.S. Fire Administration (FEMA)",
-          "title": "Home Fire Escape Plans",
-          "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/"
-        }
-      ],
-      "task_url": null,
-      "frequency": "twice_yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-04-03",
-        "2028-01-01"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "January and April"
     },
     {
       "id": "paver-joint-sand",
@@ -1495,6 +1495,85 @@
       "repeat_rule": "Climate event",
       "plan_dates": [
         "2027-04-17"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "April"
+    },
+    {
+      "id": "condensate-line-flush",
+      "title": "Flush the condensate drain line",
+      "category": "heating_cooling",
+      "category_label": "Heating & cooling",
+      "why": "AC coils and high-efficiency furnaces make water that drains through a small line. If it clogs, water can overflow, damage floors or shut the system off.",
+      "how": [
+        "Find the plastic drain line coming out of the furnace or air handler.",
+        "Check the trap and line for algae or blockage.",
+        "Pour a cup of plain water or diluted vinegar through the access cap, and check it drains freely."
+      ],
+      "how_short": [
+        "Find the small drain line at the furnace or air handler.",
+        "Pour water through it and check it drains freely."
+      ],
+      "minutes": [
+        10,
+        15
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 3,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-04-24"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "April"
+    },
+    {
+      "id": "pool-open",
+      "title": "Open the pool for the season",
+      "category": "yard_grounds",
+      "category_label": "Yard & grounds",
+      "why": "Starting the season with clean water, balanced chemistry and working equipment prevents algae, corrosion and pump damage.",
+      "how": [
+        "Remove, clean and dry the cover before storing it.",
+        "Reconnect the pump, filter and heater, and check for leaks or cracked fittings.",
+        "Fill to the right level, shock and balance the water, and run the filter until it's clear.",
+        "Hire a pool service if you're unsure about equipment or chemicals."
+      ],
+      "how_short": [
+        "Remove the cover and reconnect the pump, filter and heater.",
+        "Fill, shock and balance the water; run the filter until clear."
+      ],
+      "minutes": [
+        180,
+        360
+      ],
+      "who": "DIY or Pro",
+      "cost": {
+        "low": 150,
+        "high": 400,
+        "currency": "USD",
+        "label": "if hired",
+        "estimate": true
+      },
+      "priority": 2,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-04-24"
       ],
       "catch_up_date": null,
       "season_windows": [],
@@ -1705,85 +1784,6 @@
           "url": "https://www.energystar.gov/saveathome/heating-cooling/maintenance-checklist"
         }
       ],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-05-01"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "May"
-    },
-    {
-      "id": "condensate-line-flush",
-      "title": "Flush the condensate drain line",
-      "category": "heating_cooling",
-      "category_label": "Heating & cooling",
-      "why": "AC coils and high-efficiency furnaces make water that drains through a small line. If it clogs, water can overflow, damage floors or shut the system off.",
-      "how": [
-        "Find the plastic drain line coming out of the furnace or air handler.",
-        "Check the trap and line for algae or blockage.",
-        "Pour a cup of plain water or diluted vinegar through the access cap, and check it drains freely."
-      ],
-      "how_short": [
-        "Find the small drain line at the furnace or air handler.",
-        "Pour water through it and check it drains freely."
-      ],
-      "minutes": [
-        10,
-        15
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 3,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-05-01"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "May"
-    },
-    {
-      "id": "pool-open",
-      "title": "Open the pool for the season",
-      "category": "yard_grounds",
-      "category_label": "Yard & grounds",
-      "why": "Starting the season with clean water, balanced chemistry and working equipment prevents algae, corrosion and pump damage.",
-      "how": [
-        "Remove, clean and dry the cover before storing it.",
-        "Reconnect the pump, filter and heater, and check for leaks or cracked fittings.",
-        "Fill to the right level, shock and balance the water, and run the filter until it's clear.",
-        "Hire a pool service if you're unsure about equipment or chemicals."
-      ],
-      "how_short": [
-        "Remove the cover and reconnect the pump, filter and heater.",
-        "Fill, shock and balance the water; run the filter until clear."
-      ],
-      "minutes": [
-        180,
-        360
-      ],
-      "who": "DIY or Pro",
-      "cost": {
-        "low": 150,
-        "high": 400,
-        "currency": "USD",
-        "label": "if hired",
-        "estimate": true
-      },
-      "priority": 2,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
       "task_url": null,
       "frequency": "yearly",
       "every_years": null,
@@ -2226,35 +2226,41 @@
       "due_month_label": "June"
     },
     {
-      "id": "wet-area-caulking",
-      "title": "Check bathroom and kitchen caulking",
+      "id": "wh-relief-valve-test",
+      "title": "Test the water heater's relief valve",
       "category": "water_plumbing",
       "category_label": "Water & plumbing",
-      "why": "Gaps around tubs, showers and sinks let water seep behind tile and into the floor, where it causes damage and mould you can't see.",
+      "why": "The temperature and pressure relief valve stops pressure from building up to a dangerous level. A stuck valve is a serious safety hazard.",
       "how": [
-        "Look for cracked, peeling or mouldy caulk and loose grout.",
-        "Cut out bad sections, clean and dry the joint, and re-caulk with kitchen and bath silicone."
+        "Have a plumber show you the first time. Put a bucket under the discharge pipe and stand clear; the water is scalding.",
+        "Lift the valve's lever briefly. Water should rush out, then stop when you let go.",
+        "If nothing comes out, or it keeps dripping afterwards, call a plumber to replace the valve."
       ],
       "how_short": [
-        "Look for cracked or mouldy caulk at tubs, showers and sinks.",
-        "Cut out bad spots and re-caulk."
+        "Put a bucket under the pipe and lift the relief valve lever briefly.",
+        "No flow, or dripping after? Call a plumber."
       ],
       "minutes": [
-        20,
-        60
+        5,
+        10
       ],
       "who": "DIY",
-      "cost": {
-        "low": 10,
-        "high": 25,
-        "currency": "USD",
-        "label": "for caulk and a tool",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
-      "safety": false,
+      "safety": true,
       "condo_note": null,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "U.S. Department of Energy (Oak Ridge National Laboratory)",
+          "title": "No Regrets Remodeling, 2nd Edition",
+          "url": "https://www1.eere.energy.gov/buildings/publications/pdfs/building_america/no_regrets_remodeling_ornl.pdf"
+        },
+        {
+          "publisher": "Technical Safety BC (formerly BC Safety Authority)",
+          "title": "Information Bulletin: Annual Servicing for Gas Appliances",
+          "url": "https://www.technicalsafetybc.ca/regulatory-resources/regulatory-notices/information-bulletin-annual-servicing-gas-appliances"
+        }
+      ],
       "task_url": null,
       "frequency": "yearly",
       "every_years": null,
@@ -2431,39 +2437,50 @@
       "due_month_label": "July"
     },
     {
-      "id": "wh-relief-valve-test",
-      "title": "Test the water heater's relief valve",
-      "category": "water_plumbing",
-      "category_label": "Water & plumbing",
-      "why": "The temperature and pressure relief valve stops pressure from building up to a dangerous level. A stuck valve is a serious safety hazard.",
+      "id": "extinguisher-check",
+      "title": "Check your fire extinguishers",
+      "category": "electrical_safety",
+      "category_label": "Electrical & safety",
+      "why": "An extinguisher that has lost pressure or is hard to reach won't help in the first seconds of a small fire.",
       "how": [
-        "Have a plumber show you the first time. Put a bucket under the discharge pipe and stand clear; the water is scalding.",
-        "Lift the valve's lever briefly. Water should rush out, then stop when you let go.",
-        "If nothing comes out, or it keeps dripping afterwards, call a plumber to replace the valve."
+        "Check the gauge needle is in the green, the pin and seal are in place, and there's no damage or rust.",
+        "Keep one where it's easy to grab in the kitchen (not right beside the stove) and one on each level and in the garage.",
+        "Replace extinguishers that are discharged, damaged or past the manufacturer's service life."
       ],
       "how_short": [
-        "Put a bucket under the pipe and lift the relief valve lever briefly.",
-        "No flow, or dripping after? Call a plumber."
+        "Check the gauge is in the green and the pin is in place.",
+        "Keep one in the kitchen and on each level."
       ],
       "minutes": [
-        5,
+        10,
         10
       ],
       "who": "DIY",
-      "cost": null,
-      "priority": 4,
+      "cost": {
+        "low": 25,
+        "high": 60,
+        "currency": "USD",
+        "label": "per extinguisher, if needed",
+        "estimate": true
+      },
+      "priority": 3,
       "safety": true,
       "condo_note": null,
       "sources": [
         {
-          "publisher": "U.S. Department of Energy (Oak Ridge National Laboratory)",
-          "title": "No Regrets Remodeling, 2nd Edition",
-          "url": "https://www1.eere.energy.gov/buildings/publications/pdfs/building_america/no_regrets_remodeling_ornl.pdf"
+          "publisher": "Government of British Columbia (Office of the Fire Commissioner)",
+          "title": "Get to Know Fire - Get to Know Portable Fire Extinguishers package",
+          "url": "https://www2.gov.bc.ca/assets/gov/public-safety-and-emergency-services/public-safety/fire-safety/fire-prevention-and-education/gtkf/gtkf-package-portable_fire_extinguishers.pdf"
         },
         {
-          "publisher": "Technical Safety BC (formerly BC Safety Authority)",
-          "title": "Information Bulletin: Annual Servicing for Gas Appliances",
-          "url": "https://www.technicalsafetybc.ca/regulatory-resources/regulatory-notices/information-bulletin-annual-servicing-gas-appliances"
+          "publisher": "U.S. Fire Administration (FEMA)",
+          "title": "Choosing and Using Fire Extinguishers",
+          "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/fire-extinguishers/"
+        },
+        {
+          "publisher": "FEMA / Ready.gov",
+          "title": "Home Fires",
+          "url": "https://www.ready.gov/home-fires"
         }
       ],
       "task_url": null,
@@ -2609,52 +2626,30 @@
       "due_month_label": "August"
     },
     {
-      "id": "extinguisher-check",
-      "title": "Check your fire extinguishers",
-      "category": "electrical_safety",
-      "category_label": "Electrical & safety",
-      "why": "An extinguisher that has lost pressure or is hard to reach won't help in the first seconds of a small fire.",
+      "id": "fixture-leak-check",
+      "title": "Check for leaks at sinks and toilets",
+      "category": "water_plumbing",
+      "category_label": "Water & plumbing",
+      "why": "Small drips and running toilets waste water and can rot cabinets and subfloors without you noticing.",
       "how": [
-        "Check the gauge needle is in the green, the pin and seal are in place, and there's no damage or rust.",
-        "Keep one where it's easy to grab in the kitchen (not right beside the stove) and one on each level and in the garage.",
-        "Replace extinguishers that are discharged, damaged or past the manufacturer's service life."
+        "Look under every sink for drips, stains or warped cabinet floors.",
+        "Put a few drops of food colouring in each toilet tank and wait without flushing. If colour shows up in the bowl, the flapper leaks and should be replaced.",
+        "Rock each toilet gently; if it moves or the base is stained, have the wax seal replaced."
       ],
       "how_short": [
-        "Check the gauge is in the green and the pin is in place.",
-        "Keep one in the kitchen and on each level."
+        "Look under sinks for drips and stains.",
+        "Dye-test each toilet tank for a leaky flapper."
       ],
       "minutes": [
-        10,
-        10
+        20,
+        30
       ],
       "who": "DIY",
-      "cost": {
-        "low": 25,
-        "high": 60,
-        "currency": "USD",
-        "label": "per extinguisher, if needed",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 3,
-      "safety": true,
+      "safety": false,
       "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Government of British Columbia (Office of the Fire Commissioner)",
-          "title": "Get to Know Fire - Get to Know Portable Fire Extinguishers package",
-          "url": "https://www2.gov.bc.ca/assets/gov/public-safety-and-emergency-services/public-safety/fire-safety/fire-prevention-and-education/gtkf/gtkf-package-portable_fire_extinguishers.pdf"
-        },
-        {
-          "publisher": "U.S. Fire Administration (FEMA)",
-          "title": "Choosing and Using Fire Extinguishers",
-          "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/fire-extinguishers/"
-        },
-        {
-          "publisher": "FEMA / Ready.gov",
-          "title": "Home Fires",
-          "url": "https://www.ready.gov/home-fires"
-        }
-      ],
+      "sources": [],
       "task_url": null,
       "frequency": "yearly",
       "every_years": null,
@@ -2926,6 +2921,42 @@
       "due_month_label": "October"
     },
     {
+      "id": "exterior-vent-hoods",
+      "title": "Check outside vent hoods and wall openings",
+      "category": "exterior",
+      "category_label": "Exterior",
+      "why": "Stuck flaps, missing screens and nests in bathroom, kitchen and other exhaust hoods block airflow and let animals into the walls.",
+      "how": [
+        "Walk around and find each vent hood (bathroom, kitchen, HRV and others) on the outside walls.",
+        "Check flaps open when the fan runs and close when it stops, and screens or guards are intact.",
+        "Remove nests (outside nesting season where required), and seal gaps around the hood with exterior caulk."
+      ],
+      "how_short": [
+        "Check each outside vent flap opens with the fan and closes after.",
+        "Clear nests and seal gaps around the hood."
+      ],
+      "minutes": [
+        15,
+        20
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 2,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-10-23"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "October"
+    },
+    {
       "id": "attic-inspect",
       "title": "Inspect the attic",
       "category": "foundation_structure",
@@ -3093,42 +3124,6 @@
       "due_month_label": "October"
     },
     {
-      "id": "exterior-vent-hoods",
-      "title": "Check outside vent hoods and wall openings",
-      "category": "exterior",
-      "category_label": "Exterior",
-      "why": "Stuck flaps, missing screens and nests in bathroom, kitchen and other exhaust hoods block airflow and let animals into the walls.",
-      "how": [
-        "Walk around and find each vent hood (bathroom, kitchen, HRV and others) on the outside walls.",
-        "Check flaps open when the fan runs and close when it stops, and screens or guards are intact.",
-        "Remove nests (outside nesting season where required), and seal gaps around the hood with exterior caulk."
-      ],
-      "how_short": [
-        "Check each outside vent flap opens with the fan and closes after.",
-        "Clear nests and seal gaps around the hood."
-      ],
-      "minutes": [
-        15,
-        20
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 2,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-10-30"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "October"
-    },
-    {
       "id": "water-meter-leak-test",
       "title": "Do a water meter leak test",
       "category": "water_plumbing",
@@ -3237,42 +3232,6 @@
       "repeat_rule": "Climate event",
       "plan_dates": [
         "2027-11-20"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "November"
-    },
-    {
-      "id": "fixture-leak-check",
-      "title": "Check for leaks at sinks and toilets",
-      "category": "water_plumbing",
-      "category_label": "Water & plumbing",
-      "why": "Small drips and running toilets waste water and can rot cabinets and subfloors without you noticing.",
-      "how": [
-        "Look under every sink for drips, stains or warped cabinet floors.",
-        "Put a few drops of food colouring in each toilet tank and wait without flushing. If colour shows up in the bowl, the flapper leaks and should be replaced.",
-        "Rock each toilet gently; if it moves or the base is stained, have the wax seal replaced."
-      ],
-      "how_short": [
-        "Look under sinks for drips and stains.",
-        "Dye-test each toilet tank for a leaky flapper."
-      ],
-      "minutes": [
-        20,
-        30
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 3,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Every 365 days",
-      "plan_dates": [
-        "2027-11-27"
       ],
       "catch_up_date": null,
       "season_windows": [],
@@ -3456,6 +3415,47 @@
       "repeat_rule": "Every 365 days",
       "plan_dates": [
         "2028-01-08"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "January"
+    },
+    {
+      "id": "wet-area-caulking",
+      "title": "Check bathroom and kitchen caulking",
+      "category": "water_plumbing",
+      "category_label": "Water & plumbing",
+      "why": "Gaps around tubs, showers and sinks let water seep behind tile and into the floor, where it causes damage and mould you can't see.",
+      "how": [
+        "Look for cracked, peeling or mouldy caulk and loose grout.",
+        "Cut out bad sections, clean and dry the joint, and re-caulk with kitchen and bath silicone."
+      ],
+      "how_short": [
+        "Look for cracked or mouldy caulk at tubs, showers and sinks.",
+        "Cut out bad spots and re-caulk."
+      ],
+      "minutes": [
+        20,
+        60
+      ],
+      "who": "DIY",
+      "cost": {
+        "low": 10,
+        "high": 25,
+        "currency": "USD",
+        "label": "for caulk and a tool",
+        "estimate": true
+      },
+      "priority": 4,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Every 365 days",
+      "plan_dates": [
+        "2028-01-15"
       ],
       "catch_up_date": null,
       "season_windows": [],

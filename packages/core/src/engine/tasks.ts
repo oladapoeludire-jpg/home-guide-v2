@@ -8,6 +8,8 @@ import { addDays, daysBetween, inWindow, monthIndex, MONTHS, onYear, saturday } 
 
 // §5 levelling and §6 catch-ups (old engine values, kept)
 export const MAX_PER_MONTH = 6;
+/** §5.2 no Saturday gets more than this many dated tasks if one can move (Dapo 2026-12-02). */
+export const MAX_PER_DAY = 4;
 export const CATCH_UP_WINDOW: Record<number, number> = { 5: 90, 4: 45 };
 export const CATCH_UP_MIN_GAP = 60;
 export const MAX_CATCH_UPS = 5;
@@ -87,17 +89,6 @@ function anchorDay(anchor: string, ctx: Ctx): { md: string; note: string } | nul
   return null;
 }
 
-/** §4.1 the next Saturday date on or after asOf for an anchor + offset. */
-function nextDate(md: string, offset: number, asOf: string): string {
-  const y = Number(asOf.slice(0, 4));
-  for (const year of [y - 1, y, y + 1]) {
-    const target = addDays(onYear(md, year), offset);
-    const sat = saturday(target, offset < 0 ? -1 : 1);
-    if (sat >= asOf) return sat;
-  }
-  throw new Error('unreachable');
-}
-
 /** The most recent Saturday date before asOf for an anchor + offset (for catch-ups). */
 function lastDate(md: string, offset: number, asOf: string): string {
   const y = Number(asOf.slice(0, 4));
@@ -107,6 +98,50 @@ function lastDate(md: string, offset: number, asOf: string): string {
     if (sat < asOf && sat > best) best = sat;
   }
   return best;
+}
+
+// ------------------------------------------------------------------ §4.8 season windows for climate-dated tasks
+type Season = 'spring' | 'summer' | 'fall' | 'winter';
+const SEASON_START: Record<Season, number> = { spring: 3, summer: 6, fall: 9, winter: 12 };
+/** §4.8 how far past its calendar season a task may move when levelled (proposed 2026-12-02). */
+export const SEASON_EDGE_DAYS = 14;
+
+/** The calendar season (spring Mar–May, summer Jun–Aug, fall Sep–Nov, winter Dec–Feb) containing a date, or a named one near it. */
+export function seasonBounds(date: string, named?: Season): { start: string; end: string } {
+  const y = Number(date.slice(0, 4)), m = Number(date.slice(5, 7));
+  const season: Season = named ?? (m >= 3 && m <= 5 ? 'spring' : m >= 6 && m <= 8 ? 'summer' : m >= 9 && m <= 11 ? 'fall' : 'winter');
+  const sm = SEASON_START[season];
+  // winter runs across New Year: the one that contains (or is nearest to) the date
+  const sy = season === 'winter' ? (m <= 6 ? y - 1 : y) : y;
+  const start = `${sy}-${String(sm).padStart(2, '0')}-01`;
+  const endMonth = new Date(Date.UTC(sy, sm - 1 + 3, 1));
+  endMonth.setUTCDate(0);
+  return { start, end: endMonth.toISOString().slice(0, 10) };
+}
+
+interface Occ { date: string; anchor: string; win: { start: string; end: string } }
+
+/** §4.1 + §4.8 next occurrence on or after asOf: anchor + offset, to a Saturday, kept inside the task's season window. */
+function nextOcc(md: string, offset: number, asOf: string, named?: Season): Occ {
+  const y = Number(asOf.slice(0, 4));
+  for (const year of [y - 1, y, y + 1]) {
+    const anchor = onYear(md, year);
+    let sat = saturday(addDays(anchor, offset), offset < 0 ? -1 : 1);
+    // A task named for a season keeps to it exactly; others may move up to two weeks past their calendar season.
+    const cal = seasonBounds(sat, named);
+    const win = named ? cal : { start: addDays(cal.start, -SEASON_EDGE_DAYS), end: addDays(cal.end, SEASON_EDGE_DAYS) };
+    if (sat > win.end) sat = saturday(win.end, -1);
+    if (sat < win.start) sat = saturday(win.start, 1);
+    if (sat >= asOf) return { date: sat, anchor, win };
+  }
+  throw new Error('unreachable');
+}
+
+/** May an occurrence move to this date? Inside its window, on the right side of its anchor, not before asOf. */
+function canMoveTo(d: Dated, i: number, x: string, asOf: string): boolean {
+  const off = d.offsets[i] ?? 0, win = d.wins[i], anchor = d.anchorDates[i];
+  if (!win || !anchor || x < asOf || x < win.start || x > win.end) return false;
+  return off < 0 ? x <= anchor : off > 0 ? x >= anchor : true;
 }
 
 function seasonWindow(season: string, ctx: Ctx): { start: string; end: string } | null {
@@ -138,6 +173,9 @@ export interface Dated {
   catchUp: string | null;
   /** a seasonal monthly safety task with no local season, dated once a year instead */
   yearlyFromSeasonal?: boolean;
+  /** per climate-dated occurrence: the anchor date and the season window it must stay in (§4.8) */
+  anchorDates: string[];
+  wins: { start: string; end: string }[];
 }
 
 function repeatRule(t: Task, kind: Dated['kind'], yearly = false): string {
@@ -158,7 +196,7 @@ export function dateTasks(sel: Selected[], ctx: Ctx): { dated: Dated[]; notes: s
     if (s.event) continue;
     const t = s.task;
     const timing: TaskTiming[] = Array.isArray(t.timing) ? t.timing : [t.timing];
-    const d: Dated = { sel: s, dates: [], windows: [], repeat: '', monthLabel: '', kind: 'anchored', offsets: [], notes: [], catchUp: null };
+    const d: Dated = { sel: s, dates: [], windows: [], repeat: '', monthLabel: '', kind: 'anchored', offsets: [], notes: [], catchUp: null, anchorDates: [], wins: [] };
     if (t.frequency === 'monthly') {
       // §4.5 seasonal monthly tasks: every 30 days inside the season windows
       const wins = timing.filter((e) => !e.if || conditionTri(e.if, ctx.answers) === true)
@@ -172,8 +210,11 @@ export function dateTasks(sel: Selected[], ctx: Ctx): { dated: Dated[]; notes: s
         d.kind = 'anchored';
         d.yearlyFromSeasonal = true;
         d.notes.push(`no ${condOk[0].season} season here: once a year (${a.note})`);
-        d.dates = [nextDate(a.md, 0, ctx.asOf)];
+        const o = nextOcc(a.md, 0, ctx.asOf);
+        d.dates = [o.date];
         d.offsets = [0];
+        d.anchorDates = [o.anchor];
+        d.wins = [o.win];
       } else {
         d.kind = wins.length ? 'seasonal' : 'monthly';
         d.windows = wins;
@@ -195,8 +236,12 @@ export function dateTasks(sel: Selected[], ctx: Ctx): { dated: Dated[]; notes: s
           const w = seasonWindow('heating', ctx);
           if (w && inWindow(ctx.asOf.slice(5).replace('-', ''), w.start, w.end)) { d.dates.push(saturday(addDays(ctx.asOf, 1), 1)); d.offsets.push(0); continue; }
         }
-        d.dates.push(nextDate(a.md, off, ctx.asOf));
+        const o = nextOcc(a.md, off, ctx.asOf, e.window as Season | undefined);
+        if (e.window) d.notes.push(`kept in ${e.window}`);
+        d.dates.push(o.date);
         d.offsets.push(off);
+        d.anchorDates.push(o.anchor);
+        d.wins.push(o.win);
       }
       if (d.kind === 'flexible') (t.frequency === 'once' ? flexOnce : flexYearly).push(d);
       else if (!d.dates.length) { d.notes.push('no date could be worked out'); }
@@ -207,6 +252,7 @@ export function dateTasks(sel: Selected[], ctx: Ctx): { dated: Dated[]; notes: s
   const notes: string[] = [];
   level(dated, ctx, notes);
   placeFlexible(dated, flexOnce, flexYearly, ctx);
+  spread(dated, ctx, notes);
   catchUps(dated, ctx, notes);
   for (const d of dated) {
     d.dates = [...new Set(d.dates)].sort();
@@ -233,19 +279,45 @@ function level(dated: Dated[], ctx: Ctx, notes: string[]): void {
         .sort((p, q) => p.d.sel.priority - q.d.sel.priority || (p.d.sel.task.id < q.d.sel.task.id ? -1 : 1));
       let moved = false;
       for (const c of cands) {
-        const off = c.d.offsets[c.i] ?? 0;
-        // Prep tasks (before their anchor) may only move earlier, follow-ups only later: to the nearest Saturday in
-        // the month before (its last Saturday) or the month after (its first Saturday).
-        const options = off < 0 ? [-1] : off > 0 ? [1] : [-1, 1];
+        // §5.1 to the nearest Saturday in the month before (its last) or after (its first), earlier first, never outside
+        // the task's season window or across its anchor (prep stays before it, follow-ups after it).
         const firstOfMonth = `${c.x.slice(0, 7)}-01`;
-        const opts = options.map((s) => ({ s, x: s < 0 ? saturday(addDays(firstOfMonth, -1), -1) : saturday(addDays(firstOfMonth, 31 - Number(firstOfMonth.slice(8)) + 1).slice(0, 7) + '-01', 1) }))
-          .filter((o) => o.x >= ctx.asOf && load.has(monthIndex(o.x)) && load.get(monthIndex(o.x))! < MAX_PER_MONTH)
-          .sort((p, q) => load.get(monthIndex(p.x))! - load.get(monthIndex(q.x))! || p.s - q.s);
+        const prev = saturday(addDays(firstOfMonth, -1), -1);
+        const next = saturday(`${addDays(firstOfMonth, 32).slice(0, 7)}-01`, 1);
+        const opts = [{ s: -1, x: prev }, { s: 1, x: next }]
+          .filter((o) => canMoveTo(c.d, c.i, o.x, ctx.asOf) && load.has(monthIndex(o.x)) && load.get(monthIndex(o.x))! < MAX_PER_MONTH)
+          .sort((p, q) => p.s - q.s);
         if (!opts.length) continue;
         c.d.dates[c.i] = opts[0].x;
         load.set(m, load.get(m)! - 1);
         load.set(monthIndex(opts[0].x), load.get(monthIndex(opts[0].x))! + 1);
         notes.push(`levelled: ${c.d.sel.task.id} ${c.x} -> ${opts[0].x}`);
+        moved = true;
+        break;
+      }
+      if (!moved) break;
+    }
+  }
+}
+
+// ------------------------------------------------------------------ §5.2 no more than 4 tasks on one Saturday
+function spread(dated: Dated[], ctx: Ctx, notes: string[]): void {
+  const count = new Map<string, number>();
+  for (const d of dated) if (d.kind === 'anchored' || d.kind === 'flexible') for (const x of d.dates) count.set(x, (count.get(x) ?? 0) + 1);
+  for (const day of [...count.keys()].sort()) {
+    while ((count.get(day) ?? 0) > MAX_PER_DAY) {
+      const cands = dated.flatMap((d) => d.kind === 'anchored' && d.sel.task.frequency !== 'once' ? d.dates.map((x, i) => ({ d, i, x })).filter((c) => c.x === day) : [])
+        .sort((p, q) => p.d.sel.priority - q.d.sel.priority || (p.d.sel.task.id < q.d.sel.task.id ? -1 : 1));
+      let moved = false;
+      for (const c of cands) {
+        // earlier Saturdays first (nearest first), then later ones, up to five weeks away; prep tasks only move earlier
+        const shifts = (c.d.offsets[c.i] ?? 0) < 0 ? [-7, -14, -21, -28, -35] : [-7, -14, -21, -28, -35, 7, 14, 21, 28, 35];
+        const to = shifts.map((n) => addDays(day, n)).find((x) => canMoveTo(c.d, c.i, x, ctx.asOf) && (count.get(x) ?? 0) < MAX_PER_DAY);
+        if (!to) continue;
+        c.d.dates[c.i] = to;
+        count.set(day, count.get(day)! - 1);
+        count.set(to, (count.get(to) ?? 0) + 1);
+        notes.push(`spread: ${c.d.sel.task.id} ${day} -> ${to}`);
         moved = true;
         break;
       }

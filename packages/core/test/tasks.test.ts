@@ -141,3 +141,36 @@ test('seasonal task with no local season: safety tasks get one yearly date, othe
   assert.equal(ash.plan_dates.length, 1);
   assert.ok(!ids(p).has('hvac-filter-check'));
 });
+
+test('levelling keeps tasks in their season: spring yard cleanup lands in April or May (Calgary, Fairbanks)', () => {
+  const fairbanks = buildPlan({ ...homes['fairbanks-house'].answers, has_lawn: true }, data(), '2027-03-01');
+  for (const [name, p] of [['calgary', homes['calgary-house'].plan], ['fairbanks with a lawn', fairbanks]] as const) {
+    const d = task(p, 'lawn-spring-cleanup')!.plan_dates[0];   // last frost + 14 days would be June in both
+    assert.ok(['04', '05'].includes(d.slice(5, 7)), `${name} ${d}`);
+  }
+});
+
+test('no Saturday has more than 4 climate-dated tasks in Calgary, and the old Aug 21 pile-up is spread out', () => {
+  const p = homes['calgary-house'].plan;
+  const count = new Map<string, number>();
+  for (const t of p.tasks) if (!t.repeat_rule.includes('30 days')) for (const d of t.plan_dates) count.set(d, (count.get(d) ?? 0) + 1);
+  assert.ok(Math.max(...count.values()) <= 4, JSON.stringify([...count].filter(([, n]) => n > 4)));
+  // prep tasks moved earlier, never past their anchor (heating season starts Sep 22, fall prep Sep 21)
+  for (const id of ['fuel-furnace-service', 'rodent-proofing', 'attic-inspect', 'pipe-insulate']) assert.ok(task(p, id)!.plan_dates[0] <= '2027-08-21', id);
+});
+
+test('lead service line follows each source\'s cutoff: Canada before 1975, US before 1986; "not sure" still shows it', () => {
+  const has = (answers: Record<string, string>) => ids(buildPlan(answers, data(), '2027-03-01')).has('lead-service-line');
+  assert.equal(has({ postal_code: 'T2E 1A1', year_built: '1980_99' }), false);
+  assert.equal(has({ postal_code: 'T2E 1A1', year_built: '1950_79' }), true);
+  assert.equal(has({ postal_code: '33133', year_built: '1980_99' }), true);
+  assert.equal(has({ postal_code: 'T2E 1A1', year_built: 'not_sure' }), true);
+});
+
+test('lead paint follows each source\'s cutoff: Canada before 1990, US before 1978; "not sure" still shows it', () => {
+  const has = (answers: Record<string, string>) => ids(buildPlan(answers, data(), '2027-03-01')).has('lead-paint-check');
+  assert.equal(has({ postal_code: 'T2E 1A1', year_built: '1980_99' }), true);
+  assert.equal(has({ postal_code: '33133', year_built: '1980_99' }), false);
+  assert.equal(has({ postal_code: '33133', year_built: '1950_79' }), true);
+  assert.equal(has({ postal_code: '33133', year_built: 'not_sure' }), true);
+});

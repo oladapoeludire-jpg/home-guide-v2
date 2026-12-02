@@ -1,8 +1,8 @@
 {
   "meta": {
     "plan_version": "1.1.0",
-    "engine_version": "0.3.0",
-    "data_version": "4c3d7acc76c0",
+    "engine_version": "0.4.0",
+    "data_version": "6533765b3938",
     "lookup_version": "step9",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
@@ -713,27 +713,27 @@
       "due_month_label": "April"
     },
     {
-      "id": "condensate-line-flush",
-      "title": "Flush the condensate drain line",
-      "category": "heating_cooling",
-      "category_label": "Heating & cooling",
-      "why": "AC coils and high-efficiency furnaces make water that drains through a small line. If it clogs, water can overflow, damage floors or shut the system off.",
+      "id": "window-tracks-weep-holes",
+      "title": "Clean window and sliding-door tracks and weep holes",
+      "category": "exterior",
+      "category_label": "Exterior",
+      "why": "Weep holes are small drain slots at the bottom of window and patio-door frames. If they clog, water collects in the frame and can leak inside.",
       "how": [
-        "Find the plastic drain line coming out of the furnace or air handler.",
-        "Check the trap and line for algae or blockage.",
-        "Pour a cup of plain water or diluted vinegar through the access cap, and check it drains freely."
+        "Vacuum window and sliding-door tracks.",
+        "Clear the small slots on the outside bottom of the frames with a pipe cleaner, then pour a little water in the track to check it drains outside.",
+        "Check screens for tears while you're there."
       ],
       "how_short": [
-        "Find the small drain line at the furnace or air handler.",
-        "Pour water through it and check it drains freely."
+        "Vacuum window and sliding-door tracks.",
+        "Clear the drain slots and check water drains outside."
       ],
       "minutes": [
-        10,
-        15
+        30,
+        45
       ],
       "who": "DIY",
       "cost": null,
-      "priority": 3,
+      "priority": 2,
       "safety": false,
       "condo_note": null,
       "sources": [],
@@ -1062,6 +1062,42 @@
       "due_month_label": "May"
     },
     {
+      "id": "condensate-line-flush",
+      "title": "Flush the condensate drain line",
+      "category": "heating_cooling",
+      "category_label": "Heating & cooling",
+      "why": "AC coils and high-efficiency furnaces make water that drains through a small line. If it clogs, water can overflow, damage floors or shut the system off.",
+      "how": [
+        "Find the plastic drain line coming out of the furnace or air handler.",
+        "Check the trap and line for algae or blockage.",
+        "Pour a cup of plain water or diluted vinegar through the access cap, and check it drains freely."
+      ],
+      "how_short": [
+        "Find the small drain line at the furnace or air handler.",
+        "Pour water through it and check it drains freely."
+      ],
+      "minutes": [
+        10,
+        15
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 3,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-05-15"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "May"
+    },
+    {
       "id": "carpenter-ant-check",
       "title": "Check for carpenter ants",
       "category": "foundation_structure",
@@ -1206,23 +1242,22 @@
       "due_month_label": "June and December"
     },
     {
-      "id": "window-tracks-weep-holes",
-      "title": "Clean window and sliding-door tracks and weep holes",
-      "category": "exterior",
-      "category_label": "Exterior",
-      "why": "Weep holes are small drain slots at the bottom of window and patio-door frames. If they clog, water collects in the frame and can leak inside.",
+      "id": "leak-sensors-test",
+      "title": "Test water leak sensors",
+      "category": "water_plumbing",
+      "category_label": "Water & plumbing",
+      "why": "Leak sensors only help if their batteries and alerts still work.",
       "how": [
-        "Vacuum window and sliding-door tracks.",
-        "Clear the small slots on the outside bottom of the frames with a pipe cleaner, then pour a little water in the track to check it drains outside.",
-        "Check screens for tears while you're there."
+        "Touch each sensor's contacts with a damp cloth and confirm the alarm or phone alert goes off.",
+        "Replace batteries as needed and check sensors sit flat near the water heater, washer, sinks and sump."
       ],
       "how_short": [
-        "Vacuum window and sliding-door tracks.",
-        "Clear the drain slots and check water drains outside."
+        "Touch each sensor with a damp cloth to trigger it.",
+        "Replace weak batteries and check placement."
       ],
       "minutes": [
-        30,
-        45
+        10,
+        15
       ],
       "who": "DIY",
       "cost": null,
@@ -1233,9 +1268,9 @@
       "task_url": null,
       "frequency": "yearly",
       "every_years": null,
-      "repeat_rule": "Climate event",
+      "repeat_rule": "Every 365 days",
       "plan_dates": [
-        "2027-06-05"
+        "2027-06-12"
       ],
       "catch_up_date": null,
       "season_windows": [],
@@ -1305,29 +1340,80 @@
       "due_month_label": "July"
     },
     {
-      "id": "leak-sensors-test",
-      "title": "Test water leak sensors",
-      "category": "water_plumbing",
-      "category_label": "Water & plumbing",
-      "why": "Leak sensors only help if their batteries and alerts still work.",
+      "id": "oven-range-check",
+      "title": "Clean the oven and check the stove",
+      "category": "appliances_garage",
+      "category_label": "Appliances & garage",
+      "why": "Built-up grease in the oven smokes and can catch fire, and a gas burner that burns yellow or smells of gas needs attention.",
       "how": [
-        "Touch each sensor's contacts with a damp cloth and confirm the alarm or phone alert goes off.",
-        "Replace batteries as needed and check sensors sit flat near the water heater, washer, sinks and sump."
+        "Clean the oven following the manual. If you use the self-clean cycle, run the range hood, open a window and keep pet birds out of the kitchen.",
+        "Never use the oven or stovetop to heat your home."
       ],
       "how_short": [
-        "Touch each sensor with a damp cloth to trigger it.",
-        "Replace weak batteries and check placement."
+        "Clean the oven, ventilating well during self-clean.",
+        "Yellow flames? Call a gas technician. Smell gas? Get out and call from outside."
       ],
       "minutes": [
-        10,
-        15
+        30,
+        60
       ],
       "who": "DIY",
       "cost": null,
       "priority": 2,
-      "safety": false,
+      "safety": true,
       "condo_note": null,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "Government of Ontario",
+          "title": "Carbon monoxide safety",
+          "url": "https://www.ontario.ca/page/carbon-monoxide-safety"
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "Carbon-Monoxide-Questions-and-Answers",
+          "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers"
+        },
+        {
+          "publisher": "U.S. Centers for Disease Control and Prevention (CDC)",
+          "title": "Carbon Monoxide (CO) Poisoning Basics",
+          "url": "https://www.cdc.gov/carbon-monoxide/about/index.html"
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "CPSC Issues Winter Weather Safety Tips to Prevent Fires and Carbon Monoxide Poisoning",
+          "url": "https://www.cpsc.gov/Newsroom/News-Releases/2026/CPSC-Issues-Winter-Weather-Safety-Tips-to-Prevent-Fires-and-Carbon-Monoxide-Poisoning"
+        },
+        {
+          "publisher": "FEMA / Ready.gov",
+          "title": "Safety Skills",
+          "url": "https://www.ready.gov/safety-skills"
+        },
+        {
+          "publisher": "Technical Safety BC (formerly BC Safety Authority)",
+          "title": "Information Bulletin: Annual Servicing for Gas Appliances",
+          "url": "https://www.technicalsafetybc.ca/regulatory-resources/regulatory-notices/information-bulletin-annual-servicing-gas-appliances"
+        },
+        {
+          "publisher": "Government of Alberta",
+          "title": "Safety Tips: Natural Gas and Propane Safety",
+          "url": "https://open.alberta.ca/dataset/8eb475db-c941-4c9d-8336-8f5afef1a80b/resource/ebf6f68a-5c01-4a6c-b716-8b06bcbd996d/download/safety-tips-natural-gas-and-propane-safety.pdf"
+        },
+        {
+          "publisher": "U.S. Environmental Protection Agency (EPA)",
+          "title": "Sources of Combustion Products",
+          "url": "https://www.epa.gov/indoor-air-quality-iaq/sources-combustion-products"
+        },
+        {
+          "publisher": "Manitoba Office of the Fire Commissioner",
+          "title": "Prevention Post",
+          "url": "https://firecomm.gov.mb.ca/docs/prevention_post_1.pdf"
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "Avoid Kitchen Fires: Keep Stovetops Clean and Clear",
+          "url": "https://www.cpsc.gov/s3fs-public/3001_Stove_SafetyAlert_v10.pdf?VersionId=xH8sKk5wnN.bucSj_0PgOQEbluaKpj2E"
+        }
+      ],
       "task_url": null,
       "frequency": "yearly",
       "every_years": null,
@@ -1492,80 +1578,30 @@
       "due_month_label": "August"
     },
     {
-      "id": "oven-range-check",
-      "title": "Clean the oven and check the stove",
-      "category": "appliances_garage",
-      "category_label": "Appliances & garage",
-      "why": "Built-up grease in the oven smokes and can catch fire, and a gas burner that burns yellow or smells of gas needs attention.",
+      "id": "water-meter-leak-test",
+      "title": "Do a water meter leak test",
+      "category": "water_plumbing",
+      "category_label": "Water & plumbing",
+      "why": "A hidden leak under a slab or inside a wall shows up on the meter before it shows up on your ceiling or your bill.",
       "how": [
-        "Clean the oven following the manual. If you use the self-clean cycle, run the range hood, open a window and keep pet birds out of the kitchen.",
-        "Never use the oven or stovetop to heat your home."
+        "Make sure no one is using water and nothing is running (dishwasher, washer, ice maker, irrigation).",
+        "Note the meter reading or watch its small leak indicator dial.",
+        "Wait an hour without using water. If the reading changed or the indicator moved, you have a leak somewhere."
       ],
       "how_short": [
-        "Clean the oven, ventilating well during self-clean.",
-        "Yellow flames? Call a gas technician. Smell gas? Get out and call from outside."
+        "Turn everything off and note the meter reading.",
+        "Check again in an hour: any change means a leak."
       ],
       "minutes": [
-        30,
-        60
+        10,
+        70
       ],
       "who": "DIY",
       "cost": null,
       "priority": 2,
-      "safety": true,
+      "safety": false,
       "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Government of Ontario",
-          "title": "Carbon monoxide safety",
-          "url": "https://www.ontario.ca/page/carbon-monoxide-safety"
-        },
-        {
-          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
-          "title": "Carbon-Monoxide-Questions-and-Answers",
-          "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers"
-        },
-        {
-          "publisher": "U.S. Centers for Disease Control and Prevention (CDC)",
-          "title": "Carbon Monoxide (CO) Poisoning Basics",
-          "url": "https://www.cdc.gov/carbon-monoxide/about/index.html"
-        },
-        {
-          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
-          "title": "CPSC Issues Winter Weather Safety Tips to Prevent Fires and Carbon Monoxide Poisoning",
-          "url": "https://www.cpsc.gov/Newsroom/News-Releases/2026/CPSC-Issues-Winter-Weather-Safety-Tips-to-Prevent-Fires-and-Carbon-Monoxide-Poisoning"
-        },
-        {
-          "publisher": "FEMA / Ready.gov",
-          "title": "Safety Skills",
-          "url": "https://www.ready.gov/safety-skills"
-        },
-        {
-          "publisher": "Technical Safety BC (formerly BC Safety Authority)",
-          "title": "Information Bulletin: Annual Servicing for Gas Appliances",
-          "url": "https://www.technicalsafetybc.ca/regulatory-resources/regulatory-notices/information-bulletin-annual-servicing-gas-appliances"
-        },
-        {
-          "publisher": "Government of Alberta",
-          "title": "Safety Tips: Natural Gas and Propane Safety",
-          "url": "https://open.alberta.ca/dataset/8eb475db-c941-4c9d-8336-8f5afef1a80b/resource/ebf6f68a-5c01-4a6c-b716-8b06bcbd996d/download/safety-tips-natural-gas-and-propane-safety.pdf"
-        },
-        {
-          "publisher": "U.S. Environmental Protection Agency (EPA)",
-          "title": "Sources of Combustion Products",
-          "url": "https://www.epa.gov/indoor-air-quality-iaq/sources-combustion-products"
-        },
-        {
-          "publisher": "Manitoba Office of the Fire Commissioner",
-          "title": "Prevention Post",
-          "url": "https://firecomm.gov.mb.ca/docs/prevention_post_1.pdf"
-        },
-        {
-          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
-          "title": "Avoid Kitchen Fires: Keep Stovetops Clean and Clear",
-          "url": "https://www.cpsc.gov/s3fs-public/3001_Stove_SafetyAlert_v10.pdf?VersionId=xH8sKk5wnN.bucSj_0PgOQEbluaKpj2E"
-        }
-      ],
+      "sources": [],
       "task_url": null,
       "frequency": "yearly",
       "every_years": null,
@@ -1713,6 +1749,94 @@
       "repeat_rule": "Climate event",
       "plan_dates": [
         "2027-09-11"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "September"
+    },
+    {
+      "id": "baseboard-heater-clean",
+      "title": "Vacuum and clear electric baseboard heaters",
+      "category": "heating_cooling",
+      "category_label": "Heating & cooling",
+      "why": "Dust burns off with a smell, and curtains or furniture touching a heater are a fire risk.",
+      "how": [
+        "Turn the heaters off at the thermostat and let them cool.",
+        "Vacuum the fins with a brush attachment.",
+        "Move curtains, furniture and bedding away from each heater. Follow the clearances in the manual."
+      ],
+      "how_short": [
+        "Turn heaters off and vacuum the fins.",
+        "Keep curtains and furniture away from them."
+      ],
+      "minutes": [
+        20,
+        40
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 3,
+      "safety": true,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "Government of Ontario (Office of the Fire Marshal)",
+          "title": "Fire safety at home",
+          "url": "https://www.ontario.ca/page/fire-safety-home"
+        },
+        {
+          "publisher": "U.S. Fire Administration (FEMA)",
+          "title": "Heating Fire Safety",
+          "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/heating/"
+        }
+      ],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-09-18"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "September"
+    },
+    {
+      "id": "ac-fall-shutdown",
+      "title": "Put the central AC away for winter",
+      "category": "heating_cooling",
+      "category_label": "Heating & cooling",
+      "why": "Keeping leaves and ice off the outdoor unit protects the fins and fan through winter.",
+      "how": [
+        "Clear leaves from around the outdoor unit.",
+        "If you use a cover, cover the top only with a breathable cover. Don't wrap the whole unit, because that traps moisture."
+      ],
+      "how_short": [
+        "Clear leaves from around the outdoor unit.",
+        "Cover the top only, never the whole unit."
+      ],
+      "minutes": [
+        15,
+        15
+      ],
+      "who": "DIY",
+      "cost": {
+        "low": 25,
+        "high": 75,
+        "currency": "CAD",
+        "label": "for an optional top cover",
+        "estimate": true
+      },
+      "priority": 3,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-09-25"
       ],
       "catch_up_date": null,
       "season_windows": [],
@@ -1958,47 +2082,6 @@
       "due_month_label": "October"
     },
     {
-      "id": "ac-fall-shutdown",
-      "title": "Put the central AC away for winter",
-      "category": "heating_cooling",
-      "category_label": "Heating & cooling",
-      "why": "Keeping leaves and ice off the outdoor unit protects the fins and fan through winter.",
-      "how": [
-        "Clear leaves from around the outdoor unit.",
-        "If you use a cover, cover the top only with a breathable cover. Don't wrap the whole unit, because that traps moisture."
-      ],
-      "how_short": [
-        "Clear leaves from around the outdoor unit.",
-        "Cover the top only, never the whole unit."
-      ],
-      "minutes": [
-        15,
-        15
-      ],
-      "who": "DIY",
-      "cost": {
-        "low": 25,
-        "high": 75,
-        "currency": "CAD",
-        "label": "for an optional top cover",
-        "estimate": true
-      },
-      "priority": 3,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-10-02"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "October"
-    },
-    {
       "id": "rodent-proofing",
       "title": "Seal gaps to keep mice and rats out",
       "category": "foundation_structure",
@@ -2052,74 +2135,27 @@
       "due_month_label": "October"
     },
     {
-      "id": "baseboard-heater-clean",
-      "title": "Vacuum and clear electric baseboard heaters",
-      "category": "heating_cooling",
-      "category_label": "Heating & cooling",
-      "why": "Dust burns off with a smell, and curtains or furniture touching a heater are a fire risk.",
+      "id": "door-hardware",
+      "title": "Tune up exterior door locks and hinges",
+      "category": "exterior",
+      "category_label": "Exterior",
+      "why": "Sticking locks and sagging doors wear out seals and can leave the door unable to lock properly.",
       "how": [
-        "Turn the heaters off at the thermostat and let them cool.",
-        "Vacuum the fins with a brush attachment.",
-        "Move curtains, furniture and bedding away from each heater. Follow the clearances in the manual."
+        "Lubricate hinges and locks with a lock-safe lubricant (graphite or dry lube for keyholes).",
+        "Tighten loose hinge and strike-plate screws; longer screws into the frame make doors more secure.",
+        "Check deadbolts throw fully, and refinish wood doors where the finish is worn."
       ],
       "how_short": [
-        "Turn heaters off and vacuum the fins.",
-        "Keep curtains and furniture away from them."
+        "Lubricate hinges and locks; tighten loose screws.",
+        "Check deadbolts lock fully."
       ],
       "minutes": [
         20,
-        40
+        30
       ],
       "who": "DIY",
       "cost": null,
-      "priority": 3,
-      "safety": true,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Government of Ontario (Office of the Fire Marshal)",
-          "title": "Fire safety at home",
-          "url": "https://www.ontario.ca/page/fire-safety-home"
-        },
-        {
-          "publisher": "U.S. Fire Administration (FEMA)",
-          "title": "Heating Fire Safety",
-          "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/heating/"
-        }
-      ],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-10-02"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "October"
-    },
-    {
-      "id": "water-meter-leak-test",
-      "title": "Do a water meter leak test",
-      "category": "water_plumbing",
-      "category_label": "Water & plumbing",
-      "why": "A hidden leak under a slab or inside a wall shows up on the meter before it shows up on your ceiling or your bill.",
-      "how": [
-        "Make sure no one is using water and nothing is running (dishwasher, washer, ice maker, irrigation).",
-        "Note the meter reading or watch its small leak indicator dial.",
-        "Wait an hour without using water. If the reading changed or the indicator moved, you have a leak somewhere."
-      ],
-      "how_short": [
-        "Turn everything off and note the meter reading.",
-        "Check again in an hour: any change means a leak."
-      ],
-      "minutes": [
-        10,
-        70
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 2,
+      "priority": 1,
       "safety": false,
       "condo_note": null,
       "sources": [],
@@ -2177,19 +2213,19 @@
       "due_month_label": "November"
     },
     {
-      "id": "door-hardware",
-      "title": "Tune up exterior door locks and hinges",
-      "category": "exterior",
-      "category_label": "Exterior",
-      "why": "Sticking locks and sagging doors wear out seals and can leave the door unable to lock properly.",
+      "id": "registers-returns-clear",
+      "title": "Vacuum vents and keep return grilles clear",
+      "category": "heating_cooling",
+      "category_label": "Heating & cooling",
+      "why": "Blocked supply vents and return grilles starve the system of air, which makes rooms uneven and the blower work harder.",
       "how": [
-        "Lubricate hinges and locks with a lock-safe lubricant (graphite or dry lube for keyholes).",
-        "Tighten loose hinge and strike-plate screws; longer screws into the frame make doors more secure.",
-        "Check deadbolts throw fully, and refinish wood doors where the finish is worn."
+        "Vacuum supply registers and return grilles.",
+        "Move rugs and furniture that cover them.",
+        "Keep most registers open; closing many can strain the system."
       ],
       "how_short": [
-        "Lubricate hinges and locks; tighten loose screws.",
-        "Check deadbolts lock fully."
+        "Vacuum vents and return grilles.",
+        "Move rugs and furniture that cover them."
       ],
       "minutes": [
         20,
@@ -2335,42 +2371,6 @@
       "frequency": "yearly",
       "every_years": null,
       "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2028-01-08"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "January"
-    },
-    {
-      "id": "registers-returns-clear",
-      "title": "Vacuum vents and keep return grilles clear",
-      "category": "heating_cooling",
-      "category_label": "Heating & cooling",
-      "why": "Blocked supply vents and return grilles starve the system of air, which makes rooms uneven and the blower work harder.",
-      "how": [
-        "Vacuum supply registers and return grilles.",
-        "Move rugs and furniture that cover them.",
-        "Keep most registers open; closing many can strain the system."
-      ],
-      "how_short": [
-        "Vacuum vents and return grilles.",
-        "Move rugs and furniture that cover them."
-      ],
-      "minutes": [
-        20,
-        30
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 1,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Every 365 days",
       "plan_dates": [
         "2028-01-08"
       ],

@@ -10,6 +10,8 @@ export interface TaskTiming {
   season?: string;
   after?: string;
   if?: Condition;
+  /** keep this task's dates inside a named season (§4.8) */
+  window?: 'spring' | 'summer' | 'fall' | 'winter';
 }
 
 export interface Task {

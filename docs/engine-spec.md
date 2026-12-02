@@ -76,6 +76,17 @@ Each condition is **yes**, **no** or **not known**. A condition is "not known" w
 
 As-needed tasks go to `after_storm` with their event. They're never dated.
 
+### 3.7 Year-built cutoffs for lead (decided 2026-12-02)
+
+Each lead task shows only when the year built fits its sources' own cutoffs. "Not sure" still shows them (§3.1). A year-built range that contains the cutoff year counts, so homes in that range still get the task.
+
+| Task | Canada | Source (Canada) | US | Source (US) |
+|---|---|---|---|---|
+| `lead-service-line` | built before 1980 | Health Canada, "Reduce your exposure to lead": "The National Plumbing Code allowed lead as a material in pipes until 1975 and allowed the use of lead-based solder in plumbing until 1986." | built before 2000 | EPA, "Basic Information about Lead in Drinking Water": "Lead pipes are more likely to be found in older cities and homes built before 1986." |
+| `lead-paint-check` | built before 2000 | Health Canada, same page: "Your home probably contains lead-based paint if it was built before 1960. If built between 1960 and 1990, the exterior may contain lead-based paint." | built before 1980 | EPA, "Post-Disaster Renovations and Lead-Based Paint": the renovation rule covers homes "built before 1978". |
+
+The quotes are recorded in each task's source notes. The lead paint conditions already matched these cutoffs, so only the lead service line changed: Canadian homes built 1980–99 no longer get it.
+
 ## 4. Dates
 
 All plan dates are **Saturdays on or after `asOf`** (old: tasks land on Saturdays).
@@ -132,12 +143,30 @@ Each is placed in the month with the fewest tasks in the next 12. Next month com
   - Every 30 days
 - **Month label** ("Due month" column): the months of the plan dates ("April and October"), "Monthly, October to April" for one window, "Monthly, in season" for two, or "Monthly".
 
-## 5. Levelling (old)
+### 4.8 Season windows (decided 2026-12-02: a task never moves outside its season)
+
+- **What a window is:** every climate-dated occurrence has a season window. It's the calendar season its date falls in (spring March–May, summer June–August, fall September–November, winter December–February), plus two weeks either side so levelling can cross a month boundary (the two weeks: proposed).
+- **Named seasons:** a task can name its season in its timing (`"window": "spring"`). It then keeps to that season exactly, and its date is pulled inside it if the anchor would put it outside.
+  - Today only `lawn-spring-cleanup` names one (Dapo: spring cleanup lands in spring). In Calgary and Fairbanks, last frost + 14 days falls in June, so the date is the last Saturday in May, or earlier when levelling moves it.
+- **Anchor side:** levelling never moves a task across its anchor. Prep tasks (negative offset) stay on or before the anchor date; follow-ups stay on or after it.
+
+## 5. Levelling
+
+### 5.1 Busy months (old, with the 2026-12-02 window rules)
 
 - **When:** a month in the next 12 has more than 6 dated tasks.
 - **What moves:** yearly, twice-yearly or every-N-years tasks of priority 3 or lower, lowest priority first.
-- **Where to:** the nearest Saturday in the month before (prep tasks only) or after (follow-ups only), if that month has room and the date isn't before `asOf`.
-- **Higher-priority tasks never move,** so a month can stay above 6 when everything in it matters. March is busy in every sample home, because one-time safety checks start straight away.
+- **Where to:** the nearest Saturday in the month before, then the month after. It must stay inside the task's season window (§4.8), on the right side of its anchor, not before `asOf`, and the month must have room.
+- **Otherwise:** the month stays busier (decided: "or allow a busier weekend").
+
+### 5.2 Busy Saturdays (decided 2026-12-02)
+
+- **The cap:** no Saturday has more than 4 dated tasks if one can move. This covers climate-dated and flexible tasks.
+- **What moves:** only climate-dated yearly tasks, of any priority, lowest priority first. Dapo: pre-heating-season prep may move earlier.
+- **Where to:** earlier Saturdays first (one to five weeks), then later ones. Prep tasks only move earlier. Every move stays inside the season window and on the right side of the anchor.
+- **What doesn't move:** one-time tasks and catch-ups.
+  - They can leave the first Saturdays above 4. Miami has 6 on March 6: two catch-ups and four one-time safety checks.
+- **Result in Calgary:** busiest Saturday 4 tasks. The 9 tasks on Aug 21 are now spread over Aug 7, 14 and 21.
 
 ## 6. Catch-ups (old, PRODUCT.md)
 
@@ -148,6 +177,15 @@ Each is placed in the month with the fewest tasks in the next 12. Next month com
 ## 7. Order
 
 Tasks are sorted by their first date (the catch-up date if there is one), then priority (highest first), then title. After-storm items are sorted by priority, then id.
+
+### 7.1 Next 30 days: the PDF writer's job (decided 2026-12-02)
+
+The plan has every dated task. Choosing what goes on the PDF's "Next 30 days" list is the PDF writer's job, not the engine's. The writer must:
+- take tasks with a date (or a catch-up date) from `as_of` to `as_of` + 30 days;
+- show **at most 5**;
+- put **overdue first** (catch-ups), then **priority** (highest first). Ties go to safety tasks, then the earlier date, then the title (tie-break: proposed).
+
+This rule is recorded here so the PDF writer step builds it, and it gets a test there.
 
 ## 8. Systems: My home and What's coming (stage 3)
 

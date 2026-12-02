@@ -1,8 +1,8 @@
 {
   "meta": {
     "plan_version": "1.1.0",
-    "engine_version": "0.3.0",
-    "data_version": "4c3d7acc76c0",
+    "engine_version": "0.4.0",
+    "data_version": "6533765b3938",
     "lookup_version": "step9",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
@@ -1654,6 +1654,42 @@
       "due_month_label": "May and September"
     },
     {
+      "id": "lawn-spring-cleanup",
+      "title": "Do a spring yard cleanup",
+      "category": "yard_grounds",
+      "category_label": "Yard & grounds",
+      "why": "Matted leaves and winter debris smother grass and beds, and spring is when you spot low spots and winter damage.",
+      "how": [
+        "Rake up leaves, twigs and debris from the lawn and beds.",
+        "Note soggy low spots and bare patches to fix with soil and seed.",
+        "Pull mulch and plants back so there's a gap between them and the siding."
+      ],
+      "how_short": [
+        "Rake leaves and debris off the lawn and beds.",
+        "Note low spots and keep mulch back from the siding."
+      ],
+      "minutes": [
+        60,
+        180
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 1,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-05-29"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "May"
+    },
+    {
       "id": "outdoor-tap-reopen",
       "title": "Turn outdoor taps back on and check for leaks",
       "category": "water_plumbing",
@@ -1791,42 +1827,6 @@
       "due_month_label": "June"
     },
     {
-      "id": "lawn-spring-cleanup",
-      "title": "Do a spring yard cleanup",
-      "category": "yard_grounds",
-      "category_label": "Yard & grounds",
-      "why": "Matted leaves and winter debris smother grass and beds, and spring is when you spot low spots and winter damage.",
-      "how": [
-        "Rake up leaves, twigs and debris from the lawn and beds.",
-        "Note soggy low spots and bare patches to fix with soil and seed.",
-        "Pull mulch and plants back so there's a gap between them and the siding."
-      ],
-      "how_short": [
-        "Rake leaves and debris off the lawn and beds.",
-        "Note low spots and keep mulch back from the siding."
-      ],
-      "minutes": [
-        60,
-        180
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 1,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-06-12"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "June"
-    },
-    {
       "id": "porch-check",
       "title": "Check the porch floor, steps, railings and posts",
       "category": "outdoor_living",
@@ -1875,6 +1875,152 @@
       "due_month_label": "June"
     },
     {
+      "id": "soffit-fascia-check",
+      "title": "Check soffits and fascia boards",
+      "category": "roof_gutters",
+      "category_label": "Roof & gutters",
+      "why": "Overflowing gutters and roof leaks rot the boards along the roof edge, and gaps there let birds, bats and insects into the attic.",
+      "how": [
+        "Walk around the house and look along the roof edge for peeling paint, dark stains, soft or sagging fascia boards and missing soffit panels.",
+        "For a closer look, set a ladder on firm, level ground, keep three points of contact, and keep the ladder away from power lines. Press suspicious wood with a screwdriver; soft wood is rot.",
+        "Look for nests, droppings or holes, and have damaged sections repaired before the next rainy season."
+      ],
+      "how_short": [
+        "Look along the roof edge for stains, soft boards and missing soffits.",
+        "Repair rot and seal holes that let animals into the attic."
+      ],
+      "minutes": [
+        15,
+        20
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 3,
+      "safety": true,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
+          "title": "Ladders - Portable",
+          "url": "https://www.ccohs.ca/oshanswers/safety_haz/ladders/portable.html"
+        },
+        {
+          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
+          "title": "Ladders - Climbing Up and Down Safely",
+          "url": "https://www.ccohs.ca/oshanswers/safety_haz/ladders/climbing_safely.html"
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "HOME SAFE - OUTDOOR REPAIRS",
+          "url": "https://www.cpsc.gov/s3fs-public/Home_Safe_Outdoor-Repairs_checklist_COVID19_FINAL_0.pdf"
+        },
+        {
+          "publisher": "Electrical Safety Foundation International (ESFI)",
+          "title": "Power Lines Safety Tips",
+          "url": "https://www.esfi.org/power-lines-safety-tips/"
+        }
+      ],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-06-19"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "June"
+    },
+    {
+      "id": "window-tracks-weep-holes",
+      "title": "Clean window and sliding-door tracks and weep holes",
+      "category": "exterior",
+      "category_label": "Exterior",
+      "why": "Weep holes are small drain slots at the bottom of window and patio-door frames. If they clog, water collects in the frame and can leak inside.",
+      "how": [
+        "Vacuum window and sliding-door tracks.",
+        "Clear the small slots on the outside bottom of the frames with a pipe cleaner, then pour a little water in the track to check it drains outside.",
+        "Check screens for tears while you're there."
+      ],
+      "how_short": [
+        "Vacuum window and sliding-door tracks.",
+        "Clear the drain slots and check water drains outside."
+      ],
+      "minutes": [
+        30,
+        45
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 3,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-06-19"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "June"
+    },
+    {
+      "id": "fire-escape-drill",
+      "title": "Practise your home fire escape plan",
+      "category": "electrical_safety",
+      "category_label": "Electrical & safety",
+      "why": "In a fire you may have very little time to get out. Practising means everyone knows two ways out of each room and where to meet.",
+      "how": [
+        "Walk through the home with everyone and find two ways out of every room.",
+        "Agree on a meeting place outside, and make sure windows and doors on escape routes open easily.",
+        "Practise the drill, including at night if you can, and teach children how to escape on their own."
+      ],
+      "how_short": [
+        "Find two ways out of every room and pick a meeting place.",
+        "Practise the drill with everyone in the home."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 3,
+      "safety": true,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "Government of Ontario (Office of the Fire Marshal)",
+          "title": "Fire safety at home",
+          "url": "https://www.ontario.ca/page/fire-safety-home"
+        },
+        {
+          "publisher": "FEMA / Ready.gov",
+          "title": "Practice Your Home Fire Escape Plan",
+          "url": "https://www.ready.gov/home-fire-escape-plan"
+        },
+        {
+          "publisher": "U.S. Fire Administration (FEMA)",
+          "title": "Home Fire Escape Plans",
+          "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/"
+        }
+      ],
+      "task_url": null,
+      "frequency": "twice_yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-06-19",
+        "2027-10-16"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "June and October"
+    },
+    {
       "id": "drought-care",
       "title": "Care for the yard and foundation during drought",
       "category": "climate_risks",
@@ -1892,6 +2038,167 @@
       "minutes": [
         15,
         20
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 2,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-06-26"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "June"
+    },
+    {
+      "id": "shed-check",
+      "title": "Check the shed",
+      "category": "yard_grounds",
+      "category_label": "Yard & grounds",
+      "why": "Leaky roofs, rotting floors and gaps let in water and animals, and sheds often store fuel and chemicals that need safe storage.",
+      "how": [
+        "Look for roof leaks, rot at the base and floor, and doors that don't close.",
+        "Seal gaps where animals could get in, and clear leaves and debris from around the base.",
+        "Store fuel in approved, capped containers away from heat and flames. Keep chemicals closed in their original labelled containers, out of reach of children and pets."
+      ],
+      "how_short": [
+        "Check the shed roof, floor and door for leaks and rot.",
+        "Seal animal gaps and store fuel and chemicals safely."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 2,
+      "safety": true,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
+          "title": "Garages - Fuel Safety",
+          "url": "https://www.ccohs.ca/oshanswers/safety_haz/garages/fuel.html"
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "CPSC Promotes Fuel Container Safety During National Consumer Protection Week (March 5-11)",
+          "url": "https://www.cpsc.gov/Newsroom/News-Releases/2023/CPSC-Promotes-Fuel-Container-Safety-During-National-Consumer-Protection-Week-March-5-11"
+        },
+        {
+          "publisher": "U.S. Fire Administration (FEMA)",
+          "title": "Basement and Garage Fire Safety",
+          "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/basement-and-garage/"
+        },
+        {
+          "publisher": "Health Canada",
+          "title": "Use household chemicals safely",
+          "url": "https://www.canada.ca/en/health-canada/services/home-safety/household-chemical-safety.html"
+        },
+        {
+          "publisher": "U.S. Environmental Protection Agency (EPA)",
+          "title": "Storing Pesticides Safely",
+          "url": "https://www.epa.gov/safepestcontrol/storing-pesticides-safely"
+        }
+      ],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-06-26"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "June"
+    },
+    {
+      "id": "roof-pro-inspection",
+      "title": "Have a roofer inspect the roof",
+      "category": "roof_gutters",
+      "category_label": "Roof & gutters",
+      "why": "A roofer can safely check flashing, sealants and decking up close and spot wear you can't see from the ground, before it becomes a leak.",
+      "how": [
+        "Book a roofer for an inspection (not a sales visit). Make sure they are insured, and licensed where your province or state requires it. Ask for photos and a written condition report.",
+        "Ask them to reseal flashing and vent boots as needed and clear valleys.",
+        "Note the roof's estimated remaining life in your tracker."
+      ],
+      "how_short": [
+        "Book an insured roofer for an inspection with photos.",
+        "Have flashing and vent boots resealed as needed."
+      ],
+      "minutes": [
+        15,
+        15
+      ],
+      "who": "Pro",
+      "cost": {
+        "low": 150,
+        "high": 450,
+        "currency": "CAD",
+        "label": "inspection",
+        "estimate": true
+      },
+      "priority": 2,
+      "safety": true,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "U.S. Federal Trade Commission (FTC)",
+          "title": "How To Avoid a Home Improvement Scam",
+          "url": "https://consumer.ftc.gov/articles/how-avoid-home-improvement-scam"
+        },
+        {
+          "publisher": "Government of Alberta",
+          "title": "Hiring a contractor",
+          "url": "https://www.alberta.ca/hiring-contractor"
+        },
+        {
+          "publisher": "Régie du bâtiment du Québec (RBQ)",
+          "title": "Choosing a contractor",
+          "url": "https://www.rbq.gouv.qc.ca/en/you-are/citizen/renovation-work/choosing-a-contractor/"
+        },
+        {
+          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
+          "title": "CCOHS: Health and Safety Report - Past Issues",
+          "url": "https://www.ccohs.ca/newsletters/hsreport/issues/2016/08/ezine.html"
+        }
+      ],
+      "task_url": null,
+      "frequency": "every_n_years",
+      "every_years": 3,
+      "repeat_rule": "Climate event, every 3 years",
+      "plan_dates": [
+        "2027-06-26"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "June"
+    },
+    {
+      "id": "firewood-prepare",
+      "title": "Stack firewood to dry for next winter",
+      "category": "heating_cooling",
+      "category_label": "Heating & cooling",
+      "why": "Wet wood smokes more, burns less heat and builds creosote faster. Wood stacked against the house invites insects and carries fire to the walls.",
+      "how": [
+        "Buy or split wood early so it can dry through the summer.",
+        "Stack it off the ground, away from the house, with the top covered and the sides open to air.",
+        "Burn only dry, seasoned wood. A moisture meter is a cheap way to check."
+      ],
+      "how_short": [
+        "Stack wood off the ground and away from the house.",
+        "Cover the top, leave the sides open, burn only dry wood."
+      ],
+      "minutes": [
+        60,
+        180
       ],
       "who": "DIY",
       "cost": null,
@@ -2102,313 +2409,6 @@
       "due_month_label": "July"
     },
     {
-      "id": "soffit-fascia-check",
-      "title": "Check soffits and fascia boards",
-      "category": "roof_gutters",
-      "category_label": "Roof & gutters",
-      "why": "Overflowing gutters and roof leaks rot the boards along the roof edge, and gaps there let birds, bats and insects into the attic.",
-      "how": [
-        "Walk around the house and look along the roof edge for peeling paint, dark stains, soft or sagging fascia boards and missing soffit panels.",
-        "For a closer look, set a ladder on firm, level ground, keep three points of contact, and keep the ladder away from power lines. Press suspicious wood with a screwdriver; soft wood is rot.",
-        "Look for nests, droppings or holes, and have damaged sections repaired before the next rainy season."
-      ],
-      "how_short": [
-        "Look along the roof edge for stains, soft boards and missing soffits.",
-        "Repair rot and seal holes that let animals into the attic."
-      ],
-      "minutes": [
-        15,
-        20
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 3,
-      "safety": true,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
-          "title": "Ladders - Portable",
-          "url": "https://www.ccohs.ca/oshanswers/safety_haz/ladders/portable.html"
-        },
-        {
-          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
-          "title": "Ladders - Climbing Up and Down Safely",
-          "url": "https://www.ccohs.ca/oshanswers/safety_haz/ladders/climbing_safely.html"
-        },
-        {
-          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
-          "title": "HOME SAFE - OUTDOOR REPAIRS",
-          "url": "https://www.cpsc.gov/s3fs-public/Home_Safe_Outdoor-Repairs_checklist_COVID19_FINAL_0.pdf"
-        },
-        {
-          "publisher": "Electrical Safety Foundation International (ESFI)",
-          "title": "Power Lines Safety Tips",
-          "url": "https://www.esfi.org/power-lines-safety-tips/"
-        }
-      ],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-07-03"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "July"
-    },
-    {
-      "id": "window-tracks-weep-holes",
-      "title": "Clean window and sliding-door tracks and weep holes",
-      "category": "exterior",
-      "category_label": "Exterior",
-      "why": "Weep holes are small drain slots at the bottom of window and patio-door frames. If they clog, water collects in the frame and can leak inside.",
-      "how": [
-        "Vacuum window and sliding-door tracks.",
-        "Clear the small slots on the outside bottom of the frames with a pipe cleaner, then pour a little water in the track to check it drains outside.",
-        "Check screens for tears while you're there."
-      ],
-      "how_short": [
-        "Vacuum window and sliding-door tracks.",
-        "Clear the drain slots and check water drains outside."
-      ],
-      "minutes": [
-        30,
-        45
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 3,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-07-03"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "July"
-    },
-    {
-      "id": "fire-escape-drill",
-      "title": "Practise your home fire escape plan",
-      "category": "electrical_safety",
-      "category_label": "Electrical & safety",
-      "why": "In a fire you may have very little time to get out. Practising means everyone knows two ways out of each room and where to meet.",
-      "how": [
-        "Walk through the home with everyone and find two ways out of every room.",
-        "Agree on a meeting place outside, and make sure windows and doors on escape routes open easily.",
-        "Practise the drill, including at night if you can, and teach children how to escape on their own."
-      ],
-      "how_short": [
-        "Find two ways out of every room and pick a meeting place.",
-        "Practise the drill with everyone in the home."
-      ],
-      "minutes": [
-        20,
-        30
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 3,
-      "safety": true,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Government of Ontario (Office of the Fire Marshal)",
-          "title": "Fire safety at home",
-          "url": "https://www.ontario.ca/page/fire-safety-home"
-        },
-        {
-          "publisher": "FEMA / Ready.gov",
-          "title": "Practice Your Home Fire Escape Plan",
-          "url": "https://www.ready.gov/home-fire-escape-plan"
-        },
-        {
-          "publisher": "U.S. Fire Administration (FEMA)",
-          "title": "Home Fire Escape Plans",
-          "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/"
-        }
-      ],
-      "task_url": null,
-      "frequency": "twice_yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-07-03",
-        "2027-10-16"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "July and October"
-    },
-    {
-      "id": "shed-check",
-      "title": "Check the shed",
-      "category": "yard_grounds",
-      "category_label": "Yard & grounds",
-      "why": "Leaky roofs, rotting floors and gaps let in water and animals, and sheds often store fuel and chemicals that need safe storage.",
-      "how": [
-        "Look for roof leaks, rot at the base and floor, and doors that don't close.",
-        "Seal gaps where animals could get in, and clear leaves and debris from around the base.",
-        "Store fuel in approved, capped containers away from heat and flames. Keep chemicals closed in their original labelled containers, out of reach of children and pets."
-      ],
-      "how_short": [
-        "Check the shed roof, floor and door for leaks and rot.",
-        "Seal animal gaps and store fuel and chemicals safely."
-      ],
-      "minutes": [
-        20,
-        30
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 2,
-      "safety": true,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
-          "title": "Garages - Fuel Safety",
-          "url": "https://www.ccohs.ca/oshanswers/safety_haz/garages/fuel.html"
-        },
-        {
-          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
-          "title": "CPSC Promotes Fuel Container Safety During National Consumer Protection Week (March 5-11)",
-          "url": "https://www.cpsc.gov/Newsroom/News-Releases/2023/CPSC-Promotes-Fuel-Container-Safety-During-National-Consumer-Protection-Week-March-5-11"
-        },
-        {
-          "publisher": "U.S. Fire Administration (FEMA)",
-          "title": "Basement and Garage Fire Safety",
-          "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/basement-and-garage/"
-        },
-        {
-          "publisher": "Health Canada",
-          "title": "Use household chemicals safely",
-          "url": "https://www.canada.ca/en/health-canada/services/home-safety/household-chemical-safety.html"
-        },
-        {
-          "publisher": "U.S. Environmental Protection Agency (EPA)",
-          "title": "Storing Pesticides Safely",
-          "url": "https://www.epa.gov/safepestcontrol/storing-pesticides-safely"
-        }
-      ],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-07-03"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "July"
-    },
-    {
-      "id": "roof-pro-inspection",
-      "title": "Have a roofer inspect the roof",
-      "category": "roof_gutters",
-      "category_label": "Roof & gutters",
-      "why": "A roofer can safely check flashing, sealants and decking up close and spot wear you can't see from the ground, before it becomes a leak.",
-      "how": [
-        "Book a roofer for an inspection (not a sales visit). Make sure they are insured, and licensed where your province or state requires it. Ask for photos and a written condition report.",
-        "Ask them to reseal flashing and vent boots as needed and clear valleys.",
-        "Note the roof's estimated remaining life in your tracker."
-      ],
-      "how_short": [
-        "Book an insured roofer for an inspection with photos.",
-        "Have flashing and vent boots resealed as needed."
-      ],
-      "minutes": [
-        15,
-        15
-      ],
-      "who": "Pro",
-      "cost": {
-        "low": 150,
-        "high": 450,
-        "currency": "CAD",
-        "label": "inspection",
-        "estimate": true
-      },
-      "priority": 2,
-      "safety": true,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "U.S. Federal Trade Commission (FTC)",
-          "title": "How To Avoid a Home Improvement Scam",
-          "url": "https://consumer.ftc.gov/articles/how-avoid-home-improvement-scam"
-        },
-        {
-          "publisher": "Government of Alberta",
-          "title": "Hiring a contractor",
-          "url": "https://www.alberta.ca/hiring-contractor"
-        },
-        {
-          "publisher": "Régie du bâtiment du Québec (RBQ)",
-          "title": "Choosing a contractor",
-          "url": "https://www.rbq.gouv.qc.ca/en/you-are/citizen/renovation-work/choosing-a-contractor/"
-        },
-        {
-          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
-          "title": "CCOHS: Health and Safety Report - Past Issues",
-          "url": "https://www.ccohs.ca/newsletters/hsreport/issues/2016/08/ezine.html"
-        }
-      ],
-      "task_url": null,
-      "frequency": "every_n_years",
-      "every_years": 3,
-      "repeat_rule": "Climate event, every 3 years",
-      "plan_dates": [
-        "2027-07-03"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "July"
-    },
-    {
-      "id": "firewood-prepare",
-      "title": "Stack firewood to dry for next winter",
-      "category": "heating_cooling",
-      "category_label": "Heating & cooling",
-      "why": "Wet wood smokes more, burns less heat and builds creosote faster. Wood stacked against the house invites insects and carries fire to the walls.",
-      "how": [
-        "Buy or split wood early so it can dry through the summer.",
-        "Stack it off the ground, away from the house, with the top covered and the sides open to air.",
-        "Burn only dry, seasoned wood. A moisture meter is a cheap way to check."
-      ],
-      "how_short": [
-        "Stack wood off the ground and away from the house.",
-        "Cover the top, leave the sides open, burn only dry wood."
-      ],
-      "minutes": [
-        60,
-        180
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 2,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-07-03"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "July"
-    },
-    {
       "id": "trim-paint-touchup",
       "title": "Touch up paint on trim, sills and door frames",
       "category": "exterior",
@@ -2449,6 +2449,215 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "July"
+    },
+    {
+      "id": "attic-inspect",
+      "title": "Inspect the attic",
+      "category": "foundation_structure",
+      "category_label": "Foundation & structure",
+      "why": "Leaks, blocked vents, missing insulation and pests in the attic go unnoticed for years and lead to rot, mould, ice dams and high heating bills.",
+      "how": [
+        "With a flashlight, step only on joists and look for water stains, dark or frosty roof sheathing, mould and daylight where it shouldn't be.",
+        "Check insulation is evenly spread and not pushed into the eaves, and that soffit vents aren't blocked (baffles keep the air path open).",
+        "Check bathroom and kitchen fans vent outside, not into the attic.",
+        "Look for droppings, nests and chewed wiring."
+      ],
+      "how_short": [
+        "Look for stains, mould, daylight and pests with a flashlight.",
+        "Check insulation is even and soffit vents aren't blocked."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 4,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-07-31"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "July"
+    },
+    {
+      "id": "driveway-walkway-check",
+      "title": "Check the driveway and walkways",
+      "category": "yard_grounds",
+      "category_label": "Yard & grounds",
+      "why": "Cracks let water under the surface where freezing heaves it, and lifted slabs and loose stones are trip hazards.",
+      "how": [
+        "Look for cracks, heaved or sunken slabs, potholes and loose pavers or stones on the driveway, walkways and steps.",
+        "Fill small cracks before winter, and mark or fix trip hazards."
+      ],
+      "how_short": [
+        "Look for cracks, heaved slabs and trip hazards.",
+        "Fill small cracks before winter."
+      ],
+      "minutes": [
+        20,
+        60
+      ],
+      "who": "DIY",
+      "cost": {
+        "low": 25,
+        "high": 75,
+        "currency": "CAD",
+        "label": "for crack filler",
+        "estimate": true
+      },
+      "priority": 3,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-08-07"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "August"
+    },
+    {
+      "id": "pipe-insulate",
+      "title": "Insulate pipes in cold spots",
+      "category": "water_plumbing",
+      "category_label": "Water & plumbing",
+      "why": "Pipes in garages, crawl spaces, unheated rooms and outside walls are the first to freeze and burst.",
+      "how": [
+        "Look for exposed water pipes in the garage, crawl space, attic, under sinks on outside walls and near vents to the outdoors.",
+        "Fit foam pipe insulation and seal drafts near the pipes.",
+        "For pipes that froze before, ask a plumber about heat cable or rerouting."
+      ],
+      "how_short": [
+        "Find exposed pipes in cold spots like the garage or crawl space.",
+        "Fit foam pipe insulation and seal nearby drafts."
+      ],
+      "minutes": [
+        30,
+        90
+      ],
+      "who": "DIY",
+      "cost": {
+        "low": 15,
+        "high": 60,
+        "currency": "CAD",
+        "label": "for foam insulation",
+        "estimate": true
+      },
+      "priority": 3,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-08-07"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "August"
+    },
+    {
+      "id": "rodent-proofing",
+      "title": "Seal gaps to keep mice and rats out",
+      "category": "foundation_structure",
+      "category_label": "Foundation & structure",
+      "why": "Mice need only a tiny gap to get in as the weather cools. They chew wiring and insulation, and their droppings carry disease.",
+      "how": [
+        "Look for gaps around pipes, cables, vents, garage doors and the foundation; check under sinks and behind appliances too.",
+        "Pack gaps with steel wool and seal with caulk; fit door sweeps where daylight shows.",
+        "If you find droppings, don't sweep or vacuum them. Wear gloves and soak them with disinfectant first, then wipe them up."
+      ],
+      "how_short": [
+        "Seal gaps around pipes, vents and doors with steel wool and caulk.",
+        "Found droppings? Wet them with disinfectant before cleaning up."
+      ],
+      "minutes": [
+        30,
+        60
+      ],
+      "who": "DIY",
+      "cost": {
+        "low": 15,
+        "high": 50,
+        "currency": "CAD",
+        "label": "for steel wool, caulk and door sweeps",
+        "estimate": true
+      },
+      "priority": 3,
+      "safety": true,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "Public Health Agency of Canada",
+          "title": "Hantavirus: Spread, prevention and risks",
+          "url": "https://www.canada.ca/en/public-health/services/diseases/hantaviruses/prevention-hantavirus-infection.html"
+        },
+        {
+          "publisher": "Government of Alberta",
+          "title": "Reducing the risk of hantavirus",
+          "url": "https://www.alberta.ca/reducing-the-risk-of-hantavirus"
+        }
+      ],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-08-07"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "August"
+    },
+    {
+      "id": "exterior-vent-hoods",
+      "title": "Check outside vent hoods and wall openings",
+      "category": "exterior",
+      "category_label": "Exterior",
+      "why": "Stuck flaps, missing screens and nests in bathroom, kitchen and other exhaust hoods block airflow and let animals into the walls.",
+      "how": [
+        "Walk around and find each vent hood (bathroom, kitchen, HRV and others) on the outside walls.",
+        "Check flaps open when the fan runs and close when it stops, and screens or guards are intact.",
+        "Remove nests (outside nesting season where required), and seal gaps around the hood with exterior caulk."
+      ],
+      "how_short": [
+        "Check each outside vent flap opens with the fan and closes after.",
+        "Clear nests and seal gaps around the hood."
+      ],
+      "minutes": [
+        15,
+        20
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 2,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-08-07"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "August"
     },
     {
       "id": "chimney-inspect-sweep",
@@ -2560,43 +2769,6 @@
       "due_month_label": "August"
     },
     {
-      "id": "attic-inspect",
-      "title": "Inspect the attic",
-      "category": "foundation_structure",
-      "category_label": "Foundation & structure",
-      "why": "Leaks, blocked vents, missing insulation and pests in the attic go unnoticed for years and lead to rot, mould, ice dams and high heating bills.",
-      "how": [
-        "With a flashlight, step only on joists and look for water stains, dark or frosty roof sheathing, mould and daylight where it shouldn't be.",
-        "Check insulation is evenly spread and not pushed into the eaves, and that soffit vents aren't blocked (baffles keep the air path open).",
-        "Check bathroom and kitchen fans vent outside, not into the attic.",
-        "Look for droppings, nests and chewed wiring."
-      ],
-      "how_short": [
-        "Look for stains, mould, daylight and pests with a flashlight.",
-        "Check insulation is even and soffit vents aren't blocked."
-      ],
-      "minutes": [
-        20,
-        30
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 4,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-08-14"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "August"
-    },
-    {
       "id": "generator-service",
       "title": "Service and test the generator",
       "category": "electrical_safety",
@@ -2661,162 +2833,73 @@
       "due_month_label": "August"
     },
     {
-      "id": "driveway-walkway-check",
-      "title": "Check the driveway and walkways",
-      "category": "yard_grounds",
-      "category_label": "Yard & grounds",
-      "why": "Cracks let water under the surface where freezing heaves it, and lifted slabs and loose stones are trip hazards.",
+      "id": "door-weatherstripping",
+      "title": "Check door weatherstripping and sweeps",
+      "category": "exterior",
+      "category_label": "Exterior",
+      "why": "Worn seals let in drafts, water and insects. The seal on a garage-to-house door also helps keep car exhaust out of your home.",
       "how": [
-        "Look for cracks, heaved or sunken slabs, potholes and loose pavers or stones on the driveway, walkways and steps.",
-        "Fill small cracks before winter, and mark or fix trip hazards."
+        "Close each exterior door on a strip of paper; if it slides out easily, the seal is worn.",
+        "Look for daylight under doors and replace worn sweeps and threshold seals."
       ],
       "how_short": [
-        "Look for cracks, heaved slabs and trip hazards.",
-        "Fill small cracks before winter."
+        "Close each door on a strip of paper: if it slides out, replace the seal.",
+        "Replace worn door sweeps; check the garage door to the house self-closes."
       ],
       "minutes": [
         20,
-        60
+        45
+      ],
+      "who": "DIY",
+      "cost": {
+        "low": 12,
+        "high": 70,
+        "currency": "CAD",
+        "label": "for weatherstripping and sweeps",
+        "estimate": true
+      },
+      "priority": 4,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-08-21"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "August"
+    },
+    {
+      "id": "winter-supplies",
+      "title": "Stock winter supplies",
+      "category": "climate_risks",
+      "category_label": "Climate risks",
+      "why": "Being ready before the first big snow is easier than hunting for supplies during it.",
+      "how": [
+        "Get a de-icer that's safe for concrete, and sand for traction.",
+        "Check shovels, the snow blower (oil and fuel) and the roof rake.",
+        "Buy spare furnace filters in your size and batteries for flashlights."
+      ],
+      "how_short": [
+        "Get concrete-safe de-icer and check your shovels.",
+        "Stock spare furnace filters and flashlight batteries."
+      ],
+      "minutes": [
+        20,
+        30
       ],
       "who": "DIY",
       "cost": {
         "low": 25,
         "high": 75,
         "currency": "CAD",
-        "label": "for crack filler",
+        "label": "for de-icer and supplies",
         "estimate": true
       },
-      "priority": 3,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-08-14"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "August"
-    },
-    {
-      "id": "pipe-insulate",
-      "title": "Insulate pipes in cold spots",
-      "category": "water_plumbing",
-      "category_label": "Water & plumbing",
-      "why": "Pipes in garages, crawl spaces, unheated rooms and outside walls are the first to freeze and burst.",
-      "how": [
-        "Look for exposed water pipes in the garage, crawl space, attic, under sinks on outside walls and near vents to the outdoors.",
-        "Fit foam pipe insulation and seal drafts near the pipes.",
-        "For pipes that froze before, ask a plumber about heat cable or rerouting."
-      ],
-      "how_short": [
-        "Find exposed pipes in cold spots like the garage or crawl space.",
-        "Fit foam pipe insulation and seal nearby drafts."
-      ],
-      "minutes": [
-        30,
-        90
-      ],
-      "who": "DIY",
-      "cost": {
-        "low": 15,
-        "high": 60,
-        "currency": "CAD",
-        "label": "for foam insulation",
-        "estimate": true
-      },
-      "priority": 3,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-08-14"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "August"
-    },
-    {
-      "id": "rodent-proofing",
-      "title": "Seal gaps to keep mice and rats out",
-      "category": "foundation_structure",
-      "category_label": "Foundation & structure",
-      "why": "Mice need only a tiny gap to get in as the weather cools. They chew wiring and insulation, and their droppings carry disease.",
-      "how": [
-        "Look for gaps around pipes, cables, vents, garage doors and the foundation; check under sinks and behind appliances too.",
-        "Pack gaps with steel wool and seal with caulk; fit door sweeps where daylight shows.",
-        "If you find droppings, don't sweep or vacuum them. Wear gloves and soak them with disinfectant first, then wipe them up."
-      ],
-      "how_short": [
-        "Seal gaps around pipes, vents and doors with steel wool and caulk.",
-        "Found droppings? Wet them with disinfectant before cleaning up."
-      ],
-      "minutes": [
-        30,
-        60
-      ],
-      "who": "DIY",
-      "cost": {
-        "low": 15,
-        "high": 50,
-        "currency": "CAD",
-        "label": "for steel wool, caulk and door sweeps",
-        "estimate": true
-      },
-      "priority": 3,
-      "safety": true,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Public Health Agency of Canada",
-          "title": "Hantavirus: Spread, prevention and risks",
-          "url": "https://www.canada.ca/en/public-health/services/diseases/hantaviruses/prevention-hantavirus-infection.html"
-        },
-        {
-          "publisher": "Government of Alberta",
-          "title": "Reducing the risk of hantavirus",
-          "url": "https://www.alberta.ca/reducing-the-risk-of-hantavirus"
-        }
-      ],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-08-14"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "August"
-    },
-    {
-      "id": "exterior-vent-hoods",
-      "title": "Check outside vent hoods and wall openings",
-      "category": "exterior",
-      "category_label": "Exterior",
-      "why": "Stuck flaps, missing screens and nests in bathroom, kitchen and other exhaust hoods block airflow and let animals into the walls.",
-      "how": [
-        "Walk around and find each vent hood (bathroom, kitchen, HRV and others) on the outside walls.",
-        "Check flaps open when the fan runs and close when it stops, and screens or guards are intact.",
-        "Remove nests (outside nesting season where required), and seal gaps around the hood with exterior caulk."
-      ],
-      "how_short": [
-        "Check each outside vent flap opens with the fan and closes after.",
-        "Clear nests and seal gaps around the hood."
-      ],
-      "minutes": [
-        15,
-        20
-      ],
-      "who": "DIY",
-      "cost": null,
       "priority": 2,
       "safety": false,
       "condo_note": null,
@@ -2826,7 +2909,49 @@
       "every_years": null,
       "repeat_rule": "Climate event",
       "plan_dates": [
-        "2027-08-14"
+        "2027-08-21"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "August"
+    },
+    {
+      "id": "outdoor-furniture-store",
+      "title": "Store outdoor furniture and cushions",
+      "category": "outdoor_living",
+      "category_label": "Outdoor living",
+      "why": "Cushions left out grow mildew, and furniture left on decks traps moisture and stains boards. Loose furniture becomes a projectile in high winds and fuel near the house in a wildfire.",
+      "how": [
+        "Clean cushions and let them dry completely, then store them indoors or in a ventilated deck box.",
+        "Clean furniture and stack it under cover, or use breathable covers; don't wrap tightly in plastic.",
+        "When a high wind, hurricane or wildfire warning is issued, bring in or tie down anything loose."
+      ],
+      "how_short": [
+        "Dry cushions fully and store them indoors.",
+        "Stack furniture under cover with breathable covers."
+      ],
+      "minutes": [
+        30,
+        60
+      ],
+      "who": "DIY",
+      "cost": {
+        "low": 40,
+        "high": 180,
+        "currency": "CAD",
+        "label": "for covers or a deck box, if needed",
+        "estimate": true
+      },
+      "priority": 2,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-08-21"
       ],
       "catch_up_date": null,
       "season_windows": [],
@@ -2984,131 +3109,6 @@
       "who": "DIY",
       "cost": null,
       "priority": 5,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-08-28"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "August"
-    },
-    {
-      "id": "door-weatherstripping",
-      "title": "Check door weatherstripping and sweeps",
-      "category": "exterior",
-      "category_label": "Exterior",
-      "why": "Worn seals let in drafts, water and insects. The seal on a garage-to-house door also helps keep car exhaust out of your home.",
-      "how": [
-        "Close each exterior door on a strip of paper; if it slides out easily, the seal is worn.",
-        "Look for daylight under doors and replace worn sweeps and threshold seals."
-      ],
-      "how_short": [
-        "Close each door on a strip of paper: if it slides out, replace the seal.",
-        "Replace worn door sweeps; check the garage door to the house self-closes."
-      ],
-      "minutes": [
-        20,
-        45
-      ],
-      "who": "DIY",
-      "cost": {
-        "low": 12,
-        "high": 70,
-        "currency": "CAD",
-        "label": "for weatherstripping and sweeps",
-        "estimate": true
-      },
-      "priority": 4,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-08-28"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "August"
-    },
-    {
-      "id": "winter-supplies",
-      "title": "Stock winter supplies",
-      "category": "climate_risks",
-      "category_label": "Climate risks",
-      "why": "Being ready before the first big snow is easier than hunting for supplies during it.",
-      "how": [
-        "Get a de-icer that's safe for concrete, and sand for traction.",
-        "Check shovels, the snow blower (oil and fuel) and the roof rake.",
-        "Buy spare furnace filters in your size and batteries for flashlights."
-      ],
-      "how_short": [
-        "Get concrete-safe de-icer and check your shovels.",
-        "Stock spare furnace filters and flashlight batteries."
-      ],
-      "minutes": [
-        20,
-        30
-      ],
-      "who": "DIY",
-      "cost": {
-        "low": 25,
-        "high": 75,
-        "currency": "CAD",
-        "label": "for de-icer and supplies",
-        "estimate": true
-      },
-      "priority": 2,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-08-28"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "August"
-    },
-    {
-      "id": "outdoor-furniture-store",
-      "title": "Store outdoor furniture and cushions",
-      "category": "outdoor_living",
-      "category_label": "Outdoor living",
-      "why": "Cushions left out grow mildew, and furniture left on decks traps moisture and stains boards. Loose furniture becomes a projectile in high winds and fuel near the house in a wildfire.",
-      "how": [
-        "Clean cushions and let them dry completely, then store them indoors or in a ventilated deck box.",
-        "Clean furniture and stack it under cover, or use breathable covers; don't wrap tightly in plastic.",
-        "When a high wind, hurricane or wildfire warning is issued, bring in or tie down anything loose."
-      ],
-      "how_short": [
-        "Dry cushions fully and store them indoors.",
-        "Stack furniture under cover with breathable covers."
-      ],
-      "minutes": [
-        30,
-        60
-      ],
-      "who": "DIY",
-      "cost": {
-        "low": 40,
-        "high": 180,
-        "currency": "CAD",
-        "label": "for covers or a deck box, if needed",
-        "estimate": true
-      },
-      "priority": 2,
       "safety": false,
       "condo_note": null,
       "sources": [],

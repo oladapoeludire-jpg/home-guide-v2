@@ -513,7 +513,8 @@
           "audience": "consumer",
           "paraphrase": "Homes built before 1960 probably have lead paint, and exterior paint up to 1990 may too. Have suspect paint tested by a certified inspector or send chips to a lab. Don't use sanders, heat guns or blowlamps on old paint, and keep children and pregnant women away from the work.",
           "last_checked": "2026-11-28",
-          "link_status": "ok"
+          "link_status": "ok",
+          "note": "Year-built cutoff (Canada, 2026-12-02): \"Your home probably contains lead-based paint if it was built before 1960. If built between 1960 and 1990, the exterior may contain lead-based paint.\" The task shows for homes built before 2000 (the 1980–99 range includes 1990)."
         },
         {
           "publisher": "U.S. Environmental Protection Agency (EPA)",
@@ -555,7 +556,8 @@
           "audience": "consumer",
           "paraphrase": "In homes built before 1978, contractors disturbing paint must be certified and follow lead-safe practices; sanding, cutting and demolition create lead dust that is especially harmful to pregnant people and young children. Keep them out of the work area and use wet methods or HEPA-equipped tools.",
           "last_checked": "2026-11-28",
-          "link_status": "ok"
+          "link_status": "ok",
+          "note": "Year-built cutoff (US, 2026-12-02): the renovation rule covers \"homes ... built before 1978\". The task shows for homes built before 1980 (the 1950–79 range includes 1978)."
         }
       ],
       "legacy_sources": [

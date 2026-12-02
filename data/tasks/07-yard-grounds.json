@@ -31,7 +31,8 @@
       "timing": [
         {
           "anchor": "last_frost",
-          "offset_days": 14
+          "offset_days": 14,
+          "window": "spring"
         }
       ],
       "conditions": [
