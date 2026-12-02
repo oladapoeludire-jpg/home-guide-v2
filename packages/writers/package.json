@@ -1,0 +1,23 @@
+{
+  "name": "@homeguide/writers",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Writers: turn a plan into the PDF (and later the calendar file, workbook and emails). They read only the plan.",
+  "exports": {
+    "./pdf": "./src/pdf/index.ts"
+  },
+  "dependencies": {
+    "@fontsource/anton": "^5.3.0",
+    "@fontsource/nunito": "^5.3.0",
+    "@homeguide/plan": "1.2.0",
+    "@react-pdf/renderer": "^4.9.2",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.3",
+    "jsqr": "^1.4.0"
+  }
+}

@@ -4402,7 +4402,7 @@
     {
       "row": "sump_pump",
       "system_id": "sump_pump",
-      "label": "Sump pump: sump pump",
+      "label": "Sump pump",
       "plan_year": 2022,
       "plan_source": "Estimated from year built",
       "life_low": 10,

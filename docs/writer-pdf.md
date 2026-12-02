@@ -1,8 +1,19 @@
 # Writer 1: the PDF guide (plan)
 
-Plan only; nothing is built. Written 2026-12-02 after the engine golden plans were approved (8a30842). It follows docs/architecture.md (Block 4) and the brief (CLAUDE.md, "What the customer gets"; old PRODUCT.md §3.1 and §10 for reference only).
+Written 2026-12-02 after the engine golden plans were approved (8a30842); **built the same day** (`packages/writers/src/pdf/`), with Dapo's decisions below. It follows docs/architecture.md (Block 4) and the brief (CLAUDE.md, "What the customer gets"; old PRODUCT.md §3.1 and §10 for reference only).
 
-**The mocks.** Dapo named two approved mocks, `pdf-sample.html` and `month-sample.html`. I couldn't find either one on the Mac (home folder, the old project, the Dave project) or in the project library. Until I have them, the look below comes from the channel's own brand file (`Dave-the-handy-guy/src/brand.ts`) and Dapo's notes. Anything the mocks show differently wins (open question 1).
+**Decisions (Dapo, 2026-12-02):**
+- **Mocks:** skipped. The look follows the channel brand file, and Dapo reviews the first real PDF instead.
+- **Checklist:** carry over the eight items, with sources for the safety ones. Done: `data/checklists.json`, plan format 1.2.0.
+- **Month labels:** from climate dates only.
+- **Page size:** US Letter for both countries.
+- **Home-record pages:** left out; the Sheet tracks them.
+- **Personal notes:** fixed lines for approval, in `data/notes.json` (status "draft"). No paid API.
+- **QR codes:** a test address only (`https://davesaysfixit.test/g/sample/YYYY-MM`). No buyer PDFs until the site serves the month pages.
+
+**Build notes:**
+- Samples: `npm run pdf-samples` writes `samples/pdf/calgary-house.pdf` and `toronto-condo.pdf`.
+- Page numbers aren't printed yet. react-pdf's page-number callback draws nothing once our fonts are registered, so the footer shows the guide name and the page title. To look at again before launch.
 
 ---
 

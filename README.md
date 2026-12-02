@@ -21,6 +21,7 @@ data/               Data block: read-only files the engine reads, plus evidence 
 packages/
   plan/               Plan format: plan.schema.json (v1.0.0), types, validatePlan()
   core/               Engine, data loader, answers schema, data validator, pack step
+  writers/            Writers that read only the plan: the PDF (docs/writer-pdf.md)
 scripts/            Build tools (never run in the product): climate/, places/, checks/
 docs/               Specs and the architecture plan (docs/architecture.md)
 CLAUDE.md           Project brief and working rules
@@ -35,5 +36,6 @@ npm test            # all tests (engine stub, data validator, emergency wording,
 npm run validate    # check every data file (exit 1 on errors)
 npm run typecheck   # TypeScript check
 npm run pack-data   # copy the engine data into packages/core/data-packed/ with a manifest
+npm run pdf-samples # render sample PDFs from the golden plans into samples/pdf/
 npm run golden      # rewrite the five golden plans after a reviewed change (the tests compare them byte for byte)
 ```

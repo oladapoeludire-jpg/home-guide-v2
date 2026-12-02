@@ -13,7 +13,8 @@
     "typecheck": "tsc -p tsconfig.json",
     "validate": "node packages/core/scripts/validate.ts",
     "pack-data": "node packages/core/scripts/pack-data.ts",
-    "golden": "node packages/core/scripts/update-golden.ts"
+    "golden": "node packages/core/scripts/update-golden.ts",
+    "pdf-samples": "node packages/writers/scripts/render-samples.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

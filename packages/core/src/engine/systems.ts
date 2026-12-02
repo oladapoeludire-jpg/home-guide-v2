@@ -64,7 +64,7 @@ function row(data: Data, rowId: PlanSystem['row'], sys: Sys | undefined, typeLab
   return {
     row: rowId,
     system_id: sys?.id ?? `${rowId}_not_sure`,
-    label: `${ROW_LABEL[rowId]}: ${typeLabel}`,
+    label: typeLabel ? `${ROW_LABEL[rowId]}: ${typeLabel}` : ROW_LABEL[rowId],
     plan_year: planYear,
     plan_source: source,
     life_low: low,
@@ -107,7 +107,7 @@ export function buildSystems(data: Data, a: Answers, asOf: string, country: stri
   // Sump pump: when the home has one. No age question.
   if (a.has_sump_pump === true) {
     const sys = findSystem(data, 'sump_pump', a);
-    if (sys) out.push(row(data, 'sump_pump', sys, 'sump pump', null, a, year, country, currency));
+    if (sys) out.push(row(data, 'sump_pump', sys, '', null, a, year, country, currency));
   }
   return out;
 }
