@@ -21,10 +21,10 @@ test('rows: condos have no roof row; heat pump for heating and cooling is one ro
 });
 
 test('a given age range sets the year: this year minus the middle of the range, "You told us"', () => {
-  const roof = sys(H['calgary-house'], 'roof')!;   // 10-15 years in 2027 -> 2027 - 12.5 = 2014.5 -> 2015
-  assert.deepEqual([roof.label, roof.plan_year, roof.plan_source, roof.status], ['Roof: asphalt shingle', 2015, 'You told us', 'OK']);
-  const furnace = sys(H['rural-propane'], 'heating')!;   // over 15 -> 2027 - 17.5 -> 2010, age 17: Watch (15-30)
-  assert.deepEqual([furnace.plan_year, furnace.status], [2010, 'Watch']);
+  const roof = sys(H['calgary-house'], 'roof')!;   // 10-15 years in 2027 -> 2027 - 12.5 = 2014.5 -> 2014 (halves round down)
+  assert.deepEqual([roof.label, roof.plan_year, roof.plan_source, roof.status], ['Roof: asphalt shingle', 2014, 'You told us', 'OK']);
+  const furnace = sys(H['rural-propane'], 'heating')!;   // over 15 -> 2027 - 17.5 = 2009.5 -> 2009, age 18: Watch (15-30)
+  assert.deepEqual([furnace.plan_year, furnace.status], [2009, 'Watch']);
 });
 
 test('not asked or not sure: replaced once in an older home, at least Watch', () => {
@@ -87,4 +87,10 @@ test('climate box: flags with labels, unknown flags, frost group', () => {
   assert.ok(m.flags.some((f) => f.name === 'hurricane_prone' && f.label === 'Hurricanes'));
   assert.equal(m.frost_group, 'never');
   assert.deepEqual(H['calgary-house'].climate.unknown_flags.map((f) => f.name), ['drought', 'wildfire_risk']);
+});
+
+test('roof type "not sure": a row with the find-your-roof-type note', () => {
+  const p = buildPlan({ postal_code: 'T2E 1A1', home_type: 'detached', roof_material: 'not_sure' }, data(), '2027-03-01');
+  const r = sys(p, 'roof')!;
+  assert.deepEqual([r.label, r.status, r.status_text], ['Roof: type not sure', null, 'Find out your roof type to see its expected life.']);
 });

@@ -164,12 +164,12 @@ Rules from the worksheet spec, Tab 3 (decided 2026-11-30 and 2026-12-01).
 | Sump pump | the home has one |
 
 - A heat pump or mini-split that both heats and cools is one row: Heating.
-- A roof whose material is "not sure" shows as "Roof: type not sure", with no life figure (proposed).
+- A roof whose material is "not sure" shows as "Roof: type not sure", with no life figure and the status text "Find out your roof type to see its expected life." (decided 2026-12-02).
 
 **Label:** for example "Heating: gas furnace" or "Roof: asphalt shingle". The system's name comes from `data/systems.json`, without a trailing "roof" or "water heater".
 
 **Year installed:**
-- **Age range given** ("You told us"): this year minus the middle of the range (2.5, 7.5, 12.5 or 17.5 years), rounded half up, e.g. 2027 − 12.5 = 2014.5 → 2015 (rounding: proposed).
+- **Age range given** ("You told us"): this year minus the middle of the range (2.5, 7.5, 12.5 or 17.5 years), rounded to the nearest year with halves rounded down, e.g. 2027 − 12.5 = 2014.5 → 2014, so status errs toward an earlier warning (decided 2026-12-02). Estimated years round the same way.
 - **Not asked or "not sure"** ("Estimated from year built"):
   - If the home is younger than the low end of the system's life, the system is assumed original: the middle of the build-year range (1940, 1965, 1990, 2007, 2019).
   - Otherwise, or if the build year isn't known, the system is assumed replaced once: age = (low + high) ÷ 4, or low ÷ 2 when there's no high figure. "Watch at least" is then yes.

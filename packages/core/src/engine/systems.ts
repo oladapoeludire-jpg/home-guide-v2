@@ -9,6 +9,9 @@ const AGE_MID: Record<string, number> = { under_5: 2.5, '5_10': 7.5, '10_15': 12
 const YEAR_MID: Record<string, number> = { before_1950: 1940, '1950_79': 1965, '1980_99': 1990, '2000_14': 2007, '2015_plus': 2019 };
 const ROW_LABEL: Record<PlanSystem['row'], string> = { roof: 'Roof', heating: 'Heating', water_heater: 'Water heater', air_conditioning: 'Air conditioning', sump_pump: 'Sump pump' };
 const NO_FIGURE = 'No typical life on record. Ask a pro at your next service.';
+const ROOF_NOT_SURE = 'Find out your roof type to see its expected life.';   // Dapo 2026-12-02
+/** Nearest whole year, halves rounded down (Dapo 2026-12-02: 2014.5 -> 2014, so status errs toward an earlier warning). */
+const roundHalfDown = (x: number) => Math.ceil(x - 0.5);
 
 type Sys = Data['systems']['systems'][number];
 
@@ -41,14 +44,14 @@ function row(data: Data, rowId: PlanSystem['row'], sys: Sys | undefined, typeLab
   const low = sys?.life_low ?? null, high = sys?.life_high ?? null;
   let planYear: number | null = null, source: PlanSystem['plan_source'] = null, watch = false;
   if (ageAnswer && AGE_MID[ageAnswer] !== undefined) {
-    planYear = Math.round(year - AGE_MID[ageAnswer]);
+    planYear = roundHalfDown(year - AGE_MID[ageAnswer]);
     source = 'You told us';
   } else if (low !== null) {
     // Not asked or "not sure" (PRODUCT §6.1, old engine; worksheet spec Tab 3)
     const built = YEAR_MID[a.year_built as string];
     if (built !== undefined && year - built < low) planYear = built;
     else {
-      planYear = Math.round(year - (high !== null ? (low + high) / 4 : low / 2));
+      planYear = roundHalfDown(year - (high !== null ? (low + high) / 4 : low / 2));
       watch = true;
     }
     source = 'Estimated from year built';
@@ -69,7 +72,7 @@ function row(data: Data, rowId: PlanSystem['row'], sys: Sys | undefined, typeLab
     life_text: sys?.life_text ?? null,
     watch_at_least: watch,
     status,
-    status_text: low === null ? NO_FIGURE : null,
+    status_text: low === null ? (sys ? NO_FIGURE : ROOF_NOT_SURE) : null,
     tip: source === 'Estimated from year built' ? (sys?.tip as string | null | undefined) ?? null : null,
     cost: costFor(data, sys, country, currency),
   };
