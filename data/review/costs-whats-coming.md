@@ -143,3 +143,24 @@ My recommendations (one line each):
 - **US AC:** no note (under the 30% rule, now confirmed).
 
 US flat roof keeps its big-city note. Cost sources task closed.
+
+
+---
+
+## Round 2 (2026-12-02): missing systems
+
+Dapo asked for HomeStars first for Canada, then Angi/HomeAdvisor for the US. Angi's oil furnace page showed a "Just a moment..." human check (HTTP 403) and wasn't read. The HomeAdvisor pages opened in the browser pane. All the rows below are in `data/costs/whats-coming-sources.json`.
+
+| System | Country | Range the PDF shows | Page | Conflicts on the page or the same site |
+|---|---|---|---|---|
+| Oil furnace | CA | $6,750 – $10,000 | HomeStars, How Much Does a New Furnace Cost in Canada? (main table) | none |
+| Electric furnace | CA | $2,000 – $7,000 | same page, main table | HomeStars furnace replacement page: "Electric Furnace $1,000 - $3,000" (installation cost) |
+| Mini-split | CA | $3,000 – $7,000 (single zone) | HomeStars, HVAC System Costs in Canada in 2026 (main table) | HomeStars heating and cooling page FAQ: $2,000 to $5,000 |
+| Oil furnace | US | $6,750 – $10,000 | HomeAdvisor, furnace replacement (furnace-type table) | the same page's text says "or more" |
+| Electric furnace | US | $2,240 – $8,116 | HomeAdvisor, electric furnace page (headline range) | HomeAdvisor furnace replacement table: $2,000 – $7,000 |
+| Mini-split | US | $3,000 – $8,000 | HomeAdvisor, ductless heat pump page (headline range) | HomeAdvisor mini split AC page gives two different ranges ($2,000 – $14,500 and $700 – $14,500), so it wasn't used |
+| Heat pump | US | $4,500 – $8,000 | HomeAdvisor, heat pump page (air-source row of the type table) | the page headline for all types: $4,236 – $7,943 |
+
+**Things to know:**
+- **Same numbers in both countries.** HomeStars' Canadian electric and oil furnace figures ($2,000 – $7,000 and $6,750 – $10,000) are the same numbers as HomeAdvisor's US furnace table. Both sites belong to Angi Inc., so the Canadian figures may not be Canadian prices.
+- **No cross-checks this round,** so no "can run higher in big cities" notes were considered.

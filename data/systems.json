@@ -44,7 +44,7 @@
       "life_low": 15,
       "life_high": 30,
       "life_text": "15–30 years",
-      "cost_system": null,
+      "cost_system": "furnace_oil",
       "sources": [
         {
           "id": "doe-furnace_oil",
@@ -67,7 +67,7 @@
       "life_low": 15,
       "life_high": 30,
       "life_text": "15–30 years",
-      "cost_system": null,
+      "cost_system": "furnace_electric",
       "sources": [
         {
           "id": "doe-furnace_electric",
@@ -136,7 +136,7 @@
       "life_low": 12,
       "life_high": 15,
       "life_text": "12–15 years",
-      "cost_system": null,
+      "cost_system": "mini_split",
       "sources": [
         {
           "id": "doe-mini-split",

@@ -185,7 +185,7 @@ Rules from the worksheet spec, Tab 3 (decided 2026-11-30 and 2026-12-01).
 **What's coming cost:**
 - Comes from `data/costs/whats-coming-sources.json`, through each system's new `cost_system` key.
 - Uses the row for the buyer's country with role primary or gap_fill, and its `pdf_low`, `pdf_high`, `pdf_open_ended` and `pdf_note`.
-- No rows yet: oil and electric furnaces, mini-splits, and heat pumps in the US. Those get no cost (null).
+- Rows added 2026-12-02 for oil and electric furnaces, mini-splits and US heat pumps (HomeStars for Canada; HomeAdvisor for the US, since Angi sat behind its human check). A system with no rows gets no cost (null).
 
 ## 9. Emergency rows and contractor trades (stage 3)
 
