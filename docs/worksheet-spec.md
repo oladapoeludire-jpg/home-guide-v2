@@ -47,13 +47,13 @@ Each column says which field fills it, with a status tag:
   | readme.txt | 2,893 bytes | fff60148da20f4d182859d926518efa5b0f3949f3c3273a284901325f1f8f008 | licence text |
 
 - **Coverage against the climate lookup:** 1,630 of 1,643 FSAs and 33,642 of 33,791 ZCTAs have a GeoNames name. Canada is FSA-level only, which matches the lookup.
-- **Matching:** names are looked up by the buyer's own postal code, not by the climate lookup key. When GeoNames has no name (13 FSAs and 149 ZCTAs in the lookup), the City line falls back to the province or state, e.g. "in Nunavut" (decided). The province or state comes from the postal code's first letter in Canada and from the ZIP in the US; the source for that mapping is picked at the writer step.
+- **Matching:** names are looked up by the buyer's own postal code, not by the climate lookup key. When GeoNames has no name (13 FSAs and 149 ZCTAs in the lookup), the City line falls back to the province or state, e.g. "in Nunavut" (decided). The province or state comes from the other GeoNames rows with the same first letter in Canada, and from the climate build's state in the US (with the territories named from a fixed list); `data/places.json` holds both (built in engine stage 1).
 - **Shortening (why the credit says "shortened"):** Canadian names often list neighbourhoods or regions. Examples: "Calgary (Penbrooke Meadows / Marlborough)", "Eastern Alberta (St. Paul)", "Outer Nunavut (Iqaluit)", "Downtown Toronto (Ryerson)". 540 of the 1,657 Canadian names have brackets. **Rule (decided):**
   - Before the bracket is a city: keep the city ("near Calgary, AB").
   - Before the bracket is a region (Eastern, Central, Outer, Region and so on): use the first place in the bracket ("near St. Paul, AB").
   - Drop words like "Downtown".
   - Add the province or state code.
-  - The writer step builds this as a reviewed name table, with a list of the names the rule can't handle for a person to check.
+  - Built as `data/places.json` by `scripts/places/build_places.py` (engine stage 1), with the names the rule can't settle listed in `data/review/places-review.md` for a person to check.
   - US names are single places ("Akutan, AK") and only need the state code.
 
 **Labels.** Plain English and sentence case, with no codes or field names visible. Each tab freezes its header row and puts a filter on it.
@@ -289,7 +289,7 @@ So, by the same rule as the gas line (match the source), the propane rows keep t
 
 ### Sources for the Emergency tab
 
-All retrieved 2026-11-30. When the writer step is built, each one goes into the house source format (`data/schema/source.schema.json`).
+All retrieved 2026-11-30. They're in `data/emergency.json` in the house source format (`data/schema/source.schema.json`), with the row text copied word for word; a test checks the wording against this page on every run.
 
 | # | Publisher | Page title | URL | Country | Backs |
 |---|---|---|---|---|---|

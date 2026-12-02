@@ -1,0 +1,487 @@
+{
+  "version": "1.0.0",
+  "about": "Emergency tab rows (shutoffs, who to call) and Contractors trades. Text copied word for word from docs/worksheet-spec.md, Tab 4 and Tab 6 (sources S1–S10 retrieved 2026-11-30). A test checks on every run that the wording still matches the spec. shows_when uses the condition grammar in data/vocab.json.",
+  "contractor_rows": 12,
+  "emergency_trade_rows": 8,
+  "shutoffs": [
+    {
+      "id": "water",
+      "label": "Main water shutoff",
+      "shows_when": [],
+      "how": "Close the main valve all the way. If it's stuck or won't close fully, have it replaced.",
+      "where_to_look": "Where the main water line comes into the house. It's not the street valve in the box at the curb, which needs a special tool.",
+      "where_to_look_condo": "Ask your building manager.",
+      "where_to_look_condo_when": [
+        "home_type=condo"
+      ],
+      "sources": [
+        {
+          "id": "S2",
+          "fields": [
+            "how"
+          ]
+        },
+        {
+          "id": "S4",
+          "fields": [
+            "how",
+            "where_to_look"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gas",
+      "label": "Gas",
+      "shows_when": [
+        "has_gas",
+        "gas_fuel=natural_gas,not_sure"
+      ],
+      "how": "If you smell gas or hear hissing, leave right away, leaving the door open behind you if you can do it without delay. Don't use phones, switches or lights. Once you're safely away, call your gas company's emergency line or 911.",
+      "where_to_look": "Your main gas valve is usually near the gas meter. If the gas is ever shut off, only a qualified professional should turn it back on.",
+      "sources": [
+        {
+          "id": "S4",
+          "fields": [
+            "where_to_look"
+          ]
+        },
+        {
+          "id": "S5",
+          "fields": [
+            "how"
+          ]
+        },
+        {
+          "id": "S6",
+          "fields": [
+            "where_to_look"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "propane_ca",
+      "label": "Propane, Canada",
+      "shows_when": [
+        "has_gas",
+        "gas_fuel=propane,not_sure",
+        "country=CA"
+      ],
+      "how": "If you smell propane: put out flames and don't use electronic devices. Get everyone out, and don't go back in until experts say it's safe. If it's safe to do so, shut off the main supply valve on your propane tank. Call your propane retailer; if you can't reach them, call fire services.",
+      "where_to_look": "On your propane tank. Ask your propane supplier how and where to shut off the outdoor supply and your indoor appliances.",
+      "sources": [
+        {
+          "id": "S8",
+          "fields": [
+            "how",
+            "where_to_look"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "propane_us",
+      "label": "Propane, US",
+      "shows_when": [
+        "has_gas",
+        "gas_fuel=propane,not_sure",
+        "country=US"
+      ],
+      "how": "If you smell propane: no flames or sparks. Put out all smoking materials and open flames, and don't operate lights, appliances or phones. Leave the area immediately and get everyone out. Turn off the main supply valve on your propane tank if it is safe to do so. From a neighbour's home, call your propane retailer; if you can't reach them, call 911 or the fire department. Don't go back until your propane retailer says it's safe.",
+      "where_to_look": "On your propane tank. If you don't know how to shut it off, ask your propane supplier.",
+      "sources": [
+        {
+          "id": "S9",
+          "fields": [
+            "how",
+            "where_to_look"
+          ]
+        },
+        {
+          "id": "S10",
+          "fields": [
+            "how"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electrical",
+      "label": "Electrical panel",
+      "shows_when": [],
+      "how": "To cut all power, switch off each breaker first, then the main one. Never touch the panel with wet hands, on a damp floor, or if there's any water nearby.",
+      "where_to_look": "Write down where it is as part of your emergency plan.",
+      "sources": [
+        {
+          "id": "S1",
+          "fields": [
+            "where_to_look"
+          ]
+        },
+        {
+          "id": "S2",
+          "fields": [
+            "how"
+          ]
+        },
+        {
+          "id": "S3",
+          "fields": [
+            "how"
+          ]
+        },
+        {
+          "id": "S4",
+          "fields": [
+            "how"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "furnace_switch",
+      "label": "Furnace switch",
+      "shows_when": [
+        "heating_type=gas_furnace,oil_furnace,electric_furnace"
+      ],
+      "how": "Turn this switch off before opening the furnace, and close the access panel before turning it back on.",
+      "where_to_look": "Ask your heating technician to show you at the next service.",
+      "sources": [
+        {
+          "id": "S7",
+          "fields": [
+            "how"
+          ]
+        }
+      ],
+      "where_to_look_note": "No source gives a location; the line points the buyer to someone who can show them."
+    }
+  ],
+  "who_to_call": [
+    {
+      "id": "emergency_911",
+      "label": "Fire, police, ambulance",
+      "shows_when": [],
+      "number": "911",
+      "where_to_find": null,
+      "extra_blanks": [],
+      "sources": []
+    },
+    {
+      "id": "gas_emergency",
+      "label": "Gas emergency line (with the Gas row)",
+      "shows_when": [
+        "has_gas",
+        "gas_fuel=natural_gas,not_sure"
+      ],
+      "number": null,
+      "where_to_find": "On your gas bill or your gas company's website.",
+      "extra_blanks": [],
+      "sources": [
+        {
+          "id": "S5",
+          "fields": [
+            "where_to_find"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "propane_supplier",
+      "label": "Propane supplier (with a Propane row)",
+      "shows_when": [
+        "has_gas",
+        "gas_fuel=propane,not_sure"
+      ],
+      "number": null,
+      "where_to_find": "Write down your propane supplier's name and number.",
+      "extra_blanks": [],
+      "sources": [
+        {
+          "id": "S9",
+          "fields": [
+            "where_to_find"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "label": "Power company",
+      "shows_when": [],
+      "number": null,
+      "where_to_find": "On your electricity bill.",
+      "extra_blanks": [],
+      "sources": []
+    },
+    {
+      "id": "insurer",
+      "label": "Home insurer",
+      "shows_when": [],
+      "number": null,
+      "where_to_find": "On your policy documents or your insurer's app.",
+      "extra_blanks": [
+        "Policy number"
+      ],
+      "sources": []
+    },
+    {
+      "id": "neighbour",
+      "label": "Neighbour with a key",
+      "shows_when": [],
+      "number": null,
+      "where_to_find": null,
+      "extra_blanks": [
+        "Name",
+        "Phone"
+      ],
+      "sources": []
+    }
+  ],
+  "trades": [
+    {
+      "trade": "Plumber",
+      "shows_when": []
+    },
+    {
+      "trade": "Electrician",
+      "shows_when": []
+    },
+    {
+      "trade": "Heating and cooling",
+      "shows_when": []
+    },
+    {
+      "trade": "Gas fitter",
+      "shows_when": [
+        "has_gas"
+      ]
+    },
+    {
+      "trade": "Roofer",
+      "shows_when": [
+        "!home_type=condo"
+      ]
+    },
+    {
+      "trade": "Condo manager or board",
+      "shows_when": [
+        "home_type=condo,townhouse"
+      ]
+    },
+    {
+      "trade": "Septic service",
+      "shows_when": [
+        "sewer=septic"
+      ]
+    },
+    {
+      "trade": "Well and pump service",
+      "shows_when": [
+        "water_source=well"
+      ]
+    },
+    {
+      "trade": "Chimney sweep",
+      "shows_when": [
+        "has_chimney"
+      ]
+    },
+    {
+      "trade": "Garage door",
+      "shows_when": [
+        "has_garage"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "publisher": "Public Safety Canada (Get Prepared)",
+      "title": "Make an Emergency Plan - Canada.ca",
+      "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/make-plan.html",
+      "country": [
+        "CA"
+      ],
+      "retrieved": "2026-11-30",
+      "supports": [
+        {
+          "claim": "An emergency plan records where the water valve, electrical panel and gas valve are.",
+          "fields": [
+            "where_to_look"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "publisher": "Public Safety Canada (Get Prepared)",
+      "title": "Power outages - Get prepared - Canada.ca",
+      "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/power-outages/how-prepare.html",
+      "country": [
+        "CA"
+      ],
+      "retrieved": "2026-11-30",
+      "supports": [
+        {
+          "claim": "Learn how to shut off your water; don't touch the breaker or fuse panel with wet hands or while standing on a damp floor.",
+          "fields": [
+            "how"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "publisher": "Public Safety Canada (Get Prepared)",
+      "title": "Floods – Get prepared - Canada.ca",
+      "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/floods/how-prepare.html",
+      "country": [
+        "CA"
+      ],
+      "retrieved": "2026-11-30",
+      "supports": [
+        {
+          "claim": "Don't try to shut off electricity if any water is present.",
+          "fields": [
+            "how"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "publisher": "FEMA (Ready.gov)",
+      "title": "Safety Skills | Ready.gov",
+      "url": "https://www.ready.gov/safety-skills",
+      "country": [
+        "US"
+      ],
+      "retrieved": "2026-11-30",
+      "supports": [
+        {
+          "claim": "The main water valve is where the line enters the house, not the street valve; close it fully and replace it if it won't close. Shut off individual circuits before the main. If you smell gas, get everyone out and call from a neighbour's home; only a qualified professional can turn gas back on.",
+          "fields": [
+            "how",
+            "where_to_look"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "publisher": "Enbridge Gas",
+      "title": "Smell Natural Gas | Enbridge Gas",
+      "url": "https://www.enbridgegas.com/safety/smell-gas",
+      "country": [
+        "CA",
+        "US"
+      ],
+      "retrieved": "2026-11-30",
+      "supports": [
+        {
+          "claim": "Leave immediately, leaving doors and windows open if you can do so safely without delay; once safely away, call the emergency line or 911; don't use phones, switches or electronics, or turn lights or appliances on or off; don't search for the leak.",
+          "fields": [
+            "how",
+            "where_to_find"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S6",
+      "publisher": "PG&E",
+      "title": "Gas Safety | PG&E",
+      "url": "https://www.pge.com/en/outages-and-safety/safety/gas-safety.html",
+      "country": [
+        "US"
+      ],
+      "retrieved": "2026-11-30",
+      "supports": [
+        {
+          "claim": "The main gas shutoff valve is normally near the gas meter.",
+          "fields": [
+            "where_to_look"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S7",
+      "publisher": "Enbridge Gas",
+      "title": "Heating With Gas | Ontario | Enbridge Gas",
+      "url": "https://www.enbridgegas.com/ontario/using-natural-gas/heating-with-gas",
+      "country": [
+        "CA"
+      ],
+      "retrieved": "2026-11-30",
+      "supports": [
+        {
+          "claim": "Always turn off the power switch before opening your furnace; close the access panel before switching it back on.",
+          "fields": [
+            "how"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S8",
+      "publisher": "Canadian Propane Association",
+      "title": "Wildfires Safety For Propane Users (fact sheet, PDF, 2023)",
+      "url": "https://propane.ca/wp-content/uploads/2023/06/CPA_Wildfires-Safety-Fact-Sheet-2023.pdf",
+      "country": [
+        "CA"
+      ],
+      "retrieved": "2026-11-30",
+      "supports": [
+        {
+          "claim": "\"Any time you smell propane\": flames out; people out, don't go back in until experts say it is safe; propane off if it is safe to do so, at the main supply valve on the tank; call your propane retailer, or fire services if you can't reach them; don't use the system until a qualified inspector checks it. Also: know how and where to shut off the outdoor propane supply and indoor appliances; ask your propane supplier.",
+          "fields": [
+            "how",
+            "where_to_look"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S9",
+      "publisher": "Railroad Commission of Texas, Alternative Fuels Research & Education Division",
+      "title": "Propane Safety Tips for the Home (pamphlet, PDF)",
+      "url": "https://www.rrc.texas.gov/media/rtyfcsh0/homesafehome.pdf",
+      "country": [
+        "US"
+      ],
+      "retrieved": "2026-11-30",
+      "supports": [
+        {
+          "claim": "\"What to do if you smell gas\": put out flames; everyone leaves without using electric switches, appliances, thermostats or telephones; close the gas shutoff valve on the propane tank or cylinder; call your propane supplier and/or fire department from a cellphone or a neighbour's phone; don't reopen the supply valve or re-enter until a technician or emergency personnel say it's safe. Also: know how to shut off the gas supply from your tank; ask your propane supplier if you don't.",
+          "fields": [
+            "how",
+            "where_to_find",
+            "where_to_look"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "publisher": "Mississippi Insurance Department, State Fire Marshal (publisher); written by the Propane Education & Research Council (© 2005, PRC 003121)",
+      "title": "Propane Safety Information (PDF)",
+      "url": "https://www.mid.ms.gov/sfm/pdf/PropaneSafetyInformation.pdf",
+      "country": [
+        "US"
+      ],
+      "retrieved": "2026-11-30",
+      "supports": [
+        {
+          "claim": "\"If you smell gas\": no flames or sparks (put out smoking materials and open flames; don't operate lights, appliances, telephones or cell phones); leave the area immediately, get everyone out; turn off the main gas supply valve on your propane tank if it is safe to do so; from a neighbour's home call your propane retailer, or 911 or the local fire department; don't return until the retailer says it's safe; get the system checked before using appliances.",
+          "fields": [
+            "how"
+          ]
+        }
+      ],
+      "note": "an industry body (PERC) wrote the sheet, and the state fire marshal publishes it."
+    }
+  ]
+}

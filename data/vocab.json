@@ -1,0 +1,999 @@
+{
+  "version": "1.0.0",
+  "about": "Intake keys and labels, defaults, derived keys and display labels. Source: docs/intake-stage1.md (Stage 1 intake), docs/worksheet-spec.md (proposed keys), docs/architecture.md (decisions 2026-12-01). The answers schema in packages/core is built from this file; the validator checks every task, system and emergency condition against it.",
+  "condition_grammar": "A list of conditions, all of which must hold. Each is \"key\" (true), \"!key\" (false), \"key=a,b\" (any of the values), \"!key=a,b\" (none of them), or alternatives joined by \"|\" (any one holds).",
+  "intake": [
+    {
+      "key": "postal_code",
+      "screen": "1",
+      "type": "text",
+      "question": "ZIP / postal code",
+      "required": true,
+      "pattern": "^([A-Za-z]\\d[A-Za-z] ?\\d[A-Za-z]\\d|[A-Za-z]\\d[A-Za-z]|\\d{5}(-\\d{4})?)$",
+      "note": "Required. A Canadian postal code (or its first three characters) means Canada; a 5-digit ZIP means the US."
+    },
+    {
+      "key": "home_type",
+      "screen": "2",
+      "type": "choice",
+      "question": "Home type",
+      "values": [
+        {
+          "value": "detached",
+          "label": "Detached house"
+        },
+        {
+          "value": "townhouse",
+          "label": "Townhouse"
+        },
+        {
+          "value": "condo",
+          "label": "Condo"
+        },
+        {
+          "value": "mobile",
+          "label": "Mobile home"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "default": "detached",
+      "note": "\"Not sure\" counts as detached (old engine default, kept)."
+    },
+    {
+      "key": "year_built",
+      "screen": "3",
+      "type": "choice",
+      "question": "Year built",
+      "values": [
+        {
+          "value": "before_1950",
+          "label": "Before 1950"
+        },
+        {
+          "value": "1950_79",
+          "label": "1950–79"
+        },
+        {
+          "value": "1980_99",
+          "label": "1980–99"
+        },
+        {
+          "value": "2000_14",
+          "label": "2000–14"
+        },
+        {
+          "value": "2015_plus",
+          "label": "2015 or later"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "default": "not_sure"
+    },
+    {
+      "key": "heating_type",
+      "screen": "4",
+      "type": "choice",
+      "question": "Main heating",
+      "values": [
+        {
+          "value": "gas_furnace",
+          "label": "Gas or propane furnace"
+        },
+        {
+          "value": "oil_furnace",
+          "label": "Oil furnace"
+        },
+        {
+          "value": "electric_furnace",
+          "label": "Electric furnace"
+        },
+        {
+          "value": "boiler",
+          "label": "Boiler"
+        },
+        {
+          "value": "heat_pump",
+          "label": "Heat pump"
+        },
+        {
+          "value": "mini_split",
+          "label": "Ductless mini-split"
+        },
+        {
+          "value": "electric_baseboard",
+          "label": "Electric baseboard"
+        },
+        {
+          "value": "radiant_floor",
+          "label": "In-floor heating"
+        },
+        {
+          "value": "wood_stove",
+          "label": "Wood stove"
+        },
+        {
+          "value": "other",
+          "label": "Other"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "default": "not_sure"
+    },
+    {
+      "key": "heating_age",
+      "screen": "4",
+      "type": "choice",
+      "question": "Age of main heating",
+      "values": [
+        {
+          "value": "under_5",
+          "label": "Under 5 years"
+        },
+        {
+          "value": "5_10",
+          "label": "5 to 10 years"
+        },
+        {
+          "value": "10_15",
+          "label": "10 to 15 years"
+        },
+        {
+          "value": "over_15",
+          "label": "Over 15 years"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "default": "not_sure",
+      "note": "Key proposed in the worksheet spec (heating_age)."
+    },
+    {
+      "key": "boiler_fuel",
+      "screen": "4a",
+      "type": "choice",
+      "question": "Boiler fuel",
+      "values": [
+        {
+          "value": "gas",
+          "label": "Gas"
+        },
+        {
+          "value": "oil",
+          "label": "Oil"
+        },
+        {
+          "value": "electric",
+          "label": "Electric"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "default": "not_sure",
+      "shows_if": [
+        "heating_type=boiler"
+      ]
+    },
+    {
+      "key": "cooling_type",
+      "screen": "5",
+      "type": "choice",
+      "question": "Cooling",
+      "values": [
+        {
+          "value": "central_ac",
+          "label": "Central AC"
+        },
+        {
+          "value": "heat_pump",
+          "label": "Heat pump"
+        },
+        {
+          "value": "mini_split",
+          "label": "Mini-split"
+        },
+        {
+          "value": "window",
+          "label": "Window units"
+        },
+        {
+          "value": "evaporative",
+          "label": "Evaporative cooler"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "default": "not_sure"
+    },
+    {
+      "key": "water_heater_type",
+      "screen": "6",
+      "type": "choice",
+      "question": "Water heater",
+      "values": [
+        {
+          "value": "tank_gas",
+          "label": "Gas tank"
+        },
+        {
+          "value": "tank_electric",
+          "label": "Electric tank"
+        },
+        {
+          "value": "tankless_gas",
+          "label": "Gas tankless"
+        },
+        {
+          "value": "tankless_electric",
+          "label": "Electric tankless"
+        },
+        {
+          "value": "heat_pump",
+          "label": "Heat pump"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "default": "not_sure"
+    },
+    {
+      "key": "water_heater_age",
+      "screen": "6",
+      "type": "choice",
+      "question": "Age of water heater",
+      "values": [
+        {
+          "value": "under_5",
+          "label": "Under 5 years"
+        },
+        {
+          "value": "5_10",
+          "label": "5 to 10 years"
+        },
+        {
+          "value": "10_15",
+          "label": "10 to 15 years"
+        },
+        {
+          "value": "over_15",
+          "label": "Over 15 years"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "default": "not_sure",
+      "note": "Key proposed in the worksheet spec (water_heater_age)."
+    },
+    {
+      "key": "foundation",
+      "screen": "7",
+      "type": "choice",
+      "question": "Foundation",
+      "values": [
+        {
+          "value": "finished_basement",
+          "label": "Finished basement"
+        },
+        {
+          "value": "unfinished_basement",
+          "label": "Unfinished basement"
+        },
+        {
+          "value": "crawlspace",
+          "label": "Crawl space"
+        },
+        {
+          "value": "slab",
+          "label": "Slab"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "default": "not_sure"
+    },
+    {
+      "key": "has_sump_pump",
+      "screen": "7a",
+      "type": "bool",
+      "question": "Sump pump",
+      "default": false,
+      "shows_if": [
+        "foundation=finished_basement,unfinished_basement,crawlspace"
+      ]
+    },
+    {
+      "key": "has_backwater_valve",
+      "screen": "7a",
+      "type": "bool",
+      "question": "Backwater valve",
+      "default": false,
+      "shows_if": [
+        "foundation=finished_basement,unfinished_basement,crawlspace"
+      ]
+    },
+    {
+      "key": "has_window_wells",
+      "screen": "7a",
+      "type": "bool",
+      "question": "Window wells",
+      "default": false,
+      "shows_if": [
+        "foundation=finished_basement,unfinished_basement,crawlspace"
+      ]
+    },
+    {
+      "key": "has_french_drain",
+      "screen": "7a",
+      "type": "bool",
+      "question": "French drain",
+      "default": false,
+      "shows_if": [
+        "foundation=finished_basement,unfinished_basement,crawlspace"
+      ]
+    },
+    {
+      "key": "flood",
+      "screen": "8",
+      "type": "choice",
+      "question": "Has your home flooded, or is it in a mapped flood area?",
+      "values": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "default": "not_sure",
+      "feeds": "flood_prone",
+      "note": "\"Not sure\" or no answer counts as yes: the flood_prone climate flag applies."
+    },
+    {
+      "key": "roof_material",
+      "screen": "9",
+      "type": "choice",
+      "question": "Roof",
+      "values": [
+        {
+          "value": "asphalt_shingle",
+          "label": "Asphalt shingle"
+        },
+        {
+          "value": "metal",
+          "label": "Metal"
+        },
+        {
+          "value": "tile_slate",
+          "label": "Tile or slate"
+        },
+        {
+          "value": "wood_shake",
+          "label": "Wood shake"
+        },
+        {
+          "value": "flat",
+          "label": "Flat"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "default": "not_sure"
+    },
+    {
+      "key": "roof_age",
+      "screen": "9",
+      "type": "choice",
+      "question": "Age of roof",
+      "values": [
+        {
+          "value": "under_5",
+          "label": "Under 5 years"
+        },
+        {
+          "value": "5_10",
+          "label": "5 to 10 years"
+        },
+        {
+          "value": "10_15",
+          "label": "10 to 15 years"
+        },
+        {
+          "value": "over_15",
+          "label": "Over 15 years"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "default": "not_sure",
+      "note": "\"Not sure\" uses the build-year estimate (PRODUCT §6.1)."
+    },
+    {
+      "key": "owned_years",
+      "screen": "10",
+      "type": "choice",
+      "question": "How long have you owned the home?",
+      "values": [
+        {
+          "value": "under_1",
+          "label": "Less than 1 year"
+        },
+        {
+          "value": "1_5",
+          "label": "1–5 years"
+        },
+        {
+          "value": "over_5",
+          "label": "More than 5 years"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "default": "not_sure",
+      "note": "Key name proposed here (the intake spec names no key). Feeds First 90 days vs Catch-up (engine spec, stage 2). Old engine: \"not sure\" counted as 1_5."
+    },
+    {
+      "key": "has_wood_fireplace",
+      "screen": "11",
+      "type": "bool",
+      "question": "Wood fireplace",
+      "default": false
+    },
+    {
+      "key": "has_gas_fireplace",
+      "screen": "11",
+      "type": "bool",
+      "question": "Gas fireplace",
+      "default": false
+    },
+    {
+      "key": "has_wood_stove",
+      "screen": "11",
+      "type": "bool",
+      "question": "Wood stove",
+      "default": false
+    },
+    {
+      "key": "has_chimney",
+      "screen": "11",
+      "type": "bool",
+      "question": "Chimney",
+      "default": false
+    },
+    {
+      "key": "has_generator",
+      "screen": "11",
+      "type": "bool",
+      "question": "Generator",
+      "default": false
+    },
+    {
+      "key": "has_humidifier",
+      "screen": "12",
+      "type": "bool",
+      "question": "Whole-house humidifier",
+      "default": false
+    },
+    {
+      "key": "has_dehumidifier",
+      "screen": "12",
+      "type": "bool",
+      "question": "Dehumidifier",
+      "default": false
+    },
+    {
+      "key": "has_radon_system",
+      "screen": "12",
+      "type": "bool",
+      "question": "Radon system",
+      "default": false
+    },
+    {
+      "key": "has_leak_sensors",
+      "screen": "12",
+      "type": "bool",
+      "question": "Water leak sensors",
+      "default": false
+    },
+    {
+      "key": "has_dishwasher",
+      "screen": "13",
+      "type": "bool",
+      "question": "Dishwasher",
+      "default": false
+    },
+    {
+      "key": "has_disposal",
+      "screen": "13",
+      "type": "bool",
+      "question": "Garbage disposal",
+      "default": false
+    },
+    {
+      "key": "has_gas_range",
+      "screen": "13",
+      "type": "bool",
+      "question": "Gas stove",
+      "default": false
+    },
+    {
+      "key": "has_dryer",
+      "screen": "13",
+      "type": "bool",
+      "question": "Clothes dryer",
+      "default": false
+    },
+    {
+      "key": "gas_fuel",
+      "screen": "13a",
+      "type": "choice",
+      "question": "Is your gas natural gas or propane?",
+      "values": [
+        {
+          "value": "natural_gas",
+          "label": "Natural gas"
+        },
+        {
+          "value": "propane",
+          "label": "Propane"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "default": "not_sure",
+      "shows_if": [
+        "has_gas"
+      ],
+      "note": "\"Not sure\" or skipped shows both the gas and the propane rows."
+    },
+    {
+      "key": "has_gutters",
+      "screen": "14",
+      "type": "bool",
+      "question": "Gutters",
+      "default": false
+    },
+    {
+      "key": "has_skylights",
+      "screen": "14",
+      "type": "bool",
+      "question": "Skylights",
+      "default": false
+    },
+    {
+      "key": "has_garage",
+      "screen": "14",
+      "type": "bool",
+      "question": "Attached garage",
+      "default": false
+    },
+    {
+      "key": "has_deck",
+      "screen": "15",
+      "type": "bool",
+      "question": "Deck",
+      "default": false
+    },
+    {
+      "key": "deck_material",
+      "screen": "15",
+      "type": "choice",
+      "question": "Deck material",
+      "values": [
+        {
+          "value": "wood",
+          "label": "Wood"
+        },
+        {
+          "value": "composite",
+          "label": "Composite"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "default": "not_sure",
+      "shows_if": [
+        "has_deck"
+      ]
+    },
+    {
+      "key": "has_porch",
+      "screen": "15",
+      "type": "bool",
+      "question": "Porch",
+      "default": false
+    },
+    {
+      "key": "has_balcony",
+      "screen": "15",
+      "type": "bool",
+      "question": "Balcony",
+      "default": false
+    },
+    {
+      "key": "has_patio",
+      "screen": "15",
+      "type": "bool",
+      "question": "Patio",
+      "default": false
+    },
+    {
+      "key": "patio_material",
+      "screen": "15",
+      "type": "choice",
+      "question": "Patio material",
+      "values": [
+        {
+          "value": "concrete",
+          "label": "Concrete"
+        },
+        {
+          "value": "pavers",
+          "label": "Pavers"
+        },
+        {
+          "value": "stone",
+          "label": "Stone"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "default": "not_sure",
+      "shows_if": [
+        "has_patio"
+      ]
+    },
+    {
+      "key": "has_pergola",
+      "screen": "15",
+      "type": "bool",
+      "question": "Pergola or gazebo",
+      "default": false
+    },
+    {
+      "key": "has_grill",
+      "screen": "15",
+      "type": "bool",
+      "question": "Gas grill",
+      "default": false
+    },
+    {
+      "key": "has_lawn",
+      "screen": "16",
+      "type": "bool",
+      "question": "Lawn or garden",
+      "default": false
+    },
+    {
+      "key": "has_sprinklers",
+      "screen": "16",
+      "type": "bool",
+      "question": "Sprinkler system",
+      "default": false
+    },
+    {
+      "key": "has_fence",
+      "screen": "16",
+      "type": "bool",
+      "question": "Fence",
+      "default": false
+    },
+    {
+      "key": "has_shed",
+      "screen": "16",
+      "type": "bool",
+      "question": "Shed",
+      "default": false
+    },
+    {
+      "key": "has_retaining_wall",
+      "screen": "16",
+      "type": "bool",
+      "question": "Retaining wall",
+      "default": false
+    },
+    {
+      "key": "has_trees_near_house",
+      "screen": "16",
+      "type": "bool",
+      "question": "Trees that could reach the house or power lines",
+      "default": false
+    },
+    {
+      "key": "has_pool",
+      "screen": "17",
+      "type": "bool",
+      "question": "Pool",
+      "default": false
+    },
+    {
+      "key": "has_hot_tub",
+      "screen": "17",
+      "type": "bool",
+      "question": "Hot tub",
+      "default": false
+    },
+    {
+      "key": "water_source",
+      "screen": "17",
+      "type": "choice",
+      "question": "Private well (ticked) or city water",
+      "values": [
+        {
+          "value": "city",
+          "label": "City water"
+        },
+        {
+          "value": "well",
+          "label": "Private well"
+        }
+      ],
+      "default": "city",
+      "note": "Screen 17 tick \"private well\"; unticked means city water."
+    },
+    {
+      "key": "sewer",
+      "screen": "17",
+      "type": "choice",
+      "question": "Septic system (ticked) or city sewer",
+      "values": [
+        {
+          "value": "city",
+          "label": "City sewer"
+        },
+        {
+          "value": "septic",
+          "label": "Septic system"
+        }
+      ],
+      "default": "city",
+      "note": "Screen 17 tick \"septic system\"; unticked means city sewer."
+    },
+    {
+      "key": "first_name",
+      "screen": "first name",
+      "type": "text",
+      "question": "First name",
+      "required": false,
+      "note": "For the PDF cover. Key proposed in the worksheet spec."
+    }
+  ],
+  "never_asked": [
+    {
+      "key": "has_outdoor_tap",
+      "type": "bool",
+      "default_rule": [
+        {
+          "if": "home_type=detached,townhouse,mobile",
+          "value": true
+        },
+        {
+          "if": "home_type=condo",
+          "value": false
+        }
+      ],
+      "note": "Not asked (decided 2026-12-01): houses and townhouses get outdoor tap tasks; condos don't. Mobile homes are treated as houses."
+    },
+    {
+      "key": "has_attic",
+      "type": "bool",
+      "default_rule": [
+        {
+          "if": "home_type=detached,townhouse,mobile",
+          "value": true
+        },
+        {
+          "if": "home_type=condo",
+          "value": false
+        }
+      ],
+      "note": "Not asked (decided 2026-12-01), same rule as outdoor taps."
+    },
+    {
+      "key": "has_softener",
+      "type": "bool",
+      "default": false,
+      "note": "Not asked: equipment-specific tasks are left out (decision 4)."
+    },
+    {
+      "key": "has_water_filter",
+      "type": "bool",
+      "default": false,
+      "note": "Not asked: equipment-specific tasks are left out (decision 4)."
+    },
+    {
+      "key": "siding_material",
+      "type": "choice",
+      "values": [
+        "vinyl",
+        "aluminum",
+        "wood",
+        "brick",
+        "stucco",
+        "fibre_cement",
+        "not_sure"
+      ],
+      "default": "not_sure",
+      "note": "Not asked: siding-specific tasks are left out; general how steps show (decision 4)."
+    },
+    {
+      "key": "driveway_material",
+      "type": "choice",
+      "values": [
+        "asphalt",
+        "concrete",
+        "gravel",
+        "none",
+        "not_sure"
+      ],
+      "default": "not_sure",
+      "note": "Not asked: \"not sure\" (decision 4)."
+    },
+    {
+      "key": "ventilation",
+      "type": "choice",
+      "values": [
+        "hrv",
+        "erv",
+        "none",
+        "not_sure"
+      ],
+      "default": "not_sure",
+      "note": "Not asked: HRV/ERV tasks are left out; general how steps show (decision 4)."
+    }
+  ],
+  "derived": [
+    {
+      "key": "country",
+      "type": "choice",
+      "values": [
+        "CA",
+        "US"
+      ],
+      "rule": "From the postal code shape: letter-digit-letter means CA; 5 digits means US."
+    },
+    {
+      "key": "province",
+      "type": "choice",
+      "values": [
+        "AB",
+        "BC",
+        "MB",
+        "NB",
+        "NL",
+        "NS",
+        "NT",
+        "NU",
+        "ON",
+        "PE",
+        "QC",
+        "SK",
+        "YT"
+      ],
+      "rule": "Canadian buyers only: the province of the postal code (data/places.json)."
+    },
+    {
+      "key": "has_gas",
+      "type": "bool",
+      "rule": "Any gas appliance: heating_type=gas_furnace, or boiler with boiler_fuel=gas, or water_heater_type=tank_gas or tankless_gas, or has_gas_fireplace, or has_gas_range. The gas grill doesn't count (intake spec 13a)."
+    },
+    {
+      "key": "has_forced_air",
+      "type": "bool",
+      "rule": "Ducted air: heating_type=gas_furnace, oil_furnace or electric_furnace, or heat_pump, or cooling_type=central_ac. Exact rule to be confirmed in the engine spec (stage 2)."
+    },
+    {
+      "key": "fuel_burning_heat",
+      "type": "bool",
+      "rule": "heating_type=gas_furnace or oil_furnace or wood_stove, or boiler with boiler_fuel gas, oil or not sure (old engine: boiler fuel \"not sure\" counts as fuel-burning). Exact rule to be confirmed in the engine spec."
+    },
+    {
+      "key": "has_co_source",
+      "type": "bool",
+      "rule": "Anything that burns fuel: fuel_burning_heat, a gas water heater, gas fireplace, gas stove, wood fireplace or wood stove, generator, or attached garage. Exact rule to be confirmed in the engine spec."
+    }
+  ],
+  "categories": {
+    "heating_cooling": "Heating & cooling",
+    "water_plumbing": "Water & plumbing",
+    "foundation_structure": "Foundation & structure",
+    "roof_gutters": "Roof & gutters",
+    "exterior": "Exterior",
+    "outdoor_living": "Outdoor living",
+    "yard_grounds": "Yard & grounds",
+    "electrical_safety": "Electrical & safety",
+    "appliances_garage": "Appliances & garage",
+    "climate_risks": "Climate risks"
+  },
+  "climate_flags": {
+    "hard_freeze": "Hard freezes",
+    "heavy_snow": "Heavy snow",
+    "freeze_thaw": "Freeze-thaw cycles",
+    "ice_dam_risk": "Ice dams",
+    "heavy_rain": "Heavy rain",
+    "high_humidity": "High humidity",
+    "flood_prone": "Flooding",
+    "hail_prone": "Hail",
+    "hurricane_prone": "Hurricanes",
+    "high_wind": "High winds",
+    "tornado_prone": "Tornadoes",
+    "extreme_heat": "Extreme heat",
+    "drought": "Drought",
+    "wildfire_risk": "Wildfire",
+    "termite_zone": "Termites",
+    "radon_zone": "Radon"
+  },
+  "seasons": [
+    "heating",
+    "cooling",
+    "humid",
+    "year"
+  ],
+  "after_events": [
+    "flood",
+    "freeze_warning",
+    "hailstorm",
+    "heavy_rain",
+    "heavy_snow",
+    "high_wind",
+    "power_outage",
+    "wildfire_smoke"
+  ],
+  "anchors_extra": [
+    "flexible"
+  ],
+  "who": [
+    "DIY",
+    "Pro",
+    "DIY or Pro"
+  ],
+  "frequencies": [
+    "once",
+    "yearly",
+    "twice_yearly",
+    "every_n_years",
+    "monthly",
+    "as_needed"
+  ]
+}

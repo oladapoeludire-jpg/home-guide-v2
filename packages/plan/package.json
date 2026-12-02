@@ -1,0 +1,11 @@
+{
+  "name": "@homeguide/plan",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Plan format: the one fixed, versioned schema between the engine and everything else.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./plan.schema.json": "./plan.schema.json"
+  }
+}

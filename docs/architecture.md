@@ -50,9 +50,9 @@ Read-only files. The engine reads them; nothing in the product writes to them. B
 | `data/climate/lookup.json` | 36,330 places (1,643 FSAs, 33,791 ZCTAs, 896 ZIP3 fallbacks): 16 flags, 13 dates, confidence, "estimated" mark, in the short string format. `version: step8b` | Exists. **Step 9 overlay built** (`scripts/climate/full/fix_step9.py`, approved 2026-12-01): `version: step9` adds a frost group per place (r / s / n / ?), the date value `----` (doesn't happen here), the hot-place heating rule, borrowed monthly normals and the US termite flag. Applied 2026-12-01; see [climate-step9.md](../data/review/climate-step9.md). |
 | `data/systems.json` | 14 systems: typical life, life text, status rule, tips, sources | Exists. Ready. |
 | `data/costs/whats-coming-sources.json` | What's coming replacement-cost ranges. `pdf_low`, `pdf_high` and `pdf_note` are what the PDF shows | Exists. A sources report; the engine reads its `pdf_*` fields directly (decided). |
-| `data/places.json` | Short place name per postal code ("near Calgary, AB"), with the province or state fallback | **[new]** Only the raw GeoNames files exist, outside the repo, in `~/home-guide-climate-raw/geonames/`. A build tool makes this file (see Block 6). |
-| `data/emergency.json` | Shutoff rows, "who to call" rows and contractor trades, each with its "shows when" rule and sources S1–S10 in the house source format | **[new]** The rows and sources exist only as prose and tables in [worksheet-spec.md](worksheet-spec.md). |
-| `data/vocab.json` | Every intake key and its allowed values, safe defaults, derived keys (how `has_forced_air`, `has_gas` and the like are worked out), category labels ("Heating & cooling"), province and state codes | **[new]** Today the key list is only in `data/raw/old-reference/conditions.json` (read-only, old project) and [intake-stage1.md](intake-stage1.md). Category labels exist only in the old project. |
+| `data/places.json` | Short place name per postal code ("near Calgary, AB"), with the province or state fallback | **Done (stage 1):** built by `scripts/places/build_places.py` from GeoNames; 83 names listed in `data/review/places-review.md` for a person to check. |
+| `data/emergency.json` | Shutoff rows, "who to call" rows and contractor trades, each with its "shows when" rule and sources S1–S10 in the house source format | **Done (stage 1):** copied word for word from [worksheet-spec.md](worksheet-spec.md), with sources S1–S10; a test checks the wording on every run. |
+| `data/vocab.json` | Every intake key and its allowed values, safe defaults, derived keys (how `has_forced_air`, `has_gas` and the like are worked out), category labels ("Heating & cooling"), province and state codes | **Done (stage 1):** from the intake spec; derived-key rules for `has_forced_air`, `fuel_burning_heat` and `has_co_source` are proposals for the stage 2 engine spec. |
 
 ### What stays in `data/` but the engine never reads
 
@@ -70,7 +70,7 @@ Read-only files. The engine reads them; nothing in the product writes to them. B
 
 ### The data validator
 
-Today `scripts/validate.mjs` checks task sources only. The full validator adds:
+Built in engine stage 1 (`packages/core/src/validate/validate.ts`, run with `npm run validate`; it replaced `scripts/validate.mjs`). It checks:
 
 - **Tasks:** every field present with the right type. Ids are unique. `frequency` is one of the six values, and `every_years` is set exactly when it's `every_n_years`.
 - **Condition keys and values** (including `!` negation, `|` "any of" and comma lists) are all in `data/vocab.json`, in `conditions`, in timing `if` rules and in how-step `if` rules.
@@ -81,7 +81,7 @@ Today `scripts/validate.mjs` checks task sources only. The full validator adds:
 - **Costs:** every engine-read range has low ≤ high and a currency, or a "Costs vary widely" note instead.
 - **Places:** every lookup key has a place name or a province/state fallback, and no name is left with brackets.
 - **Emergency:** every row has at least one source matching the source schema, and every "shows when" key is in the vocabulary.
-- **Sources:** everything `validate.mjs` checks now.
+- **Sources:** everything the old `scripts/validate.mjs` checked.
 - **Failure rules:** errors stop the build. Warnings (such as tasks with zero verified sources) are printed, not failed, as today.
 
 ---
@@ -213,7 +213,7 @@ Scripts that make or check Data. They run on the Mac by hand, never in the produ
 | `scripts/places/` | builds `data/places.json` from GeoNames with the approved shortening rule, and writes a list of names the rule can't handle for review | **[new]** |
 | `scripts/emergency/` or by hand | turns the worksheet spec's Emergency tables into `data/emergency.json` | **[new]** A one-time hand edit from the worksheet spec (decided), guarded by a test that compares it word for word with the worksheet spec on every run (decided). |
 | data pack | copies the engine-read files into the core package with a manifest (file, size, sha256) and works out `data_version` | **[new]** |
-| data validator | the checks listed under Block 1 | Today `scripts/validate.mjs` (sources only). Moves into the core package (see below). |
+| data validator | the checks listed under Block 1 | **Done (stage 1):** `packages/core/src/validate/`, `npm run validate`. |
 | `scripts/checks/frost_free_check.py` | prints the frost-free and season-fallback counts in `data/review/frost-free-termites.md` | **[new, 2026-12-01]** Report only: reads the lookup and provenance, imports nothing from the climate build, changes no data. |
 
 ---
@@ -264,11 +264,11 @@ Package names stay neutral (`plan`, `core`) for launch; a Sustane name is decide
 | `data/climate/provenance.jsonl.gz`, `points_override.json`, `SUMMARY-COVERAGE.md` | Build tools' inputs and evidence | Stay. Not packed. |
 | Emergency tables in `docs/worksheet-spec.md` | Data | Become `data/emergency.json`, written by hand (decided). |
 | GeoNames in `~/home-guide-climate-raw/geonames/` | Build tools | Become `data/places.json` through `scripts/places/`. |
-| `scripts/validate.mjs` | Build tools | Moves into `packages/core/src/validate/` and grows into the full validator. One root command (`npm run validate`) runs it. |
+| `scripts/validate.mjs` | Build tools | **Done (stage 1):** moved into `packages/core/src/validate/` as the full validator (`npm run validate`). |
 | `scripts/climate/full/` | Build tools | Unchanged. |
 | `scripts/climate/*.py` (pilot and Step 7 reports), `scripts/climate/README.md` | Build tools | Unchanged unless you choose a tidy below. |
 | `docs/` | — | Stays. `worksheet-spec.md` and `intake-stage1.md` remain the specs for the workbook writer and the form. |
-| `README.md` folder layout | — | Out of date (lists only `data/raw`, `data/tasks` and `inventory.mjs`). Rewrite when the moves happen. |
+| `README.md` folder layout | — | Rewritten in stage 1. |
 | `CLAUDE.md` | — | Add the block rules once you approve this plan. |
 
 ### One-off scripts and files to tidy (proposals; you decide)

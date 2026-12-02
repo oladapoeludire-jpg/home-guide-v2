@@ -23,6 +23,10 @@ Answers + postal-code climate -> matching tasks with dates -> one plan -> writer
 ## Stack
 Vercel, Supabase (the Dave project), Stripe, Resend.
 
+## Blocks (docs/architecture.md)
+- Data (data/) -> Engine (packages/core, pure: no network, clock, randomness or Claude) -> Plan (packages/plan, versioned) -> Writers (plan only; Claude API only here, for short notes) -> Website.
+- data/ and scripts/climate/ never move. Run `npm test` and `npm run validate` before committing data or engine changes.
+
 ## Working rules
 - Dapo directs, Claude builds. One step at a time.
 - Fresh code only. Do not copy code from the old guide project.

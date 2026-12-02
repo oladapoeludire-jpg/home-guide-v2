@@ -7,14 +7,32 @@ This is a fresh build. The only thing carried over from the old guide project is
 ## Folder layout
 
 ```
-data/
-  raw/            Read-only originals from the old project (never edit)
-    old-tasks/      Old task list, one JSON file per category
-    old-reference/  climate_flags.json and conditions.json (vocabulary the tasks use)
-    old-review/     Earlier task review (CSV and Excel)
-    MANIFEST.txt    sha256 and size of every raw file
-  tasks/          Working copy of the task list; fixes go here
-scripts/
-  inventory.mjs   Throwaway check: counts, fields, duplicate ids (node scripts/inventory.mjs)
-CLAUDE.md         Project brief and working rules
+data/               Data block: read-only files the engine reads, plus evidence and review reports
+  tasks/              Task list, one JSON file per category
+  climate/            Climate lookup (lookup.json, version step9), provenance, termite bands
+  costs/              What's coming cost sources; lifespan sources
+  systems.json        Typical lifespans (My home, What's coming)
+  vocab.json          Intake keys, labels, defaults and derived keys
+  emergency.json      Emergency tab rows and Contractors trades (word for word from the worksheet spec)
+  places.json         Place names for the City line (from GeoNames)
+  schema/             House source format
+  review/             Step reports and decisions (not read by the product)
+  raw/                Read-only originals from the old project (never edit)
+packages/
+  plan/               Plan format: plan.schema.json (v1.0.0), types, validatePlan()
+  core/               Engine, data loader, answers schema, data validator, pack step
+scripts/            Build tools (never run in the product): climate/, places/, checks/
+docs/               Specs and the architecture plan (docs/architecture.md)
+CLAUDE.md           Project brief and working rules
+```
+
+## Commands
+
+Node 24 or later (runs the TypeScript directly). After `npm install`:
+
+```
+npm test            # all tests (engine stub, data validator, emergency wording, pack step, plan format)
+npm run validate    # check every data file (exit 1 on errors)
+npm run typecheck   # TypeScript check
+npm run pack-data   # copy the engine data into packages/core/data-packed/ with a manifest
 ```

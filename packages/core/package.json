@@ -1,0 +1,13 @@
+{
+  "name": "@homeguide/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Data, engine and answers schema. Pure engine: buildPlan(answers, data, asOf) -> plan.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@homeguide/plan": "1.0.0"
+  }
+}

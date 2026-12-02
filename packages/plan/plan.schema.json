@@ -1,0 +1,892 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://homeguide.local/plan.schema.json",
+  "title": "Home Maintenance Guide plan",
+  "description": "The one fixed schema between the engine and everything else (docs/architecture.md, Block 3). Writers read only this. It is self-contained: every text a writer shows is already resolved here. Version 1.0.0; see CHANGELOG.md.",
+  "type": "object",
+  "required": [
+    "meta",
+    "home",
+    "units",
+    "climate",
+    "tasks",
+    "after_storm",
+    "systems",
+    "emergency",
+    "credits"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": [
+        "plan_version",
+        "engine_version",
+        "data_version",
+        "lookup_version",
+        "answers_version",
+        "as_of"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "plan_version": {
+          "const": "1.0.0",
+          "description": "This schema's version."
+        },
+        "engine_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "data_version": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{12}$",
+          "description": "Short hash of the packed data manifest."
+        },
+        "lookup_version": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The climate lookup's own version, e.g. step9."
+        },
+        "answers_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date",
+          "description": "The engine's 'today' (an input, never the clock)."
+        }
+      }
+    },
+    "home": {
+      "type": "object",
+      "required": [
+        "first_name",
+        "postal_code",
+        "lookup_key",
+        "country",
+        "province_state",
+        "place_name",
+        "home_type",
+        "year_built",
+        "answers"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "first_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "postal_code": {
+          "type": "string",
+          "description": "As the buyer typed it, normalised (upper case, one space in Canadian codes)."
+        },
+        "lookup_key": {
+          "type": "string",
+          "pattern": "^([A-Z]\\d[A-Z]|\\d{5}|\\d{3}\\*)$"
+        },
+        "country": {
+          "enum": [
+            "CA",
+            "US"
+          ]
+        },
+        "province_state": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Z]{2}$"
+        },
+        "place_name": {
+          "type": "object",
+          "required": [
+            "text",
+            "kind"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 2,
+              "description": "What the City line shows, e.g. 'near Calgary, AB' or 'in Nunavut'."
+            },
+            "kind": {
+              "enum": [
+                "near",
+                "in"
+              ]
+            }
+          }
+        },
+        "home_type": {
+          "enum": [
+            "detached",
+            "townhouse",
+            "condo",
+            "mobile"
+          ]
+        },
+        "year_built": {
+          "enum": [
+            "before_1950",
+            "1950_79",
+            "1980_99",
+            "2000_14",
+            "2015_plus",
+            "not_sure"
+          ]
+        },
+        "answers": {
+          "type": "object",
+          "description": "Every intake answer after safe defaults, plus derived keys. Values are strings or booleans.",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "boolean"
+            ]
+          }
+        }
+      }
+    },
+    "units": {
+      "type": "object",
+      "required": [
+        "currency",
+        "currency_label",
+        "temperature",
+        "date_format"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "currency": {
+          "enum": [
+            "CAD",
+            "USD"
+          ]
+        },
+        "currency_label": {
+          "enum": [
+            "Cost (CAD)",
+            "Cost (USD)"
+          ]
+        },
+        "temperature": {
+          "enum": [
+            "C",
+            "F"
+          ]
+        },
+        "date_format": {
+          "const": "mmm d, yyyy"
+        }
+      }
+    },
+    "climate": {
+      "type": "object",
+      "required": [
+        "lookup_key",
+        "confidence",
+        "frost_group",
+        "frost_estimated",
+        "flags",
+        "unknown_flags",
+        "dates"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "lookup_key": {
+          "type": "string"
+        },
+        "confidence": {
+          "enum": [
+            "normal",
+            "low",
+            "fallback"
+          ]
+        },
+        "frost_group": {
+          "enum": [
+            "regular",
+            "some_years",
+            "never",
+            "unknown"
+          ]
+        },
+        "frost_estimated": {
+          "type": "boolean"
+        },
+        "flags": {
+          "type": "array",
+          "description": "Climate flags that apply here (yes in the lookup, or set from the answers, e.g. flood).",
+          "items": {
+            "$ref": "#/$defs/flag"
+          }
+        },
+        "unknown_flags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/flag"
+          }
+        },
+        "dates": {
+          "type": "object",
+          "description": "Every lookup date by name: MM-DD, 'none' (doesn't happen here) or null (unknown).",
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(\\d{2}-\\d{2}|none)$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/task"
+      }
+    },
+    "after_storm": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/after_storm_task"
+      }
+    },
+    "systems": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/system"
+      }
+    },
+    "emergency": {
+      "type": "object",
+      "required": [
+        "shutoffs",
+        "who_to_call",
+        "trades"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "shutoffs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/shutoff"
+          }
+        },
+        "who_to_call": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/call"
+          }
+        },
+        "trades": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 2
+          }
+        }
+      }
+    },
+    "credits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "text",
+          "links"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 5
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "label",
+                "url"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "pattern": "^https://"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "mmdd": {
+      "type": "string",
+      "pattern": "^(0[1-9]|1[0-2])(0[1-9]|[12]\\d|3[01])$"
+    },
+    "flag": {
+      "type": "object",
+      "required": [
+        "name",
+        "label"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "publisher",
+        "title",
+        "url"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "publisher": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        }
+      }
+    },
+    "cost": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "low",
+            "high",
+            "currency",
+            "label",
+            "estimate"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "low": {
+              "type": "number",
+              "minimum": 0
+            },
+            "high": {
+              "type": "number",
+              "minimum": 0
+            },
+            "currency": {
+              "enum": [
+                "CAD",
+                "USD"
+              ]
+            },
+            "label": {
+              "type": "string"
+            },
+            "estimate": {
+              "type": "boolean"
+            }
+          }
+        }
+      ]
+    },
+    "task": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "category",
+        "category_label",
+        "why",
+        "how",
+        "how_short",
+        "minutes",
+        "who",
+        "cost",
+        "frequency",
+        "every_years",
+        "repeat_rule",
+        "priority",
+        "safety",
+        "condo_note",
+        "sources",
+        "plan_dates",
+        "season_windows",
+        "due_month_label",
+        "task_url"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3
+        },
+        "category": {
+          "type": "string"
+        },
+        "category_label": {
+          "type": "string"
+        },
+        "why": {
+          "type": "string"
+        },
+        "how": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Steps with their 'if' rules already resolved."
+        },
+        "how_short": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "minutes": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "who": {
+          "enum": [
+            "DIY",
+            "Pro",
+            "DIY or Pro"
+          ]
+        },
+        "cost": {
+          "$ref": "#/$defs/cost"
+        },
+        "frequency": {
+          "enum": [
+            "once",
+            "yearly",
+            "twice_yearly",
+            "every_n_years",
+            "monthly"
+          ]
+        },
+        "every_years": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 2
+        },
+        "repeat_rule": {
+          "type": "string",
+          "description": "As the workbook's Repeat rule column shows it, e.g. 'Climate event', 'Every 365 days'."
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "safety": {
+          "type": "boolean"
+        },
+        "condo_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "plan_dates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/date"
+          },
+          "minItems": 1,
+          "maxItems": 2
+        },
+        "season_windows": {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "start",
+              "end"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "start": {
+                "$ref": "#/$defs/mmdd"
+              },
+              "end": {
+                "$ref": "#/$defs/mmdd"
+              }
+            }
+          }
+        },
+        "due_month_label": {
+          "type": "string"
+        },
+        "task_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^https://"
+        }
+      }
+    },
+    "after_storm_task": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "category",
+        "category_label",
+        "why",
+        "how",
+        "how_short",
+        "minutes",
+        "who",
+        "cost",
+        "event",
+        "priority",
+        "safety",
+        "condo_note",
+        "sources",
+        "task_url"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3
+        },
+        "category": {
+          "type": "string"
+        },
+        "category_label": {
+          "type": "string"
+        },
+        "why": {
+          "type": "string"
+        },
+        "how": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "how_short": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "minutes": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "who": {
+          "enum": [
+            "DIY",
+            "Pro",
+            "DIY or Pro"
+          ]
+        },
+        "cost": {
+          "$ref": "#/$defs/cost"
+        },
+        "event": {
+          "type": "string",
+          "description": "What triggers it, e.g. heavy_snow, freeze_warning."
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "safety": {
+          "type": "boolean"
+        },
+        "condo_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "task_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^https://"
+        }
+      }
+    },
+    "system": {
+      "type": "object",
+      "required": [
+        "row",
+        "system_id",
+        "label",
+        "plan_year",
+        "plan_source",
+        "life_low",
+        "life_high",
+        "life_text",
+        "watch_at_least",
+        "status",
+        "status_text",
+        "tip",
+        "cost"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "row": {
+          "enum": [
+            "heating",
+            "air_conditioning",
+            "water_heater",
+            "roof",
+            "sump_pump"
+          ]
+        },
+        "system_id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string",
+          "description": "e.g. 'Heating: gas furnace'."
+        },
+        "plan_year": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "plan_source": {
+          "enum": [
+            "You told us",
+            "Estimated from year built",
+            null
+          ]
+        },
+        "life_low": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "life_high": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "life_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "watch_at_least": {
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "OK",
+            "Watch",
+            "Plan to replace",
+            null
+          ],
+          "description": "As of meta.as_of. Null when there's no figure on record."
+        },
+        "status_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tip": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cost": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "low",
+                "high",
+                "open_ended",
+                "currency",
+                "note"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "low": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "high": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "open_ended": {
+                  "type": "boolean"
+                },
+                "currency": {
+                  "enum": [
+                    "CAD",
+                    "USD"
+                  ]
+                },
+                "note": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "shutoff": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "how",
+        "where_to_look",
+        "sources"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "how": {
+          "type": "string"
+        },
+        "where_to_look": {
+          "type": "string",
+          "description": "Includes the condo line where it applies."
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        }
+      }
+    },
+    "call": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "number",
+        "where_to_find",
+        "extra_blanks"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "number": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Pre-filled number (only 911); utility numbers are never filled in."
+        },
+        "where_to_find": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "extra_blanks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
