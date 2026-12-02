@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://homeguide.local/plan.schema.json",
   "title": "Home Maintenance Guide plan",
-  "description": "The one fixed schema between the engine and everything else (docs/architecture.md, Block 3). Writers read only this. It is self-contained: every text a writer shows is already resolved here. Version 1.1.0; see CHANGELOG.md.",
+  "description": "The one fixed schema between the engine and everything else (docs/architecture.md, Block 3). Writers read only this. It is self-contained: every text a writer shows is already resolved here. Version 1.2.0; see CHANGELOG.md.",
   "type": "object",
   "required": [
     "meta",
@@ -30,7 +30,7 @@
       "additionalProperties": false,
       "properties": {
         "plan_version": {
-          "const": "1.1.0",
+          "const": "1.2.0",
           "description": "This schema's version."
         },
         "engine_version": {
@@ -327,6 +327,62 @@
                 "url": {
                   "type": "string",
                   "pattern": "^https://"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "checklist": {
+      "type": "object",
+      "required": [
+        "title",
+        "items"
+      ],
+      "additionalProperties": false,
+      "description": "1.2.0: the First 90 days (owned less than a year) or Catch-up checklist: one-time items for the PDF.",
+      "properties": {
+        "title": {
+          "enum": [
+            "First 90 days",
+            "Catch-up checklist"
+          ]
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "title",
+              "minutes",
+              "note",
+              "safety",
+              "sources"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "minutes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "note": {
+                "type": "string"
+              },
+              "safety": {
+                "type": "boolean"
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/source"
                 }
               }
             }

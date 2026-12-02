@@ -1,11 +1,11 @@
-// Plan format v1.1.0: the one fixed schema between the engine and everything else.
+// Plan format v1.2.0: the one fixed schema between the engine and everything else.
 // The JSON Schema (plan.schema.json) is the source of truth; these types mirror it for TypeScript code.
 import { readFileSync } from 'node:fs';
 import { checkSchema, type Schema } from './schema-check.ts';
 
 export { checkSchema, realDate, type Schema } from './schema-check.ts';
 
-export const PLAN_VERSION = '1.1.0';
+export const PLAN_VERSION = '1.2.0';
 /** Major versions a writer built for this package accepts. */
 export const PLAN_MAJOR = 1;
 
@@ -50,7 +50,7 @@ export interface Shutoff { id: string; label: string; how: string; where_to_look
 export interface Call { id: string; label: string; number: string | null; where_to_find: string | null; extra_blanks: string[] }
 
 export interface Plan {
-  meta: { plan_version: '1.1.0'; engine_version: string; data_version: string; lookup_version: string; answers_version: string; as_of: DateString };
+  meta: { plan_version: '1.2.0'; engine_version: string; data_version: string; lookup_version: string; answers_version: string; as_of: DateString };
   home: {
     first_name: string | null; postal_code: string; lookup_key: string; country: Country; province_state: string | null;
     place_name: { text: string; kind: 'near' | 'in' };
@@ -68,6 +68,8 @@ export interface Plan {
   systems: PlanSystem[];
   emergency: { shutoffs: Shutoff[]; who_to_call: Call[]; trades: string[] };
   credits: { text: string; links: { label: string; url: string }[] }[];
+  /** 1.2.0 */
+  checklist?: { title: 'First 90 days' | 'Catch-up checklist'; items: { id: string; title: string; minutes: number; note: string; safety: boolean; sources: SourceRef[] }[] };
 }
 
 /** Check a plan against plan.schema.json. Returns a list of problems (empty when valid). */

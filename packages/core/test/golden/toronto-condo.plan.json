@@ -1,8 +1,8 @@
 {
   "meta": {
-    "plan_version": "1.1.0",
-    "engine_version": "0.4.0",
-    "data_version": "6533765b3938",
+    "plan_version": "1.2.0",
+    "engine_version": "0.5.0",
+    "data_version": "4f34dbce5baf",
     "lookup_version": "step9",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
@@ -3066,6 +3066,62 @@
       "Electrician",
       "Heating and cooling",
       "Condo manager or board"
+    ]
+  },
+  "checklist": {
+    "title": "First 90 days",
+    "items": [
+      {
+        "id": "find-water-shutoff",
+        "title": "Find and label your main water shutoff",
+        "minutes": 10,
+        "note": "Find it now so you're not searching during a leak. It's where the main water line comes into the house. Hang a tag on it.",
+        "safety": false,
+        "sources": [
+          {
+            "publisher": "FEMA (Ready.gov)",
+            "title": "Safety Skills | Ready.gov",
+            "url": "https://www.ready.gov/safety-skills"
+          },
+          {
+            "publisher": "Public Safety Canada (Get Prepared)",
+            "title": "Power outages - Get prepared - Canada.ca",
+            "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/power-outages/how-prepare.html"
+          }
+        ]
+      },
+      {
+        "id": "panel-labels",
+        "title": "Check your electrical panel labels are accurate",
+        "minutes": 20,
+        "note": "Builder labels are often vague. With a helper, switch breakers off one at a time and fix the labels.",
+        "safety": false,
+        "sources": []
+      },
+      {
+        "id": "water-heater-breaker",
+        "title": "Find the water heater breaker",
+        "minutes": 5,
+        "note": "Write the breaker number on the My home tab of your Sheet.",
+        "safety": false,
+        "sources": []
+      },
+      {
+        "id": "record-model-numbers",
+        "title": "Record model numbers and your filter size",
+        "minutes": 30,
+        "note": "Fill in the My home tab of your Sheet. It makes buying parts and booking service much faster.",
+        "safety": false,
+        "sources": []
+      },
+      {
+        "id": "condo-bylaws",
+        "title": "Read your condo bylaws",
+        "minutes": 30,
+        "note": "Find out who maintains the roof, siding, windows, landscaping and snow removal.",
+        "safety": false,
+        "sources": []
+      }
     ]
   },
   "credits": [

@@ -130,6 +130,11 @@ export interface CostsFile {
   [k: string]: unknown;
 }
 
+export interface ChecklistItem {
+  id: string; title: string; minutes: number; note: string; conditions: Condition[]; safety: boolean; sources: Record<string, unknown>[];
+}
+export interface Checklists { version: string; titles: { first_90_days: string; catch_up: string }; items: ChecklistItem[]; [k: string]: unknown }
+
 export interface ManifestEntry { path: string; sha256: string; bytes: number }
 
 export interface Data {
@@ -142,4 +147,5 @@ export interface Data {
   costs: CostsFile;
   places: Places;
   emergency: Emergency;
+  checklists: Checklists;
 }

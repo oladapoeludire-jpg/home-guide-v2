@@ -1,8 +1,8 @@
 {
   "meta": {
-    "plan_version": "1.1.0",
-    "engine_version": "0.4.0",
-    "data_version": "6533765b3938",
+    "plan_version": "1.2.0",
+    "engine_version": "0.5.0",
+    "data_version": "4f34dbce5baf",
     "lookup_version": "step9",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
@@ -4540,6 +4540,102 @@
       "Well and pump service",
       "Chimney sweep",
       "Garage door"
+    ]
+  },
+  "checklist": {
+    "title": "Catch-up checklist",
+    "items": [
+      {
+        "id": "find-water-shutoff",
+        "title": "Find and label your main water shutoff",
+        "minutes": 10,
+        "note": "Find it now so you're not searching during a leak. It's where the main water line comes into the house. Hang a tag on it.",
+        "safety": false,
+        "sources": [
+          {
+            "publisher": "FEMA (Ready.gov)",
+            "title": "Safety Skills | Ready.gov",
+            "url": "https://www.ready.gov/safety-skills"
+          },
+          {
+            "publisher": "Public Safety Canada (Get Prepared)",
+            "title": "Power outages - Get prepared - Canada.ca",
+            "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/power-outages/how-prepare.html"
+          }
+        ]
+      },
+      {
+        "id": "panel-labels",
+        "title": "Check your electrical panel labels are accurate",
+        "minutes": 20,
+        "note": "Builder labels are often vague. With a helper, switch breakers off one at a time and fix the labels.",
+        "safety": false,
+        "sources": []
+      },
+      {
+        "id": "furnace-switch-gas-shutoff",
+        "title": "Find the furnace switch and the main gas valve",
+        "minutes": 10,
+        "note": "The main gas valve is usually near the gas meter. Write down where each one is on the Emergency tab of your Sheet.",
+        "safety": true,
+        "sources": [
+          {
+            "publisher": "Public Safety Canada (Get Prepared)",
+            "title": "Make an Emergency Plan - Canada.ca",
+            "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/make-plan.html"
+          },
+          {
+            "publisher": "Enbridge Gas",
+            "title": "Heating With Gas | Ontario | Enbridge Gas",
+            "url": "https://www.enbridgegas.com/ontario/using-natural-gas/heating-with-gas"
+          },
+          {
+            "publisher": "PG&E",
+            "title": "Gas Safety | PG&E",
+            "url": "https://www.pge.com/en/outages-and-safety/safety/gas-safety.html"
+          }
+        ]
+      },
+      {
+        "id": "water-heater-breaker",
+        "title": "Find the water heater breaker",
+        "minutes": 5,
+        "note": "Write the breaker number on the My home tab of your Sheet.",
+        "safety": false,
+        "sources": []
+      },
+      {
+        "id": "record-model-numbers",
+        "title": "Record model numbers and your filter size",
+        "minutes": 30,
+        "note": "Fill in the My home tab of your Sheet. It makes buying parts and booking service much faster.",
+        "safety": false,
+        "sources": []
+      },
+      {
+        "id": "co-alarm-every-level",
+        "title": "Make sure there's a working CO alarm on every level",
+        "minutes": 10,
+        "note": "Put one outside each sleeping area. Fuel-burning appliances can leak carbon monoxide.",
+        "safety": true,
+        "sources": [
+          {
+            "publisher": "Government of Ontario",
+            "title": "Carbon monoxide safety",
+            "url": "https://www.ontario.ca/page/carbon-monoxide-safety"
+          },
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "Carbon-Monoxide-Questions-and-Answers",
+            "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers"
+          },
+          {
+            "publisher": "Health Canada",
+            "title": "Carbon monoxide: Preventing exposure",
+            "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html"
+          }
+        ]
+      }
     ]
   },
   "credits": [

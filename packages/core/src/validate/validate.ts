@@ -279,13 +279,46 @@ export function checkEmergency(data: Data, sourceSchema: Schema): string[] {
   return errs;
 }
 
+// ------------------------------------------------------------------ checklists and notes
+export function checkChecklists(data: Data, sourceSchema: Schema): string[] {
+  const errs: string[] = [];
+  const keys = vocabKeys(data.vocab);
+  const schema = structuredClone(sourceSchema) as any;
+  schema.properties.supports.items.properties.fields.items.pattern = '^(title|note)$';
+  const ids = new Set<string>();
+  for (const it of data.checklists?.items ?? []) {
+    const w = `checklist ${it.id}`;
+    if (ids.has(it.id)) errs.push(`${w}: id appears twice`);
+    ids.add(it.id);
+    if (!it.title || !it.note) errs.push(`${w}: title and note are needed`);
+    if (!(Number.isInteger(it.minutes) && it.minutes >= 0)) errs.push(`${w}: minutes must be a whole number`);
+    errs.push(...checkConditions(it.conditions, keys, w));
+    if (it.safety && !(it.sources?.length)) errs.push(`${w}: a safety item needs a source`);
+    (it.sources ?? []).forEach((src, i) => errs.push(...checkSchema(src, schema, schema, `${w} sources[${i}]`)));
+  }
+  if (!data.checklists?.titles?.first_90_days || !data.checklists?.titles?.catch_up) errs.push('checklists: both titles are needed');
+  return errs;
+}
+
+/** The fixed personal notes (data/notes.json): a welcome line and twelve month lines, no digits or currency signs. */
+export function checkNotes(notes: any): string[] {
+  const errs: string[] = [];
+  const lines: [string, unknown][] = [['welcome', notes?.welcome], ...Array.from({ length: 12 }, (_, i) => [`month ${i + 1}`, notes?.months?.[String(i + 1)]] as [string, unknown])];
+  for (const [k, v] of lines) {
+    if (typeof v !== 'string' || !v.trim()) errs.push(`notes: ${k} is missing`);
+    else if (/[0-9$€£¢]/.test(v)) errs.push(`notes: ${k} has a digit or currency sign`);
+    else if (v.length > 240) errs.push(`notes: ${k} is longer than 240 characters`);
+  }
+  return errs;
+}
+
 // ------------------------------------------------------------------ all
 export function validateData(data: Data, sourceSchema: Schema): Report {
   const errors: string[] = [];
   errors.push(...checkVocab(data.vocab));
   const t = checkTasks(data, sourceSchema);
   errors.push(...t.errors);
-  errors.push(...checkLookup(data), ...checkSystems(data), ...checkCosts(data), ...checkPlaces(data), ...checkEmergency(data, sourceSchema));
+  errors.push(...checkLookup(data), ...checkSystems(data), ...checkCosts(data), ...checkPlaces(data), ...checkEmergency(data, sourceSchema), ...checkChecklists(data, sourceSchema));
   const tasks = data.tasks.flatMap((f) => f.tasks);
   return {
     errors,

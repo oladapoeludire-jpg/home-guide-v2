@@ -99,3 +99,17 @@ test('roof type "not sure": a row with the find-your-roof-type note', () => {
   const r = sys(p, 'roof')!;
   assert.deepEqual([r.label, r.status, r.status_text], ['Roof: type not sure', null, 'Find out your roof type to see its expected life.']);
 });
+
+test('checklist: First 90 days for under a year, Catch-up otherwise; items follow their conditions', () => {
+  const condo = H['toronto-condo'].checklist!, house = H['calgary-house'].checklist!;
+  assert.equal(condo.title, 'First 90 days');
+  assert.equal(house.title, 'Catch-up checklist');
+  const ids = (c: typeof house) => c.items.map((i) => i.id);
+  assert.ok(ids(condo).includes('condo-bylaws') && !ids(house).includes('condo-bylaws'));
+  assert.ok(ids(house).includes('furnace-switch-gas-shutoff') && ids(house).includes('co-alarm-every-level'));
+  assert.ok(!ids(house).includes('water-heater-breaker'));   // gas tank
+  for (const it of [...condo.items, ...house.items]) if (it.safety) assert.ok(it.sources.length > 0, it.id);
+  const ns = buildPlan({ postal_code: 'T2E 1A1' }, data(), '2027-03-01').checklist!;
+  assert.ok(!ns.items.some((i) => i.id === 'furnace-switch-gas-shutoff'));   // heating type not sure: no heating items
+  assert.ok(ns.items.some((i) => i.id === 'co-alarm-every-level'));          // "not sure" counts as a CO source
+});

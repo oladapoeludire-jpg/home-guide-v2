@@ -1,0 +1,20 @@
+{
+  "version": "1.0.0",
+  "status": "draft: fixed lines for Dapo to approve (2026-12-02). No paid API. No digits or currency signs (notes rule).",
+  "about": "The fixed personal notes the PDF uses until AI notes are approved: one welcome line and one line per month.",
+  "welcome": "Here's your home's plan for the year. Start with the next few weeks, then take it one month at a time. Small jobs done on time save big repairs later.",
+  "months": {
+    "1": "A fresh start. Check your alarms and look over the year ahead.",
+    "2": "A good month for indoor jobs and for booking spring service early.",
+    "3": "Spring is close. Walk around the outside of your home and note what needs work.",
+    "4": "See where rain and meltwater go around your home, and fix any low spots.",
+    "5": "Outdoor season is here. Start the outside jobs once the weather settles.",
+    "6": "Get ready for the hottest weeks. Keep your cooling system breathing.",
+    "7": "Peak summer. Check for storm damage and keep up with the yard.",
+    "8": "A good month for paperwork, the water heater and planning fall jobs.",
+    "9": "Get ready for the cold months before the fall rush.",
+    "10": "Keep gutters, drains and vents clear as the weather turns.",
+    "11": "Close out the outdoor season and check your heating.",
+    "12": "A lighter month. Keep an eye on your home through the holidays."
+  }
+}

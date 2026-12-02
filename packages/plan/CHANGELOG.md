@@ -5,6 +5,11 @@ Versions follow three numbers (docs/architecture.md, Block 3):
 - **Minor:** a new optional field. Old writers keep working.
 - **Patch:** wording in the schema's descriptions only.
 
+## 1.2.0 (2026-12-02, PDF writer)
+
+Minor: old writers keep working.
+- `checklist` (new, optional): the First 90 days (owned less than a year) or Catch-up checklist, with each item's minutes, note, safety mark and sources.
+
 ## 1.1.0 (2026-12-01, engine stage 2)
 
 Minor: old writers keep working.

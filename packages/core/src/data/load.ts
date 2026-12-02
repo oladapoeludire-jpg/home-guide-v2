@@ -10,6 +10,7 @@ import type { Data, ManifestEntry } from './types.ts';
 export const ENGINE_FILES = [
   'vocab.json',
   'emergency.json',
+  'checklists.json',
   'places.json',
   'systems.json',
   'costs/whats-coming-sources.json',
@@ -60,6 +61,7 @@ export function loadData(dir: string = defaultDataDir()): Data {
     manifest,
     vocab: readJson(dir, 'vocab.json'),
     emergency: readJson(dir, 'emergency.json'),
+    checklists: readJson(dir, 'checklists.json'),
     places: readJson(dir, 'places.json'),
     systems: readJson(dir, 'systems.json'),
     costs: readJson(dir, 'costs/whats-coming-sources.json'),

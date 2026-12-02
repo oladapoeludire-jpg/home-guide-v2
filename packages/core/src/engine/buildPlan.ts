@@ -10,6 +10,7 @@ import { ENGINE_VERSION } from './version.ts';
 import { deriveKeys } from './derive.ts';
 import { dateTasks, selectTasks, sortTasks, toAfterStorm, toPlanTask } from './tasks.ts';
 import { buildEmergency, buildSystems } from './systems.ts';
+import { buildChecklist } from './checklist.ts';
 
 export class PlanError extends Error {
   problems: string[];
@@ -52,7 +53,7 @@ export function buildPlan(answers: Answers, data: Data, asOf: string): Plan {
 
   return {
     meta: {
-      plan_version: PLAN_VERSION as '1.1.0',
+      plan_version: PLAN_VERSION as '1.2.0',
       engine_version: ENGINE_VERSION,
       data_version: data.dataVersion,
       lookup_version: data.lookup.version,
@@ -86,6 +87,7 @@ export function buildPlan(answers: Answers, data: Data, asOf: string): Plan {
     after_storm: afterStorm,
     systems: buildSystems(data, filled, asOf, pc.country, currency),
     emergency: buildEmergency(data, filled),
+    checklist: buildChecklist(data, filled),
     credits: [
       {
         text: data.places.credit,
