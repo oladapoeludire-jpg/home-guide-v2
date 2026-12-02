@@ -1,8 +1,8 @@
 {
   "meta": {
-    "plan_version": "1.2.0",
-    "engine_version": "0.5.0",
-    "data_version": "4f34dbce5baf",
+    "plan_version": "1.3.0",
+    "engine_version": "0.6.0",
+    "data_version": "9209decf27ec",
     "lookup_version": "step9",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
@@ -4540,6 +4540,115 @@
       "Well and pump service",
       "Chimney sweep",
       "Garage door"
+    ],
+    "if_this_happens": [
+      {
+        "id": "burst_pipe",
+        "title": "If a pipe bursts",
+        "steps": [
+          "Turn off the main water right away.",
+          "Never touch the panel with wet hands, on a damp floor, or if there's any water nearby.",
+          "Call a plumber."
+        ],
+        "sources": [
+          {
+            "publisher": "City of Toronto",
+            "title": "Prevent or Thaw Frozen Pipes",
+            "url": "https://www.toronto.ca/services-payments/water-environment/your-water-pipes-meter/water-related-help-advice/prevent-or-thaw-frozen-pipes/"
+          },
+          {
+            "publisher": "FEMA (Ready.gov)",
+            "title": "Safety Skills | Ready.gov",
+            "url": "https://www.ready.gov/safety-skills"
+          },
+          {
+            "publisher": "Public Safety Canada (Get Prepared)",
+            "title": "Floods – Get prepared - Canada.ca",
+            "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/floods/how-prepare.html"
+          },
+          {
+            "publisher": "Public Safety Canada (Get Prepared)",
+            "title": "Power outages - Get prepared - Canada.ca",
+            "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/power-outages/how-prepare.html"
+          }
+        ]
+      },
+      {
+        "id": "co_alarm",
+        "title": "If a CO alarm sounds",
+        "steps": [
+          "Leave the home right away for fresh air, and get everyone out.",
+          "Call 911 from outside."
+        ],
+        "sources": [
+          {
+            "publisher": "Health Canada",
+            "title": "Carbon monoxide: Preventing exposure",
+            "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html"
+          },
+          {
+            "publisher": "Technical Safety BC",
+            "title": "Carbon Monoxide Safety",
+            "url": "https://www.technicalsafetybc.ca/public-safety/carbon-monoxide-safety"
+          },
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "Carbon-Monoxide-Questions-and-Answers",
+            "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers"
+          }
+        ]
+      },
+      {
+        "id": "fire",
+        "title": "If there's a fire",
+        "steps": [
+          "Get everyone out. If there's smoke, crawl low under it to your exit.",
+          "Before you open a door, feel it. If it's hot or smoke is coming around it, keep it closed and use your second way out.",
+          "Don't call from inside. Once you're safely outside at your meeting place, call 911."
+        ],
+        "sources": [
+          {
+            "publisher": "FEMA (Ready.gov)",
+            "title": "Home Fires | Ready.gov",
+            "url": "https://www.ready.gov/home-fires"
+          },
+          {
+            "publisher": "Government of Ontario (Office of the Fire Marshal)",
+            "title": "Home fire escape planning | Fire safety guidebook | ontario.ca",
+            "url": "https://www.ontario.ca/document/fire-safety-guidebook/home-fire-escape-planning"
+          }
+        ]
+      },
+      {
+        "id": "sparks",
+        "title": "If an outlet, switch or the panel sparks or smells of burning",
+        "steps": [
+          "Stop using it, and call a licensed electrician.",
+          "If you see smoke or flames, get everyone out, and call 911 once you're outside."
+        ],
+        "sources": [
+          {
+            "publisher": "National Fire Protection Association (NFPA)",
+            "title": "Electrical Home Fire Safety | NFPA",
+            "url": "https://www.nfpa.org/education-and-research/home-fire-safety/electrical-safety-in-the-home"
+          },
+          {
+            "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+            "title": "HOME ELECTRICAL Safety Checklist",
+            "url": "https://www.cpsc.gov/s3fs-public/pdfs/513.pdf"
+          },
+          {
+            "publisher": "Electrical Safety Authority (Ontario)",
+            "title": "Homeowner Electrical Safety Handbook: Inside Your Home",
+            "url": "https://esasafe.com/assets/files/esasafe/pdf/Homeowner/ESA_Homeowner-Handbook-INSIDE.pdf"
+          },
+          {
+            "publisher": "Government of Ontario (Office of the Fire Marshal)",
+            "title": "Home fire escape planning | Fire safety guidebook | ontario.ca",
+            "url": "https://www.ontario.ca/document/fire-safety-guidebook/home-fire-escape-planning"
+          }
+        ]
+      }
     ]
   },
   "checklist": {
@@ -4547,9 +4656,16 @@
     "items": [
       {
         "id": "find-water-shutoff",
-        "title": "Find and label your main water shutoff",
+        "title": "Find your main water shutoff, and test it",
         "minutes": 10,
-        "note": "Find it now so you're not searching during a leak. It's where the main water line comes into the house. Hang a tag on it.",
+        "note": "In a burst pipe, every minute counts. Valves that haven't been turned in years can seize or leak when you need them most.",
+        "steps": [
+          "Find the main valve where the main water line comes into the house. It's not the street valve in the box at the curb.",
+          "Close it all the way, then open it again.",
+          "If it's stuck, won't close fully or drips afterwards, call a plumber."
+        ],
+        "who": "DIY",
+        "blank": "Where it is",
         "safety": false,
         "sources": [
           {
@@ -4566,18 +4682,17 @@
       },
       {
         "id": "panel-labels",
-        "title": "Check your electrical panel labels are accurate",
+        "title": "Find your electrical panel and check the labels",
         "minutes": 20,
-        "note": "Builder labels are often vague. With a helper, switch breakers off one at a time and fix the labels.",
+        "note": "In an emergency you need to cut power fast, and builder labels are often vague.",
+        "steps": [
+          "Find the panel, and keep the area in front of it clear.",
+          "Check that every breaker has a clear label. If you can't tell what a breaker does, ask an electrician to help label it.",
+          "Never touch the panel with wet hands, on a damp floor, or if there's any water nearby."
+        ],
+        "who": "DIY",
+        "blank": "Where it is",
         "safety": false,
-        "sources": []
-      },
-      {
-        "id": "furnace-switch-gas-shutoff",
-        "title": "Find the furnace switch and the main gas valve",
-        "minutes": 10,
-        "note": "The main gas valve is usually near the gas meter. Write down where each one is on the Emergency tab of your Sheet.",
-        "safety": true,
         "sources": [
           {
             "publisher": "Public Safety Canada (Get Prepared)",
@@ -4585,14 +4700,34 @@
             "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/make-plan.html"
           },
           {
+            "publisher": "Public Safety Canada (Get Prepared)",
+            "title": "Power outages - Get prepared - Canada.ca",
+            "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/power-outages/how-prepare.html"
+          },
+          {
+            "publisher": "Public Safety Canada (Get Prepared)",
+            "title": "Floods – Get prepared - Canada.ca",
+            "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/floods/how-prepare.html"
+          }
+        ]
+      },
+      {
+        "id": "find-furnace-switch",
+        "title": "Find your furnace switch",
+        "minutes": 5,
+        "note": "You turn it off before opening the furnace, for example to change the filter.",
+        "steps": [
+          "Look for the power switch on or near the furnace.",
+          "Turn this switch off before opening the furnace, and close the access panel before turning it back on."
+        ],
+        "who": "DIY",
+        "blank": "Where it is",
+        "safety": true,
+        "sources": [
+          {
             "publisher": "Enbridge Gas",
             "title": "Heating With Gas | Ontario | Enbridge Gas",
             "url": "https://www.enbridgegas.com/ontario/using-natural-gas/heating-with-gas"
-          },
-          {
-            "publisher": "PG&E",
-            "title": "Gas Safety | PG&E",
-            "url": "https://www.pge.com/en/outages-and-safety/safety/gas-safety.html"
           }
         ]
       },
@@ -4600,7 +4735,13 @@
         "id": "water-heater-breaker",
         "title": "Find the water heater breaker",
         "minutes": 5,
-        "note": "Write the breaker number on the My home tab of your Sheet.",
+        "note": "You'll need it to cut power before any work on the water heater.",
+        "steps": [
+          "Find the breaker for the water heater in your panel.",
+          "Write the breaker number on the My home tab of your Sheet."
+        ],
+        "who": "DIY",
+        "blank": "Breaker number",
         "safety": false,
         "sources": []
       },
@@ -4608,7 +4749,13 @@
         "id": "record-model-numbers",
         "title": "Record model numbers and your filter size",
         "minutes": 30,
-        "note": "Fill in the My home tab of your Sheet. It makes buying parts and booking service much faster.",
+        "note": "It makes buying parts and booking service much faster.",
+        "steps": [
+          "Find the labels on your furnace, water heater, air conditioner and big appliances.",
+          "Write the model numbers and your furnace filter size on the My home tab of your Sheet."
+        ],
+        "who": "DIY",
+        "blank": null,
         "safety": false,
         "sources": []
       },
@@ -4616,7 +4763,13 @@
         "id": "co-alarm-every-level",
         "title": "Make sure there's a working CO alarm on every level",
         "minutes": 10,
-        "note": "Put one outside each sleeping area. Fuel-burning appliances can leak carbon monoxide.",
+        "note": "Fuel-burning appliances can leak carbon monoxide, which you can't see or smell.",
+        "steps": [
+          "Check there's a working CO alarm on every level.",
+          "Put one outside each sleeping area."
+        ],
+        "who": "DIY",
+        "blank": null,
         "safety": true,
         "sources": [
           {

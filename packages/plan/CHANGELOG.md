@@ -5,6 +5,12 @@ Versions follow three numbers (docs/architecture.md, Block 3):
 - **Minor:** a new optional field. Old writers keep working.
 - **Patch:** wording in the schema's descriptions only.
 
+## 1.3.0 (2026-12-02, PDF review round 2)
+
+Minor: old writers keep working (they ignore the new fields).
+- `emergency.if_this_happens` (new): the If something goes wrong steps, each with a title, steps and sources. Gas and propane steps are the shown Gas or Propane row's `how`, word for word (the propane row's opening "If you smell propane:" becomes the title).
+- `checklist.items[]` gain `steps`, `who` and `blank` (the label of a write-in line, or null): the PDF's Know your home jobs.
+
 ## 1.2.0 (2026-12-02, PDF writer)
 
 Minor: old writers keep working.

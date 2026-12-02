@@ -53,7 +53,7 @@ export function buildPlan(answers: Answers, data: Data, asOf: string): Plan {
 
   return {
     meta: {
-      plan_version: PLAN_VERSION as '1.2.0',
+      plan_version: PLAN_VERSION as '1.3.0',
       engine_version: ENGINE_VERSION,
       data_version: data.dataVersion,
       lookup_version: data.lookup.version,

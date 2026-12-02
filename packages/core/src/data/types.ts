@@ -131,8 +131,10 @@ export interface CostsFile {
 }
 
 export interface ChecklistItem {
-  id: string; title: string; minutes: number; note: string; conditions: Condition[]; safety: boolean; sources: Record<string, unknown>[];
+  id: string; title: string; minutes: number; note: string; steps: string[]; who: 'DIY' | 'Pro' | 'DIY or Pro'; blank: string | null;
+  conditions: Condition[]; safety: boolean; sources: Record<string, unknown>[];
 }
+export interface EmergencySteps { version: string; items: { id: string; title: string; shows_when: Condition[]; steps: string[]; sources: Record<string, unknown>[] }[]; [k: string]: unknown }
 export interface Checklists { version: string; titles: { first_90_days: string; catch_up: string }; items: ChecklistItem[]; [k: string]: unknown }
 
 export interface ManifestEntry { path: string; sha256: string; bytes: number }
@@ -148,4 +150,5 @@ export interface Data {
   places: Places;
   emergency: Emergency;
   checklists: Checklists;
+  emergencySteps: EmergencySteps;
 }

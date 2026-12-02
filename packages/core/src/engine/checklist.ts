@@ -11,7 +11,7 @@ export function buildChecklist(data: Data, a: Answers) {
     if (c === null && (!it.safety || unknownKeys(it.conditions, a).includes('heating_type'))) return false;
     return true;
   }).map((it) => ({
-    id: it.id, title: it.title, minutes: it.minutes, note: it.note, safety: it.safety,
+    id: it.id, title: it.title, minutes: it.minutes, note: it.note, steps: it.steps, who: it.who, blank: it.blank, safety: it.safety,
     sources: it.sources.map((s) => ({ publisher: s.publisher as string, title: s.title as string, url: s.url as string })),
   }));
   // Owned less than a year: First 90 days. Anything else, including "not sure": Catch-up (old engine rule).

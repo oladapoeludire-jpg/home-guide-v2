@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import jsQRModule from 'jsqr';
 const jsQR = jsQRModule as unknown as (data: Uint8ClampedArray, width: number, height: number) => { data: string } | null;
 import type { Plan } from '@homeguide/plan';
-import { buildPdfModel, COLOURS, localEvents, next30, qrMatrix, renderPdf, type Notes } from '../src/pdf/index.ts';
+import { buildPdfModel, COLOURS, TEXT_PAIRS, localEvents, next30, qrMatrix, renderPdf, type Notes } from '../src/pdf/index.ts';
 
 const repo = join(import.meta.dirname, '..', '..', '..');
 const golden = join(repo, 'packages', 'core', 'test', 'golden');
@@ -27,15 +27,68 @@ test('matches the Start here mock: title, five cards with badges, Do by, Time an
   assert.ok(start.blocks.some((b) => b.t === 'note' && b.lead === 'Already done one of these?'));
 });
 
-test('page order: cover, Start here, What\'s coming, Your climate, First five minutes, checklist, 12 months, After a storm, credits', () => {
-  for (const home of ['calgary-house', 'toronto-condo']) {
+test('page order (Dapo 2026-12-02): cover, Start here, Know your home, What\'s coming, Your climate, 12 months, After a storm, If something goes wrong, credits', () => {
+  for (const home of ['calgary-house', 'toronto-condo', 'miami-house', 'rural-propane', 'fairbanks-house']) {
     const m = buildPdfModel(plan(home), notes, links);
-    assert.deepEqual(m.pages.map((p) => p.kind), ['cover', 'start', 'coming', 'climate', 'first5', 'checklist', ...Array(12).fill('month'), 'storm', 'credits'], home);
-    assert.equal(m.pages[6].title, 'March 2027');
-    assert.equal(m.pages[17].title, 'February 2028');
+    assert.deepEqual(m.pages.map((p) => p.kind), ['cover', 'start', 'know', 'coming', 'climate', ...Array(12).fill('month'), 'storm', 'emergency', 'credits'], home);
+    assert.equal(m.pages[5].title, 'March 2027');
+    assert.equal(m.pages[16].title, 'February 2028');
+    // Start here and the month pages keep the standard size; every other page gets larger body text.
+    for (const p of m.pages) assert.equal(!!p.big, p.kind !== 'start' && p.kind !== 'month', `${home} ${p.kind}`);
   }
-  assert.equal(buildPdfModel(plan('toronto-condo'), notes, links).pages[5].title, 'First 90 days');
-  assert.equal(buildPdfModel(plan('calgary-house'), notes, links).pages[5].title, 'Catch-up checklist');
+});
+
+test('Know your home: one-time cards with steps and a write-in line; gas is find-and-write-down only', () => {
+  const know = buildPdfModel(plan('calgary-house'), notes, links).pages[2];
+  const cards = know.blocks.filter((b) => b.t === 'task');
+  assert.ok(cards.length >= 4);
+  for (const c of cards) assert.ok(c.t === 'task' && c.badge === 'DO ONCE, NOW' && c.steps.length && c.time && c.who);
+  const titles = cards.map((c) => (c.t === 'task' ? c.title : ''));
+  assert.ok(titles.includes('Find your main water shutoff, and test it') && titles.includes('Find your electrical panel and check the labels')
+    && titles.includes('Find your main gas valve, and write down where it is') && titles.includes('Find your furnace switch'));
+  const gas = cards.find((c) => c.t === 'task' && c.title.startsWith('Find your main gas valve'))!;
+  assert.ok(gas.t === 'task' && gas.blank === 'Where it is' && /Don't turn it off to test it/.test(gas.steps.join(' ')));
+  assert.ok(!/turn (it|the gas) off\b(?! to test)/i.test(gas.t === 'task' ? gas.steps.join(' ').replace("Don't turn it off to test it", '') : ''));
+  const water = cards.find((c) => c.t === 'task' && c.title.startsWith('Find your main water'))!;
+  assert.ok(water.t === 'task' && /Close it all the way, then open it again/.test(water.steps.join(' ')) && /call a plumber/.test(water.steps.join(' ')));
+});
+
+test('If something goes wrong: the plan\'s sourced steps word for word, shutoff blanks and who to call', () => {
+  for (const home of ['calgary-house', 'rural-propane', 'toronto-condo']) {
+    const p = plan(home), page = buildPdfModel(p, notes, links).pages.find((x) => x.kind === 'emergency')!;
+    assert.equal(page.footer, 'Print this page and keep it by your main water shutoff.');
+    const grid = page.blocks.find((b) => b.t === 'stepGrid')!;
+    assert.deepEqual(grid.t === 'stepGrid' ? grid.items.map((x) => [x.title, x.steps]) : null, p.emergency.if_this_happens.map((x) => [x.title, x.steps]), home);
+    for (const x of p.emergency.if_this_happens) assert.ok(x.sources.length, `${home} ${x.id} has a source`);
+    assert.ok(grid.t === 'stepGrid' && grid.fills!.items.length === p.emergency.shutoffs.length);
+    const calls = page.blocks.find((b) => b.t === 'fills')!;
+    assert.ok(calls.t === 'fills' && calls.items[0].label === 'Fire, police, ambulance' && calls.items[0].value === '911');
+  }
+  const cal = plan('calgary-house');
+  const gas = cal.emergency.if_this_happens.find((x) => x.id === 'gas')!;
+  assert.equal(gas.steps.join(' '), cal.emergency.shutoffs.find((s) => s.id === 'gas')!.how);   // exact sourced wording
+  assert.deepEqual(cal.emergency.if_this_happens.map((x) => x.id), ['gas', 'burst_pipe', 'co_alarm', 'fire', 'sparks']);
+});
+
+test("What's coming: Watch says what to do, estimated ages say to check the label", () => {
+  const rows = buildPdfModel(plan('calgary-house'), notes, links).pages[3].blocks.find((b) => b.t === 'systems')!;
+  if (rows.t !== 'systems') throw new Error();
+  const ac = rows.rows.find((r) => r.name.startsWith('Air conditioning'))!;
+  assert.equal(ac.status, 'WATCH');
+  assert.equal(ac.action, 'Plan to replace around 2033–2038. Start budgeting.');
+  assert.ok(ac.estimated);
+  const ok = rows.rows.find((r) => r.status === 'OK')!;
+  assert.equal(ok.action, null);
+});
+
+test('Your climate: seasons on a year timeline (wrapping over New Year) and risks as tiles', () => {
+  const cal = buildPdfModel(plan('calgary-house'), notes, links).pages[4];
+  const tl = cal.blocks.find((b) => b.t === 'timeline')!;
+  assert.ok(tl.t === 'timeline' && tl.rows.some((r) => r.label === 'Heating season' && r.start === '09-22' && r.end === '05-17'));
+  const tiles = cal.blocks.find((b) => b.t === 'tiles')!;
+  assert.ok(tiles.t === 'tiles' && tiles.items.some((x) => x.label === 'Wildfire' && !x.confirmed));
+  const mia = buildPdfModel(plan('miami-house'), notes, links).pages[4].blocks.find((b) => b.t === 'timeline')!;
+  assert.ok(mia.t === 'timeline' && !mia.rows.some((r) => r.label === 'Heating season' || r.label === 'Frost-free season'));
 });
 
 test('Next 30 days: at most 5, overdue first, safety wins ties, and the two alarm tasks share one line', () => {
@@ -58,13 +111,15 @@ test('month pages carry local events from the climate dates only', () => {
   assert.deepEqual(localEvents(plan('miami-house'), '06'), ['Hurricane season starts Jun 1']);
 });
 
-test('one QR code per month page, each decoding to its month URL; none without links', () => {
+test('one QR code per month page plus the cover\'s phone-page code, each decoding to its URL; none without links', () => {
   const m = buildPdfModel(plan('calgary-house'), notes, links);
   const qrs = m.pages.flatMap((p) => p.blocks.filter((b) => b.t === 'qr').map((b) => ({ page: p, b })));
-  assert.equal(qrs.length, 12);
+  assert.equal(qrs.length, 13);
+  assert.equal(qrs[0].page.kind, 'cover');
+  assert.equal(qrs[0].b.t === 'qr' && qrs[0].b.url, 'https://davesaysfixit.test/g/sample');
   for (const { page, b } of qrs) {
     if (b.t !== 'qr' || !b.url) throw new Error('missing url');
-    assert.equal(page.kind, 'month');
+    assert.ok(page.kind === 'month' || page.kind === 'cover');
     const mx = qrMatrix(b.url), quiet = 4, scale = 4, n = mx.length + 2 * quiet, px = n * scale;
     const rgba = new Uint8ClampedArray(px * px * 4).fill(255);
     mx.forEach((row, r) => row.forEach((on, c) => {
@@ -77,7 +132,7 @@ test('one QR code per month page, each decoding to its month URL; none without l
     assert.equal(jsQR(rgba, px, px)?.data, b.url);
   }
   const none = buildPdfModel(plan('calgary-house'), notes, null).pages.flatMap((p) => p.blocks).filter((b) => b.t === 'qr');
-  assert.ok(none.every((b) => b.t === 'qr' && b.url === null && b.caption.includes('by email')));
+  assert.ok(none.length === 13 && none.every((b) => b.t === 'qr' && b.url === null && b.caption.includes('by email')));
 });
 
 test('catch-ups are marked overdue on their month page; safety tasks are marked safety', () => {
@@ -112,9 +167,10 @@ test('greyscale-safe: text colours keep at least 4.5:1 contrast on white when pr
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;   // greyscale printing keeps luminance
   };
   const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
-  assert.ok(ratio(COLOURS.ink, COLOURS.paper) >= 4.5);
-  assert.ok(ratio(COLOURS.ink, COLOURS.cream) >= 4.5);
-  assert.ok(ratio(COLOURS.ink, COLOURS.alert) >= 3);   // the mock's overdue badge: bold ink text on orange (WCAG large/bold-text level)
+  for (const [fg, bg, min] of TEXT_PAIRS) assert.ok(ratio(fg, bg) >= min, `${fg} on ${bg}: ${ratio(fg, bg).toFixed(2)}`);
+  // alternating What's coming rows stay apart in grey, and season bars stand out from the white track
+  assert.ok(ratio(COLOURS.cream, COLOURS.wall) >= 1.1);
+  for (const c of [COLOURS.alert, COLOURS.yellow, COLOURS.green]) assert.ok(ratio(COLOURS.paper, c) >= 1.25, c);
   // orange is never the only signal: overdue cards also carry the words "PAST ITS USUAL DATE"
   const m = buildPdfModel(plan('miami-house'), notes, links);
   for (const p of m.pages) for (const b of p.blocks) if (b.t === 'task' && b.marks.includes('overdue')) assert.equal(b.badge, 'PAST ITS USUAL DATE');

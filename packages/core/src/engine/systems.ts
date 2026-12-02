@@ -1,6 +1,6 @@
 // Stage 3: My home / What's coming rows (systems with ages, status and costs) and Emergency rows. Pure.
 // Rules: docs/worksheet-spec.md (Tab 3, Tab 4, Tab 6) and docs/engine-spec.md §9–§10.
-import type { Call, PlanSystem, Shutoff } from '@homeguide/plan';
+import type { Call, IfThisHappens, PlanSystem, Shutoff } from '@homeguide/plan';
 import type { Data } from '../data/types.ts';
 import { allHold } from '../data/conditions.ts';
 import { conditionTri, type Answers } from './derive.ts';
@@ -113,7 +113,7 @@ export function buildSystems(data: Data, a: Answers, asOf: string, country: stri
 }
 
 // ------------------------------------------------------------------ emergency (worksheet spec Tab 4 and Tab 6)
-export function buildEmergency(data: Data, a: Answers): { shutoffs: Shutoff[]; who_to_call: Call[]; trades: string[] } {
+export function buildEmergency(data: Data, a: Answers): { shutoffs: Shutoff[]; who_to_call: Call[]; trades: string[]; if_this_happens: IfThisHappens[] } {
   const E = data.emergency;
   const src = new Map(E.sources.map((s) => [s.id, { publisher: s.publisher as string, title: s.title as string, url: s.url as string }]));
   const shows = (conds: string[]) => conds.every((c) => conditionTri(c, a) === true);
@@ -129,5 +129,22 @@ export function buildEmergency(data: Data, a: Answers): { shutoffs: Shutoff[]; w
     id: r.id, label: r.label, number: r.number, where_to_find: r.where_to_find, extra_blanks: r.extra_blanks,
   }));
   const trades = E.trades.filter((t) => shows(t.shows_when)).map((t) => t.trade);
-  return { shutoffs, who_to_call: who, trades };
+  return { shutoffs, who_to_call: who, trades, if_this_happens: ifThisHappens(data, a, shutoffs) };
+}
+
+/** If something goes wrong (plan 1.3.0): gas or propane first, word for word from the shown row, then the steps file in its order. */
+function ifThisHappens(data: Data, a: Answers, shutoffs: Shutoff[]): IfThisHappens[] {
+  const out: IfThisHappens[] = [];
+  for (const s of shutoffs) {
+    if (s.id !== 'gas' && !s.id.startsWith('propane')) continue;
+    const propane = s.id.startsWith('propane');
+    // The row's own words, one sentence per step. Propane rows open with "If you smell propane:", which becomes the title.
+    const text = propane ? s.how.replace(/^If you smell propane: (.)/, (_m, c: string) => c.toUpperCase()) : s.how;
+    out.push({ id: s.id, title: propane ? 'If you smell propane' : 'If you smell gas', steps: text.split(/(?<=\.)\s+/), sources: s.sources });
+  }
+  const shows = (conds: string[]) => conds.every((c) => conditionTri(c, a) === true);
+  for (const it of data.emergencySteps.items.filter((x) => shows(x.shows_when))) {
+    out.push({ id: it.id, title: it.title, steps: it.steps, sources: it.sources.map((s) => ({ publisher: s.publisher as string, title: s.title as string, url: s.url as string })) });
+  }
+  return out;
 }

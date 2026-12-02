@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import React from 'react';
 import { Document, Font, Page, Rect, StyleSheet, Svg, Text, View, renderToBuffer } from '@react-pdf/renderer';
-import type { Block, PdfModel } from './model.ts';
+import type { Block, PdfModel, SystemRow, TimelineRow } from './model.ts';
 import { qrMatrix } from './qr.ts';
 
 const h = React.createElement;
@@ -22,7 +22,16 @@ export const COLOURS = {
   line: '#D9CDB8',
   alert: '#E8532E',   // past its usual date only
   paper: '#FFFFFF',
+  wall: '#F1E6D3',    // sales page mock background: alternating rows
 };
+
+/** Every text-on-background pair the renderer draws, for the greyscale test: [text, background, min ratio]. */
+export const TEXT_PAIRS: [string, string, number][] = [
+  [COLOURS.ink, COLOURS.paper, 4.5], [COLOURS.ink, COLOURS.cream, 4.5], [COLOURS.ink, COLOURS.wall, 4.5],
+  [COLOURS.ink, COLOURS.yellow, 4.5], [COLOURS.cream, COLOURS.ink, 4.5], [COLOURS.yellow, COLOURS.ink, 4.5],
+  [COLOURS.ink, COLOURS.alert, 3],   // bold badge text only (WCAG large/bold level)
+  [COLOURS.green, COLOURS.paper, 3], // the bold "FIX IT" brand word only
+];
 
 const require = createRequire(import.meta.url);
 const fontFile = (pkg: string, file: string) => join(dirname(require.resolve(`${pkg}/package.json`)), 'files', file);
@@ -68,6 +77,39 @@ const s = StyleSheet.create({
   box: { borderWidth: px(2), borderColor: COLOURS.ink, borderRadius: px(8), paddingVertical: px(10), paddingHorizontal: px(14), marginBottom: px(14) },
   foot: { position: 'absolute', bottom: px(0.45 * 96), left: PAD_X, right: PAD_X, flexDirection: 'row', justifyContent: 'space-between', fontSize: px(11), borderTopWidth: px(2), borderTopColor: COLOURS.line, paddingTop: px(8) },
   qr: { flexDirection: 'row', alignItems: 'center', marginTop: px(8), paddingTop: px(10), borderTopWidth: px(2), borderTopColor: COLOURS.line },
+  // cover (sales page mock: yellow panel with a thick ink border and offset shadow, ink band, numbered discs)
+  coverBrand: { fontFamily: 'Anton', fontSize: px(24), marginBottom: px(18) },
+  hero: { backgroundColor: COLOURS.yellow, borderWidth: px(4), borderColor: COLOURS.ink, borderRadius: px(12), paddingVertical: px(26), paddingHorizontal: px(28) },
+  heroShadow: { position: 'absolute', top: px(7), left: px(7), right: -px(7), bottom: -px(7), backgroundColor: COLOURS.ink, borderRadius: px(12) },
+  heroTitle: { fontFamily: 'Anton', fontSize: px(66), lineHeight: 1.05, textTransform: 'uppercase', marginBottom: px(14) },
+  heroName: { fontSize: px(30), fontWeight: 900, marginBottom: px(4) },
+  heroLine: { fontSize: px(19), fontWeight: 800 },
+  band: { backgroundColor: COLOURS.ink, color: COLOURS.cream, borderRadius: px(12), paddingVertical: px(14), paddingHorizontal: px(20), fontSize: px(19), fontWeight: 900, textAlign: 'center', marginTop: px(22) },
+  disc: { width: px(34), height: px(34), borderRadius: px(17), backgroundColor: COLOURS.yellow, borderWidth: px(3), borderColor: COLOURS.ink, alignItems: 'center', justifyContent: 'center', marginRight: px(12) },
+  discNum: { fontFamily: 'Anton', fontSize: px(17) },
+  howRow: { flexDirection: 'row', alignItems: 'center', marginBottom: px(9) },
+  // What's coming
+  sysRow: { height: 74, paddingVertical: px(8), paddingHorizontal: px(10), borderBottomWidth: px(2), borderBottomColor: COLOURS.line },
+  sysHead: { flexDirection: 'row', paddingHorizontal: px(10), paddingBottom: px(6), borderBottomWidth: px(3), borderBottomColor: COLOURS.ink, fontSize: px(13), fontWeight: 900 },
+  pill: { fontSize: px(12), fontWeight: 900, borderWidth: px(2), borderColor: COLOURS.ink, borderRadius: px(6), paddingVertical: px(1), paddingHorizontal: px(7), alignSelf: 'flex-start' },
+  // Your climate
+  tlRow: { flexDirection: 'row', alignItems: 'center', marginBottom: px(10) },
+  tlLabel: { width: '30%', paddingRight: px(8) },
+  track: { width: '70%', height: 16, position: 'relative', borderWidth: px(2), borderColor: COLOURS.ink, borderRadius: px(4), backgroundColor: COLOURS.paper },
+  tile: { width: '31.5%', marginRight: '2.75%', marginBottom: px(10), backgroundColor: COLOURS.cream, borderWidth: px(3), borderColor: COLOURS.ink, borderRadius: px(12), paddingVertical: px(12), paddingHorizontal: px(6), alignItems: 'center' },
+});
+
+/** Larger body text for the pages that aren't Start here or the month pages (Dapo 2026-12-02). */
+const big = StyleSheet.create({
+  page: { fontSize: px(15) },
+  text: { fontSize: px(15), marginBottom: px(9) },
+  intro: { fontSize: px(17), marginBottom: px(16) },
+  small: { fontSize: px(13) },
+  heading: { fontSize: px(21), marginTop: px(16), marginBottom: px(10) },
+  why: { fontSize: px(15) },
+  step: { fontSize: px(14.5) },
+  meta: { fontSize: px(13.5) },
+  td: { fontSize: px(14) },
 });
 
 function topBar(header: string) {
@@ -91,10 +133,56 @@ function qrBlock(url: string | null, caption: string) {
     h(View, { style: { marginLeft: 12, flexShrink: 1 } }, h(Text, { style: { fontWeight: 900 } }, caption), h(Text, { style: s.small }, url)));
 }
 
-function block(b: Block, i: number): React.ReactElement | null {
+const MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+/** "MM-DD" as a share of the year (0 to 1). */
+const yearPos = (mmdd: string) => (DAYS.slice(0, Number(mmdd.slice(0, 2)) - 1).reduce((a, b) => a + b, 0) + Number(mmdd.slice(3, 5)) - 1) / 365;
+const pct = (x: number) => `${(x * 100).toFixed(2)}%`;
+const BAR: Record<string, string> = { 'Heating season': COLOURS.alert, 'Cooling season': COLOURS.yellow, 'Frost-free season': COLOURS.green };
+
+function timeline(rows: TimelineRow[], key: number) {
+  const head = h(View, { style: s.tlRow },
+    h(View, { style: s.tlLabel }),
+    h(View, { style: { width: '70%', flexDirection: 'row' } }, ...MON3.map((m, j) => h(Text, { key: j, style: { width: `${(DAYS[j] / 365) * 100}%`, fontSize: px(11), fontWeight: 900, textAlign: 'center' } }, m.slice(0, 1)))));
+  const grid = MON3.slice(1).map((_, j) => h(View, { key: `g${j}`, style: { position: 'absolute', top: 0, bottom: 0, left: pct(yearPos(`${String(j + 2).padStart(2, '0')}-01`)), borderLeftWidth: 0.6, borderLeftColor: COLOURS.line } }));
+  const seg = (a: number, b: number, fill: string, k: string) => h(View, { key: k, style: { position: 'absolute', top: 1.5, bottom: 1.5, left: pct(a), width: pct(Math.max(b - a, 0.006)), backgroundColor: fill, borderWidth: 1, borderColor: COLOURS.ink, borderRadius: 2 } });
+  return h(View, { key, style: { marginBottom: px(8) }, wrap: false }, head, ...rows.map((r, j) => {
+    const a = yearPos(r.start);
+    let marks: React.ReactElement[];
+    if (r.end) {
+      const b = yearPos(r.end), fill = BAR[r.label] ?? COLOURS.cream;
+      marks = b >= a ? [seg(a, b, fill, 's')] : [seg(a, 1, fill, 's1'), seg(0, b, fill, 's2')];
+    } else {
+      marks = [h(View, { key: 'd', style: { position: 'absolute', top: 1.5, left: pct(a), width: 10, height: 10, marginLeft: -5, borderRadius: 5, backgroundColor: COLOURS.ink } })];
+    }
+    return h(View, { key: j, style: s.tlRow },
+      h(View, { style: s.tlLabel }, h(Text, { style: { fontWeight: 900, fontSize: px(14) } }, r.label), h(Text, { style: { fontSize: px(12.5) } }, r.text)),
+      h(View, { style: s.track }, ...grid, ...marks));
+  }));
+}
+
+function systemsTable(rows: SystemRow[], key: number) {
+  const W = ['34%', '20%', '18%', '28%'];
+  const pillBg: Record<string, string> = { OK: COLOURS.paper, WATCH: COLOURS.yellow, 'PLAN TO REPLACE': COLOURS.alert, CHECK: COLOURS.cream };
+  return h(View, { key, style: { marginBottom: px(12) } },
+    h(View, { style: s.sysHead }, ...['System', 'Installed', 'Typical life', 'Status'].map((x, j) => h(Text, { key: j, style: { width: W[j] } }, x))),
+    ...rows.map((r, j) => h(View, { key: j, style: { ...s.sysRow, backgroundColor: j % 2 ? COLOURS.cream : COLOURS.wall }, wrap: false },
+      h(View, { style: { flexDirection: 'row' } },
+        h(Text, { style: { width: W[0], fontWeight: 900, fontSize: px(14.5), paddingRight: 6 } }, r.name),
+        h(Text, { style: { width: W[1], fontSize: px(14) } }, r.estimated ? `${r.installed} (est.)` : r.installed),
+        h(Text, { style: { width: W[2], fontSize: px(14) } }, r.life),
+        h(View, { style: { width: W[3] } }, h(Text, { style: [s.pill, { backgroundColor: pillBg[r.status] ?? COLOURS.paper }] }, r.status))),
+      h(Text, { style: { fontSize: px(13), marginTop: px(5) } },
+        r.action ? h(Text, { style: { fontWeight: 900 } }, `${r.action} `) : null,
+        r.estimated ? 'Estimated age. Check the label to be sure. ' : '',
+        r.cost === '—' ? null : h(Text, {}, `Replacement: ${r.cost}`)))));
+}
+
+function block(b: Block, i: number, bg = false): React.ReactElement | null {
+  const B = bg ? big : ({} as Partial<typeof big>);
   switch (b.t) {
-    case 'text': return h(Text, { key: i, style: b.style === 'lead' ? s.intro : b.style === 'small' || b.style === 'note' ? s.small : s.text }, b.text);
-    case 'heading': return h(Text, { key: i, style: s.heading, minPresenceAhead: 60 }, b.text);
+    case 'text': return h(Text, { key: i, style: b.style === 'lead' ? [s.intro, B.intro ?? {}] : b.style === 'small' || b.style === 'note' ? [s.small, B.small ?? {}] : [s.text, B.text ?? {}] }, b.text);
+    case 'heading': return h(Text, { key: i, style: [s.heading, B.heading ?? {}], minPresenceAhead: 60 }, b.text);
     case 'note': return h(Text, { key: i, style: s.note, wrap: false }, h(Text, { style: { fontWeight: 900 } }, `${b.lead} `), b.text);
     case 'list': return h(View, { key: i }, ...b.items.map((it, j) => h(View, { key: j, style: s.list, wrap: false },
       h(Text, { style: { width: 12, fontWeight: 900 } }, '•'),
@@ -112,14 +200,44 @@ function block(b: Block, i: number): React.ReactElement | null {
         h(View, { style: s.row },
           h(Text, { style: s.name }, b.title),
           b.badge ? h(Text, { style: [s.badge, overdue ? { backgroundColor: COLOURS.alert } : {}] }, b.badge) : null),
-        h(Text, { style: s.why }, b.why),
-        ...b.steps.map((st, j) => h(View, { key: `st${j}`, style: s.step }, h(Text, { style: { width: 14, fontWeight: 900 } }, `${j + 1}.`), h(Text, { style: { flexShrink: 1 } }, st))),
-        h(View, { style: s.meta }, ...meta),
+        h(Text, { style: [s.why, B.why ?? {}] }, b.why),
+        ...b.steps.map((st, j) => h(View, { key: `st${j}`, style: [s.step, B.step ?? {}] }, h(Text, { style: { width: 16, fontWeight: 900 } }, `${j + 1}.`), h(Text, { style: { flex: 1 } }, st))),
+        b.blank ? h(View, { style: [s.fill, { marginTop: px(4) }] }, h(Text, { style: { fontWeight: 900 } }, `${b.blank}:`), h(View, { style: s.fillLine })) : null,
+        h(View, { style: [s.meta, B.meta ?? {}] }, ...meta),
         safety ? h(Text, { style: s.safety }, h(Text, { style: { fontWeight: 900 } }, 'Safety: '), 'a safety job. Do it first.') : null);
     }
+    case 'stepGrid': {
+      const cards = b.items.map((x, j) => h(View, { key: j, style: [s.task, { width: '49%', paddingHorizontal: px(12), paddingVertical: px(8), marginBottom: px(8) }], wrap: false },
+        h(Text, { style: [s.name, { fontSize: px(16), marginBottom: px(3), paddingRight: 0 }] }, x.title),
+        ...x.steps.map((st, k) => h(View, { key: k, style: [s.step, { fontSize: px(13), marginBottom: px(2) }] }, h(Text, { style: { width: 14, fontWeight: 900 } }, `${k + 1}.`), h(Text, { style: { flex: 1 } }, st)))));
+      const fills = b.fills ? h(View, { key: 'fills', style: [s.note, { width: b.items.length % 2 ? '49%' : '100%', marginBottom: px(8), paddingVertical: px(8) }], wrap: false },
+        h(Text, { style: { fontWeight: 900, fontSize: px(16), marginBottom: px(6) } }, b.fills.title),
+        ...b.fills.items.map((x, k) => h(View, { key: k, style: [s.fill, { marginBottom: px(10) }] }, h(Text, { style: { fontWeight: 900, fontSize: px(13) } }, `${x}:`), h(View, { style: s.fillLine })))) : null;
+      return h(View, { key: i, style: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' } }, ...cards, fills);
+    }
+    case 'cover': return h(View, { key: i },
+      h(Text, { style: s.coverBrand }, 'DAVE SAYS ', h(Text, { style: { color: COLOURS.green } }, 'FIX IT')),
+      h(View, { style: { position: 'relative', marginRight: px(7) } },
+        h(View, { style: s.heroShadow }),
+        h(View, { style: s.hero },
+          h(Text, { style: s.heroTitle }, "Your home's plan."),
+          h(Text, { style: s.heroName }, b.name),
+          h(Text, { style: s.heroLine }, b.place),
+          h(Text, { style: s.heroLine }, b.home))),
+      h(Text, { style: s.band }, b.tagline),
+      h(Text, { style: [s.small, { marginTop: px(8) }] }, b.made));
+    case 'howto': return h(View, { key: i, style: { marginBottom: px(6) } }, ...b.items.map((x, j) => h(View, { key: j, style: s.howRow, wrap: false },
+      h(View, { style: s.disc }, h(Text, { style: s.discNum }, String(j + 1))), h(Text, { style: { flexShrink: 1, fontSize: px(15.5), fontWeight: 800 } }, x))));
+    case 'systems': return systemsTable(b.rows, i);
+    case 'timeline': return timeline(b.rows, i);
+    case 'tiles': return h(View, { key: i, style: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: px(4) } }, ...b.items.map((x, j) => h(View, { key: j, style: [s.tile, (j + 1) % 3 === 0 ? { marginRight: 0 } : {}, x.confirmed ? {} : { borderStyle: 'dashed', backgroundColor: COLOURS.paper }], wrap: false },
+      h(Text, { style: { fontWeight: 900, fontSize: px(15), textAlign: 'center' } }, x.label),
+      x.confirmed ? null : h(Text, { style: { fontSize: px(12), marginTop: 2 } }, 'Not confirmed'))));
+    case 'fills': return h(View, { key: i, style: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: px(4) }, wrap: false }, ...b.items.map((x, j) => h(View, { key: j, style: [s.fill, { width: '48%', marginRight: j % 2 ? 0 : '4%', marginBottom: px(12) }] },
+      h(Text, { style: { fontWeight: 900, fontSize: px(13.5) } }, `${x.label}:`), x.value ? h(Text, { style: { marginLeft: 6, fontWeight: 900, fontSize: px(15) } }, x.value) : h(View, { style: s.fillLine }))));
     case 'table': return h(View, { key: i, style: { marginBottom: 10 }, wrap: b.rows.length > 12 },
       h(View, { style: { flexDirection: 'row' } }, ...b.head.map((c, j) => h(Text, { key: j, style: [s.th, { width: `${b.widths[j]}%` }] }, c))),
-      ...b.rows.map((r, j) => h(View, { key: j, style: { flexDirection: 'row' }, wrap: false }, ...r.map((c, k) => h(Text, { key: k, style: [s.td, { width: `${b.widths[k]}%` }, k === 0 ? { fontWeight: 900 } : {}] }, c)))));
+      ...b.rows.map((r, j) => h(View, { key: j, style: { flexDirection: 'row' }, wrap: false }, ...r.map((c, k) => h(Text, { key: k, style: [s.td, B.td ?? {}, { width: `${b.widths[k]}%`, minHeight: bg ? 24 : 0 }, k === 0 ? { fontWeight: 900 } : {}] }, c)))));
     case 'fill': return h(View, { key: i, style: s.fill }, h(Text, { style: { fontWeight: 900 } }, `${b.label}:`), h(View, { style: s.fillLine }));
     case 'box': return h(View, { key: i, style: s.box, wrap: false }, h(Text, { style: { fontWeight: 900, marginBottom: 4 } }, b.title), ...b.items.map((x, j) => h(Text, { key: j }, `• ${x}`)));
     case 'qr': return h(View, { key: i }, qrBlock(b.url, b.caption));
@@ -130,11 +248,11 @@ function block(b: Block, i: number): React.ReactElement | null {
 export function pdfDocument(model: PdfModel) {
   registerFonts();
   return h(Document, { title: model.title, author: 'Dave Says Fix It', creator: 'home-guide-v2', producer: 'home-guide-v2' },
-    ...model.pages.map((p, pi) => h(Page, { key: pi, size: 'LETTER', style: s.page, wrap: true },
-      topBar(model.header),
-      h(Text, { style: p.kind === 'cover' ? s.coverH1 : s.h1 }, p.title),
+    ...model.pages.map((p, pi) => h(Page, { key: pi, size: 'LETTER', style: [s.page, p.big ? big.page : {}], wrap: true },
+      p.kind === 'cover' ? null : topBar(model.header),
+      p.kind === 'cover' ? null : h(Text, { style: s.h1 }, p.title),
       p.subtitle ? h(Text, { style: s.sub }, p.subtitle) : null,
-      ...p.blocks.map(block),
+      ...p.blocks.map((b, i) => block(b, i, !!p.big)),
       // Footer with the page number (a fixed View; the page-number Text takes no style of its own).
       h(View, { style: s.foot, fixed: true },
         h(Text, {}, p.footer),

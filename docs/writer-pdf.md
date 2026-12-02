@@ -11,6 +11,18 @@ Written 2026-12-02 after the engine golden plans were approved (8a30842); **buil
 - **Personal notes:** fixed lines for approval, in `data/notes.json` (status "draft"). No paid API.
 - **QR codes:** a test address only (`https://davesaysfixit.test/g/sample/YYYY-MM`). No buyer PDFs until the site serves the month pages.
 
+**Round 2 (Dapo's review of the Calgary sample, 2026-12-02):**
+- Start here and the month pages are the standard and stay as they are. Every other page was brought up to them, in the style of the sales page mock (`docs/mocks/sale-page2.html`, read as the "sales-page.html" Dapo named).
+- New page order: Cover, Start here, Know your home, What's coming, Your climate, Month by month, After a storm, If something goes wrong, Notes and credits.
+- **Know your home** merges First five minutes and the checklist: one-time find, label and test cards (title, why, steps, time, who, a "Where it is" line), badge "DO ONCE, NOW". Gas is find and write down only; the card says not to turn it off as a test, since only a qualified professional should turn it back on. Data: `data/checklists.json` 2.0.0.
+- **If something goes wrong:** gas or propane (word for word from `data/emergency.json`), burst pipe, CO alarm, fire, sparks or burning smell, as two-column cards, plus "Where things are" and "Who to call" write-in lines, on one page for all five golden homes. Footer: "Print this page and keep it by your main water shutoff." Data: `data/emergency-steps.json` (new; burst pipe, CO, fire and sparks wording is new and **awaits Dapo's approval**). Fire sources: Ready.gov Home Fires, Ontario fire safety guidebook (escape planning). Sparks: NFPA, CPSC 513, ESA handbook.
+- **What's coming:** fixed-height rows, alternating wall/cream shading, status pills (OK, WATCH, PLAN TO REPLACE, CHECK). Watch and Plan to replace say "Plan to replace around <year>–<year>. Start budgeting." (from install year plus typical life, never earlier than this year; "Past its typical life. Plan to replace soon. Start budgeting." when the range has passed). Estimated ages add "Estimated age. Check the label to be sure."
+- **Your climate:** the local seasons on a year timeline (bars wrap over New Year; single dates are dots), risks as tiles; risks we couldn't confirm get a dashed tile marked "Not confirmed".
+- **Cover:** yellow panel with a thick ink border and offset shadow, owner's name, place and home type in large type, an ink band, numbered "how to use" discs, and a QR code to the phone page (`<site>/g/<token>`; text line when there are no links).
+- Larger body text on every page except Start here and the month pages.
+- Greyscale: the test checks every text-on-background pair the renderer uses (`TEXT_PAIRS`), plus row shading and season bars against white. Each page was also checked by eye in grey.
+- Plan format 1.3.0, engine 0.6.0.
+
 **Build notes:**
 - Samples: `npm run pdf-samples` writes `samples/pdf/calgary-house.pdf` and `toronto-condo.pdf`.
 - Page numbers work: the footer is a fixed View, and the page-number Text takes no style of its own (with a style, react-pdf drew nothing).
@@ -71,6 +83,8 @@ All text comes from the plan, in Canadian English. Dates read like "Mar 6, 2027"
 
 | # | Page | Content | Plan fields |
 |---|---|---|---|
+> The table below is the first plan. Round 2 (above) changed the order and merged pages 5 and 6 into Know your home, with If something goes wrong after After a storm.
+
 | 1 | **Cover** | "Your home maintenance guide", the first name, the City line ("near Calgary, AB"), home type and year built, "Plan made Mar 1, 2027". | `home.first_name`, `home.place_name`, `home.home_type`, `home.year_built`, `meta.as_of` |
 | 2 | **Start here** | **Next 30 days**: at most 5 lines (rule below). A short "how to use this guide" (calendar file, Sheet, monthly emails). The welcome note. | `tasks` (dates, catch-ups, priority, safety), notes |
 | 3 | **What's coming** | One row per system: year installed (with "estimated" where it is), typical life, status word, replacement cost range or the "Costs vary widely" note, and the find-the-real-age tip on estimated rows. Footnote: costs are rough ranges, not quotes. | `systems` |

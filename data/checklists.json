@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "about": "First 90 days (owned less than a year) or Catch-up checklist (everyone else): one-time items, each shown when all its conditions hold (same grammar and \"not sure\" rules as tasks). Carried over from the old project's data/checklist.json (data only), rewritten (Dapo 2026-12-02: carry over the eight items, add sources for the safety ones). Sources use the house format; \"fields\" are title or note.",
+  "version": "2.0.0",
+  "about": "Know your home (Dapo 2026-12-02: merges First five minutes and the checklist): one-time find, label and test jobs, each shown when all its conditions hold (same grammar and \"not sure\" rules as tasks). note is the why; steps are the short how; blank is the label of a write-in line, or null. Gas: find and write down only, never turn off as a test. Sources use the house format; \"fields\" are title, note or steps[n]. The titles (First 90 days / Catch-up checklist) are kept for the plan, but the PDF now shows one Know your home page.",
   "titles": {
     "first_90_days": "First 90 days",
     "catch_up": "Catch-up checklist"
@@ -8,10 +8,19 @@
   "items": [
     {
       "id": "find-water-shutoff",
-      "title": "Find and label your main water shutoff",
+      "title": "Find your main water shutoff, and test it",
       "minutes": 10,
-      "note": "Find it now so you're not searching during a leak. It's where the main water line comes into the house. Hang a tag on it.",
-      "conditions": [],
+      "note": "In a burst pipe, every minute counts. Valves that haven't been turned in years can seize or leak when you need them most.",
+      "steps": [
+        "Find the main valve where the main water line comes into the house. It's not the street valve in the box at the curb.",
+        "Close it all the way, then open it again.",
+        "If it's stuck, won't close fully or drips afterwards, call a plumber."
+      ],
+      "who": "DIY",
+      "blank": "Where it is",
+      "conditions": [
+        "!home_type=condo"
+      ],
       "safety": false,
       "sources": [
         {
@@ -24,9 +33,11 @@
           "retrieved": "2026-11-30",
           "supports": [
             {
-              "claim": "The main water valve is where the main line comes into the house.",
+              "claim": "The main water valve is where the line enters the house, not the street valve; close it fully and replace it if it won't close.",
               "fields": [
-                "note"
+                "steps[0]",
+                "steps[1]",
+                "steps[2]"
               ]
             }
           ],
@@ -53,25 +64,127 @@
       ]
     },
     {
-      "id": "panel-labels",
-      "title": "Check your electrical panel labels are accurate",
-      "minutes": 20,
-      "note": "Builder labels are often vague. With a helper, switch breakers off one at a time and fix the labels.",
-      "conditions": [],
+      "id": "find-water-shutoff-condo",
+      "title": "Find out where your water shutoff is",
+      "minutes": 10,
+      "note": "In a burst pipe, every minute counts. In a condo, the shutoff for your unit may not be where you expect.",
+      "steps": [
+        "Ask your building manager where the water shutoff for your unit is, and who can close it."
+      ],
+      "who": "DIY",
+      "blank": "Where it is",
+      "conditions": [
+        "home_type=condo"
+      ],
       "safety": false,
       "sources": []
     },
     {
-      "id": "furnace-switch-gas-shutoff",
-      "title": "Find the furnace switch and the main gas valve",
+      "id": "panel-labels",
+      "title": "Find your electrical panel and check the labels",
+      "minutes": 20,
+      "note": "In an emergency you need to cut power fast, and builder labels are often vague.",
+      "steps": [
+        "Find the panel, and keep the area in front of it clear.",
+        "Check that every breaker has a clear label. If you can't tell what a breaker does, ask an electrician to help label it.",
+        "Never touch the panel with wet hands, on a damp floor, or if there's any water nearby."
+      ],
+      "who": "DIY",
+      "blank": "Where it is",
+      "conditions": [],
+      "safety": false,
+      "sources": [
+        {
+          "publisher": "Public Safety Canada (Get Prepared)",
+          "title": "Make an Emergency Plan - Canada.ca",
+          "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/make-plan.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-30",
+          "supports": [
+            {
+              "claim": "An emergency plan records where the electrical panel is.",
+              "fields": [
+                "title"
+              ]
+            }
+          ],
+          "note": "Reused from the Emergency tab source S1."
+        },
+        {
+          "publisher": "Public Safety Canada (Get Prepared)",
+          "title": "Power outages - Get prepared - Canada.ca",
+          "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/power-outages/how-prepare.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-30",
+          "supports": [
+            {
+              "claim": "Don't touch the breaker or fuse panel with wet hands or while standing on a wet floor.",
+              "fields": [
+                "steps[2]"
+              ]
+            }
+          ],
+          "note": "Reused from the Emergency tab source S2."
+        },
+        {
+          "publisher": "Public Safety Canada (Get Prepared)",
+          "title": "Floods – Get prepared - Canada.ca",
+          "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/floods/how-prepare.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-30",
+          "supports": [
+            {
+              "claim": "Don't try to shut off electricity if any water is present.",
+              "fields": [
+                "steps[2]"
+              ]
+            }
+          ],
+          "note": "Reused from the Emergency tab source S3."
+        }
+      ]
+    },
+    {
+      "id": "find-gas-valve",
+      "title": "Find your main gas valve, and write down where it is",
       "minutes": 10,
-      "note": "The main gas valve is usually near the gas meter. Write down where each one is on the Emergency tab of your Sheet.",
+      "note": "If there's ever a gas problem, you or a pro will need to find it fast.",
+      "steps": [
+        "Your main gas valve is usually near the gas meter.",
+        "Write down where it is. Don't turn it off to test it: if the gas is ever shut off, only a qualified professional should turn it back on."
+      ],
+      "who": "DIY",
+      "blank": "Where it is",
       "conditions": [
-        "fuel_burning_heat",
-        "!heating_type=not_sure,other"
+        "has_gas",
+        "gas_fuel=natural_gas,not_sure"
       ],
       "safety": true,
       "sources": [
+        {
+          "publisher": "PG&E",
+          "title": "Gas Safety | PG&E",
+          "url": "https://www.pge.com/en/outages-and-safety/safety/gas-safety.html",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-30",
+          "supports": [
+            {
+              "claim": "The main gas shutoff valve is normally near the gas meter.",
+              "fields": [
+                "steps[0]"
+              ]
+            }
+          ],
+          "note": "Reused from the Emergency tab source S6."
+        },
         {
           "publisher": "Public Safety Canada (Get Prepared)",
           "title": "Make an Emergency Plan - Canada.ca",
@@ -91,6 +204,100 @@
           "note": "Reused from the Emergency tab source S1."
         },
         {
+          "publisher": "FEMA (Ready.gov)",
+          "title": "Safety Skills | Ready.gov",
+          "url": "https://www.ready.gov/safety-skills",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-30",
+          "supports": [
+            {
+              "claim": "Only a qualified professional can turn gas back on.",
+              "fields": [
+                "steps[1]"
+              ]
+            }
+          ],
+          "note": "Reused from the Emergency tab source S4."
+        }
+      ]
+    },
+    {
+      "id": "find-propane-valve",
+      "title": "Find your propane tank's main valve",
+      "minutes": 10,
+      "note": "If you ever smell propane, you may need to close the tank valve, but only if it's safe to do so.",
+      "steps": [
+        "Find the main supply valve on your propane tank.",
+        "Ask your propane supplier how and where to shut off the outdoor supply and your indoor appliances."
+      ],
+      "who": "DIY",
+      "blank": "Where it is",
+      "conditions": [
+        "has_gas",
+        "gas_fuel=propane,not_sure"
+      ],
+      "safety": true,
+      "sources": [
+        {
+          "publisher": "Canadian Propane Association",
+          "title": "Wildfires Safety For Propane Users (fact sheet, PDF, 2023)",
+          "url": "https://propane.ca/wp-content/uploads/2023/06/CPA_Wildfires-Safety-Fact-Sheet-2023.pdf",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-30",
+          "supports": [
+            {
+              "claim": "Shut off the main supply valve on the tank if it is safe to do so; ask your propane supplier how and where to shut off the outdoor supply and indoor appliances.",
+              "fields": [
+                "note",
+                "steps[0]",
+                "steps[1]"
+              ]
+            }
+          ],
+          "note": "Reused from the Emergency tab source S8."
+        },
+        {
+          "publisher": "Railroad Commission of Texas, Alternative Fuels Research & Education Division",
+          "title": "Propane Safety Tips for the Home (pamphlet, PDF)",
+          "url": "https://www.rrc.texas.gov/media/rtyfcsh0/homesafehome.pdf",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-30",
+          "supports": [
+            {
+              "claim": "Know how to shut off the gas supply from your tank; ask your propane supplier if you don't.",
+              "fields": [
+                "steps[0]",
+                "steps[1]"
+              ]
+            }
+          ],
+          "note": "Reused from the Emergency tab source S9."
+        }
+      ]
+    },
+    {
+      "id": "find-furnace-switch",
+      "title": "Find your furnace switch",
+      "minutes": 5,
+      "note": "You turn it off before opening the furnace, for example to change the filter.",
+      "steps": [
+        "Look for the power switch on or near the furnace.",
+        "Turn this switch off before opening the furnace, and close the access panel before turning it back on."
+      ],
+      "who": "DIY",
+      "blank": "Where it is",
+      "conditions": [
+        "heating_type=gas_furnace,oil_furnace,electric_furnace"
+      ],
+      "safety": true,
+      "sources": [
+        {
           "publisher": "Enbridge Gas",
           "title": "Heating With Gas | Ontario | Enbridge Gas",
           "url": "https://www.enbridgegas.com/ontario/using-natural-gas/heating-with-gas",
@@ -100,31 +307,13 @@
           "retrieved": "2026-11-30",
           "supports": [
             {
-              "claim": "The furnace has a power switch to turn off before opening it.",
+              "claim": "Always turn off the power switch before opening your furnace; close the access panel before switching it back on.",
               "fields": [
-                "title"
+                "steps[1]"
               ]
             }
           ],
           "note": "Reused from the Emergency tab source S7."
-        },
-        {
-          "publisher": "PG&E",
-          "title": "Gas Safety | PG&E",
-          "url": "https://www.pge.com/en/outages-and-safety/safety/gas-safety.html",
-          "country": [
-            "US"
-          ],
-          "retrieved": "2026-11-30",
-          "supports": [
-            {
-              "claim": "The main gas shutoff valve is normally near the gas meter.",
-              "fields": [
-                "note"
-              ]
-            }
-          ],
-          "note": "Reused from the Emergency tab source S6."
         }
       ]
     },
@@ -132,7 +321,13 @@
       "id": "water-heater-breaker",
       "title": "Find the water heater breaker",
       "minutes": 5,
-      "note": "Write the breaker number on the My home tab of your Sheet.",
+      "note": "You'll need it to cut power before any work on the water heater.",
+      "steps": [
+        "Find the breaker for the water heater in your panel.",
+        "Write the breaker number on the My home tab of your Sheet."
+      ],
+      "who": "DIY",
+      "blank": "Breaker number",
       "conditions": [
         "water_heater_type=tank_electric"
       ],
@@ -143,31 +338,14 @@
       "id": "record-model-numbers",
       "title": "Record model numbers and your filter size",
       "minutes": 30,
-      "note": "Fill in the My home tab of your Sheet. It makes buying parts and booking service much faster.",
+      "note": "It makes buying parts and booking service much faster.",
+      "steps": [
+        "Find the labels on your furnace, water heater, air conditioner and big appliances.",
+        "Write the model numbers and your furnace filter size on the My home tab of your Sheet."
+      ],
+      "who": "DIY",
+      "blank": null,
       "conditions": [],
-      "safety": false,
-      "sources": []
-    },
-    {
-      "id": "new-home-warranty",
-      "title": "Find your new-home warranty certificate",
-      "minutes": 15,
-      "note": "Note your possession date, what your warranty covers, and for how long.",
-      "conditions": [
-        "province=AB",
-        "year_built=2015_plus"
-      ],
-      "safety": false,
-      "sources": []
-    },
-    {
-      "id": "condo-bylaws",
-      "title": "Read your condo bylaws",
-      "minutes": 30,
-      "note": "Find out who maintains the roof, siding, windows, landscaping and snow removal.",
-      "conditions": [
-        "home_type=townhouse,condo"
-      ],
       "safety": false,
       "sources": []
     },
@@ -175,7 +353,13 @@
       "id": "co-alarm-every-level",
       "title": "Make sure there's a working CO alarm on every level",
       "minutes": 10,
-      "note": "Put one outside each sleeping area. Fuel-burning appliances can leak carbon monoxide.",
+      "note": "Fuel-burning appliances can leak carbon monoxide, which you can't see or smell.",
+      "steps": [
+        "Check there's a working CO alarm on every level.",
+        "Put one outside each sleeping area."
+      ],
+      "who": "DIY",
+      "blank": null,
       "conditions": [
         "has_co_source"
       ],
@@ -194,7 +378,8 @@
               "claim": "CO alarm outside sleeping areas and on every level.",
               "fields": [
                 "title",
-                "note"
+                "steps[0]",
+                "steps[1]"
               ]
             }
           ],
@@ -219,7 +404,8 @@
               "claim": "CO alarm outside sleeping areas and on every level.",
               "fields": [
                 "title",
-                "note"
+                "steps[0]",
+                "steps[1]"
               ]
             }
           ],
@@ -256,6 +442,41 @@
           "note": "Reused from task fuel-furnace-service (same page and claim)."
         }
       ]
+    },
+    {
+      "id": "new-home-warranty",
+      "title": "Find your new-home warranty certificate",
+      "minutes": 15,
+      "note": "Knowing what's covered, and until when, can save you a big repair bill.",
+      "steps": [
+        "Find your new-home warranty certificate.",
+        "Note your possession date, what your warranty covers, and for how long."
+      ],
+      "who": "DIY",
+      "blank": null,
+      "conditions": [
+        "province=AB",
+        "year_built=2015_plus"
+      ],
+      "safety": false,
+      "sources": []
+    },
+    {
+      "id": "condo-bylaws",
+      "title": "Read your condo bylaws",
+      "minutes": 30,
+      "note": "It tells you which jobs are yours and which belong to the condo corporation.",
+      "steps": [
+        "Read your condo bylaws.",
+        "Find out who maintains the roof, siding, windows, landscaping and snow removal."
+      ],
+      "who": "DIY",
+      "blank": null,
+      "conditions": [
+        "home_type=townhouse,condo"
+      ],
+      "safety": false,
+      "sources": []
     }
   ]
 }

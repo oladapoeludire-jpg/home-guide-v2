@@ -11,14 +11,26 @@ export type Block =
   | { t: 'heading'; text: string }
   | { t: 'list'; items: { text: string; meta?: string; marks: Mark[] }[] }
   | { t: 'task'; title: string; badge: string | null; why: string; steps: string[]; doBy: string | null; time: string; who: string;
-      cost: string | null; watch: string | null; marks: Mark[] }
+      cost: string | null; watch: string | null; marks: Mark[]; blank?: string | null }
+  | { t: 'stepGrid'; items: { title: string; steps: string[] }[]; fills: { title: string; items: string[] } | null }
+  | { t: 'cover'; name: string; place: string; home: string; made: string; tagline: string }
+  | { t: 'howto'; items: string[] }
+  | { t: 'systems'; rows: SystemRow[] }
+  | { t: 'timeline'; rows: TimelineRow[] }
+  | { t: 'tiles'; items: { label: string; confirmed: boolean }[] }
+  | { t: 'fills'; items: { label: string; value: string | null }[] }
   | { t: 'note'; lead: string; text: string }
   | { t: 'table'; head: string[]; rows: string[][]; widths: number[] }
   | { t: 'fill'; label: string }
   | { t: 'box'; title: string; items: string[] }
   | { t: 'qr'; url: string | null; caption: string };
 
-export interface Page { kind: string; title: string; subtitle?: string; footer: string; blocks: Block[] }
+/** One What's coming row. status is the printed word; action says what to do. */
+export interface SystemRow { name: string; installed: string; estimated: boolean; life: string; status: string; action: string | null; cost: string }
+/** One Your climate row: a season bar (start to end, may wrap over New Year) or a single date (end null). MMDD as "MM-DD". */
+export interface TimelineRow { label: string; start: string; end: string | null; text: string }
+/** big: larger body text (every page except Start here and the month pages, Dapo 2026-12-02). */
+export interface Page { kind: string; title: string; subtitle?: string; footer: string; big?: boolean; blocks: Block[] }
 /** header: the line on the right of every page's top bar (Sample-pdf-2.html), e.g. "Dana's home plan · Calgary, AB · Detached, built 1980–99" */
 export interface PdfModel { title: string; header: string; pages: Page[] }
 
@@ -137,23 +149,23 @@ export function localEvents(plan: Plan, month: string): string[] {
 }
 
 // ------------------------------------------------------------------ pages
-function cover(plan: Plan, notes: Notes): Page {
+function cover(plan: Plan, notes: Notes, links: Links | null): Page {
   const h = plan.home;
   return {
-    kind: 'cover', title: 'Your home maintenance guide', footer: GUIDE, blocks: [
-      { t: 'text', text: h.first_name ? `${h.first_name}'s home` : 'Your home', style: 'lead' },
-      { t: 'text', text: h.place_name.text.replace(/^near /, 'Near ').replace(/^in /, 'In ') },
-      { t: 'text', text: `${HOME_TYPE[h.home_type]}, ${YEAR_BUILT[h.year_built]}` },
-      { t: 'text', text: `Plan made ${full(plan.meta.as_of)}`, style: 'small' },
+    kind: 'cover', title: "Your home's plan", footer: GUIDE, big: true, blocks: [
+      { t: 'cover', name: h.first_name ? `${h.first_name}'s home` : 'Your home', place: h.place_name.text.replace(/^near /, 'Near ').replace(/^in /, 'In '),
+        home: `${HOME_TYPE[h.home_type]}, ${YEAR_BUILT[h.year_built]}`, made: `Plan made ${full(plan.meta.as_of)}`, tagline: 'Built for your house and your climate.' },
       { t: 'heading', text: 'How to use this guide' },
-      { t: 'text', text: notes.welcome },
-      { t: 'list', items: [
-        { text: 'Start with the next 30 days on the next page. Each month page then lists that month\'s jobs.', marks: [] },
-        { text: 'Dates fall on Saturdays, but any day that week is fine.', marks: [] },
-        { text: 'Add the calendar file to your phone so reminders come to you.', marks: [] },
-        { text: 'Mark jobs done in your sheet. It works out the next date for you.', marks: [] },
-        { text: 'Safety jobs are marked Safety. Jobs past their usual date are marked in orange.', marks: [] },
+      { t: 'howto', items: [
+        'Start with the next 30 days on the next page.',
+        'Do the Know your home jobs once, now, so you know where everything is.',
+        'Each month page lists that month\'s jobs. Any day that week is fine.',
+        'Mark jobs done in your sheet. It works out the next date for you.',
+        'Keep the If something goes wrong page by your main water shutoff.',
       ] },
+      { t: 'text', text: notes.welcome },
+      { t: 'qr', url: links ? `${links.site.replace(/\/$/, '')}/g/${links.token}` : null,
+        caption: links ? 'Scan for your plan on your phone' : 'Your phone plan link comes by email' },
     ],
   };
 }
@@ -171,70 +183,111 @@ function startHere(plan: Plan, _notes: Notes): Page {
   return { kind: 'start', title: 'Start here: your next 30 days', footer: TRACK, blocks };
 }
 
+/** Watch and Plan to replace say what to do (Dapo 2026-12-02): "Plan to replace around <year>–<year>. Start budgeting." */
+export function systemAction(s: Plan['systems'][number], asOfYear: number): string | null {
+  if (s.status !== 'Watch' && s.status !== 'Plan to replace') return null;
+  if (s.plan_year === null || s.life_low === null) return 'Start budgeting for a replacement.';
+  const lo = s.plan_year + s.life_low, hi = s.life_high === null ? null : s.plan_year + s.life_high;
+  if ((hi ?? lo) < asOfYear) return 'Past its typical life. Plan to replace soon. Start budgeting.';
+  const from = Math.max(lo, asOfYear);
+  return hi === null || hi === from ? `Plan to replace around ${from}. Start budgeting.` : `Plan to replace around ${from}–${hi}. Start budgeting.`;
+}
+
 function whatsComing(plan: Plan): Page {
-  const rows = plan.systems.map((s) => {
+  const y = Number(plan.meta.as_of.slice(0, 4));
+  const rows: SystemRow[] = plan.systems.map((s) => {
     const c = s.cost;
     const cost = !c ? '—' : c.low === null ? (c.note ?? '—') : `$${c.low.toLocaleString('en-CA')}–$${c.high!.toLocaleString('en-CA')}${c.open_ended ? '+' : ''} ${c.currency}${c.note ? `, ${c.note}` : ''}`;
-    const installed = s.plan_year === null ? '—' : `${s.plan_year}${s.plan_source === 'Estimated from year built' ? ' (estimated)' : ''}`;
-    return [s.label, installed, s.life_text ?? '—', s.status ?? s.status_text ?? '—', cost];
+    const estimated = s.plan_source === 'Estimated from year built';
+    return {
+      name: s.label, installed: s.plan_year === null ? '—' : String(s.plan_year), estimated, life: s.life_text ?? '—',
+      status: (s.status ?? (s.status_text ? 'Check' : '—')).toUpperCase(), action: s.status ? systemAction(s, y) : s.status_text, cost,
+    };
   });
   const tips = plan.systems.filter((s) => s.tip).map((s) => `${s.label.split(':')[0]}: ${s.tip}`);
   return {
-    kind: 'coming', title: "What's coming", footer: GUIDE, blocks: [
-      { t: 'text', text: 'Your big systems compared with their typical life. Estimated years are our best guess from when the home was built.', style: 'lead' },
-      { t: 'table', head: ['System', 'Installed', 'Typical life', 'Status', 'Replacement cost'], rows, widths: [24, 17, 14, 16, 29] },
+    kind: 'coming', title: "What's coming", footer: GUIDE, big: true, blocks: [
+      { t: 'text', text: 'Your big systems compared with their typical life, so a replacement never takes you by surprise.', style: 'lead' },
+      { t: 'systems', rows },
       ...(tips.length ? [{ t: 'heading' as const, text: 'Find the real age' }, { t: 'list' as const, items: tips.map((x) => ({ text: x, marks: [] as Mark[] })) }] : []),
       { t: 'text', text: 'Costs are rough ranges, not quotes. Get a quote from a licensed pro before you budget.', style: 'note' },
     ],
   };
 }
 
+const real = (v: string | null | undefined): v is string => !!v && v !== 'none';
+
+/** The local seasons as rows for the year timeline. */
+export function climateTimeline(plan: Plan): TimelineRow[] {
+  const d = plan.climate.dates, c = plan.climate;
+  const flags = new Set([...c.flags, ...c.unknown_flags].map((f) => f.name));
+  const rows: TimelineRow[] = [];
+  const bar = (label: string, a?: string | null, b?: string | null) => { if (real(a) && real(b)) rows.push({ label, start: a, end: b, text: `${mmdd(a)} to ${mmdd(b)}` }); };
+  const dot = (label: string, a?: string | null) => { if (real(a)) rows.push({ label, start: a, end: null, text: `around ${mmdd(a)}` }); };
+  bar('Heating season', d.heating_season_start, d.heating_season_end);
+  bar('Cooling season', d.cooling_season_start, d.cooling_season_end);
+  if (c.frost_group === 'regular') bar('Frost-free season', d.last_frost, d.first_frost);
+  if (real(d.snowmelt) && d.snowmelt !== d.last_frost) dot('Snowmelt', d.snowmelt);
+  if (real(d.leaf_drop) && d.first_frost !== 'none') dot('Leaves fall', d.leaf_drop);
+  if (flags.has('hail_prone')) dot('Hail season starts', d.hail_season_start);
+  if (flags.has('wildfire_risk')) dot('Wildfire season starts', d.wildfire_season_start);
+  if (flags.has('hurricane_prone')) dot('Hurricane season starts', d.hurricane_season_start);
+  return rows.map((r) => (r.label.endsWith('starts') ? { ...r, text: mmdd(r.start) } : r));
+}
+
 function yourClimate(plan: Plan): Page {
-  const c = plan.climate, d = c.dates;
-  const dates: string[] = [];
-  if (c.frost_group === 'never') dates.push("Frost doesn't happen here, so spring and fall jobs use fixed dates.");
-  else if (c.frost_group === 'some_years') dates.push('Frost comes in some years only. Freeze jobs are on the After a storm page, for when a freeze warning is issued.');
-  else if (d.last_frost && d.first_frost && d.last_frost !== 'none') dates.push(`Last frost around ${mmdd(d.last_frost)}, first frost around ${mmdd(d.first_frost)}${c.frost_estimated ? ' (estimated from nearby stations)' : ''}.`);
-  if (d.heating_season_start && d.heating_season_start !== 'none') dates.push(`Heating season: ${mmdd(d.heating_season_start)} to ${mmdd(d.heating_season_end!)}.`);
-  else dates.push('No regular heating season here.');
-  if (d.cooling_season_start && d.cooling_season_start !== 'none') dates.push(`Cooling season: ${mmdd(d.cooling_season_start)} to ${mmdd(d.cooling_season_end!)}.`);
-  if (d.snowmelt && d.snowmelt !== 'none' && d.snowmelt !== d.last_frost) dates.push(`Snowmelt around ${mmdd(d.snowmelt)}.`);
+  const c = plan.climate;
+  const notes: string[] = [];
+  if (c.frost_group === 'never') notes.push("Frost doesn't happen here, so spring and fall jobs use fixed dates.");
+  else if (c.frost_group === 'some_years') notes.push('Frost comes in some years only. Freeze jobs are on the After a storm page, for when a freeze warning is issued.');
+  else if (c.frost_estimated) notes.push('Frost dates are estimated from nearby stations.');
+  if (!real(c.dates.heating_season_start)) notes.push('No regular heating season here.');
+  if (c.confidence !== 'normal') notes.push('Climate records near you are thin, so these dates are less certain.');
   return {
-    kind: 'climate', title: 'Your climate', footer: GUIDE, blocks: [
+    kind: 'climate', title: 'Your climate', footer: GUIDE, big: true, blocks: [
       { t: 'text', text: `What your plan is built around, for your area (${plan.home.place_name.text}).`, style: 'lead' },
+      { t: 'heading', text: 'Your year' },
+      { t: 'timeline', rows: climateTimeline(plan) },
+      ...notes.map((x) => ({ t: 'text' as const, text: x, style: 'note' as const })),
       { t: 'heading', text: 'Risks your plan covers' },
-      { t: 'list', items: c.flags.map((f) => ({ text: f.label, marks: [] })) },
-      ...(c.unknown_flags.length ? [{ t: 'text' as const, text: `We couldn't confirm ${c.unknown_flags.map((f) => f.label.toLowerCase()).join(' or ')} here, so the jobs for ${c.unknown_flags.length > 1 ? 'them' : 'it'} are included.`, style: 'note' as const }] : []),
-      { t: 'heading', text: 'Your local seasons' },
-      { t: 'list', items: dates.map((x) => ({ text: x, marks: [] })) },
-      ...(c.confidence !== 'normal' ? [{ t: 'text' as const, text: 'Climate records near you are thin, so these dates are less certain.', style: 'note' as const }] : []),
+      { t: 'tiles', items: [...c.flags.map((f) => ({ label: f.label, confirmed: true })), ...c.unknown_flags.map((f) => ({ label: f.label, confirmed: false }))] },
+      ...(c.unknown_flags.length ? [{ t: 'text' as const, text: `Marked "Not confirmed": we couldn't confirm ${c.unknown_flags.map((f) => f.label.toLowerCase()).join(' or ')} here, so the jobs for ${c.unknown_flags.length > 1 ? 'them' : 'it'} are included to be safe.`, style: 'note' as const }] : []),
     ],
   };
 }
 
-function firstFive(plan: Plan): Page {
-  const e = plan.emergency;
-  const blocks: Block[] = [{ t: 'text', text: 'Find these now, before you need them. Write where each one is.', style: 'lead' }];
-  for (const s of e.shutoffs) {
-    blocks.push({ t: 'heading', text: s.label }, { t: 'fill', label: 'Where it is' }, { t: 'text', text: s.how }, { t: 'text', text: `Where to look: ${s.where_to_look}`, style: 'note' });
+const KNOW_FOOTER = 'Do these once, now. Then mark them done in your sheet.';
+const EMERGENCY_FOOTER = 'Print this page and keep it by your main water shutoff.';
+
+/** Know your home (Dapo 2026-12-02): one-time find, label and test jobs, styled like the month cards. */
+function knowYourHome(plan: Plan): Page {
+  const items = plan.checklist?.items ?? [];
+  const blocks: Block[] = [
+    { t: 'text', text: 'Do these once, now. Each takes a few minutes, and in an emergency you\'ll know exactly where to go.', style: 'lead' },
+  ];
+  for (const it of items) {
+    blocks.push({
+      t: 'task', title: it.title, badge: 'DO ONCE, NOW', why: it.note, steps: it.steps, doBy: null, time: `${it.minutes} min`, who: it.who,
+      cost: null, watch: null, marks: it.safety ? ['safety'] : [], blank: it.blank,
+    });
   }
-  blocks.push({ t: 'heading', text: 'Who to call' }, {
-    t: 'table', head: ['Who', 'Number', 'Where to find it'], widths: [34, 30, 36],
-    rows: e.who_to_call.map((c) => [c.label.replace(/ \(with the .*\)$/, ''), c.number ?? '', c.where_to_find ?? '']),
-  });
-  blocks.push({ t: 'text', text: `Your trades (names and numbers go on the Contractors tab of your Sheet): ${e.trades.join(', ')}.`, style: 'note' });
-  return { kind: 'first5', title: 'First five minutes', subtitle: 'Shutoffs and who to call', footer: 'Keep this page near your main water shutoff.', blocks };
+  return { kind: 'know', title: 'Know your home', footer: KNOW_FOOTER, big: true, blocks };
 }
 
-function checklist(plan: Plan): Page | null {
-  const c = plan.checklist;
-  if (!c) return null;
-  return {
-    kind: 'checklist', title: c.title, footer: TRACK, blocks: [
-      { t: 'text', text: c.title === 'First 90 days' ? 'One-time jobs for your first months in the home.' : "One-time jobs worth doing if they haven't been done yet.", style: 'lead' },
-      { t: 'list', items: c.items.map((i) => ({ text: `${i.title}. ${i.note}`, meta: `${i.minutes} min`, marks: i.safety ? ['safety'] as Mark[] : [] })) },
-    ],
-  };
+/** If something goes wrong (Dapo 2026-12-02): the plan's sourced steps, where things are, and who to call. */
+function ifSomethingGoesWrong(plan: Plan): Page {
+  const e = plan.emergency;
+  const blocks: Block[] = [{ t: 'text', text: 'Your safety comes first. If in doubt, get out and call 911.', style: 'lead' }];
+  blocks.push({ t: 'stepGrid', items: e.if_this_happens.map((x) => ({ title: x.title, steps: x.steps })),
+    fills: { title: 'Where things are', items: e.shutoffs.map((s) => s.label.replace(/^Propane, (Canada|US)$/, 'Propane tank valve')) } });
+  // Who to call: compact write-in lines (911 pre-filled), so the page prints on one sheet.
+  const calls: { label: string; value: string | null }[] = [];
+  for (const c of e.who_to_call) {
+    calls.push({ label: c.label.replace(/ \(with (the|a) .*\)$/, ''), value: c.number });
+    for (const x of c.extra_blanks) if (x !== 'Name') calls.push({ label: c.id === 'neighbour' && x === 'Phone' ? "Neighbour's phone" : c.id === 'insurer' && x === 'Policy number' ? 'Insurance policy number' : x, value: null });
+  }
+  blocks.push({ t: 'heading', text: 'Who to call' }, { t: 'fills', items: calls });
+  return { kind: 'emergency', title: 'If something goes wrong', footer: EMERGENCY_FOOTER, big: true, blocks };
 }
 
 function monthPages(plan: Plan, notes: Notes, links: Links | null): Page[] {
@@ -281,14 +334,21 @@ function afterStorm(plan: Plan): Page {
       blocks.push({ t: 'task', title: t.title, badge: null, why: t.why, steps: t.how_short, doBy: null, time: m.time, who: m.who, cost: m.cost, watch: t.task_url, marks: t.safety ? ['safety'] : [] });
     }
   }
-  return { kind: 'storm', title: 'After a storm', footer: GUIDE, blocks };
+  return { kind: 'storm', title: 'After a storm', footer: GUIDE, big: true, blocks };
 }
 
 function credits(plan: Plan): Page {
   return {
-    kind: 'credits', title: 'Notes and credits', footer: GUIDE, blocks: [
-      ...plan.credits.map((c) => ({ t: 'text' as const, text: c.text, style: 'small' as const })),
-      { t: 'text', text: 'Costs are rough ranges, not quotes. Safety jobs for gas, electrical panels and roofs are for a licensed pro.', style: 'small' },
+    kind: 'credits', title: 'Notes and credits', footer: GUIDE, big: true, blocks: [
+      { t: 'heading', text: 'Good to know' },
+      { t: 'list', items: [
+        { text: 'Costs are rough ranges, not quotes. Get a quote from a licensed pro before you budget.', marks: [] },
+        { text: 'Jobs on gas, electrical panels and roofs are for a licensed pro.', marks: [] },
+        { text: 'Safety steps in this guide are worded to match government and utility safety advice.', marks: [] },
+      ] },
+      { t: 'heading', text: 'Credits' },
+      ...plan.credits.map((c) => ({ t: 'text' as const, text: c.text })),
+      { t: 'heading', text: 'Your plan' },
       { t: 'text', text: `Plan made ${full(plan.meta.as_of)} · plan format ${plan.meta.plan_version} · engine ${plan.meta.engine_version} · data ${plan.meta.data_version}`, style: 'small' },
     ],
   };
@@ -296,8 +356,9 @@ function credits(plan: Plan): Page {
 
 export function buildPdfModel(plan: Plan, notes: Notes, links: Links | null): PdfModel {
   assertPlanVersion(plan);
-  const pages = [cover(plan, notes), startHere(plan, notes), whatsComing(plan), yourClimate(plan), firstFive(plan), checklist(plan), ...monthPages(plan, notes, links), afterStorm(plan), credits(plan)]
-    .filter((p): p is Page => p !== null);
+  // Page order: Dapo 2026-12-02.
+  const pages: Page[] = [cover(plan, notes, links), startHere(plan, notes), knowYourHome(plan), whatsComing(plan), yourClimate(plan),
+    ...monthPages(plan, notes, links), afterStorm(plan), ifSomethingGoesWrong(plan), credits(plan)];
   const h = plan.home;
   const header = `${h.first_name ? `${h.first_name}'s` : 'Your'} home plan · ${h.place_name.text.replace(/^(near|in) /, '')} · ${HOME_TYPE[h.home_type].replace(' house', '')}, ${YEAR_BUILT[h.year_built]}`;
   return { title: `${h.first_name ? `${h.first_name}'s` : 'Your'} home maintenance guide`, header, pages };

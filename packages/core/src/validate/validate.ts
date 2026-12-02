@@ -284,19 +284,42 @@ export function checkChecklists(data: Data, sourceSchema: Schema): string[] {
   const errs: string[] = [];
   const keys = vocabKeys(data.vocab);
   const schema = structuredClone(sourceSchema) as any;
-  schema.properties.supports.items.properties.fields.items.pattern = '^(title|note)$';
+  schema.properties.supports.items.properties.fields.items.pattern = '^(title|note|steps\\[\\d+\\])$';
   const ids = new Set<string>();
   for (const it of data.checklists?.items ?? []) {
     const w = `checklist ${it.id}`;
     if (ids.has(it.id)) errs.push(`${w}: id appears twice`);
     ids.add(it.id);
     if (!it.title || !it.note) errs.push(`${w}: title and note are needed`);
+    if (!Array.isArray(it.steps) || !it.steps.length || it.steps.some((x) => typeof x !== 'string' || !x.trim())) errs.push(`${w}: steps are needed`);
+    if (!['DIY', 'Pro', 'DIY or Pro'].includes(it.who)) errs.push(`${w}: who must be DIY, Pro or DIY or Pro`);
+    if (!(it.blank === null || (typeof it.blank === 'string' && it.blank.trim()))) errs.push(`${w}: blank must be a label or null`);
     if (!(Number.isInteger(it.minutes) && it.minutes >= 0)) errs.push(`${w}: minutes must be a whole number`);
     errs.push(...checkConditions(it.conditions, keys, w));
     if (it.safety && !(it.sources?.length)) errs.push(`${w}: a safety item needs a source`);
     (it.sources ?? []).forEach((src, i) => errs.push(...checkSchema(src, schema, schema, `${w} sources[${i}]`)));
   }
   if (!data.checklists?.titles?.first_90_days || !data.checklists?.titles?.catch_up) errs.push('checklists: both titles are needed');
+  return errs;
+}
+
+/** data/emergency-steps.json: every item needs steps and at least one source; gas wording comes from emergency.json instead. */
+export function checkEmergencySteps(data: Data, sourceSchema: Schema): string[] {
+  const errs: string[] = [];
+  const keys = vocabKeys(data.vocab);
+  const schema = structuredClone(sourceSchema) as any;
+  schema.properties.supports.items.properties.fields.items.pattern = '^(title|steps\\[\\d+\\])$';
+  const ids = new Set<string>();
+  for (const it of data.emergencySteps?.items ?? []) {
+    const w = `emergency step ${it.id}`;
+    if (ids.has(it.id)) errs.push(`${w}: id appears twice`);
+    ids.add(it.id);
+    if (!it.title) errs.push(`${w}: title is needed`);
+    if (!Array.isArray(it.steps) || !it.steps.length) errs.push(`${w}: steps are needed`);
+    errs.push(...checkConditions(it.shows_when, keys, w));
+    if (!(it.sources?.length)) errs.push(`${w}: no source`);
+    (it.sources ?? []).forEach((src, i) => errs.push(...checkSchema(src, schema, schema, `${w} sources[${i}]`)));
+  }
   return errs;
 }
 
@@ -318,7 +341,7 @@ export function validateData(data: Data, sourceSchema: Schema): Report {
   errors.push(...checkVocab(data.vocab));
   const t = checkTasks(data, sourceSchema);
   errors.push(...t.errors);
-  errors.push(...checkLookup(data), ...checkSystems(data), ...checkCosts(data), ...checkPlaces(data), ...checkEmergency(data, sourceSchema), ...checkChecklists(data, sourceSchema));
+  errors.push(...checkLookup(data), ...checkSystems(data), ...checkCosts(data), ...checkPlaces(data), ...checkEmergency(data, sourceSchema), ...checkChecklists(data, sourceSchema), ...checkEmergencySteps(data, sourceSchema));
   const tasks = data.tasks.flatMap((f) => f.tasks);
   return {
     errors,

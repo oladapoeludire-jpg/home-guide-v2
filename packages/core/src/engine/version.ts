@@ -1,2 +1,2 @@
 // Bumped whenever the engine's output can change for the same inputs.
-export const ENGINE_VERSION = '0.5.0';
+export const ENGINE_VERSION = '0.6.0';

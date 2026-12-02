@@ -1,0 +1,287 @@
+{
+  "version": "1.0.0",
+  "about": "If something goes wrong page (Dapo 2026-12-02): short \"if this happens, do this\" steps, worded to match the sources. Gas and propane steps aren't here: the engine takes them word for word from the shown Gas or Propane row in data/emergency.json. Each item shows when all its shows_when conditions hold. Sources use the house format; \"fields\" are title or steps[n]. New wording for Dapo's approval (burst pipe, CO alarm, fire, sparks).",
+  "items": [
+    {
+      "id": "burst_pipe",
+      "title": "If a pipe bursts",
+      "shows_when": [],
+      "steps": [
+        "Turn off the main water right away.",
+        "Never touch the panel with wet hands, on a damp floor, or if there's any water nearby.",
+        "Call a plumber."
+      ],
+      "sources": [
+        {
+          "publisher": "City of Toronto",
+          "title": "Prevent or Thaw Frozen Pipes",
+          "url": "https://www.toronto.ca/services-payments/water-environment/your-water-pipes-meter/water-related-help-advice/prevent-or-thaw-frozen-pipes/",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Turn off the main water if a pipe has burst.",
+              "fields": [
+                "steps[0]"
+              ]
+            }
+          ],
+          "note": "Reused from task pipe-freeze-warning."
+        },
+        {
+          "publisher": "FEMA (Ready.gov)",
+          "title": "Safety Skills | Ready.gov",
+          "url": "https://www.ready.gov/safety-skills",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-30",
+          "supports": [
+            {
+              "claim": "The main water valve is where the line enters the house; close it fully.",
+              "fields": [
+                "steps[0]"
+              ]
+            }
+          ],
+          "note": "Reused from the Emergency tab source S4."
+        },
+        {
+          "publisher": "Public Safety Canada (Get Prepared)",
+          "title": "Floods – Get prepared - Canada.ca",
+          "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/floods/how-prepare.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-30",
+          "supports": [
+            {
+              "claim": "Don't try to shut off electricity if any water is present.",
+              "fields": [
+                "steps[1]"
+              ]
+            }
+          ],
+          "note": "Reused from the Emergency tab source S3."
+        },
+        {
+          "publisher": "Public Safety Canada (Get Prepared)",
+          "title": "Power outages - Get prepared - Canada.ca",
+          "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/power-outages/how-prepare.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-30",
+          "supports": [
+            {
+              "claim": "Don't touch the breaker or fuse panel with wet hands or while standing on a wet floor.",
+              "fields": [
+                "steps[1]"
+              ]
+            }
+          ],
+          "note": "Reused from the Emergency tab source S2."
+        }
+      ]
+    },
+    {
+      "id": "co_alarm",
+      "title": "If a CO alarm sounds",
+      "shows_when": [],
+      "steps": [
+        "Leave the home right away for fresh air, and get everyone out.",
+        "Call 911 from outside."
+      ],
+      "sources": [
+        {
+          "publisher": "Health Canada",
+          "title": "Carbon monoxide: Preventing exposure",
+          "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "If a carbon monoxide alarm sounds, leave the home immediately for fresh air.",
+              "fields": [
+                "steps[0]"
+              ]
+            }
+          ],
+          "note": "Reused from task outage-generator-safety."
+        },
+        {
+          "publisher": "Technical Safety BC",
+          "title": "Carbon Monoxide Safety",
+          "url": "https://www.technicalsafetybc.ca/public-safety/carbon-monoxide-safety",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "If a CO alarm sounds, leave and call 911 from outside.",
+              "fields": [
+                "steps[0]",
+                "steps[1]"
+              ]
+            }
+          ],
+          "note": "Reused from task outage-generator-safety."
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "Carbon-Monoxide-Questions-and-Answers",
+          "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "When a CO alarm sounds, move outside to fresh air immediately.",
+              "fields": [
+                "steps[0]"
+              ]
+            }
+          ],
+          "note": "Reused from task outage-generator-safety."
+        }
+      ]
+    },
+    {
+      "id": "fire",
+      "title": "If there's a fire",
+      "shows_when": [],
+      "steps": [
+        "Get everyone out. If there's smoke, crawl low under it to your exit.",
+        "Before you open a door, feel it. If it's hot or smoke is coming around it, keep it closed and use your second way out.",
+        "Don't call from inside. Once you're safely outside at your meeting place, call 911."
+      ],
+      "sources": [
+        {
+          "publisher": "FEMA (Ready.gov)",
+          "title": "Home Fires | Ready.gov",
+          "url": "https://www.ready.gov/home-fires",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-12-02",
+          "supports": [
+            {
+              "claim": "During a fire: crawl low under any smoke to your exit; feel the doorknob and door before opening; if either is hot or smoke comes around the door, leave it closed and use your second way out.",
+              "fields": [
+                "steps[0]",
+                "steps[1]"
+              ]
+            }
+          ]
+        },
+        {
+          "publisher": "Government of Ontario (Office of the Fire Marshal)",
+          "title": "Home fire escape planning | Fire safety guidebook | ontario.ca",
+          "url": "https://www.ontario.ca/document/fire-safety-guidebook/home-fire-escape-planning",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-12-02",
+          "supports": [
+            {
+              "claim": "Use a window or an alternate route if the door is blocked by smoke or fire. Don't call the fire department from inside a burning building; once safely outside at your meeting place, call 9-1-1.",
+              "fields": [
+                "steps[1]",
+                "steps[2]"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sparks",
+      "title": "If an outlet, switch or the panel sparks or smells of burning",
+      "shows_when": [],
+      "steps": [
+        "Stop using it, and call a licensed electrician.",
+        "If you see smoke or flames, get everyone out, and call 911 once you're outside."
+      ],
+      "sources": [
+        {
+          "publisher": "National Fire Protection Association (NFPA)",
+          "title": "Electrical Home Fire Safety | NFPA",
+          "url": "https://www.nfpa.org/education-and-research/home-fire-safety/electrical-safety-in-the-home",
+          "country": [
+            "US",
+            "CA"
+          ],
+          "retrieved": "2026-12-02",
+          "supports": [
+            {
+              "claim": "Call a qualified electrician if you have a burning or rubbery smell coming from an appliance or sparks from an outlet.",
+              "fields": [
+                "title",
+                "steps[0]"
+              ]
+            }
+          ]
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "HOME ELECTRICAL Safety Checklist",
+          "url": "https://www.cpsc.gov/s3fs-public/pdfs/513.pdf",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Unusually warm outlets or switches may mean a loose connection; stop using them and have an electrician check.",
+              "fields": [
+                "steps[0]"
+              ]
+            }
+          ],
+          "note": "Reused from task electrical-panel-check."
+        },
+        {
+          "publisher": "Electrical Safety Authority (Ontario)",
+          "title": "Homeowner Electrical Safety Handbook: Inside Your Home",
+          "url": "https://esasafe.com/assets/files/esasafe/pdf/Homeowner/ESA_Homeowner-Handbook-INSIDE.pdf",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Overheated plugs or outlets point to faulty wiring; contact a Licensed Electrical Contractor.",
+              "fields": [
+                "steps[0]"
+              ]
+            }
+          ],
+          "note": "Reused from task electrical-panel-check."
+        },
+        {
+          "publisher": "Government of Ontario (Office of the Fire Marshal)",
+          "title": "Home fire escape planning | Fire safety guidebook | ontario.ca",
+          "url": "https://www.ontario.ca/document/fire-safety-guidebook/home-fire-escape-planning",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-12-02",
+          "supports": [
+            {
+              "claim": "Once safely outside, call 9-1-1.",
+              "fields": [
+                "steps[1]"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
