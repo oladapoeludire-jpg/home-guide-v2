@@ -1,7 +1,7 @@
 // The engine: answers + data + as-of date in, one plan out.
 // Pure: no network, no files, no clock, no randomness, no Claude. The same inputs always give the same plan.
-// Stage 2: meta, home, units, climate box, credits, and the tasks with their dates (docs/engine-spec.md).
-// Systems, costs and emergency rows come in stage 3.
+// The whole plan: meta, home, units, climate box, tasks with dates, after-storm list, systems with ages, status and
+// What's coming costs, emergency rows and contractor trades, credits (docs/engine-spec.md).
 import { PLAN_VERSION, realDate, type Plan } from '@homeguide/plan';
 import { ANSWERS_VERSION, fillAnswers, validateAnswers, type Answers } from '../answers/answers.ts';
 import { decodeEntry, lookupKey, normalisePostal } from '../data/lookup.ts';
@@ -9,6 +9,7 @@ import type { Data } from '../data/types.ts';
 import { ENGINE_VERSION } from './version.ts';
 import { deriveKeys } from './derive.ts';
 import { dateTasks, selectTasks, sortTasks, toAfterStorm, toPlanTask } from './tasks.ts';
+import { buildEmergency, buildSystems } from './systems.ts';
 
 export class PlanError extends Error {
   problems: string[];
@@ -83,8 +84,8 @@ export function buildPlan(answers: Answers, data: Data, asOf: string): Plan {
     },
     tasks,
     after_storm: afterStorm,
-    systems: [],
-    emergency: { shutoffs: [], who_to_call: [], trades: [] },
+    systems: buildSystems(data, filled, asOf, pc.country, currency),
+    emergency: buildEmergency(data, filled),
     credits: [
       {
         text: data.places.credit,

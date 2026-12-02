@@ -7,6 +7,7 @@ export { decodeEntry, lookupKey, normalisePostal, LOOKUP_VERSION } from './data/
 export { holds, allHold, parseCondition } from './data/conditions.ts';
 export { deriveKeys, conditionsTri } from './engine/derive.ts';
 export { selectTasks, dateTasks } from './engine/tasks.ts';
+export { buildSystems, buildEmergency } from './engine/systems.ts';
 export { validateData } from './validate/validate.ts';
 export type * from './data/types.ts';
 

@@ -192,6 +192,8 @@ export function checkSystems(data: Data): string[] {
     if ((lo === null) !== Boolean(s.status_text)) errs.push(`${w}: status_text must be set exactly when there's no life figure`);
     if (lo !== null && !s.life_text) errs.push(`${w}: life_text missing`);
     if (lo !== null && !(Array.isArray(s.sources) && s.sources.length)) errs.push(`${w}: a life figure needs a source`);
+    if (!('cost_system' in s)) errs.push(`${w}: cost_system missing (use null when there are no cost rows)`);
+    else if (s.cost_system !== null && !data.costs.entries.some((e) => e.system === s.cost_system)) errs.push(`${w}: cost_system "${s.cost_system}" has no rows in the costs file`);
   }
   return errs;
 }

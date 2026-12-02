@@ -1,6 +1,6 @@
-# Engine spec: task selection and dates (stage 2)
+# Engine spec: tasks, dates, systems and emergency rows (stages 2 and 3)
 
-Written 2026-12-01 with the stage 2 code, updated the same day with Dapo's changes on f565414 (`packages/core/src/engine/`). It records every rule the engine uses to pick a home's tasks and date them.
+Written 2026-12-01 with the stage 2 code, updated the same day with Dapo's changes on f565414 and the stage 3 rules (§8–§10) (`packages/core/src/engine/`). It records every rule the engine uses to pick a home's tasks and date them.
 - Rules marked **decided** are Dapo's.
 - Rules marked **old** are carried over from the old engine (`home-guide/homeguide/engine.py` and PRODUCT.md), used as a reference only; no code was copied.
 - Rules marked **proposed** are mine, waiting for review.
@@ -149,7 +149,59 @@ Each is placed in the month with the fewest tasks in the next 12. Next month com
 
 Tasks are sorted by their first date (the catch-up date if there is one), then priority (highest first), then title. After-storm items are sorted by priority, then id.
 
-## 8. Not in stage 2
+## 8. Systems: My home and What's coming (stage 3)
 
-- **Stage 3:** systems, costs, emergency rows, the climate box details and the five golden plans.
-- **Later:** the First 90 days / Catch-up checklist (owned_years) is a PDF list, not tasks, so it comes with the PDF writer.
+Rules from the worksheet spec, Tab 3 (decided 2026-11-30 and 2026-12-01).
+
+**Rows**, in this order:
+
+| Row | Shows when |
+|---|---|
+| Roof | any home except a condo |
+| Heating | heating type isn't "not sure" or "other" |
+| Water heater | water heater type isn't "not sure" |
+| Air conditioning | central AC, or a heat pump or mini-split used only for cooling |
+| Sump pump | the home has one |
+
+- A heat pump or mini-split that both heats and cools is one row: Heating.
+- A roof whose material is "not sure" shows as "Roof: type not sure", with no life figure (proposed).
+
+**Label:** for example "Heating: gas furnace" or "Roof: asphalt shingle". The system's name comes from `data/systems.json`, without a trailing "roof" or "water heater".
+
+**Year installed:**
+- **Age range given** ("You told us"): this year minus the middle of the range (2.5, 7.5, 12.5 or 17.5 years), rounded half up, e.g. 2027 − 12.5 = 2014.5 → 2015 (rounding: proposed).
+- **Not asked or "not sure"** ("Estimated from year built"):
+  - If the home is younger than the low end of the system's life, the system is assumed original: the middle of the build-year range (1940, 1965, 1990, 2007, 2019).
+  - Otherwise, or if the build year isn't known, the system is assumed replaced once: age = (low + high) ÷ 4, or low ÷ 2 when there's no high figure. "Watch at least" is then yes.
+  - The find-the-real-age tip is added on estimated rows.
+- **No life figure on record:** the year is only set when the buyer gave an age.
+
+**Status** as of `asOf`:
+- Past the high end: Plan to replace.
+- From the low end, or "watch at least": Watch.
+- Otherwise: OK.
+- Open-ended figures never reach Plan to replace. No figure on record means no status, and the text "No typical life on record. Ask a pro at your next service."
+
+**What's coming cost:**
+- Comes from `data/costs/whats-coming-sources.json`, through each system's new `cost_system` key.
+- Uses the row for the buyer's country with role primary or gap_fill, and its `pdf_low`, `pdf_high`, `pdf_open_ended` and `pdf_note`.
+- No rows yet: oil and electric furnaces, mini-splits, and heat pumps in the US. Those get no cost (null).
+
+## 9. Emergency rows and contractor trades (stage 3)
+
+- **Source:** `data/emergency.json`, word for word from the worksheet spec, Tab 4 and Tab 6.
+- **Which rows:** a row shows when every shows-when condition is yes. A condition that depends on a "not sure" answer doesn't count as yes, so the furnace switch row needs a known furnace. Gas type "not sure" is named in the rules, so it shows both the gas and the propane rows.
+- **Condo water line:** a condo's water line gets "Ask your building manager." added.
+- **Trades:** in the Contractors order. The writers make the 12 rows and feed the first 8 to the Emergency tab.
+
+## 10. Climate box
+
+- Flags that apply (yes, or flood from the answer), with labels from `data/vocab.json`.
+- Flags that are unknown.
+- Every lookup date: MM-DD, "none" or unknown.
+- Confidence, frost group, and the "frost dates estimated" mark.
+
+## 11. Still to come
+
+- The five golden plans, compared byte for byte (test plan in docs/architecture.md).
+- The First 90 days / Catch-up checklist (owned_years), with the PDF writer.

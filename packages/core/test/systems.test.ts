@@ -1,0 +1,90 @@
+// Engine stage 3: systems (My home / What's coming), costs, climate box, emergency rows. Uses test/homes/.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import type { Plan } from '@homeguide/plan';
+import { buildPlan } from '../src/engine/buildPlan.ts';
+import { data } from './helpers.ts';
+
+const dir = join(import.meta.dirname, 'homes');
+const H = Object.fromEntries(readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => {
+  const h = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+  return [f.replace('.json', ''), buildPlan(h.answers, data(), h.as_of) as Plan];
+}));
+const sys = (p: Plan, row: string) => p.systems.find((s) => s.row === row);
+
+test('rows: condos have no roof row; heat pump for heating and cooling is one row', () => {
+  assert.ok(!sys(H['toronto-condo'], 'roof'));
+  assert.deepEqual(H['miami-house'].systems.map((s) => s.row), ['roof', 'heating', 'water_heater']);
+  assert.deepEqual(H['calgary-house'].systems.map((s) => s.row), ['roof', 'heating', 'water_heater', 'air_conditioning', 'sump_pump']);
+});
+
+test('a given age range sets the year: this year minus the middle of the range, "You told us"', () => {
+  const roof = sys(H['calgary-house'], 'roof')!;   // 10-15 years in 2027 -> 2027 - 12.5 = 2014.5 -> 2015
+  assert.deepEqual([roof.label, roof.plan_year, roof.plan_source, roof.status], ['Roof: asphalt shingle', 2015, 'You told us', 'OK']);
+  const furnace = sys(H['rural-propane'], 'heating')!;   // over 15 -> 2027 - 17.5 -> 2010, age 17: Watch (15-30)
+  assert.deepEqual([furnace.plan_year, furnace.status], [2010, 'Watch']);
+});
+
+test('not asked or not sure: replaced once in an older home, at least Watch', () => {
+  const ac = sys(H['calgary-house'], 'air_conditioning')!;   // home ~1990, life 15-20: (15+20)/4 = 8.75 -> 2018
+  assert.deepEqual([ac.plan_year, ac.plan_source, ac.watch_at_least, ac.status], [2018, 'Estimated from year built', true, 'Watch']);
+  assert.ok(ac.tip);
+  const sump = sys(H['calgary-house'], 'sump_pump')!;   // "about 10 years", no high figure: 10 / 2 = 5 -> 2022
+  assert.deepEqual([sump.plan_year, sump.life_text, sump.status], [2022, 'about 10 years', 'Watch']);
+});
+
+test('a home younger than the low end keeps its original system', () => {
+  const p = buildPlan({ postal_code: 'T2E 1A1', year_built: '2015_plus', heating_type: 'gas_furnace' }, data(), '2027-03-01');
+  const h = sys(p, 'heating')!;   // built ~2019, 8 years < 15
+  assert.deepEqual([h.plan_year, h.watch_at_least, h.status], [2019, false, 'OK']);
+});
+
+test('past the high end is Plan to replace; open-ended figures never are', () => {
+  const p = buildPlan({ postal_code: 'T2E 1A1', water_heater_type: 'tank_gas', water_heater_age: 'over_15' }, data(), '2027-03-01');
+  assert.equal(sys(p, 'water_heater')!.status, 'Plan to replace');   // 18 years > 15
+  const q = buildPlan({ postal_code: 'T2E 1A1', water_heater_type: 'tankless_gas', water_heater_age: 'over_15' }, data(), '2027-03-01');
+  assert.equal(sys(q, 'water_heater')!.status, 'OK');   // "20+ years": Watch only from 20
+});
+
+test('no figure on record: status text instead of a status', () => {
+  const bb = sys(H['toronto-condo'], 'heating')!;
+  assert.deepEqual([bb.label, bb.status, bb.status_text, bb.plan_year], ['Heating: electric baseboard', null, 'No typical life on record. Ask a pro at your next service.', null]);
+});
+
+test("What's coming costs come from the PDF fields, in the buyer's currency", () => {
+  assert.deepEqual(sys(H['calgary-house'], 'heating')!.cost, { low: 4000, high: 6750, open_ended: true, currency: 'CAD', note: 'can run higher in big cities' });
+  assert.deepEqual(sys(H['miami-house'], 'water_heater')!.cost, { low: 600, high: 3100, open_ended: false, currency: 'USD', note: null });
+  const metal = buildPlan({ postal_code: '33133', roof_material: 'metal' }, data(), '2027-03-01');
+  assert.deepEqual(sys(metal, 'roof')!.cost, { low: null, high: null, open_ended: false, currency: 'USD', note: 'Costs vary widely. Get a quote from a licensed pro.' });
+  assert.equal(sys(H['fairbanks-house'], 'heating')!.cost, null);   // no cost rows for oil furnaces
+});
+
+test('emergency rows follow the shows-when rules', () => {
+  const ids = (p: Plan) => p.emergency.shutoffs.map((s) => s.id);
+  assert.deepEqual(ids(H['calgary-house']), ['water', 'gas', 'electrical', 'furnace_switch']);
+  assert.deepEqual(ids(H['rural-propane']), ['water', 'propane_ca', 'electrical', 'furnace_switch']);
+  assert.deepEqual(ids(H['toronto-condo']), ['water', 'electrical']);
+  const notSure = buildPlan({ postal_code: '33133', water_heater_type: 'tank_gas', gas_fuel: 'not_sure' }, data(), '2027-03-01');
+  assert.deepEqual(ids(notSure), ['water', 'gas', 'propane_us', 'electrical']);
+  assert.ok(H['rural-propane'].emergency.who_to_call.some((c) => c.id === 'propane_supplier'));
+  assert.ok(!H['rural-propane'].emergency.who_to_call.some((c) => c.id === 'gas_emergency'));
+});
+
+test('condo water line adds "Ask your building manager."; houses do not', () => {
+  assert.ok(H['toronto-condo'].emergency.shutoffs[0].where_to_look.endsWith('Ask your building manager.'));
+  assert.ok(!H['calgary-house'].emergency.shutoffs[0].where_to_look.includes('building manager'));
+});
+
+test('contractor trades in the spec order, with the shows-when rules', () => {
+  assert.deepEqual(H['toronto-condo'].emergency.trades, ['Plumber', 'Electrician', 'Heating and cooling', 'Condo manager or board']);
+  assert.deepEqual(H['fairbanks-house'].emergency.trades, ['Plumber', 'Electrician', 'Heating and cooling', 'Roofer', 'Septic service', 'Well and pump service', 'Chimney sweep', 'Garage door']);
+});
+
+test('climate box: flags with labels, unknown flags, frost group', () => {
+  const m = H['miami-house'].climate;
+  assert.ok(m.flags.some((f) => f.name === 'hurricane_prone' && f.label === 'Hurricanes'));
+  assert.equal(m.frost_group, 'never');
+  assert.deepEqual(H['calgary-house'].climate.unknown_flags.map((f) => f.name), ['drought', 'wildfire_risk']);
+});

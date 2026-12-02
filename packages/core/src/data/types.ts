@@ -117,7 +117,7 @@ export interface Emergency {
 export interface SystemsFile {
   systems: {
     id: string; name: string; row: string; conditions: Condition[]; life_low: number | null; life_high: number | null;
-    life_text: string | null; sources: Record<string, unknown>[]; tip?: string | null; status_text?: string | null;
+    life_text: string | null; cost_system?: string | null; sources: Record<string, unknown>[]; tip?: string | null; status_text?: string | null;
     [k: string]: unknown;
   }[];
   [k: string]: unknown;

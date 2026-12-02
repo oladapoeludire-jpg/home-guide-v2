@@ -21,7 +21,7 @@ for (const [name, answers] of Object.entries(homes)) {
     assert.deepEqual(validatePlan(plan), []);
     assert.equal(plan.meta.data_version, data().dataVersion);
     assert.equal(plan.meta.as_of, AS_OF);
-    assert.deepEqual(plan.systems, []);   // stage 3
+    assert.ok(Array.isArray(plan.systems));
   });
   test(`${name}: the same answers give the same plan`, () => {
     assert.equal(JSON.stringify(buildPlan(answers, data(), AS_OF)), JSON.stringify(buildPlan({ ...answers }, data(), AS_OF)));
