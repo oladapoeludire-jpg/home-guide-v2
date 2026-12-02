@@ -1763,7 +1763,9 @@
           "offset_days": -30
         }
       ],
-      "conditions": [],
+      "conditions": [
+        "!home_type=condo"
+      ],
       "climate_requires": [
         "wildfire_risk"
       ],

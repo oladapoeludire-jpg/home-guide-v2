@@ -1,6 +1,6 @@
 # Engine spec: task selection and dates (stage 2)
 
-Written 2026-12-01 with the stage 2 code (`packages/core/src/engine/`). It records every rule the engine uses to pick a home's tasks and date them.
+Written 2026-12-01 with the stage 2 code, updated the same day with Dapo's changes on f565414 (`packages/core/src/engine/`). It records every rule the engine uses to pick a home's tasks and date them.
 - Rules marked **decided** are Dapo's.
 - Rules marked **old** are carried over from the old engine (`home-guide/homeguide/engine.py` and PRODUCT.md), used as a reference only; no code was copied.
 - Rules marked **proposed** are mine, waiting for review.
@@ -38,6 +38,7 @@ Each condition is **yes**, **no** or **not known**. A condition is "not known" w
 |---|---|
 | Any condition is no | left out |
 | None is no, and one is not known | **shown if it's a safety task, left out otherwise** (decided: "not sure" never hides a safety task; equipment-specific tasks are left out) |
+| Not known because heating type is "not sure" or "other" | **left out, even if it's a safety task** (decided 2026-12-01: no gas furnace, oil furnace, boiler or baseboard tasks). Those homes get `heating-service-general`, "Get your heating system serviced" (safety, yearly, a month before the heating season), and keep the CO alarm tasks. Tasks that depend only on `fuel_burning_heat` (heating clearance, vents) still show. |
 | All yes | shown |
 
 - **Year built "not sure" counts as an older home** for conditions that name pre-2000 ranges, so age-of-home checks (lead, wiring) are included (old).
@@ -67,6 +68,7 @@ Each condition is **yes**, **no** or **not known**. A condition is "not known" w
 
 ### 3.5 Condo or house
 
+- **Condos skip wildfire defensible space** (decided 2026-12-01: `!home_type=condo` added to the task). Wildfire smoke steps stay on the after-storm list for everyone.
 - Tasks marked `!home_type=condo` aren't in a condo's plan. Their `condo_note` explains why, so `condo_note` is always null in a plan.
 - The condo-only tasks (walk-around, reserve fund, spring melt check) show for condos.
 
@@ -88,7 +90,7 @@ All plan dates are **Saturdays on or after `asOf`** (old: tasks land on Saturday
 ### 4.2 One-time tasks
 
 - **Anchored:** the next anchor date, as above. `radon-test` (anchored to the heating season) gets the next Saturday when the heating season is already under way (old).
-- **Flexible, priority 4–5:** the next Saturdays after `asOf`, two per Saturday (proposed). That puts alarm coverage, lead and wiring checks first.
+- **Flexible, priority 4–5:** the next Saturdays after `asOf`, two per Saturday (decided 2026-12-01). That puts alarm coverage, lead and wiring checks first.
 - **Flexible, other:** the least busy of the first three months (proposed).
 
 ### 4.3 Frost dates that don't happen here (decided)
@@ -110,7 +112,9 @@ All plan dates are **Saturdays on or after `asOf`** (old: tasks land on Saturday
   - The humid season has no end date in the lookup, so it runs four months from its start (old).
   - hvac-filter-check gets the heating window, plus the cooling window with central AC or a heat pump.
 - **All year** (`season: year`): every 30 days from the next Saturday.
-- **No window here** (for example a heating-season task where there's no heating season): every 30 days all year, never hidden (proposed).
+- **No local season** (for example a heating-season task where there's no heating season), decided 2026-12-01:
+  - not a safety task: dropped;
+  - a safety task: one fixed yearly date at the start of that season, using the §4.4 replacements where needed. Repeat rule "Climate event", frequency yearly in the plan.
 
 ### 4.6 Flexible yearly tasks
 

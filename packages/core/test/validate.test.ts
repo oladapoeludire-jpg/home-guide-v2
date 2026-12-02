@@ -13,7 +13,7 @@ const task = (d: ReturnType<typeof copy>, id: string) => d.tasks.flatMap((f) => 
 test('the real data passes', () => {
   const r = validateData(data(), sourceSchema);
   assert.deepEqual(r.errors, []);
-  assert.equal(r.counts.tasks, 170);
+  assert.equal(r.counts.tasks, 171);
 });
 
 test('rejects an unknown condition key', () => {

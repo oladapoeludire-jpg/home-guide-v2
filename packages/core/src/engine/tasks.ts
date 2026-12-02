@@ -3,7 +3,7 @@
 import type { AfterStormTask, PlanTask } from '@homeguide/plan';
 import type { Data, Task, TaskTiming } from '../data/types.ts';
 import type { Climate } from '../data/lookup.ts';
-import { conditionTri, conditionsTri, type Answers } from './derive.ts';
+import { conditionTri, conditionsTri, unknownKeys, type Answers } from './derive.ts';
 import { addDays, daysBetween, inWindow, monthIndex, MONTHS, onYear, saturday } from './dates.ts';
 
 // §5 levelling and §6 catch-ups (old engine values, kept)
@@ -45,6 +45,8 @@ export function selectTasks(data: Data, a: Answers, climate: Climate): { selecte
     const c = conditionsTri(t.conditions, a);
     if (c === false) { excluded.push({ id: t.id, reason: 'conditions' }); continue; }
     if (c === null && !t.safety) { excluded.push({ id: t.id, reason: 'depends on a "not sure" answer (not a safety task)' }); continue; }
+    // §3.1 heating "not sure": no equipment-specific heating tasks, even safety ones; heating-service-general instead (decided).
+    if (c === null && unknownKeys(t.conditions, a).includes('heating_type')) { excluded.push({ id: t.id, reason: 'equipment-specific heating task; heating type not sure' }); continue; }
     // §3.3 climate: every required flag must be yes; unknown counts as yes (decided)
     let event: string | null = t.frequency === 'as_needed' ? (Array.isArray(t.timing) ? t.timing[0].after! : t.timing.after!) : null;
     const missing = t.climate_requires.filter((fl) => climateYes(fl, climate) === false);
@@ -134,10 +136,13 @@ export interface Dated {
   offsets: number[];
   notes: string[];
   catchUp: string | null;
+  /** a seasonal monthly safety task with no local season, dated once a year instead */
+  yearlyFromSeasonal?: boolean;
 }
 
-function repeatRule(t: Task, kind: Dated['kind']): string {
+function repeatRule(t: Task, kind: Dated['kind'], yearly = false): string {
   if (t.frequency === 'once') return 'One time';
+  if (yearly) return 'Climate event';
   if (kind === 'seasonal') return 'Seasonal, every 30 days';
   if (kind === 'monthly') return 'Every 30 days';
   if (t.frequency === 'every_n_years') return kind === 'flexible' ? `Every ${t.every_years! * 365} days` : `Climate event, every ${t.every_years} years`;
@@ -145,8 +150,9 @@ function repeatRule(t: Task, kind: Dated['kind']): string {
   return 'Climate event';
 }
 
-export function dateTasks(sel: Selected[], ctx: Ctx): { dated: Dated[]; notes: string[] } {
+export function dateTasks(sel: Selected[], ctx: Ctx): { dated: Dated[]; notes: string[]; dropped: Excluded[] } {
   const dated: Dated[] = [];
+  const dropped: Excluded[] = [];
   const flexOnce: Dated[] = [], flexYearly: Dated[] = [];
   for (const s of sel) {
     if (s.event) continue;
@@ -158,12 +164,23 @@ export function dateTasks(sel: Selected[], ctx: Ctx): { dated: Dated[]; notes: s
       const wins = timing.filter((e) => !e.if || conditionTri(e.if, ctx.answers) === true)
         .map((e) => (e.season === 'year' ? null : seasonWindow(e.season!, ctx))).filter((w): w is { start: string; end: string } => !!w);
       const condOk = timing.filter((e) => e.season && e.season !== 'year');
-      d.kind = wins.length ? 'seasonal' : 'monthly';
-      if (condOk.length && !wins.length) d.notes.push('no season window here: every 30 days all year');
-      d.windows = wins;
-      let day = saturday(ctx.asOf, 1);
-      if (wins.length) for (let i = 0; i < 400 && !wins.some((w) => inWindow(day.slice(5).replace('-', ''), w.start, w.end)); i++) day = addDays(day, 1);
-      d.dates = [saturday(day, 1)];
+      if (condOk.length && !wins.length) {
+        // §4.5 no local season: dropped unless it's a safety task, which gets one fixed yearly date (decided).
+        if (!t.safety) { dropped.push({ id: t.id, reason: 'no season here (not a safety task)' }); continue; }
+        const startAnchor = { heating: 'heating_season_start', cooling: 'cooling_season_start', humid: 'humid_season_start' }[condOk[0].season as 'heating'] ?? 'heating_season_start';
+        const a = anchorDay(startAnchor, ctx)!;
+        d.kind = 'anchored';
+        d.yearlyFromSeasonal = true;
+        d.notes.push(`no ${condOk[0].season} season here: once a year (${a.note})`);
+        d.dates = [nextDate(a.md, 0, ctx.asOf)];
+        d.offsets = [0];
+      } else {
+        d.kind = wins.length ? 'seasonal' : 'monthly';
+        d.windows = wins;
+        let day = saturday(ctx.asOf, 1);
+        if (wins.length) for (let i = 0; i < 400 && !wins.some((w) => inWindow(day.slice(5).replace('-', ''), w.start, w.end)); i++) day = addDays(day, 1);
+        d.dates = [saturday(day, 1)];
+      }
     } else {
       for (const e of timing) {
         if (e.if && conditionTri(e.if, ctx.answers) !== true) continue;
@@ -184,7 +201,7 @@ export function dateTasks(sel: Selected[], ctx: Ctx): { dated: Dated[]; notes: s
       if (d.kind === 'flexible') (t.frequency === 'once' ? flexOnce : flexYearly).push(d);
       else if (!d.dates.length) { d.notes.push('no date could be worked out'); }
     }
-    d.repeat = repeatRule(t, d.kind);
+    d.repeat = repeatRule(t, d.kind, d.yearlyFromSeasonal);
     dated.push(d);
   }
   const notes: string[] = [];
@@ -195,7 +212,7 @@ export function dateTasks(sel: Selected[], ctx: Ctx): { dated: Dated[]; notes: s
     d.dates = [...new Set(d.dates)].sort();
     d.monthLabel = monthLabel(d);
   }
-  return { dated, notes };
+  return { dated, notes, dropped };
 }
 
 // ------------------------------------------------------------------ §5 levelling
@@ -320,7 +337,7 @@ export function toPlanTask(d: Dated, data: Data, currency: 'CAD' | 'USD'): PlanT
   const t = d.sel.task;
   return {
     ...base(d.sel, data, currency),
-    frequency: t.frequency as PlanTask['frequency'], every_years: t.every_years ?? null, repeat_rule: d.repeat,
+    frequency: (d.yearlyFromSeasonal ? 'yearly' : t.frequency) as PlanTask['frequency'], every_years: t.every_years ?? null, repeat_rule: d.repeat,
     plan_dates: d.dates.slice(0, 2), catch_up_date: d.catchUp,
     season_windows: d.windows, due_month_label: d.monthLabel,
   };

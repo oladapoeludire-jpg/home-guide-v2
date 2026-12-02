@@ -1,6 +1,6 @@
 # Place names: names for a person to check
 
-Written by `scripts/places/build_places.py` (report only). 42,793 postal codes have an entry: 42,630 with a name and 163 with only a province or state ("in …").
+Written by `scripts/places/build_places.py` (report only). 42,793 postal codes have an entry: 42,629 with a name and 164 with only a province or state ("in …").
 
 ## How the Canadian names were shortened
 
@@ -9,8 +9,8 @@ Written by `scripts/places/build_places.py` (report only). 42,793 postal codes h
 | no brackets | 1,112 |
 | city before the brackets | 347 |
 | region before the brackets | 110 |
-| assumed region before the brackets | 71 |
-| fixed by hand | 6 |
+| assumed region before the brackets | 69 |
+| fixed by hand | 8 |
 | kept the name before the brackets | 6 |
 
 ## Postal codes with no GeoNames name (City line says "in <province or state>")
@@ -184,12 +184,14 @@ Written by `scripts/places/build_places.py` (report only). 42,793 postal codes h
 
 | FSA | GeoNames name | Shown as | Why |
 |---|---|---|---|
+| G0V | Saguenay-Lac-St-Jean (Alouette) | in Quebec | fixed by hand: "Alouette" could not be confirmed as a place in Saguenay-Lac-St-Jean: province fallback (Dapo 2026-12-01) |
 | H0H | Reserved (Santa Claus) | in Quebec | fixed by hand: Reserved (Santa Claus): not a real place, Canada Post reserves it |
 | M2M | Willowdale East (Newtonbrook) | Toronto, ON | fixed by hand: Willowdale East (Newtonbrook) is a Toronto neighbourhood |
 | M3C | Don Mills South (Flemingdon Park) | Toronto, ON | fixed by hand: Don Mills South (Flemingdon Park) is a Toronto neighbourhood |
 | M3K | Downsview East (CFB Toronto) | Toronto, ON | fixed by hand: Downsview East (CFB Toronto) is a Toronto neighbourhood and a former base |
 | M5W | Downtown Toronto Stn A PO Boxes 25 The Esplanade (Enclave of M5E) | Toronto, ON | fixed by hand: Downtown Toronto Stn A PO Boxes: a post office box line, not a place |
 | P0K | Timiskaming North (Iroquois Falls A) | Iroquois Falls, ON | fixed by hand: "Iroquois Falls A": the A is a postal suffix |
+| V0T | Inside Passage and the Queen Charlottes (Queen Charlotte City) | Daajing Giids, BC | fixed by hand: Queen Charlotte City was renamed Daajing Giids in 2022 (Dapo 2026-12-01) |
 
 ## Names the rule could not settle (checked 2026-12-01: real places, kept)
 
@@ -217,7 +219,6 @@ The part before the brackets is neither a known city nor a marked region. Where 
 | G0R | Appalaches (La Pocatière) | La Pocatière, QC | assumed region before the brackets: first place in the brackets |
 | G0S | Chaudière-Nord (Saint-Joseph-De-Beauce) | Saint-Joseph-de-Beauce, QC | assumed region before the brackets: first place in the brackets |
 | G0T | Le Fjord (Forestville) | Forestville, QC | assumed region before the brackets: first place in the brackets |
-| G0V | Saguenay-Lac-St-Jean (Alouette) | Alouette, QC | assumed region before the brackets: first place in the brackets |
 | G0W | Région de Mistassini (Chambord) | Chambord, QC | assumed region before the brackets: first place in the brackets |
 | G0X | Mauricie (Parent) | Parent, QC | assumed region before the brackets: first place in the brackets |
 | G0Y | L'Erable (Nantes) | Nantes, QC | assumed region before the brackets: first place in the brackets |
@@ -270,7 +271,6 @@ The part before the brackets is neither a known city nor a marked region. Where 
 | V0J | Omineca and Yellowhead (Smithers) | Smithers, BC | assumed region before the brackets: first place in the brackets |
 | V0K | Cariboo and West Okanagan (100 Mile House) | 100 Mile House, BC | assumed region before the brackets: first place in the brackets |
 | V0L | Chilcotin (Alexis Creek) | Alexis Creek, BC | assumed region before the brackets: first place in the brackets |
-| V0T | Inside Passage and the Queen Charlottes (Queen Charlotte City) | Queen Charlotte City, BC | assumed region before the brackets: first place in the brackets |
 | V0X | Similkameen (Hope) | Hope, BC | assumed region before the brackets: first place in the brackets |
 | V3M | New Westminster Southwest (Includes Annacis Island) | New Westminster, BC | kept the name before the brackets (not a known city or a marked region) |
 | V7B | Richmond (Sea Island / YVR) | Richmond, BC | kept the name before the brackets (not a known city or a marked region) |

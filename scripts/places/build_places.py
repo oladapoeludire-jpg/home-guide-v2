@@ -36,6 +36,8 @@ OVERRIDES = {
     'M3K': ('Toronto', 'Downsview East (CFB Toronto) is a Toronto neighbourhood and a former base'),
     'M5W': ('Toronto', 'Downtown Toronto Stn A PO Boxes: a post office box line, not a place'),
     'P0K': ('Iroquois Falls', '"Iroquois Falls A": the A is a postal suffix'),
+    'V0T': ('Daajing Giids', 'Queen Charlotte City was renamed Daajing Giids in 2022 (Dapo 2026-12-01)'),
+    'G0V': (None, '"Alouette" could not be confirmed as a place in Saguenay-Lac-St-Jean: province fallback (Dapo 2026-12-01)'),
 }
 # Small words inside hyphenated Quebec names are lower case (Saint-Joseph-de-Beauce); GeoNames capitalises them.
 PARTICLES = re.compile(r"-(De|Du|Des|La|Le|Les|Sur|Aux|En|D'|L')(?=[-A-ZÀ-Ý])")

@@ -65,3 +65,14 @@ export function conditionTri(expr: string, a: Answers): Tri {
   }
   return unknown ? null : false;
 }
+
+/** Keys whose "not sure" answer makes a condition list not known (for the heating rule in engine-spec §3.1). */
+export function unknownKeys(conds: string[], a: Answers): string[] {
+  const keys = new Set<string>();
+  for (const c of conds) if (conditionTri(c, a) === null)
+    for (const atom of parseCondition(c)) {
+      const v = a[atom.key];
+      if (v === null || (v === 'not_sure' && atom.values && !atom.values.includes('not_sure'))) keys.add(atom.key);
+    }
+  return [...keys].sort();
+}

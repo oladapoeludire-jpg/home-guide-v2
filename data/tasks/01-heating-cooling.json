@@ -310,6 +310,231 @@
       ]
     },
     {
+      "id": "heating-service-general",
+      "category": "heating_cooling",
+      "title": "Get your heating system serviced",
+      "why": "If you're not sure what heats your home, a technician can tell you and check it. A fuel-burning system with a cracked part or a blocked vent can leak carbon monoxide.",
+      "how": [
+        {
+          "text": "Book a qualified heating technician, licensed where your province or state requires it, a few weeks before the heating season."
+        },
+        {
+          "text": "Ask them to tell you what kind of heating system you have and how old it is."
+        },
+        {
+          "text": "If it burns fuel, ask for a combustion and safety check, not just a cleaning."
+        },
+        {
+          "text": "Write the date, the system type and any findings in your service log."
+        }
+      ],
+      "how_short": [
+        "Book a qualified heating tech before the heating season.",
+        "Ask what system you have, and for a safety check if it burns fuel."
+      ],
+      "minutes": [
+        10,
+        10
+      ],
+      "who": "Pro",
+      "cost": {
+        "USD": [
+          100,
+          250
+        ],
+        "CAD": [
+          120,
+          280
+        ],
+        "label": "per visit",
+        "estimate": true
+      },
+      "frequency": "yearly",
+      "timing": [
+        {
+          "anchor": "heating_season_start",
+          "offset_days": -30
+        }
+      ],
+      "conditions": [
+        "heating_type=not_sure,other"
+      ],
+      "climate_requires": [],
+      "climate_boost": [],
+      "priority": 5,
+      "safety": true,
+      "sources": [
+        {
+          "publisher": "Health Canada",
+          "title": "Carbon monoxide: Preventing exposure",
+          "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Fuel-burning appliances can leak carbon monoxide.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Have a professional inspect fuel-burning appliances every year.",
+              "fields": [
+                "how[0]",
+                "how[2]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Keep fuel-burning appliances maintained and have a professional inspect them at least once a year or as the manufacturer says.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "Reused from fuel-furnace-service (same page and claims), for homes whose heating type is not sure (Dapo 2026-12-01)."
+        },
+        {
+          "publisher": "Government of Ontario",
+          "title": "Carbon monoxide safety",
+          "url": "https://www.ontario.ca/page/carbon-monoxide-safety",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Have a professional inspect fuel-burning appliances every year.",
+              "fields": [
+                "how[0]",
+                "how[2]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "provincial",
+          "audience": "consumer",
+          "paraphrase": "Have fuel-burning appliances, chimneys and vents cleaned and inspected by professionals every year before cold weather.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "Reused from fuel-furnace-service (same page and claims), for homes whose heating type is not sure (Dapo 2026-12-01)."
+        },
+        {
+          "publisher": "Technical Safety BC",
+          "title": "Carbon Monoxide Safety",
+          "url": "https://www.technicalsafetybc.ca/public-safety/carbon-monoxide-safety",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-11-28",
+          "supports": [
+            {
+              "claim": "Have a professional inspect fuel-burning appliances every year.",
+              "fields": [
+                "how[0]",
+                "how[2]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "provincial",
+          "audience": "consumer",
+          "paraphrase": "Book a yearly inspection with a licensed gas contractor so appliances stay safe and properly vented; furnaces are named as a carbon monoxide source.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "Reused from fuel-furnace-service (same page and claims), for homes whose heating type is not sure (Dapo 2026-12-01). Provincial safety authority. The search result address (technicalsafetybc.ca/guidelines-gas-service-industry-carbon-monoxide) now forwards here; this is the address of the page that was read."
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "Carbon-Monoxide-Questions-and-Answers",
+          "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Fuel-burning appliances can leak carbon monoxide.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Have a professional inspect fuel-burning appliances every year.",
+              "fields": [
+                "how[0]",
+                "how[2]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Have the heating system professionally inspected and serviced every year; the inspector should also check chimneys and flues for blockages, corrosion and loose or broken connections.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "Reused from fuel-furnace-service (same page and claims), for homes whose heating type is not sure (Dapo 2026-12-01)."
+        },
+        {
+          "publisher": "U.S. Centers for Disease Control and Prevention (CDC)",
+          "title": "Carbon Monoxide (CO) Poisoning Basics",
+          "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Have a professional inspect fuel-burning appliances every year.",
+              "fields": [
+                "how[0]",
+                "how[2]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Have the heating system, water heater and other gas, oil or coal appliances serviced by a qualified technician every year.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "Reused from fuel-furnace-service (same page and claims), for homes whose heating type is not sure (Dapo 2026-12-01)."
+        },
+        {
+          "publisher": "U.S. Environmental Protection Agency (EPA)",
+          "title": "Carbon Monoxide Poisoning: Protect Your Family and Yourself Factsheet",
+          "url": "https://www.epa.gov/indoor-air-quality-iaq/carbon-monoxide-poisoning-protect-your-family-and-yourself-factsheet",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-11-27",
+          "supports": [
+            {
+              "claim": "Fuel-burning appliances can leak carbon monoxide.",
+              "fields": [
+                "why"
+              ]
+            },
+            {
+              "claim": "Have a professional inspect fuel-burning appliances every year.",
+              "fields": [
+                "how[0]",
+                "how[2]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "A leaking furnace is listed as a carbon monoxide source; hire a certified professional to inspect, clean and tune fuel-burning appliances every year.",
+          "last_checked": "2026-11-28",
+          "link_status": "ok",
+          "note": "Reused from fuel-furnace-service (same page and claims), for homes whose heating type is not sure (Dapo 2026-12-01)."
+        }
+      ]
+    },
+    {
       "id": "oil-tank-inspect",
       "category": "heating_cooling",
       "title": "Inspect the heating oil tank",

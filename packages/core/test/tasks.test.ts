@@ -112,3 +112,32 @@ test('a later asOf moves the dates on: nothing before asOf, and the same answers
   for (const t of later.tasks) assert.ok(t.plan_dates.every((d) => d >= '2027-09-15'), t.id);
   assert.equal(JSON.stringify(later), JSON.stringify(buildPlan(h.answers, data(), '2027-09-15')));
 });
+
+test('condos skip wildfire defensible space; wildfire smoke stays on the after-storm list', () => {
+  const condo = homes['toronto-condo'].plan;
+  assert.ok(!ids(condo).has('wildfire-defensible-space'));
+  assert.ok(storm(condo).has('wildfire-smoke-actions'));
+  assert.ok(ids(homes['calgary-house'].plan).has('wildfire-defensible-space'));
+});
+
+test('heating "not sure": no furnace or boiler service, one general heating service task instead, CO alarms kept', () => {
+  for (const ht of ['not_sure', 'other']) {
+    const p = buildPlan({ postal_code: 'T2E 1A1', heating_type: ht }, data(), '2027-03-01');
+    assert.ok(ids(p).has('heating-service-general'), ht);
+    for (const id of ['fuel-furnace-service', 'boiler-service', 'heat-pump-service']) assert.ok(!ids(p).has(id), `${ht} ${id}`);
+    for (const id of ['alarm-coverage-check', 'alarm-test-monthly', 'alarm-batteries-dates']) assert.ok(ids(p).has(id), `${ht} ${id}`);
+  }
+  assert.ok(!ids(homes['calgary-house'].plan).has('heating-service-general'));
+});
+
+test('seasonal task with no local season: safety tasks get one yearly date, others are dropped', () => {
+  // Miami has no heating season. A wood stove's ash check (safety) becomes once a year; a furnace filter check
+  // (not safety) with no cooling to share is dropped.
+  const p = buildPlan({ postal_code: '33133', home_type: 'detached', heating_type: 'gas_furnace', cooling_type: 'none', has_wood_stove: true }, data(), '2027-03-01');
+  const ash = task(p, 'wood-burning-ash-check')!;
+  assert.equal(ash.repeat_rule, 'Climate event');
+  assert.equal(ash.frequency, 'yearly');
+  assert.deepEqual(ash.season_windows, []);
+  assert.equal(ash.plan_dates.length, 1);
+  assert.ok(!ids(p).has('hvac-filter-check'));
+});
