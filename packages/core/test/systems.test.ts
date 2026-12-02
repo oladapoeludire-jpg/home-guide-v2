@@ -59,7 +59,7 @@ test("What's coming costs come from the PDF fields, in the buyer's currency", ()
   const metal = buildPlan({ postal_code: '33133', roof_material: 'metal' }, data(), '2027-03-01');
   assert.deepEqual(sys(metal, 'roof')!.cost, { low: null, high: null, open_ended: false, currency: 'USD', note: 'Costs vary widely. Get a quote from a licensed pro.' });
   assert.deepEqual(sys(H['fairbanks-house'], 'heating')!.cost, { low: 2500, high: 6000, open_ended: false, currency: 'USD', note: null });   // oil furnace (HomeGuide, 2026-12-02)
-  assert.deepEqual(sys(H['miami-house'], 'heating')!.cost, { low: 10000, high: 25000, open_ended: true, currency: 'USD', note: null });   // US heat pump, air source (HomeGuide)
+  assert.deepEqual(sys(H['miami-house'], 'heating')!.cost, { low: 4000, high: 12000, open_ended: false, currency: 'USD', note: null });   // US heat pump, HomeGuide air-source page
   const ms = buildPlan({ postal_code: 'M5V 2T6', heating_type: 'mini_split' }, data(), '2027-03-01');
   assert.deepEqual(sys(ms, 'heating')!.cost, { low: 3000, high: 7000, open_ended: false, currency: 'CAD', note: null });
   const ef = buildPlan({ postal_code: 'T2E 1A1', heating_type: 'electric_furnace' }, data(), '2027-03-01');

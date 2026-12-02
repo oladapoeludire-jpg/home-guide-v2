@@ -217,3 +217,21 @@ No big-city notes were added. The only cross-check well above its range (oil fur
 | US | sump_pump | $400 – $700 (HomeGuide) | cross-check not independent: This Old House |
 
 Canadian metal roof: its "can run higher in big cities" note came from the IKO city ranges, which are filed as an asphalt cross-check because IKO does not say what material they cover.
+
+
+### US heat pump corrected (2026-12-02)
+
+Dapo asked whether $10,000 – $25,000+ is HomeGuide's replacement figure for an air-source heat pump.
+
+**It isn't.**
+- That figure is on HomeGuide's general heat pump page, in the "Average cost installed" table.
+- The table's footnote says "*Including air handler installation".
+- The page gives no separate replacement figure.
+
+**The row now uses HomeGuide's dedicated air-source page:** "How Much Does an Air-Source Heat Pump Cost? (2026)", dated 5 December 2025, at **$4,000 – $12,000**.
+- The headline, the main table by home size, and the "Central ducted air-source heat pump" row all give that range.
+- Its cost breakdown has no ductwork; the page says new ductwork adds to the cost.
+- The page doesn't use the word "replacement".
+- This Old House's $8,007 average falls inside it, so there's no note.
+
+**Enbridge Sustain:** the source note now says it sells furnaces and furnace leases (lease-to-own, "$0 upfront costs"). It stays on the no-independent-cross-check list.
