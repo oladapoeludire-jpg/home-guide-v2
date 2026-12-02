@@ -2,7 +2,7 @@
   "meta": {
     "plan_version": "1.1.0",
     "engine_version": "0.3.0",
-    "data_version": "b050ceff2b99",
+    "data_version": "51e09f4b9480",
     "lookup_version": "step9",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
@@ -3870,9 +3870,9 @@
       "status_text": null,
       "tip": "Check the label on the outdoor unit for the manufacture date or serial number.",
       "cost": {
-        "low": 4500,
-        "high": 8000,
-        "open_ended": false,
+        "low": 10000,
+        "high": 25000,
+        "open_ended": true,
         "currency": "USD",
         "note": null
       }

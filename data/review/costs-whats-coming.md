@@ -164,3 +164,56 @@ Dapo asked for HomeStars first for Canada, then Angi/HomeAdvisor for the US. Ang
 **Things to know:**
 - **Same numbers in both countries.** HomeStars' Canadian electric and oil furnace figures ($2,000 – $7,000 and $6,750 – $10,000) are the same numbers as HomeAdvisor's US furnace table. Both sites belong to Angi Inc., so the Canadian figures may not be Canadian prices.
 - **No cross-checks this round,** so no "can run higher in big cities" notes were considered.
+
+
+---
+
+## Round 3 (2026-12-02): real Canadian prices; HomeGuide for the US
+
+Dapo's decisions on fcbf555:
+- Canadian figures that match HomeAdvisor's US table aren't real Canadian prices.
+- The US uses HomeGuide as the primary source and This Old House as the cross-check, as for the other systems.
+
+**Canada**
+
+| System | Before | Now | Source |
+|---|---|---|---|
+| Oil furnace | $6,750 – $10,000 (HomeStars, same as HomeAdvisor US) | **$4,000 – $8,000** | Enbridge Sustain (Enbridge Inc., a Canadian utility company that sells and leases heating equipment), "What Does a New Furnace Cost in Canada?" (22 June 2026): "Oil furnaces and electric furnace replacements can vary by province, but average costs typically range between $4,000 and $8,000." |
+| Electric furnace | $2,000 – $7,000 (HomeStars, same as HomeAdvisor US) | **$4,000 – $8,000** | same page and sentence: one range for oil and electric together |
+| Mini-split | $3,000 – $7,000 (HomeStars) | unchanged | no match found on the HomeAdvisor pages that open |
+| Heat pump | $7,500 – $15,000+ (HomeStars) | unchanged | no match found on the HomeAdvisor pages that open |
+
+- **Home Depot Canada:** its furnace pages give gas furnace prices only, with no oil or electric figure.
+- **Carrier Canada:** gives oil furnaces "$6,750 - $10,000" in search results, the same HomeAdvisor numbers, so it wasn't used.
+- **The match check:** the HomeAdvisor pages compared were the HVAC hub, heat pump, ductless heat pump, mini split AC and furnace replacement pages. Angi's pages sit behind a human check and couldn't be compared.
+
+**US** (HomeAdvisor rows dropped)
+
+| System | Now (HomeGuide) | Cross-check (This Old House) |
+|---|---|---|
+| Oil furnace | $2,500 – $6,000 (headline "Average replacement cost") | $6,750 – $10,000, based on HomeAdvisor, so not independent |
+| Electric furnace | $1,900 – $5,600 | $2,000 – $7,000, based on HomeAdvisor, so not independent |
+| Mini-split | $2,000 – $4,000 (single zone; page dated September 2024) | $3,250 single-zone average (Homewyse and a survey): inside the range |
+| Heat pump | $10,000 – $25,000+ (air source) | $8,007 average (Homewyse and a survey): below the range |
+
+No big-city notes were added. The only cross-check well above its range (oil furnace, 67% above) isn't independent.
+
+### Cost rows the PDF shows with no independent cross-check
+
+| Country | System | Range shown (source) | Why |
+|---|---|---|---|
+| CA | ac_central | $5,000 – $8,000 (HomeStars (Angi Inc.)) | no cross-check |
+| CA | furnace_electric | $4,000 – $8,000 (Enbridge Sustain (Enbridge Inc.)) | no cross-check |
+| CA | furnace_oil | $4,000 – $8,000 (Enbridge Sustain (Enbridge Inc.)) | no cross-check |
+| CA | heat_pump | $7,500 – $15,000+ (HomeStars (Angi Inc.)) | no cross-check |
+| CA | mini_split | $3,000 – $7,000 (HomeStars (Angi Inc.)) | no cross-check |
+| CA | roof_metal | $10,000 – $30,000 (HomeStars (Angi Inc.)) | no cross-check |
+| CA | sump_pump | $300 – $1,200 (HomeStars (Angi Inc.)) | no cross-check |
+| CA | water_heater_tank | $1,100 – $3,000+ (HomeStars (Angi Inc.)) | no cross-check |
+| CA | water_heater_tankless | $3,000 – $6,500+ (HomeStars (Angi Inc.)) | no cross-check |
+| US | furnace_electric | $1,900 – $5,600 (HomeGuide) | cross-check not independent: This Old House |
+| US | furnace_gas | $3,800 – $12,000 (HomeGuide) | cross-check not independent: This Old House |
+| US | furnace_oil | $2,500 – $6,000 (HomeGuide) | cross-check not independent: This Old House |
+| US | sump_pump | $400 – $700 (HomeGuide) | cross-check not independent: This Old House |
+
+Canadian metal roof: its "can run higher in big cities" note came from the IKO city ranges, which are filed as an asphalt cross-check because IKO does not say what material they cover.
