@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<title>Sample: Your next 30 days</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+  @page{size:letter;margin:0}
+  :root{--ink:#2A2019;--yellow:#FFD23F;--cream:#FBF6EC;--green:#2E9E5B;--line:#D9CDB8;--alert:#E8532E}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#888;font-family:Nunito,sans-serif;font-weight:600;color:var(--ink)}
+  .page{width:8.5in;height:11in;background:#fff;margin:24px auto;padding:0.55in 0.6in;position:relative;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+  @media print{body{background:#fff}.page{margin:0;box-shadow:none}}
+  .top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:4px solid var(--ink);padding-bottom:10px}
+  .brand{font-family:Anton,sans-serif;font-size:15px}
+  .brand b{color:var(--green)}
+  .who{font-size:12px;text-align:right}
+  h1{font-family:Anton,sans-serif;text-transform:uppercase;font-size:44px;line-height:1;margin:22px 0 6px}
+  .intro{font-size:15px;margin-bottom:14px}
+  .note{background:var(--cream);border:2px solid var(--ink);border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:18px}
+  .note b{font-weight:900}
+  .task{border:3px solid var(--ink);border-left:12px solid var(--yellow);border-radius:10px;padding:12px 16px;margin-bottom:12px}
+  .task.over{border-left-color:var(--alert)}
+  .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .name{font-weight:900;font-size:17px}
+  .badge{font-size:11px;font-weight:900;border:2px solid var(--ink);border-radius:6px;padding:2px 8px;white-space:nowrap}
+  .badge.over{background:var(--alert);color:var(--ink)}
+  .why{font-size:13.5px;margin:4px 0 8px}
+  .meta{display:flex;gap:16px;font-size:12px;flex-wrap:wrap}
+  .meta span{border-top:2px solid var(--line);padding-top:4px}
+  .meta b{font-weight:900}
+  .safety{font-size:12.5px;margin-top:8px;padding-left:10px;border-left:4px solid var(--ink)}
+  .safety b{font-weight:900}
+  .foot{position:absolute;bottom:0.45in;left:0.6in;right:0.6in;display:flex;justify-content:space-between;font-size:11px;border-top:2px solid var(--line);padding-top:8px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <div class="brand">DAVE SAYS <b>FIX IT</b></div>
+    <div class="who">Sample's home plan · Calgary, AB · Detached, built 1980–99</div>
+  </div>
+
+  <h1>Start here:<br>your next 30 days</h1>
+  <p class="intro">The five jobs that matter most for your home right now. Do these first.</p>
+
+  <div class="note"><b>Already done one of these?</b> Skip it, and mark it done in your sheet. That sets the next due date for you.</div>
+
+  <div class="task over">
+    <div class="row"><div class="name">Book a yearly furnace service</div><div class="badge over">PAST ITS USUAL DATE</div></div>
+    <p class="why">A technician checks the burner, venting and safety controls before the coldest months.</p>
+    <div class="meta"><span><b>Do by:</b> Dec 6</span><span><b>Time:</b> 10 min to book</span><span><b>Who:</b> Pro</span><span><b>Watch:</b> davesaysfixit.com/fix/furnace-service</span></div>
+  </div>
+
+  <div class="task over">
+    <div class="row"><div class="name">Shut off and drain outdoor taps</div><div class="badge over">PAST ITS USUAL DATE</div></div>
+    <p class="why">Water left in the line can freeze and split the pipe inside your wall.</p>
+    <div class="meta"><span><b>Do by:</b> Dec 6</span><span><b>Time:</b> 15–20 min</span><span><b>Who:</b> DIY</span><span><b>Watch:</b> davesaysfixit.com/fix/outdoor-taps</span></div>
+  </div>
+
+  <div class="task">
+    <div class="row"><div class="name">Test smoke and CO alarms</div><div class="badge">MONTHLY</div></div>
+    <p class="why">Alarms only protect you if they work.</p>
+    <div class="meta"><span><b>Do by:</b> Dec 13</span><span><b>Time:</b> 5–10 min</span><span><b>Who:</b> DIY</span><span><b>Watch:</b> davesaysfixit.com/fix/alarm-test</span></div>
+  </div>
+
+  <div class="task">
+    <div class="row"><div class="name">Keep outside furnace vents clear</div><div class="badge">THIS MONTH</div></div>
+    <p class="why">A blocked vent can shut off your heat or push exhaust back inside.</p>
+    <div class="meta"><span><b>Do by:</b> Dec 13</span><span><b>Time:</b> 5–10 min</span><span><b>Who:</b> DIY</span><span><b>Watch:</b> davesaysfixit.com/fix/furnace-vents</span></div>
+    <p class="safety"><b>Safety:</b> If a vent is blocked and you smell exhaust, get outside and call 911.</p>
+  </div>
+
+  <div class="task">
+    <div class="row"><div class="name">Start a radon test</div><div class="badge">THIS MONTH</div></div>
+    <p class="why">Radon is an invisible gas from the ground. Testing is the only way to know.</p>
+    <div class="meta"><span><b>Do by:</b> Dec 20</span><span><b>Time:</b> 10–15 min</span><span><b>Who:</b> DIY</span><span><b>Watch:</b> davesaysfixit.com/fix/radon-test</span></div>
+  </div>
+
+  <div class="foot"><span>Track these in your sheet.</span><span>Page 2</span></div>
+</div>
+</body>
+</html>

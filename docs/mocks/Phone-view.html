@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your home plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--wall:#F1E6D3;--ink:#2A2019;--yellow:#FFD23F;--cream:#FBF6EC;--green:#2E9E5B;--alert:#E8532E}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Nunito,sans-serif;font-weight:600;color:var(--ink);background:var(--wall);line-height:1.4}
+  .wrap{max-width:480px;margin:0 auto;padding:0 16px 40px}
+  .brand{font-family:Anton,sans-serif;font-size:16px;padding:14px 0}
+  .brand b{color:var(--green)}
+  h1{font-family:Anton,sans-serif;text-transform:uppercase;font-size:36px;line-height:1}
+  .where{font-size:15px;margin:6px 0 16px}
+  .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:24px}
+  .tool{background:var(--yellow);border:3px solid var(--ink);border-radius:10px;padding:10px 4px;text-align:center;font-weight:900;font-size:13px;text-decoration:none;color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+  h2{font-family:Anton,sans-serif;text-transform:uppercase;font-size:24px;margin:22px 0 4px}
+  .sub{font-size:13px;margin-bottom:10px}
+  details{background:var(--cream);border:3px solid var(--ink);border-left:10px solid var(--yellow);border-radius:10px;margin-bottom:8px}
+  details.over{border-left-color:var(--alert)}
+  summary{list-style:none;padding:12px 14px;cursor:pointer}
+  summary::-webkit-details-marker{display:none}
+  .name{font-weight:900;font-size:16px;display:block}
+  .meta{font-size:12.5px}
+  .tag{display:inline-block;font-size:10.5px;font-weight:900;border:2px solid var(--ink);border-radius:5px;padding:1px 6px;margin-right:6px}
+  .tag.over{background:var(--alert)}
+  .inner{padding:0 14px 14px;font-size:14px}
+  .inner ol{margin:6px 0 10px 18px}
+  .row{display:flex;gap:8px}
+  .btn{flex:1;text-align:center;border:3px solid var(--ink);border-radius:8px;padding:9px;font-weight:900;font-size:13px;text-decoration:none;color:var(--ink);background:#fff}
+  .btn.done{background:var(--green);color:#fff}
+  .safety{font-size:13px;border-left:4px solid var(--ink);padding-left:8px;margin:8px 0}
+  .card{background:var(--cream);border:3px solid var(--ink);border-radius:10px;padding:12px 14px;margin-bottom:8px}
+  .card b{font-weight:900}
+  .status{float:right;font-size:11px;font-weight:900;border:2px solid var(--ink);border-radius:5px;padding:1px 6px}
+  .watch{background:var(--yellow)}
+  .plan{background:var(--alert)}
+  .emerg{background:var(--ink);color:var(--cream);border-radius:10px;padding:14px;margin-top:8px}
+  .emerg b{color:var(--yellow)}
+  .foot{font-size:12px;text-align:center;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">DAVE SAYS <b>FIX IT</b></div>
+  <h1>Sample's home plan</h1>
+  <p class="where">Calgary, AB · Detached, built 1980–99</p>
+
+  <div class="tools">
+    <a class="tool" href="#">Download PDF</a>
+    <a class="tool" href="#">Add to calendar</a>
+    <a class="tool" href="#">Open my sheet</a>
+  </div>
+
+  <h2>Your next 30 days</h2>
+  <p class="sub">Done one already? Tap it and mark it done.</p>
+
+  <details class="over"><summary><span class="name">Book a yearly furnace service</span><span class="meta"><span class="tag over">PAST ITS USUAL DATE</span>Do by Dec 6 · Pro</span></summary>
+    <div class="inner">A technician checks the burner, venting and safety controls before the coldest months.
+      <ol><li>Book a qualified heating technician.</li><li>Ask for a combustion and safety check.</li></ol>
+      <div class="row"><a class="btn" href="#">Watch Dave</a><a class="btn done" href="#">Mark done</a></div></div></details>
+
+  <details class="over"><summary><span class="name">Shut off and drain outdoor taps</span><span class="meta"><span class="tag over">PAST ITS USUAL DATE</span>Do by Dec 6 · DIY · 15–20 min</span></summary>
+    <div class="inner">Water left in the line can freeze and split the pipe inside your wall.
+      <ol><li>Disconnect the hose.</li><li>Close the indoor shut-off for each tap.</li><li>Open the outdoor tap so the line drains.</li></ol>
+      <div class="row"><a class="btn" href="#">Watch Dave</a><a class="btn done" href="#">Mark done</a></div></div></details>
+
+  <details><summary><span class="name">Test smoke and CO alarms</span><span class="meta"><span class="tag">MONTHLY</span>By Dec 13 · DIY · 5–10 min</span></summary>
+    <div class="inner">Alarms only protect you if they work.
+      <ol><li>Press the test button on every alarm.</li><li>If one doesn't sound, replace the battery or the alarm.</li></ol>
+      <div class="row"><a class="btn" href="#">Watch Dave</a><a class="btn done" href="#">Mark done</a></div></div></details>
+
+  <details><summary><span class="name">Keep outside furnace vents clear</span><span class="meta"><span class="tag">THIS MONTH</span>By Dec 13 · DIY · 5–10 min</span></summary>
+    <div class="inner">A blocked vent can shut off your heat or push exhaust back inside.
+      <p class="safety"><b>Safety:</b> If you smell exhaust, get outside and call 911.</p>
+      <div class="row"><a class="btn" href="#">Watch Dave</a><a class="btn done" href="#">Mark done</a></div></div></details>
+
+  <details><summary><span class="name">Start a radon test</span><span class="meta"><span class="tag">THIS MONTH</span>By Dec 20 · DIY · 10–15 min</span></summary>
+    <div class="inner">Radon is an invisible gas from the ground. Testing is the only way to know.
+      <div class="row"><a class="btn" href="#">Watch Dave</a><a class="btn done" href="#">Mark done</a></div></div></details>
+
+  <h2>December</h2>
+  <p class="sub">In your area: deep winter · 4 jobs · about 1 hour</p>
+  <details><summary><span class="name">Check the furnace filter</span><span class="meta">Week of Dec 5 · 5 min</span></summary><div class="inner">Hold it up to a light. No light through it? Swap in the same size.</div></details>
+  <details><summary><span class="name">Check windows for condensation</span><span class="meta">Week of Dec 19 · 5 min</span></summary><div class="inner">Wet or frosty windows? Run fans longer and turn the humidifier down.</div></details>
+  <details><summary><span class="name">Empty ashes and check the fireplace</span><span class="meta">Week of Dec 26 · 10–15 min</span></summary><div class="inner">Cold ashes go in a lidded metal can, stored outside.</div></details>
+
+  <h2>What's coming</h2>
+  <div class="card"><span class="status plan">PLAN TO REPLACE</span><b>Water heater</b><br>About 12–15 years old (estimated)</div>
+  <div class="card"><span class="status watch">WATCH</span><b>Roof</b><br>About 18–22 years old</div>
+  <div class="card"><span class="status">OK</span><b>Furnace</b><br>About 6 years old</div>
+
+  <h2>Emergency</h2>
+  <div class="emerg"><b>Smell gas?</b> Don't touch switches. Get out and call your gas utility from outside.<br><br><b>Burst pipe?</b> Shut off the main water. Yours is: <i>add it in your sheet</i>.</div>
+
+  <p class="foot">Bookmark this page or add it to your home screen. Lost the link? Email help@davesaysfixit.com</p>
+</div>
+</body>
+</html>

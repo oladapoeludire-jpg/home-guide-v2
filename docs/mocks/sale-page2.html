@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dave Says Fix It | Your home's plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--wall:#F1E6D3;--shade:#E6D7BE;--ink:#2A2019;--yellow:#FFD23F;--cream:#FBF6EC;--green:#2E9E5B}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Nunito,sans-serif;font-weight:600;color:var(--ink);background:var(--wall);line-height:1.45}
+  .wrap{max-width:640px;margin:0 auto;padding:0 18px}
+  section{padding:36px 0}
+  h1,h2{font-family:Anton,sans-serif;text-transform:uppercase;line-height:1.05}
+  h1{font-size:clamp(40px,11vw,64px)}
+  h2{font-size:28px;margin-bottom:16px}
+  .brand{font-family:Anton,sans-serif;font-size:18px;padding:14px 0}
+  .brand b{color:var(--green)}
+  .hero{text-align:center;padding-top:28px}
+  .tag1{font-size:20px;font-weight:900;margin:10px 0 6px}
+  .tag2{font-size:16px;margin-bottom:22px}
+  .btn{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:900;font-size:20px;padding:15px 26px;border:4px solid var(--ink);border-radius:10px;text-decoration:none;box-shadow:5px 5px 0 var(--ink)}
+  .small{margin-top:12px;font-size:14px}
+  .problem{background:var(--ink);color:var(--cream);border-radius:12px;padding:22px;font-size:19px;font-weight:800;text-align:center}
+  .problem b{color:var(--yellow)}
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+  .tile{background:var(--cream);border:3px solid var(--ink);border-radius:12px;padding:14px 6px;font-weight:900;font-size:15px}
+  .disc{font-family:Anton,sans-serif;background:var(--yellow);border:3px solid var(--ink);border-radius:50%;width:46px;height:46px;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 8px}
+  .cards{display:grid;gap:10px}
+  .card{background:var(--cream);border:3px solid var(--ink);border-left:12px solid var(--yellow);border-radius:12px;padding:14px 16px}
+  .card b{display:block;font-weight:900;font-size:17px}
+  .card span{font-size:15px}
+  .card.bonus{border-left-color:var(--green)}
+  .chip{display:inline-block;font-size:11px;font-weight:900;background:var(--green);color:#fff;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:middle}
+  .trust{border:3px solid var(--ink);border-left:12px solid var(--green);background:var(--cream);border-radius:12px;padding:18px;font-size:17px;font-weight:800}
+  .price{text-align:center}
+  .big{font-family:Anton,sans-serif;font-size:76px;line-height:1}
+  .price p{margin:8px 0 20px}
+  details{background:var(--cream);border:3px solid var(--ink);border-radius:12px;padding:14px;margin-bottom:10px}
+  summary{font-weight:900;cursor:pointer}
+  details p{margin-top:8px}
+  footer{padding:28px 0;font-size:13px;text-align:center}
+  footer a{color:var(--ink);margin:0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">DAVE SAYS <b>FIX IT</b></div>
+
+  <section class="hero">
+    <h1>Your home's plan.</h1>
+    <p class="tag1">Built for your house and your climate.</p>
+    <p class="tag2">2-minute form. Your plan in seconds.</p>
+    <a class="btn" href="#">Get my plan, $19</a>
+    <p class="small">30-day money-back guarantee</p>
+  </section>
+
+  <section>
+    <div class="problem">Most checklists are the same for a condo in Toronto and a house in Phoenix. <b>Yours shouldn't be.</b></div>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <div class="tiles">
+      <div class="tile"><div class="disc">1</div>Pay once</div>
+      <div class="tile"><div class="disc">2</div>2-minute form</div>
+      <div class="tile"><div class="disc">3</div>Plan in seconds</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What you get</h2>
+    <div class="cards">
+      <div class="card"><b>Month-by-month plan</b><span>Know what to do, every month.</span></div>
+      <div class="card"><b>Calendar reminders</b><span>Your phone reminds you when it's time.</span></div>
+      <div class="card"><b>Home tracker</b><span>What's done, what's due, what it cost.</span></div>
+      <div class="card bonus"><b>Emergency page <span class="chip">BONUS</span></b><span>Shutoffs and who to call, ready.</span></div>
+      <div class="card bonus"><b>What's coming <span class="chip">BONUS</span></b><span>See big bills years ahead.</span></div>
+      <div class="card bonus"><b>Monthly emails <span class="chip">BONUS</span></b><span>A nudge, with Dave's how-to video.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="trust">Every safety step is checked against official sources, like Health Canada, CPSC and NFPA. If we can't back it up, it's not in your guide.</div>
+  </section>
+
+  <section class="price">
+    <div class="big">$19</div>
+    <p>Pay once. No subscription, no app.</p>
+    <a class="btn" href="#">Get my plan, $19</a>
+    <p class="small">30-day money-back guarantee</p>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <details><summary>Does it work where I live?</summary><p>Yes, anywhere in Canada and the US.</p></details>
+    <details><summary>I own a condo. Is it useful?</summary><p>Yes. You get your jobs, plus what to report to your board.</p></details>
+    <details><summary>Do I need to be handy?</summary><p>No. Each task says DIY or pro, and how long it takes.</p></details>
+    <details><summary>Don't know your furnace's age?</summary><p>Pick "Not sure." The guide estimates it.</p></details>
+    <details><summary>Is this a home inspection?</summary><p>No. It doesn't replace one.</p></details>
+  </section>
+
+  <footer>
+    <a href="#">Privacy</a> <a href="#">Terms</a> <a href="#">Refunds</a> <a href="mailto:help@davesaysfixit.com">help@davesaysfixit.com</a>
+  </footer>
+</div>
+</body>
+</html>

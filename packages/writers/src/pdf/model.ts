@@ -10,14 +10,17 @@ export type Block =
   | { t: 'text'; text: string; style?: 'lead' | 'note' | 'small' }
   | { t: 'heading'; text: string }
   | { t: 'list'; items: { text: string; meta?: string; marks: Mark[] }[] }
-  | { t: 'task'; date: string; title: string; why: string; steps: string[]; meta: string; marks: Mark[] }
+  | { t: 'task'; title: string; badge: string | null; why: string; steps: string[]; doBy: string | null; time: string; who: string;
+      cost: string | null; watch: string | null; marks: Mark[] }
+  | { t: 'note'; lead: string; text: string }
   | { t: 'table'; head: string[]; rows: string[][]; widths: number[] }
   | { t: 'fill'; label: string }
   | { t: 'box'; title: string; items: string[] }
   | { t: 'qr'; url: string | null; caption: string };
 
-export interface Page { kind: string; title: string; subtitle?: string; blocks: Block[] }
-export interface PdfModel { title: string; footer: string; pages: Page[] }
+export interface Page { kind: string; title: string; subtitle?: string; footer: string; blocks: Block[] }
+/** header: the line on the right of every page's top bar (Sample-pdf-2.html), e.g. "Dana's home plan · Calgary, AB · Detached, built 1980–99" */
+export interface PdfModel { title: string; header: string; pages: Page[] }
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const MON = MONTHS.map((m) => m.slice(0, 3));
@@ -42,11 +45,36 @@ const EVENT: Record<string, string> = {
 };
 const MERGED_ALARMS = 'Check you have enough smoke and CO alarms, and test them';
 
-export function taskMeta(t: { minutes: number[]; who: string; cost: PlanTask['cost'] }): string {
+const TRACK = 'Track these in your sheet.';
+const GUIDE = 'Dave Says Fix It · Home maintenance guide';
+
+export function taskMeta(t: { minutes: number[]; who: string; cost: PlanTask['cost'] }): { time: string; who: string; cost: string | null } {
   const [lo, hi] = t.minutes;
-  const mins = lo === hi ? `${lo} min` : `${lo}–${hi} min`;
+  const time = lo === hi ? `${lo} min` : `${lo}–${hi} min`;
   const cost = t.cost ? `${money(t.cost.low, t.cost.currency)}–${money(t.cost.high, t.cost.currency)} ${t.cost.currency} ${t.cost.label}${t.cost.estimate ? ' (estimate)' : ''}` : null;
-  return [mins, t.who, cost].filter(Boolean).join(' · ');
+  return { time, who: t.who, cost };
+}
+
+/** The badge on a task card (Sample-pdf-2.html): overdue first, then how it repeats. */
+export function badge(t: PlanTask | null, overdue: boolean, context: 'next30' | 'month', date: string | null, asOf: string): string | null {
+  if (overdue) return 'PAST ITS USUAL DATE';
+  if (!t) return null;
+  if (isRepeating(t)) return 'MONTHLY';
+  if (context === 'next30') return date && date.slice(0, 7) === asOf.slice(0, 7) ? 'THIS MONTH' : 'NEXT MONTH';
+  const r = t.repeat_rule;
+  if (r === 'One time') return 'ONE TIME';
+  if (t.frequency === 'twice_yearly') return 'TWICE A YEAR';
+  const n = /every (\d+) years/.exec(r)?.[1] ?? (/^Every (\d+) days$/.exec(r) && Number(/^Every (\d+) days$/.exec(r)![1]) > 365 ? String(Number(/^Every (\d+) days$/.exec(r)![1]) / 365) : null);
+  return n ? `EVERY ${n} YEARS` : 'YEARLY';
+}
+
+function card(t: PlanTask, date: string | null, overdue: boolean, context: 'next30' | 'month', asOf: string, override?: { title: string }): Block {
+  const m = taskMeta(t);
+  return {
+    t: 'task', title: override?.title ?? t.title, badge: badge(t, overdue, context, date, asOf), why: t.why,
+    steps: context === 'month' ? t.how_short : [], doBy: date ? day(date) : null, time: m.time, who: m.who, cost: m.cost,
+    watch: t.task_url, marks: [overdue ? 'overdue' : null, t.safety ? 'safety' : null].filter(Boolean) as Mark[],
+  };
 }
 
 const isRepeating = (t: PlanTask) => t.repeat_rule.endsWith('every 30 days') || t.repeat_rule === 'Every 30 days';
@@ -109,38 +137,38 @@ export function localEvents(plan: Plan, month: string): string[] {
 }
 
 // ------------------------------------------------------------------ pages
-function cover(plan: Plan): Page {
+function cover(plan: Plan, notes: Notes): Page {
   const h = plan.home;
   return {
-    kind: 'cover', title: 'Your home maintenance guide', blocks: [
+    kind: 'cover', title: 'Your home maintenance guide', footer: GUIDE, blocks: [
       { t: 'text', text: h.first_name ? `${h.first_name}'s home` : 'Your home', style: 'lead' },
       { t: 'text', text: h.place_name.text.replace(/^near /, 'Near ').replace(/^in /, 'In ') },
       { t: 'text', text: `${HOME_TYPE[h.home_type]}, ${YEAR_BUILT[h.year_built]}` },
       { t: 'text', text: `Plan made ${full(plan.meta.as_of)}`, style: 'small' },
-      { t: 'text', text: 'From Dave Says Fix It', style: 'small' },
+      { t: 'heading', text: 'How to use this guide' },
+      { t: 'text', text: notes.welcome },
+      { t: 'list', items: [
+        { text: 'Start with the next 30 days on the next page. Each month page then lists that month\'s jobs.', marks: [] },
+        { text: 'Dates fall on Saturdays, but any day that week is fine.', marks: [] },
+        { text: 'Add the calendar file to your phone so reminders come to you.', marks: [] },
+        { text: 'Mark jobs done in your sheet. It works out the next date for you.', marks: [] },
+        { text: 'Safety jobs are marked Safety. Jobs past their usual date are marked in orange.', marks: [] },
+      ] },
     ],
   };
 }
 
-function startHere(plan: Plan, notes: Notes): Page {
+function startHere(plan: Plan, _notes: Notes): Page {
   const lines = next30(plan);
-  const more = plan.tasks.filter((t) => [...t.plan_dates, ...(t.catch_up_date ? [t.catch_up_date] : [])].some((d) => d >= plan.meta.as_of && d <= addDays(plan.meta.as_of, 30))).length;
-  return {
-    kind: 'start', title: 'Start here', blocks: [
-      { t: 'text', text: notes.welcome, style: 'lead' },
-      { t: 'heading', text: 'Next 30 days' },
-      { t: 'list', items: lines.map((l) => ({ text: l.text, meta: l.overdue ? `Catch-up · ${day(l.date)}` : day(l.date), marks: [l.overdue ? 'overdue' : null, l.safety ? 'safety' : null].filter(Boolean) as Mark[] })) },
-      ...(more > lines.length ? [{ t: 'text' as const, text: `The month pages list everything else due in the next few weeks.`, style: 'note' as const }] : []),
-      { t: 'heading', text: 'How to use this guide' },
-      { t: 'list', items: [
-        { text: 'Do the jobs on each month page. Dates fall on Saturdays, but any day that week is fine.', marks: [] },
-        { text: 'Add the calendar file to your phone so reminders come to you.', marks: [] },
-        { text: 'Tick jobs off in your Sheet. It works out the next date for you.', marks: [] },
-        { text: 'Safety jobs are marked Safety. Do those first.', marks: ['safety'] },
-        { text: 'Missed jobs that are worth doing now are marked Catch-up.', marks: ['overdue'] },
-      ] },
-    ],
-  };
+  const blocks: Block[] = [
+    { t: 'text', text: 'The five jobs that matter most for your home right now. Do these first.', style: 'lead' },
+    { t: 'note', lead: 'Already done one of these?', text: 'Skip it, and mark it done in your sheet. That sets the next due date for you.' },
+  ];
+  for (const l of lines) {
+    const t = plan.tasks.find((x) => x.id === l.ids[0])!;
+    blocks.push(card(t, l.date, l.overdue, 'next30', plan.meta.as_of, l.ids.length > 1 ? { title: l.text } : undefined));
+  }
+  return { kind: 'start', title: 'Start here: your next 30 days', footer: TRACK, blocks };
 }
 
 function whatsComing(plan: Plan): Page {
@@ -152,7 +180,7 @@ function whatsComing(plan: Plan): Page {
   });
   const tips = plan.systems.filter((s) => s.tip).map((s) => `${s.label.split(':')[0]}: ${s.tip}`);
   return {
-    kind: 'coming', title: "What's coming", blocks: [
+    kind: 'coming', title: "What's coming", footer: GUIDE, blocks: [
       { t: 'text', text: 'Your big systems compared with their typical life. Estimated years are our best guess from when the home was built.', style: 'lead' },
       { t: 'table', head: ['System', 'Installed', 'Typical life', 'Status', 'Replacement cost'], rows, widths: [24, 17, 14, 16, 29] },
       ...(tips.length ? [{ t: 'heading' as const, text: 'Find the real age' }, { t: 'list' as const, items: tips.map((x) => ({ text: x, marks: [] as Mark[] })) }] : []),
@@ -172,7 +200,7 @@ function yourClimate(plan: Plan): Page {
   if (d.cooling_season_start && d.cooling_season_start !== 'none') dates.push(`Cooling season: ${mmdd(d.cooling_season_start)} to ${mmdd(d.cooling_season_end!)}.`);
   if (d.snowmelt && d.snowmelt !== 'none' && d.snowmelt !== d.last_frost) dates.push(`Snowmelt around ${mmdd(d.snowmelt)}.`);
   return {
-    kind: 'climate', title: 'Your climate', blocks: [
+    kind: 'climate', title: 'Your climate', footer: GUIDE, blocks: [
       { t: 'text', text: `What your plan is built around, for your area (${plan.home.place_name.text}).`, style: 'lead' },
       { t: 'heading', text: 'Risks your plan covers' },
       { t: 'list', items: c.flags.map((f) => ({ text: f.label, marks: [] })) },
@@ -195,14 +223,14 @@ function firstFive(plan: Plan): Page {
     rows: e.who_to_call.map((c) => [c.label.replace(/ \(with the .*\)$/, ''), c.number ?? '', c.where_to_find ?? '']),
   });
   blocks.push({ t: 'text', text: `Your trades (names and numbers go on the Contractors tab of your Sheet): ${e.trades.join(', ')}.`, style: 'note' });
-  return { kind: 'first5', title: 'First five minutes', subtitle: 'Shutoffs and who to call', blocks };
+  return { kind: 'first5', title: 'First five minutes', subtitle: 'Shutoffs and who to call', footer: 'Keep this page near your main water shutoff.', blocks };
 }
 
 function checklist(plan: Plan): Page | null {
   const c = plan.checklist;
   if (!c) return null;
   return {
-    kind: 'checklist', title: c.title, blocks: [
+    kind: 'checklist', title: c.title, footer: TRACK, blocks: [
       { t: 'text', text: c.title === 'First 90 days' ? 'One-time jobs for your first months in the home.' : "One-time jobs worth doing if they haven't been done yet.", style: 'lead' },
       { t: 'list', items: c.items.map((i) => ({ text: `${i.title}. ${i.note}`, meta: `${i.minutes} min`, marks: i.safety ? ['safety'] as Mark[] : [] })) },
     ],
@@ -228,15 +256,10 @@ function monthPages(plan: Plan, notes: Notes, links: Links | null): Page[] {
     const blocks: Block[] = [{ t: 'text', text: notes.months[String(m + 1)], style: 'lead' }];
     if (monthly.length) blocks.push({ t: 'box', title: 'Every month', items: monthly.map((t) => `${t.title}${t.safety ? ' (Safety)' : ''}`) });
     if (!rows.length) blocks.push({ t: 'text', text: 'No dated jobs this month. Keep up with the monthly checks.', style: 'note' });
-    for (const r of rows) {
-      blocks.push({
-        t: 'task', date: r.overdue ? `Catch-up · ${day(r.date)}` : `Sat ${day(r.date)}`, title: r.t.title, why: r.t.why, steps: r.t.how_short,
-        meta: taskMeta(r.t), marks: [r.overdue ? 'overdue' : null, r.t.safety ? 'safety' : null].filter(Boolean) as Mark[],
-      });
-    }
+    for (const r of rows) blocks.push(card(r.t, r.date, r.overdue, 'month', plan.meta.as_of));
     blocks.push({ t: 'qr', url: links ? `${links.site.replace(/\/$/, '')}/g/${links.token}/${ym}` : null,
       caption: links ? "Scan for this month's jobs and videos" : 'Your monthly page link comes by email' });
-    pages.push({ kind: 'month', title: `${MONTHS[m]} ${y}`, subtitle: events.join(' · ') || undefined, blocks });
+    pages.push({ kind: 'month', title: `${MONTHS[m]} ${y}`, subtitle: events.join(' · ') || undefined, footer: TRACK, blocks });
   }
   return pages;
 }
@@ -253,14 +276,17 @@ function afterStorm(plan: Plan): Page {
   const blocks: Block[] = [{ t: 'text', text: "These jobs have no date. Do them when the weather calls for it.", style: 'lead' }];
   for (const ev of [...groups.keys()].sort((a, b) => order.indexOf(a) - order.indexOf(b))) {
     blocks.push({ t: 'heading', text: EVENT[ev] ?? ev });
-    for (const t of groups.get(ev)!) blocks.push({ t: 'task', date: '', title: t.title, why: t.why, steps: t.how_short, meta: taskMeta(t), marks: t.safety ? ['safety'] : [] });
+    for (const t of groups.get(ev)!) {
+      const m = taskMeta(t);
+      blocks.push({ t: 'task', title: t.title, badge: null, why: t.why, steps: t.how_short, doBy: null, time: m.time, who: m.who, cost: m.cost, watch: t.task_url, marks: t.safety ? ['safety'] : [] });
+    }
   }
-  return { kind: 'storm', title: 'After a storm', blocks };
+  return { kind: 'storm', title: 'After a storm', footer: GUIDE, blocks };
 }
 
 function credits(plan: Plan): Page {
   return {
-    kind: 'credits', title: 'Notes and credits', blocks: [
+    kind: 'credits', title: 'Notes and credits', footer: GUIDE, blocks: [
       ...plan.credits.map((c) => ({ t: 'text' as const, text: c.text, style: 'small' as const })),
       { t: 'text', text: 'Costs are rough ranges, not quotes. Safety jobs for gas, electrical panels and roofs are for a licensed pro.', style: 'small' },
       { t: 'text', text: `Plan made ${full(plan.meta.as_of)} · plan format ${plan.meta.plan_version} · engine ${plan.meta.engine_version} · data ${plan.meta.data_version}`, style: 'small' },
@@ -270,7 +296,9 @@ function credits(plan: Plan): Page {
 
 export function buildPdfModel(plan: Plan, notes: Notes, links: Links | null): PdfModel {
   assertPlanVersion(plan);
-  const pages = [cover(plan), startHere(plan, notes), whatsComing(plan), yourClimate(plan), firstFive(plan), checklist(plan), ...monthPages(plan, notes, links), afterStorm(plan), credits(plan)]
+  const pages = [cover(plan, notes), startHere(plan, notes), whatsComing(plan), yourClimate(plan), firstFive(plan), checklist(plan), ...monthPages(plan, notes, links), afterStorm(plan), credits(plan)]
     .filter((p): p is Page => p !== null);
-  return { title: `${plan.home.first_name ? `${plan.home.first_name}'s` : 'Your'} home maintenance guide`, footer: 'Dave Says Fix It · Home maintenance guide', pages };
+  const h = plan.home;
+  const header = `${h.first_name ? `${h.first_name}'s` : 'Your'} home plan · ${h.place_name.text.replace(/^(near|in) /, '')} · ${HOME_TYPE[h.home_type].replace(' house', '')}, ${YEAR_BUILT[h.year_built]}`;
+  return { title: `${h.first_name ? `${h.first_name}'s` : 'Your'} home maintenance guide`, header, pages };
 }

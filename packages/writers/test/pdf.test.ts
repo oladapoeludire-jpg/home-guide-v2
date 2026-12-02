@@ -15,6 +15,18 @@ const plan = (home: string): Plan => JSON.parse(readFileSync(join(golden, `${hom
 const notes: Notes = JSON.parse(readFileSync(join(repo, 'data', 'notes.json'), 'utf8'));
 const links = { site: 'https://davesaysfixit.test', token: 'sample' };
 
+test('matches the Start here mock: title, five cards with badges, Do by, Time and Who, and the cream note', () => {
+  const m = buildPdfModel(plan('calgary-house'), notes, links);
+  const start = m.pages[1];
+  assert.equal(start.title, 'Start here: your next 30 days');
+  assert.equal(start.footer, 'Track these in your sheet.');
+  assert.match(m.header, /^Dana's home plan · Calgary, AB · Detached, built 1980–99$/);
+  const cards = start.blocks.filter((b) => b.t === 'task');
+  assert.equal(cards.length, 5);
+  for (const c of cards) assert.ok(c.t === 'task' && c.badge && c.doBy && c.time && c.who);
+  assert.ok(start.blocks.some((b) => b.t === 'note' && b.lead === 'Already done one of these?'));
+});
+
 test('page order: cover, Start here, What\'s coming, Your climate, First five minutes, checklist, 12 months, After a storm, credits', () => {
   for (const home of ['calgary-house', 'toronto-condo']) {
     const m = buildPdfModel(plan(home), notes, links);
@@ -72,7 +84,7 @@ test('catch-ups are marked overdue on their month page; safety tasks are marked 
   const m = buildPdfModel(plan('miami-house'), notes, links);
   const march = m.pages.find((p) => p.title === 'March 2027')!;
   const tasks = march.blocks.filter((b) => b.t === 'task');
-  assert.ok(tasks[0].t === 'task' && tasks[0].marks.includes('overdue') && tasks[0].date.startsWith('Catch-up'));
+  assert.ok(tasks[0].t === 'task' && tasks[0].marks.includes('overdue') && tasks[0].badge === 'PAST ITS USUAL DATE');
 });
 
 test('refuses a plan with another major version', () => {
@@ -100,10 +112,12 @@ test('greyscale-safe: text colours keep at least 4.5:1 contrast on white when pr
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;   // greyscale printing keeps luminance
   };
   const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
-  for (const c of [COLOURS.ink, COLOURS.grey]) assert.ok(ratio(c, COLOURS.paper) >= 4.5, c);
-  // orange is never the only signal: overdue rows also carry the word "Catch-up"
+  assert.ok(ratio(COLOURS.ink, COLOURS.paper) >= 4.5);
+  assert.ok(ratio(COLOURS.ink, COLOURS.cream) >= 4.5);
+  assert.ok(ratio(COLOURS.ink, COLOURS.alert) >= 3);   // the mock's overdue badge: bold ink text on orange (WCAG large/bold-text level)
+  // orange is never the only signal: overdue cards also carry the words "PAST ITS USUAL DATE"
   const m = buildPdfModel(plan('miami-house'), notes, links);
-  for (const p of m.pages) for (const b of p.blocks) if (b.t === 'task' && b.marks.includes('overdue')) assert.ok(b.date.startsWith('Catch-up'));
+  for (const p of m.pages) for (const b of p.blocks) if (b.t === 'task' && b.marks.includes('overdue')) assert.equal(b.badge, 'PAST ITS USUAL DATE');
 });
 
 test('renders the five golden plans: valid PDFs under 2 MB, within 10 seconds', async () => {

@@ -3,7 +3,7 @@
 Written 2026-12-02 after the engine golden plans were approved (8a30842); **built the same day** (`packages/writers/src/pdf/`), with Dapo's decisions below. It follows docs/architecture.md (Block 4) and the brief (CLAUDE.md, "What the customer gets"; old PRODUCT.md §3.1 and §10 for reference only).
 
 **Decisions (Dapo, 2026-12-02):**
-- **Mocks:** skipped. The look follows the channel brand file, and Dapo reviews the first real PDF instead.
+- **Mocks:** skipped at first; the approved mocks then arrived in `docs/mocks/` (Dapo, 2026-12-02), and they win over the brand file wherever they differ. Applied: `Sample-pdf-2.html` (the Start here page). There's no month mock, so month pages and After a storm reuse the same card style. `sale-page2.html` and `Phone-view.html` wait for the website step.
 - **Checklist:** carry over the eight items, with sources for the safety ones. Done: `data/checklists.json`, plan format 1.2.0.
 - **Month labels:** from climate dates only.
 - **Page size:** US Letter for both countries.
@@ -13,7 +13,11 @@ Written 2026-12-02 after the engine golden plans were approved (8a30842); **buil
 
 **Build notes:**
 - Samples: `npm run pdf-samples` writes `samples/pdf/calgary-house.pdf` and `toronto-condo.pdf`.
-- Page numbers aren't printed yet. react-pdf's page-number callback draws nothing once our fonts are registered, so the footer shows the guide name and the page title. To look at again before launch.
+- Page numbers work: the footer is a fixed View, and the page-number Text takes no style of its own (with a style, react-pdf drew nothing).
+- Look now follows the mock: top bar ("DAVE SAYS FIX IT" and the home line), uppercase Anton titles, task cards with a badge and Do by / Time / Who / Cost, a cream note, and a footer per page. Ink is the mock's `#2A2019`.
+- "How to use this guide" moved to the cover, so the five Start here cards fit on one page.
+- **For Dapo to approve:** the card safety line "Safety: a safety job. Do it first." is my wording; the mock's safety line is task-specific text we don't have in the plan.
+- Task links ("Watch") stay hidden until `task_url` is filled.
 
 ---
 
@@ -50,7 +54,7 @@ Written 2026-12-02 after the engine golden plans were approved (8a30842); **buil
 
 | Use | Colour |
 |---|---|
-| Text and lines | ink `#111111` |
+| Text and lines | ink `#2A2019` (mock) |
 | Done, OK, checks | green `#2E9E5B` |
 | Small highlights (step numbers, the month tab) | yellow `#FFD23F` |
 | **Overdue only** (catch-ups) | orange `#E8532E` (Dapo) |
