@@ -35,4 +35,5 @@ npm test            # all tests (engine stub, data validator, emergency wording,
 npm run validate    # check every data file (exit 1 on errors)
 npm run typecheck   # TypeScript check
 npm run pack-data   # copy the engine data into packages/core/data-packed/ with a manifest
+npm run golden      # rewrite the five golden plans after a reviewed change (the tests compare them byte for byte)
 ```

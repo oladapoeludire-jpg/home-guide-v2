@@ -201,7 +201,12 @@ Rules from the worksheet spec, Tab 3 (decided 2026-11-30 and 2026-12-01).
 - Every lookup date: MM-DD, "none" or unknown.
 - Confidence, frost group, and the "frost dates estimated" mark.
 
-## 11. Still to come
+## 11. Golden plans
 
-- The five golden plans, compared byte for byte (test plan in docs/architecture.md).
+- Each of the five sample homes (`packages/core/test/homes/`, as of 1 March 2027) has its full plan in `packages/core/test/golden/`.
+- `npm test` compares every run with these files byte for byte. The plan carries the data version, so any change to the engine or the data shows up as a failing test with a diff to review.
+- After a reviewed change, `npm run golden` rewrites them. The readable summary is `data/review/engine-homes.md`.
+
+## 12. Still to come
+
 - The First 90 days / Catch-up checklist (owned_years), with the PDF writer.
