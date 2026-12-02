@@ -145,7 +145,7 @@ Each is placed in the month with the fewest tasks in the next 12. Next month com
 
 ### 4.8 Season windows (decided 2026-12-02: a task never moves outside its season)
 
-- **What a window is:** every climate-dated occurrence has a season window. It's the calendar season its date falls in (spring March–May, summer June–August, fall September–November, winter December–February), plus two weeks either side so levelling can cross a month boundary (the two weeks: proposed).
+- **What a window is:** every climate-dated occurrence has a season window. It's the calendar season its date falls in (spring March–May, summer June–August, fall September–November, winter December–February), plus two weeks either side so levelling can cross a month boundary (the two weeks: approved 2026-12-02).
 - **Named seasons:** a task can name its season in its timing (`"window": "spring"`). It then keeps to that season exactly, and its date is pulled inside it if the anchor would put it outside.
   - Today only `lawn-spring-cleanup` names one (Dapo: spring cleanup lands in spring). In Calgary and Fairbanks, last frost + 14 days falls in June, so the date is the last Saturday in May, or earlier when levelling moves it.
 - **Anchor side:** levelling never moves a task across its anchor. Prep tasks (negative offset) stay on or before the anchor date; follow-ups stay on or after it.
@@ -183,7 +183,8 @@ Tasks are sorted by their first date (the catch-up date if there is one), then p
 The plan has every dated task. Choosing what goes on the PDF's "Next 30 days" list is the PDF writer's job, not the engine's. The writer must:
 - take tasks with a date (or a catch-up date) from `as_of` to `as_of` + 30 days;
 - show **at most 5**;
-- put **overdue first** (catch-ups), then **priority** (highest first). Ties go to safety tasks, then the earlier date, then the title (tie-break: proposed).
+- when `alarm-coverage-check` and `alarm-test-monthly` fall on the same date, show them as one line, "Check you have enough smoke and CO alarms, and test them", taking one slot (Dapo 2026-12-02);
+- put **overdue first** (catch-ups), then **priority** (highest first). Ties go to safety tasks, then the earlier date, then the title (tie-break approved 2026-12-02).
 
 This rule is recorded here so the PDF writer step builds it, and it gets a test there.
 
