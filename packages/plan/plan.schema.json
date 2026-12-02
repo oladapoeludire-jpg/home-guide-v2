@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://homeguide.local/plan.schema.json",
   "title": "Home Maintenance Guide plan",
-  "description": "The one fixed schema between the engine and everything else (docs/architecture.md, Block 3). Writers read only this. It is self-contained: every text a writer shows is already resolved here. Version 1.0.0; see CHANGELOG.md.",
+  "description": "The one fixed schema between the engine and everything else (docs/architecture.md, Block 3). Writers read only this. It is self-contained: every text a writer shows is already resolved here. Version 1.1.0; see CHANGELOG.md.",
   "type": "object",
   "required": [
     "meta",
@@ -30,7 +30,7 @@
       "additionalProperties": false,
       "properties": {
         "plan_version": {
-          "const": "1.0.0",
+          "const": "1.1.0",
           "description": "This schema's version."
         },
         "engine_version": {
@@ -141,11 +141,12 @@
         },
         "answers": {
           "type": "object",
-          "description": "Every intake answer after safe defaults, plus derived keys. Values are strings or booleans.",
+          "description": "Every intake answer after safe defaults, plus derived keys. Values are strings or booleans; null where a derived key depends on a \"not sure\" answer.",
           "additionalProperties": {
             "type": [
               "string",
-              "boolean"
+              "boolean",
+              "null"
             ]
           }
         }
@@ -573,6 +574,14 @@
             "null"
           ],
           "pattern": "^https://"
+        },
+        "catch_up_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "description": "Set when the task is a catch-up: its usual date passed recently, so it is also scheduled on this Saturday. plan_dates keep the usual dates, so repeats stay on the climate dates."
         }
       }
     },
@@ -648,7 +657,7 @@
         },
         "event": {
           "type": "string",
-          "description": "What triggers it, e.g. heavy_snow, freeze_warning."
+          "description": "What triggers it: an after_* event from the task data (heavy_snow, flood …), freeze_warning, or after_freeze (the freeze has passed)."
         },
         "priority": {
           "type": "integer",

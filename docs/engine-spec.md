@@ -1,0 +1,151 @@
+# Engine spec: task selection and dates (stage 2)
+
+Written 2026-12-01 with the stage 2 code (`packages/core/src/engine/`). It records every rule the engine uses to pick a home's tasks and date them.
+- Rules marked **decided** are Dapo's.
+- Rules marked **old** are carried over from the old engine (`home-guide/homeguide/engine.py` and PRODUCT.md), used as a reference only; no code was copied.
+- Rules marked **proposed** are mine, waiting for review.
+
+The engine is pure: `buildPlan(answers, data, asOf)`. "Today" is `asOf`, never the clock.
+
+## 1. Answers and defaults
+
+1. Every intake key gets its default from `data/vocab.json` when it's missing.
+2. **"Not sure" home type counts as detached** (old).
+3. Never-asked keys:
+   - **`has_outdoor_tap` and `has_attic`:** yes for detached homes, townhouses and mobile homes; no for condos (decided).
+   - `has_softener` and `has_water_filter` default to no.
+   - `siding_material`, `driveway_material` and `ventilation` default to "not sure" (decided: the "not sure" behaviour).
+4. `country` and `province` come from the postal code. **Flood comes from the answer; "not sure" or no answer counts as yes** (decided).
+
+## 2. Derived keys
+
+| Key | Yes when | Unknown (null) when | Status |
+|---|---|---|---|
+| `has_gas` | gas furnace; boiler on gas; gas tank or tankless water heater; gas fireplace; gas stove. The grill doesn't count. | — | decided (intake spec 13a) |
+| `has_forced_air` | gas, oil or electric furnace; heat pump; or central AC | heating is "not sure" or "other" | old, plus central AC (proposed) |
+| `fuel_burning_heat` | gas or oil furnace, wood stove, or a boiler that isn't electric (boiler fuel "not sure" counts) | heating is "not sure" or "other" | old |
+| `has_co_source` | anything fuel-burning (including unknown heating), a gas or "not sure" water heater, gas or wood fireplace, wood stove, gas stove, generator, or attached garage | never: "not sure" counts as yes | **decided** (safety key) |
+| `has_wood_stove` | ticked, or heating type is wood stove | — | old |
+| `has_chimney` | ticked, or a wood fireplace or wood stove | — | old |
+
+## 3. Which tasks a home gets
+
+### 3.1 Conditions: three answers, not two
+
+Each condition is **yes**, **no** or **not known**. A condition is "not known" when it depends on a "not sure" answer or on a derived key that is null. The grammar is in `data/vocab.json`.
+
+| Result | Task |
+|---|---|
+| Any condition is no | left out |
+| None is no, and one is not known | **shown if it's a safety task, left out otherwise** (decided: "not sure" never hides a safety task; equipment-specific tasks are left out) |
+| All yes | shown |
+
+- **Year built "not sure" counts as an older home** for conditions that name pre-2000 ranges, so age-of-home checks (lead, wiring) are included (old).
+- **"Not this value" when the answer is "not sure" counts as yes.** For example, `!heating_type=wood_stove` passes. That's the old engine's reading.
+
+### 3.2 How-to steps
+
+- A step with an `if` rule shows only when the rule is yes.
+- When the rule depends on a "not sure" answer, the step is dropped and the general steps remain (decided).
+
+### 3.3 Climate
+
+- Every flag in `climate_requires` must be yes. `a|b` means either. **An unknown flag counts as yes** (decided; Puerto Rico gets the termite tasks).
+- **`climate_boost`:** +1 priority if any boost flag is yes (unknown doesn't count), capped at 5 (old).
+- **Termites:** `termite_zone` comes from the Step 9 lookup. It's yes in Regions I and II of the Forest Service map, unknown in Puerto Rico and the territories, and no in Canada (decided).
+
+### 3.4 Frost groups (decided 2026-12-01)
+
+| Group | Freeze-only tasks (the 7 that need `hard_freeze`) | Other frost-dated tasks |
+|---|---|---|
+| Freezes most years | as the climate flags say | real frost dates |
+| Freezes some years | outdoor-tap-winterize, pipe-insulate, sprinkler-winterize and pool-close become "when a freeze warning is issued" items; outdoor-tap-reopen becomes "after the freeze passes". ac-fall-shutdown and winter-humidity-check stay off. | fixed dates (§4.3) |
+| Never freezes | off | fixed dates (§4.3) |
+
+- Freeze-warning items go to the plan's `after_storm` list, with event `freeze_warning` or `after_freeze`.
+- **`pipe-freeze-warning` (safety) stays everywhere** (decided); it only fires on a freeze warning.
+
+### 3.5 Condo or house
+
+- Tasks marked `!home_type=condo` aren't in a condo's plan. Their `condo_note` explains why, so `condo_note` is always null in a plan.
+- The condo-only tasks (walk-around, reserve fund, spring melt check) show for condos.
+
+### 3.6 After-storm tasks
+
+As-needed tasks go to `after_storm` with their event. They're never dated.
+
+## 4. Dates
+
+All plan dates are **Saturdays on or after `asOf`** (old: tasks land on Saturdays).
+
+### 4.1 Climate-anchored tasks
+
+- The date is the anchor's month-day plus `offset_days`.
+- It's moved to a Saturday: the Saturday on or before for prep tasks (negative offset), or on or after for everything else (proposed; the old engine used "the nth Saturday of the month").
+- The plan date is the first such date on or after `asOf`. A twice-yearly task gets two dates.
+- 29 February becomes 1 March in other years.
+
+### 4.2 One-time tasks
+
+- **Anchored:** the next anchor date, as above. `radon-test` (anchored to the heating season) gets the next Saturday when the heating season is already under way (old).
+- **Flexible, priority 4–5:** the next Saturdays after `asOf`, two per Saturday (proposed). That puts alarm coverage, lead and wiring checks first.
+- **Flexible, other:** the least busy of the first three months (proposed).
+
+### 4.3 Frost dates that don't happen here (decided)
+
+- Spring anchors (`last_frost`, `snowmelt`): fixed **1 March**.
+- Fall anchors (`first_frost`, `first_frost_prep`, `leaf_drop`): fixed **1 December**.
+- Each task's own offset still applies. Termite tasks in frost-free places use the spring date.
+- The same fixed dates are used where frost dates are unknown (one place, 81612).
+
+### 4.4 No heating season (decided 7c)
+
+- Tasks anchored to `heating_season_start` use the **end of the cooling season**, or fixed 1 November where there's none.
+- Tasks anchored to `heating_season_end` use the **start of the cooling season**, or fixed 1 March (proposed mirror of 7c).
+- A missing humid season start falls back to the cooling season start (old).
+
+### 4.5 Monthly tasks
+
+- **Seasonal** (heating, cooling or humid season): every 30 days inside the season windows. The first date is the first Saturday inside a window.
+  - The humid season has no end date in the lookup, so it runs four months from its start (old).
+  - hvac-filter-check gets the heating window, plus the cooling window with central AC or a heat pump.
+- **All year** (`season: year`): every 30 days from the next Saturday.
+- **No window here** (for example a heating-season task where there's no heating season): every 30 days all year, never hidden (proposed).
+
+### 4.6 Flexible yearly tasks
+
+Each is placed in the month with the fewest tasks in the next 12. Next month comes first and this month last; the second to fourth Saturday is used (old). Ties go by priority, then id.
+
+### 4.7 Repeat rule and month label
+
+- **Repeat rule** (worksheet spec):
+  - One time
+  - Climate event
+  - Climate event, every N years
+  - Every 365 days
+  - Every N×365 days (flexible every-N-years)
+  - Seasonal, every 30 days
+  - Every 30 days
+- **Month label** ("Due month" column): the months of the plan dates ("April and October"), "Monthly, October to April" for one window, "Monthly, in season" for two, or "Monthly".
+
+## 5. Levelling (old)
+
+- **When:** a month in the next 12 has more than 6 dated tasks.
+- **What moves:** yearly, twice-yearly or every-N-years tasks of priority 3 or lower, lowest priority first.
+- **Where to:** the nearest Saturday in the month before (prep tasks only) or after (follow-ups only), if that month has room and the date isn't before `asOf`.
+- **Higher-priority tasks never move,** so a month can stay above 6 when everything in it matters. March is busy in every sample home, because one-time safety checks start straight away.
+
+## 6. Catch-ups (old, PRODUCT.md)
+
+- **Which tasks:** a yearly or twice-yearly task whose usual date passed within 90 days (priority 5) or 45 days (priority 4), and that isn't due again for more than 60 days.
+- **When:** it's caught up on the next Saturdays, two per Saturday, at most 5.
+- **In the plan:** the date goes in the new `catch_up_date` field (plan format 1.1.0). `plan_dates` keep the usual climate dates, so the workbook's repeat formulas stay on them.
+
+## 7. Order
+
+Tasks are sorted by their first date (the catch-up date if there is one), then priority (highest first), then title. After-storm items are sorted by priority, then id.
+
+## 8. Not in stage 2
+
+- **Stage 3:** systems, costs, emergency rows, the climate box details and the five golden plans.
+- **Later:** the First 90 days / Catch-up checklist (owned_years) is a PDF list, not tasks, so it comes with the PDF writer.

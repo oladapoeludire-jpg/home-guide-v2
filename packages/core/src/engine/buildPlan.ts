@@ -1,12 +1,14 @@
 // The engine: answers + data + as-of date in, one plan out.
 // Pure: no network, no files, no clock, no randomness, no Claude. The same inputs always give the same plan.
-// Stage 1: returns an empty but valid plan (meta, home, units, climate box, credits; no tasks, systems or
-// emergency rows yet). Task selection and dates come in stage 2; systems, costs and the five homes in stage 3.
+// Stage 2: meta, home, units, climate box, credits, and the tasks with their dates (docs/engine-spec.md).
+// Systems, costs and emergency rows come in stage 3.
 import { PLAN_VERSION, realDate, type Plan } from '@homeguide/plan';
 import { ANSWERS_VERSION, fillAnswers, validateAnswers, type Answers } from '../answers/answers.ts';
 import { decodeEntry, lookupKey, normalisePostal } from '../data/lookup.ts';
 import type { Data } from '../data/types.ts';
 import { ENGINE_VERSION } from './version.ts';
+import { deriveKeys } from './derive.ts';
+import { dateTasks, selectTasks, sortTasks, toAfterStorm, toPlanTask } from './tasks.ts';
 
 export class PlanError extends Error {
   problems: string[];
@@ -24,7 +26,7 @@ export function buildPlan(answers: Answers, data: Data, asOf: string): Plan {
   if (pc && !key) problems.push(`postal_code: no climate data for "${pc.postal}"`);
   if (problems.length || !pc || !key) throw new PlanError(problems.length ? problems : ['postal_code is missing']);
 
-  const filled = fillAnswers(answers, data);
+  const filled = deriveKeys(fillAnswers(answers, data));
   const climate = decodeEntry(data.lookup.e[key], data.lookup);
   // Flood comes from the buyer's answer, never the postal code: "not sure" or no answer counts as yes.
   climate.flags.flood_prone = filled.flood !== 'no';
@@ -36,13 +38,20 @@ export function buildPlan(answers: Answers, data: Data, asOf: string): Plan {
     ? { text: `near ${place[0]}`, kind: 'near' as const }
     : { text: `in ${regionCode ? data.places.regions[regionCode] ?? regionCode : pc.country === 'CA' ? 'Canada' : 'the United States'}`, kind: 'in' as const };
 
+  const currency = pc.country === 'CA' ? 'CAD' as const : 'USD' as const;
+  const { selected } = selectTasks(data, filled, climate);
+  const { dated } = dateTasks(selected, { asOf, climate, answers: filled });
+  const tasks = sortTasks(dated.filter((d) => d.dates.length).map((d) => toPlanTask(d, data, currency)));
+  const afterStorm = selected.filter((x) => x.event).map((x) => toAfterStorm(x, data, currency))
+    .sort((a, b) => b.priority - a.priority || (a.id < b.id ? -1 : 1));
+
   const flagList = (want: boolean | null) => Object.keys(climate.flags).sort()
     .filter((f) => climate.flags[f] === want)
     .map((name) => ({ name, label: data.vocab.climate_flags[name] ?? name }));
 
   return {
     meta: {
-      plan_version: PLAN_VERSION as '1.0.0',
+      plan_version: PLAN_VERSION as '1.1.0',
       engine_version: ENGINE_VERSION,
       data_version: data.dataVersion,
       lookup_version: data.lookup.version,
@@ -72,8 +81,8 @@ export function buildPlan(answers: Answers, data: Data, asOf: string): Plan {
       unknown_flags: flagList(null),
       dates: climate.dates,
     },
-    tasks: [],
-    after_storm: [],
+    tasks,
+    after_storm: afterStorm,
     systems: [],
     emergency: { shutoffs: [], who_to_call: [], trades: [] },
     credits: [

@@ -16,12 +16,12 @@ const homes: Record<string, Record<string, string | boolean>> = {
 };
 
 for (const [name, answers] of Object.entries(homes)) {
-  test(`${name}: the stub plan is valid against plan.schema.json`, () => {
+  test(`${name}: the plan is valid against plan.schema.json`, () => {
     const plan = buildPlan(answers, data(), AS_OF);
     assert.deepEqual(validatePlan(plan), []);
     assert.equal(plan.meta.data_version, data().dataVersion);
     assert.equal(plan.meta.as_of, AS_OF);
-    assert.deepEqual([plan.tasks, plan.after_storm, plan.systems], [[], [], []]);
+    assert.deepEqual(plan.systems, []);   // stage 3
   });
   test(`${name}: the same answers give the same plan`, () => {
     assert.equal(JSON.stringify(buildPlan(answers, data(), AS_OF)), JSON.stringify(buildPlan({ ...answers }, data(), AS_OF)));

@@ -1,0 +1,14 @@
+{
+  "about": "Rural propane home, K0L, rural Ontario near Peterborough (decided). As of 2027-03-01.",
+  "as_of": "2027-03-01",
+  "answers": {
+    "postal_code": "K0L 1B0", "home_type": "detached", "year_built": "before_1950",
+    "heating_type": "gas_furnace", "heating_age": "over_15", "cooling_type": "window",
+    "water_heater_type": "tank_gas", "foundation": "unfinished_basement", "has_sump_pump": true,
+    "flood": "not_sure", "roof_material": "metal", "roof_age": "not_sure", "owned_years": "over_5",
+    "has_wood_stove": true, "has_chimney": true, "has_generator": true, "has_dehumidifier": true,
+    "has_dryer": true, "gas_fuel": "propane", "has_gutters": true, "has_porch": true,
+    "has_lawn": true, "has_shed": true, "has_trees_near_house": true,
+    "water_source": "well", "sewer": "septic"
+  }
+}

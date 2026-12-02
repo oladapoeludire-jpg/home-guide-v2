@@ -27,6 +27,18 @@ FILES = {'CA.zip': '8bb994c38dd017d7850998d99f9c8191d84387f887cccc70f3696210f174
          'US.zip': 'eed15db228d5765a4ebdeecc09f6bec18dad13ba15d7564bd2aab92329368699'}
 TERRITORIES = {'PR': 'Puerto Rico', 'VI': 'U.S. Virgin Islands', 'GU': 'Guam', 'MP': 'Northern Mariana Islands',
                'AS': 'American Samoa'}
+# Fixes for names the rule couldn't settle (Dapo 2026-12-01: names that aren't real places fall back to the nearest
+# real city, or the province or state if none). None = no real place: the City line says "in <province>".
+OVERRIDES = {
+    'H0H': (None, 'Reserved (Santa Claus): not a real place, Canada Post reserves it'),
+    'M2M': ('Toronto', 'Willowdale East (Newtonbrook) is a Toronto neighbourhood'),
+    'M3C': ('Toronto', 'Don Mills South (Flemingdon Park) is a Toronto neighbourhood'),
+    'M3K': ('Toronto', 'Downsview East (CFB Toronto) is a Toronto neighbourhood and a former base'),
+    'M5W': ('Toronto', 'Downtown Toronto Stn A PO Boxes: a post office box line, not a place'),
+    'P0K': ('Iroquois Falls', '"Iroquois Falls A": the A is a postal suffix'),
+}
+# Small words inside hyphenated Quebec names are lower case (Saint-Joseph-de-Beauce); GeoNames capitalises them.
+PARTICLES = re.compile(r"-(De|Du|Des|La|Le|Les|Sur|Aux|En|D'|L')(?=[-A-ZÀ-Ý])")
 # Words that mark the part before the bracket as a region, not a city (approved rule: "Eastern, Central, Outer,
 # Region and so on").
 REGION_WORDS = re.compile(r'\b(Region|Regional|County|Counties|District|Districts|Peninsula|Island|Islands|Strait|'
@@ -98,14 +110,20 @@ def main():
     cities = {CITY_PARTS.sub('', b).strip() for b, n in befores.items() if n >= 2} | plain
     cities = {c for c in cities if not REGION_WORDS.search(c)}
 
-    places, review, how_counts = {}, [], Counter()
+    places, review, how_counts, fixes = {}, [], Counter(), []
     for r in sorted(ca, key=lambda r: (len(r[1]), r[1])):   # FSA rows first; a few rows are full postal codes
         fsa, name, code = r[1][:3], r[2], r[4]
         if fsa in places:
             continue
         short, how, check = shorten_ca(name, cities)
-        how_counts[how.split(' (')[0]] += 1
-        places[fsa] = [f'{short}, {code}', code]
+        if code == 'QC':
+            short = PARTICLES.sub(lambda m: '-' + m.group(1).lower(), short)
+        if fsa in OVERRIDES:
+            fixed, why = OVERRIDES[fsa]
+            how, check, short = f'fixed by hand: {why}', False, fixed
+        how_counts[how.split(' (')[0].split(':')[0]] += 1
+        places[fsa] = [f'{short}, {code}' if short else None, code]
+        fixes.append((fsa, name, f'{short}, {code}' if short else f'in {region_names.get(code, code)}', how)) if fsa in OVERRIDES else None
         if check:
             review.append((fsa, name, f'{short}, {code}', how))
     for r in us:
@@ -153,7 +171,9 @@ def main():
     lines += ['', '## Postal codes with no GeoNames name (City line says "in <province or state>")', '',
               '| Postal code | Province or state |', '|---|---|']
     lines += [f'| {k} | {c or "(unknown)"} |' for k, c in fallbacks]
-    lines += ['', '## Names the rule could not settle', '',
+    lines += ['', '## Fixed by hand', '', '| FSA | GeoNames name | Shown as | Why |', '|---|---|---|---|']
+    lines += [f'| {a} | {b} | {c} | {d} |' for a, b, c, d in fixes]
+    lines += ['', '## Names the rule could not settle (checked 2026-12-01: real places, kept)', '',
               'The part before the brackets is neither a known city nor a marked region. Where the brackets hold one place, '
               'the name before them was treated as a region and the place in the brackets is shown; otherwise the name '
               'before the brackets is kept. Please check each one.', '', '| FSA | GeoNames name | Shown as | Why |', '|---|---|---|---|']

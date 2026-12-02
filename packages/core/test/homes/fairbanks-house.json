@@ -1,0 +1,12 @@
+{
+  "about": "Fairbanks house (docs/architecture.md, Tests). As of 2027-03-01.",
+  "as_of": "2027-03-01",
+  "answers": {
+    "postal_code": "99709", "home_type": "detached", "year_built": "1980_99",
+    "heating_type": "oil_furnace", "heating_age": "5_10", "cooling_type": "none",
+    "water_heater_type": "tank_electric", "foundation": "crawlspace", "flood": "not_sure",
+    "roof_material": "asphalt_shingle", "roof_age": "over_15", "owned_years": "not_sure",
+    "has_wood_stove": true, "has_generator": true, "has_dryer": true, "has_garage": true,
+    "has_gutters": true, "has_deck": true, "deck_material": "wood", "water_source": "well", "sewer": "septic"
+  }
+}

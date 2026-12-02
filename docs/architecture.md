@@ -108,7 +108,7 @@ Built in engine stage 1 (`packages/core/src/validate/validate.ts`, run with `npm
    Today that leaves out the softener, water filter and HRV/ERV tasks, the five siding tasks and `asphalt-driveway-seal`. `after-heavy-snow-roof` and `wildfire-smoke-actions` (safety) stay, with general steps. **Exception (decided 2026-12-01):** `has_outdoor_tap` and `has_attic` aren't asked; they default to yes for detached homes, townhouses and mobile homes, and no for condos (so outdoor tap and attic tasks show for houses only). `data/vocab.json` marks each key as asked or never asked, with its default.
 2. **Climate.** Look up the postal code (FSA, then ZCTA, then ZIP3 fallback), decode the flags and dates, and set the flood flag from the answer, not the lookup.
 3. **Tasks.** Pick the tasks whose conditions and climate rules match. Resolve the how-step `if` rules. Apply `climate_boost` to priority.
-4. **Dates.** Schedule each task from its anchor and offset, or its season window. Saturdays, levelling, catch-ups and the First 90 days start belong in a separate engine spec; this plan doesn't settle them.
+4. **Dates.** Schedule each task from its anchor and offset, or its season window. Every rule (Saturdays, levelling, catch-ups, frost-free and freeze-warning rules) is in [engine-spec.md](engine-spec.md) (stage 2).
 5. **Systems.** Build the My home and What's coming rows: plan year, source, life, status as of `asOf`, "watch at least", and cost range.
 6. **Emergency and contractors.** Pick the rows whose "shows when" rules match.
 7. **Place name and units.** Look up the place name. Set currency (CAD or USD) and temperature unit (°C or °F) from the postal code's shape.

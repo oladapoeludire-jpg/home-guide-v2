@@ -1,0 +1,12 @@
+{
+  "about": "Miami house (docs/architecture.md, Tests). As of 2027-03-01.",
+  "as_of": "2027-03-01",
+  "answers": {
+    "postal_code": "33133", "home_type": "detached", "year_built": "1950_79",
+    "heating_type": "heat_pump", "cooling_type": "heat_pump", "water_heater_type": "tank_electric",
+    "foundation": "slab", "flood": "yes", "roof_material": "tile_slate", "roof_age": "5_10",
+    "owned_years": "1_5", "has_dishwasher": true, "has_disposal": true, "has_dryer": true,
+    "has_gutters": true, "has_patio": true, "patio_material": "pavers", "has_lawn": true,
+    "has_sprinklers": true, "has_pool": true, "has_trees_near_house": true
+  }
+}

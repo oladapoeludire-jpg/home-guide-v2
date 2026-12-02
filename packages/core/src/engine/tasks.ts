@@ -1,0 +1,336 @@
+// Stage 2: task selection and dates. Pure. Every rule is written out in docs/engine-spec.md (section numbers in
+// the comments below refer to it).
+import type { AfterStormTask, PlanTask } from '@homeguide/plan';
+import type { Data, Task, TaskTiming } from '../data/types.ts';
+import type { Climate } from '../data/lookup.ts';
+import { conditionTri, conditionsTri, type Answers } from './derive.ts';
+import { addDays, daysBetween, inWindow, monthIndex, MONTHS, onYear, saturday } from './dates.ts';
+
+// §5 levelling and §6 catch-ups (old engine values, kept)
+export const MAX_PER_MONTH = 6;
+export const CATCH_UP_WINDOW: Record<number, number> = { 5: 90, 4: 45 };
+export const CATCH_UP_MIN_GAP = 60;
+export const MAX_CATCH_UPS = 5;
+// §4.3 fixed dates where a frost date doesn't happen (approved 2026-12-01)
+const SPRING = '03-01', FALL = '12-01';
+const SPRING_ANCHORS = new Set(['last_frost', 'snowmelt']);
+const FALL_ANCHORS = new Set(['first_frost', 'first_frost_prep', 'leaf_drop']);
+// §3.4 freezes-some-years places: freeze tasks that become "when a freeze warning is issued" items
+const FREEZE_WARNING_TASKS: Record<string, string> = {
+  'outdoor-tap-winterize': 'freeze_warning', 'pipe-insulate': 'freeze_warning', 'sprinkler-winterize': 'freeze_warning',
+  'pool-close': 'freeze_warning', 'outdoor-tap-reopen': 'after_freeze',
+};
+
+export interface Selected {
+  task: Task;
+  priority: number;
+  how: string[];
+  /** set when the task moves to the after-storm list (as-needed, or freeze-warning items) */
+  event: string | null;
+  reason: string;
+}
+
+export interface Excluded { id: string; reason: string }
+
+// ------------------------------------------------------------------ §3 selection
+function climateYes(flag: string, climate: Climate): boolean | null {
+  return flag.split('|').some((f) => climate.flags[f] === true) ? true
+    : flag.split('|').some((f) => climate.flags[f] === null) ? null : false;
+}
+
+export function selectTasks(data: Data, a: Answers, climate: Climate): { selected: Selected[]; excluded: Excluded[] } {
+  const selected: Selected[] = [];
+  const excluded: Excluded[] = [];
+  for (const f of data.tasks) for (const t of f.tasks) {
+    const c = conditionsTri(t.conditions, a);
+    if (c === false) { excluded.push({ id: t.id, reason: 'conditions' }); continue; }
+    if (c === null && !t.safety) { excluded.push({ id: t.id, reason: 'depends on a "not sure" answer (not a safety task)' }); continue; }
+    // §3.3 climate: every required flag must be yes; unknown counts as yes (decided)
+    let event: string | null = t.frequency === 'as_needed' ? (Array.isArray(t.timing) ? t.timing[0].after! : t.timing.after!) : null;
+    const missing = t.climate_requires.filter((fl) => climateYes(fl, climate) === false);
+    if (missing.length) {
+      const freezeOnly = missing.every((m) => m === 'hard_freeze');
+      if (freezeOnly && climate.frostGroup === 'some_years' && FREEZE_WARNING_TASKS[t.id]) event = FREEZE_WARNING_TASKS[t.id];
+      else { excluded.push({ id: t.id, reason: `climate: needs ${missing.join(', ')}` }); continue; }
+    }
+    const boost = t.climate_boost.some((fl) => climateYes(fl, climate) === true) ? 1 : 0;
+    const how = t.how.filter((h) => !h.if || conditionTri(h.if, a) === true).map((h) => h.text);
+    selected.push({ task: t, priority: Math.min(5, t.priority + boost), how, event, reason: c === null ? 'safety task shown although an answer was "not sure"' : 'matches' });
+  }
+  return { selected, excluded };
+}
+
+// ------------------------------------------------------------------ §4 dates
+interface Ctx { asOf: string; climate: Climate; answers: Answers }
+
+/** Month-day for an anchor, with §4.3 and §4.4 replacements. null when there is no way to date it. */
+function anchorDay(anchor: string, ctx: Ctx): { md: string; note: string } | null {
+  const d = ctx.climate.dates;
+  const v = d[anchor];
+  if (v && v !== 'none') return { md: v, note: anchor };
+  if (SPRING_ANCHORS.has(anchor)) return { md: SPRING, note: `${anchor}: fixed 1 March (no frost date here)` };
+  if (FALL_ANCHORS.has(anchor)) return { md: FALL, note: `${anchor}: fixed 1 December (no frost date here)` };
+  if (anchor === 'heating_season_start') {
+    const ce = d.cooling_season_end;
+    return ce && ce !== 'none' ? { md: ce, note: 'no heating season: end of the cooling season' } : { md: '11-01', note: 'no heating season: fixed 1 November' };
+  }
+  if (anchor === 'heating_season_end') {
+    const cs = d.cooling_season_start;
+    return cs && cs !== 'none' ? { md: cs, note: 'no heating season: start of the cooling season' } : { md: '03-01', note: 'no heating season: fixed 1 March' };
+  }
+  if (anchor === 'humid_season_start') {
+    const cs = d.cooling_season_start;
+    if (cs && cs !== 'none') return { md: cs, note: 'humid season falls back to the cooling season' };
+  }
+  return null;
+}
+
+/** §4.1 the next Saturday date on or after asOf for an anchor + offset. */
+function nextDate(md: string, offset: number, asOf: string): string {
+  const y = Number(asOf.slice(0, 4));
+  for (const year of [y - 1, y, y + 1]) {
+    const target = addDays(onYear(md, year), offset);
+    const sat = saturday(target, offset < 0 ? -1 : 1);
+    if (sat >= asOf) return sat;
+  }
+  throw new Error('unreachable');
+}
+
+/** The most recent Saturday date before asOf for an anchor + offset (for catch-ups). */
+function lastDate(md: string, offset: number, asOf: string): string {
+  const y = Number(asOf.slice(0, 4));
+  let best = '';
+  for (const year of [y - 2, y - 1, y]) {
+    const sat = saturday(addDays(onYear(md, year), offset), offset < 0 ? -1 : 1);
+    if (sat < asOf && sat > best) best = sat;
+  }
+  return best;
+}
+
+function seasonWindow(season: string, ctx: Ctx): { start: string; end: string } | null {
+  const d = ctx.climate.dates;
+  const mm = (v: string | null | undefined) => (v && v !== 'none' ? v.replace('-', '') : null);
+  if (season === 'heating') { const s = mm(d.heating_season_start), e = mm(d.heating_season_end); return s && e ? { start: s, end: e } : null; }
+  if (season === 'cooling') { const s = mm(d.cooling_season_start), e = mm(d.cooling_season_end); return s && e ? { start: s, end: e } : null; }
+  if (season === 'humid') {
+    // No end date in the lookup: four months from the start (old engine rule).
+    const s = mm(d.humid_season_start) ?? mm(d.cooling_season_start);
+    if (!s) return null;
+    const m = Number(s.slice(0, 2)) - 1, day = Number(s.slice(2));
+    const end = new Date(Date.UTC(2001, m + 4, day));
+    end.setUTCDate(end.getUTCDate() - 1);
+    return { start: s, end: end.toISOString().slice(5, 10).replace('-', '') };
+  }
+  return null;
+}
+
+export interface Dated {
+  sel: Selected;
+  dates: string[];
+  windows: { start: string; end: string }[];
+  repeat: string;
+  monthLabel: string;
+  kind: 'anchored' | 'flexible' | 'seasonal' | 'monthly';
+  offsets: number[];
+  notes: string[];
+  catchUp: string | null;
+}
+
+function repeatRule(t: Task, kind: Dated['kind']): string {
+  if (t.frequency === 'once') return 'One time';
+  if (kind === 'seasonal') return 'Seasonal, every 30 days';
+  if (kind === 'monthly') return 'Every 30 days';
+  if (t.frequency === 'every_n_years') return kind === 'flexible' ? `Every ${t.every_years! * 365} days` : `Climate event, every ${t.every_years} years`;
+  if (kind === 'flexible') return 'Every 365 days';
+  return 'Climate event';
+}
+
+export function dateTasks(sel: Selected[], ctx: Ctx): { dated: Dated[]; notes: string[] } {
+  const dated: Dated[] = [];
+  const flexOnce: Dated[] = [], flexYearly: Dated[] = [];
+  for (const s of sel) {
+    if (s.event) continue;
+    const t = s.task;
+    const timing: TaskTiming[] = Array.isArray(t.timing) ? t.timing : [t.timing];
+    const d: Dated = { sel: s, dates: [], windows: [], repeat: '', monthLabel: '', kind: 'anchored', offsets: [], notes: [], catchUp: null };
+    if (t.frequency === 'monthly') {
+      // §4.5 seasonal monthly tasks: every 30 days inside the season windows
+      const wins = timing.filter((e) => !e.if || conditionTri(e.if, ctx.answers) === true)
+        .map((e) => (e.season === 'year' ? null : seasonWindow(e.season!, ctx))).filter((w): w is { start: string; end: string } => !!w);
+      const condOk = timing.filter((e) => e.season && e.season !== 'year');
+      d.kind = wins.length ? 'seasonal' : 'monthly';
+      if (condOk.length && !wins.length) d.notes.push('no season window here: every 30 days all year');
+      d.windows = wins;
+      let day = saturday(ctx.asOf, 1);
+      if (wins.length) for (let i = 0; i < 400 && !wins.some((w) => inWindow(day.slice(5).replace('-', ''), w.start, w.end)); i++) day = addDays(day, 1);
+      d.dates = [saturday(day, 1)];
+    } else {
+      for (const e of timing) {
+        if (e.if && conditionTri(e.if, ctx.answers) !== true) continue;
+        if (e.anchor === 'flexible') { d.kind = 'flexible'; continue; }
+        let a = e.anchor ? anchorDay(e.anchor, ctx) : null;
+        let off = e.offset_days ?? 0;
+        if (!a && e.fallback) { a = anchorDay(e.fallback.anchor, ctx); off = e.fallback.offset_days; }
+        if (!a) { d.notes.push(`no date for ${e.anchor}`); continue; }
+        if (a.note !== e.anchor) d.notes.push(a.note);
+        // §4.2 one-time tasks tied to a season that is already under way: the next Saturday
+        if (t.frequency === 'once' && e.rule === 'next_anchor' && e.anchor === 'heating_season_start') {
+          const w = seasonWindow('heating', ctx);
+          if (w && inWindow(ctx.asOf.slice(5).replace('-', ''), w.start, w.end)) { d.dates.push(saturday(addDays(ctx.asOf, 1), 1)); d.offsets.push(0); continue; }
+        }
+        d.dates.push(nextDate(a.md, off, ctx.asOf));
+        d.offsets.push(off);
+      }
+      if (d.kind === 'flexible') (t.frequency === 'once' ? flexOnce : flexYearly).push(d);
+      else if (!d.dates.length) { d.notes.push('no date could be worked out'); }
+    }
+    d.repeat = repeatRule(t, d.kind);
+    dated.push(d);
+  }
+  const notes: string[] = [];
+  level(dated, ctx, notes);
+  placeFlexible(dated, flexOnce, flexYearly, ctx);
+  catchUps(dated, ctx, notes);
+  for (const d of dated) {
+    d.dates = [...new Set(d.dates)].sort();
+    d.monthLabel = monthLabel(d);
+  }
+  return { dated, notes };
+}
+
+// ------------------------------------------------------------------ §5 levelling
+function cycleLoad(dated: Dated[], asOf: string): Map<number, number> {
+  const m0 = monthIndex(asOf);
+  const load = new Map<number, number>();
+  for (let i = 0; i < 12; i++) load.set(m0 + i, 0);
+  for (const d of dated) if (d.kind === 'anchored') for (const x of d.dates) if (load.has(monthIndex(x))) load.set(monthIndex(x), load.get(monthIndex(x))! + 1);
+  return load;
+}
+
+function level(dated: Dated[], ctx: Ctx, notes: string[]): void {
+  const load = cycleLoad(dated, ctx.asOf);
+  for (const m of [...load.keys()]) {
+    while (load.get(m)! > MAX_PER_MONTH) {
+      const cands = dated.flatMap((d) => d.kind === 'anchored' && ['yearly', 'twice_yearly', 'every_n_years'].includes(d.sel.task.frequency) && d.sel.priority <= 3
+        ? d.dates.map((x, i) => ({ d, i, x })).filter((c) => monthIndex(c.x) === m) : [])
+        .sort((p, q) => p.d.sel.priority - q.d.sel.priority || (p.d.sel.task.id < q.d.sel.task.id ? -1 : 1));
+      let moved = false;
+      for (const c of cands) {
+        const off = c.d.offsets[c.i] ?? 0;
+        // Prep tasks (before their anchor) may only move earlier, follow-ups only later: to the nearest Saturday in
+        // the month before (its last Saturday) or the month after (its first Saturday).
+        const options = off < 0 ? [-1] : off > 0 ? [1] : [-1, 1];
+        const firstOfMonth = `${c.x.slice(0, 7)}-01`;
+        const opts = options.map((s) => ({ s, x: s < 0 ? saturday(addDays(firstOfMonth, -1), -1) : saturday(addDays(firstOfMonth, 31 - Number(firstOfMonth.slice(8)) + 1).slice(0, 7) + '-01', 1) }))
+          .filter((o) => o.x >= ctx.asOf && load.has(monthIndex(o.x)) && load.get(monthIndex(o.x))! < MAX_PER_MONTH)
+          .sort((p, q) => load.get(monthIndex(p.x))! - load.get(monthIndex(q.x))! || p.s - q.s);
+        if (!opts.length) continue;
+        c.d.dates[c.i] = opts[0].x;
+        load.set(m, load.get(m)! - 1);
+        load.set(monthIndex(opts[0].x), load.get(monthIndex(opts[0].x))! + 1);
+        notes.push(`levelled: ${c.d.sel.task.id} ${c.x} -> ${opts[0].x}`);
+        moved = true;
+        break;
+      }
+      if (!moved) break;
+    }
+  }
+}
+
+// ------------------------------------------------------------------ §4.6 flexible tasks
+function placeFlexible(dated: Dated[], flexOnce: Dated[], flexYearly: Dated[], ctx: Ctx): void {
+  const load = cycleLoad(dated, ctx.asOf);
+  const m0 = monthIndex(ctx.asOf);
+  const saturdaysOf = (mi: number) => {
+    const first = saturday(`${Math.floor(mi / 12)}-${String((mi % 12) + 1).padStart(2, '0')}-01`, 1);
+    return [0, 7, 14, 21].map((n) => addDays(first, n)).filter((x) => monthIndex(x) === mi && x >= ctx.asOf);
+  };
+  const byPriority = (a: Dated, b: Dated) => b.sel.priority - a.sel.priority || (a.sel.task.id < b.sel.task.id ? -1 : 1);
+  // One-time flexible tasks: priority 4-5 in the next weeks (two per Saturday); others in the first three months.
+  let slot = 0;
+  const firstSat = saturday(addDays(ctx.asOf, 1), 1);
+  for (const d of [...flexOnce].sort(byPriority)) {
+    if (d.sel.priority >= 4) { d.dates = [addDays(firstSat, 7 * Math.floor(slot / 2))]; slot++; continue; }
+    const mi = [m0, m0 + 1, m0 + 2].filter((x) => saturdaysOf(x).length).sort((a, b) => load.get(a)! - load.get(b)! || a - b)[0];
+    const sats = saturdaysOf(mi);
+    d.dates = [sats[Math.min(sats.length - 1, 1 + (load.get(mi)! % 3))] ?? sats[0]];
+    load.set(mi, load.get(mi)! + 1);
+  }
+  // Flexible yearly tasks: the month with the fewest tasks in the next 12 (next month first, this month last).
+  const order = [...Array(11).keys()].map((i) => m0 + 1 + i).concat([m0]);
+  for (const d of [...flexYearly].sort(byPriority)) {
+    const mi = order.filter((x) => saturdaysOf(x).length).sort((a, b) => load.get(a)! - load.get(b)! || order.indexOf(a) - order.indexOf(b))[0];
+    const sats = saturdaysOf(mi);
+    d.dates = [sats[Math.min(sats.length - 1, 1 + (load.get(mi)! % 3))] ?? sats[0]];
+    load.set(mi, load.get(mi)! + 1);
+  }
+}
+
+// ------------------------------------------------------------------ §6 catch-ups
+function catchUps(dated: Dated[], ctx: Ctx, notes: string[]): void {
+  const late: { d: Dated; last: string }[] = [];
+  for (const d of dated) {
+    const t = d.sel.task;
+    if (d.kind !== 'anchored' || !['yearly', 'twice_yearly'].includes(t.frequency)) continue;
+    const window = CATCH_UP_WINDOW[d.sel.priority] ?? 0;
+    if (!window) continue;
+    const timing: TaskTiming[] = Array.isArray(t.timing) ? t.timing : [t.timing];
+    const lasts = timing.map((e, i) => {
+      const a = e.anchor ? anchorDay(e.anchor, ctx) : null;
+      return a ? lastDate(a.md, d.offsets[i] ?? e.offset_days ?? 0, ctx.asOf) : '';
+    }).filter(Boolean).sort();
+    const last = lasts[lasts.length - 1];
+    if (!last) continue;
+    const gap = d.dates.length ? daysBetween(ctx.asOf, [...d.dates].sort()[0]) : 999;
+    if (daysBetween(last, ctx.asOf) <= window && gap > CATCH_UP_MIN_GAP) late.push({ d, last });
+  }
+  late.sort((a, b) => b.d.sel.priority - a.d.sel.priority || (a.last < b.last ? -1 : a.last > b.last ? 1 : 0) || (a.d.sel.task.id < b.d.sel.task.id ? -1 : 1));
+  const firstSat = saturday(addDays(ctx.asOf, 1), 1);
+  late.slice(0, MAX_CATCH_UPS).forEach((x, i) => {
+    x.d.catchUp = addDays(firstSat, 7 * Math.floor(i / 2));
+    notes.push(`catch-up: ${x.d.sel.task.id} (missed ${x.last}) on ${x.d.catchUp}`);
+  });
+}
+
+// ------------------------------------------------------------------ labels and plan entries
+function monthLabel(d: Dated): string {
+  if (d.kind === 'seasonal') {
+    const w = d.windows[0];
+    const s = MONTHS[Number(w.start.slice(0, 2)) - 1], e = MONTHS[Number(w.end.slice(0, 2)) - 1];
+    return d.windows.length > 1 ? 'Monthly, in season' : `Monthly, ${s} to ${e}`;
+  }
+  if (d.kind === 'monthly') return 'Monthly';
+  const months = [...new Set(d.dates.map((x) => Number(x.slice(5, 7)) - 1))].sort((a, b) => a - b).map((m) => MONTHS[m]);
+  return months.length > 1 ? months.join(' and ') : months[0] ?? '';
+}
+
+function base(s: Selected, data: Data, currency: 'CAD' | 'USD') {
+  const t = s.task;
+  return {
+    id: t.id, title: t.title, category: t.category, category_label: data.vocab.categories[t.category], why: t.why,
+    how: s.how, how_short: t.how_short, minutes: t.minutes, who: t.who as PlanTask['who'],
+    cost: t.cost ? { low: t.cost[currency][0], high: t.cost[currency][1], currency, label: t.cost.label, estimate: t.cost.estimate } : null,
+    priority: s.priority, safety: t.safety, condo_note: null,
+    sources: (t.sources as any[]).map((x) => ({ publisher: x.publisher, title: x.title, url: x.url })),
+    task_url: null,
+  };
+}
+
+export function toPlanTask(d: Dated, data: Data, currency: 'CAD' | 'USD'): PlanTask {
+  const t = d.sel.task;
+  return {
+    ...base(d.sel, data, currency),
+    frequency: t.frequency as PlanTask['frequency'], every_years: t.every_years ?? null, repeat_rule: d.repeat,
+    plan_dates: d.dates.slice(0, 2), catch_up_date: d.catchUp,
+    season_windows: d.windows, due_month_label: d.monthLabel,
+  };
+}
+
+export function toAfterStorm(s: Selected, data: Data, currency: 'CAD' | 'USD'): AfterStormTask {
+  return { ...base(s, data, currency), event: s.event! };
+}
+
+export function sortTasks(tasks: PlanTask[]): PlanTask[] {
+  const first = (t: PlanTask) => t.catch_up_date ?? t.plan_dates[0];
+  return [...tasks].sort((a, b) => (first(a) < first(b) ? -1 : first(a) > first(b) ? 1 : 0) || b.priority - a.priority || (a.title < b.title ? -1 : a.title > b.title ? 1 : 0));
+}

@@ -2,9 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { assertPlanVersion, PLAN_VERSION, planSchema, validatePlan } from '../src/index.ts';
 
-test('the schema is version 1.0.0', () => {
-  assert.equal(PLAN_VERSION, '1.0.0');
-  assert.equal((planSchema.properties as any).meta.properties.plan_version.const, '1.0.0');
+test('the schema is version 1.1.0', () => {
+  assert.equal(PLAN_VERSION, '1.1.0');
+  assert.equal((planSchema.properties as any).meta.properties.plan_version.const, '1.1.0');
 });
 
 test('an empty object is rejected with the missing sections named', () => {

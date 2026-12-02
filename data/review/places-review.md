@@ -1,6 +1,6 @@
 # Place names: names for a person to check
 
-Written by `scripts/places/build_places.py` (report only). 42,793 postal codes have an entry: 42,631 with a name and 162 with only a province or state ("in …").
+Written by `scripts/places/build_places.py` (report only). 42,793 postal codes have an entry: 42,630 with a name and 163 with only a province or state ("in …").
 
 ## How the Canadian names were shortened
 
@@ -8,9 +8,10 @@ Written by `scripts/places/build_places.py` (report only). 42,793 postal codes h
 |---|---|
 | no brackets | 1,112 |
 | city before the brackets | 347 |
-| region before the brackets: first place in the brackets | 110 |
-| assumed region before the brackets: first place in the brackets | 75 |
-| kept the name before the brackets | 8 |
+| region before the brackets | 110 |
+| assumed region before the brackets | 71 |
+| fixed by hand | 6 |
+| kept the name before the brackets | 6 |
 
 ## Postal codes with no GeoNames name (City line says "in <province or state>")
 
@@ -179,7 +180,18 @@ Written by `scripts/places/build_places.py` (report only). 42,793 postal codes h
 | T6Y | AB |
 | V7Z | BC |
 
-## Names the rule could not settle
+## Fixed by hand
+
+| FSA | GeoNames name | Shown as | Why |
+|---|---|---|---|
+| H0H | Reserved (Santa Claus) | in Quebec | fixed by hand: Reserved (Santa Claus): not a real place, Canada Post reserves it |
+| M2M | Willowdale East (Newtonbrook) | Toronto, ON | fixed by hand: Willowdale East (Newtonbrook) is a Toronto neighbourhood |
+| M3C | Don Mills South (Flemingdon Park) | Toronto, ON | fixed by hand: Don Mills South (Flemingdon Park) is a Toronto neighbourhood |
+| M3K | Downsview East (CFB Toronto) | Toronto, ON | fixed by hand: Downsview East (CFB Toronto) is a Toronto neighbourhood and a former base |
+| M5W | Downtown Toronto Stn A PO Boxes 25 The Esplanade (Enclave of M5E) | Toronto, ON | fixed by hand: Downtown Toronto Stn A PO Boxes: a post office box line, not a place |
+| P0K | Timiskaming North (Iroquois Falls A) | Iroquois Falls, ON | fixed by hand: "Iroquois Falls A": the A is a postal suffix |
+
+## Names the rule could not settle (checked 2026-12-01: real places, kept)
 
 The part before the brackets is neither a known city nor a marked region. Where the brackets hold one place, the name before them was treated as a region and the place in the brackets is shown; otherwise the name before the brackets is kept. Please check each one.
 
@@ -199,28 +211,27 @@ The part before the brackets is neither a known city nor a marked region. Where 
 | G0J | Gaspésie-Ouest (Causapscal) | Causapscal, QC | assumed region before the brackets: first place in the brackets |
 | G0K | Bas-St-Laurent-Est (Sainte-Luce) | Sainte-Luce, QC | assumed region before the brackets: first place in the brackets |
 | G0L | Bas-St-Laurent-Ouest (Trois-Pistoles) | Trois-Pistoles, QC | assumed region before the brackets: first place in the brackets |
-| G0M | Région de Beauce (Saint-Prosper-De-Dorchester) | Saint-Prosper-De-Dorchester, QC | assumed region before the brackets: first place in the brackets |
+| G0M | Région de Beauce (Saint-Prosper-De-Dorchester) | Saint-Prosper-de-Dorchester, QC | assumed region before the brackets: first place in the brackets |
 | G0N | Chaudière-Sud (Disraeli) | Disraeli, QC | assumed region before the brackets: first place in the brackets |
 | G0P | Centre-du-Québec-Est (Saint-Valère) | Saint-Valère, QC | assumed region before the brackets: first place in the brackets |
 | G0R | Appalaches (La Pocatière) | La Pocatière, QC | assumed region before the brackets: first place in the brackets |
-| G0S | Chaudière-Nord (Saint-Joseph-De-Beauce) | Saint-Joseph-De-Beauce, QC | assumed region before the brackets: first place in the brackets |
+| G0S | Chaudière-Nord (Saint-Joseph-De-Beauce) | Saint-Joseph-de-Beauce, QC | assumed region before the brackets: first place in the brackets |
 | G0T | Le Fjord (Forestville) | Forestville, QC | assumed region before the brackets: first place in the brackets |
 | G0V | Saguenay-Lac-St-Jean (Alouette) | Alouette, QC | assumed region before the brackets: first place in the brackets |
 | G0W | Région de Mistassini (Chambord) | Chambord, QC | assumed region before the brackets: first place in the brackets |
 | G0X | Mauricie (Parent) | Parent, QC | assumed region before the brackets: first place in the brackets |
 | G0Y | L'Erable (Nantes) | Nantes, QC | assumed region before the brackets: first place in the brackets |
 | G0Z | Centre-du-Québec-Nord (Daveluyville) | Daveluyville, QC | assumed region before the brackets: first place in the brackets |
-| H0H | Reserved (Santa Claus) | Santa Claus, QC | assumed region before the brackets: first place in the brackets |
 | H3C | Griffintown (Includes Île Notre-Dame & Île Sainte-Hélène) | Griffintown, QC | kept the name before the brackets (not a known city or a marked region) |
 | J0A | Centre-du-Québec-Sud (Warwick) | Warwick, QC | assumed region before the brackets: first place in the brackets |
 | J0B | Estrie-Est (Stanstead) | Stanstead, QC | assumed region before the brackets: first place in the brackets |
 | J0C | Centre-du-Québec-Ouest (Saint-Bonaventure) | Saint-Bonaventure, QC | assumed region before the brackets: first place in the brackets |
 | J0E | Estrie-Ouest (Fulford) | Fulford, QC | assumed region before the brackets: first place in the brackets |
 | J0G | Bois-Francs-Nord (Odanak) | Odanak, QC | assumed region before the brackets: first place in the brackets |
-| J0H | Bois-Francs-Sud (Saint-Nazaire-D'Acton) | Saint-Nazaire-D'Acton, QC | assumed region before the brackets: first place in the brackets |
+| J0H | Bois-Francs-Sud (Saint-Nazaire-D'Acton) | Saint-Nazaire-d'Acton, QC | assumed region before the brackets: first place in the brackets |
 | J0J | Montérégie-Est (Bedford) | Bedford, QC | assumed region before the brackets: first place in the brackets |
 | J0K | Lanaudière-Nord (Saint-Esprit) | Saint-Esprit, QC | assumed region before the brackets: first place in the brackets |
-| J0L | Montérégie-Nord (Saint-Antoine-Sur-Richelieu) | Saint-Antoine-Sur-Richelieu, QC | assumed region before the brackets: first place in the brackets |
+| J0L | Montérégie-Nord (Saint-Antoine-Sur-Richelieu) | Saint-Antoine-sur-Richelieu, QC | assumed region before the brackets: first place in the brackets |
 | J0M | Nunavik (Kuujjuaq) | Kuujjuaq, QC | assumed region before the brackets: first place in the brackets |
 | J0N | Région d'Oka (Oka) | Oka, QC | assumed region before the brackets: first place in the brackets |
 | J0P | Vaudreuil-Soulanges (Coteau-du-Lac) | Coteau-du-Lac, QC | assumed region before the brackets: first place in the brackets |
@@ -235,10 +246,6 @@ The part before the brackets is neither a known city nor a marked region. Where 
 | K8B | Pembroke (Pleasant View / Fairview) | Pembroke, ON | kept the name before the brackets (not a known city or a marked region) |
 | K8R | Belleville (SE Sidney Township / Avondale) | Belleville, ON | kept the name before the brackets (not a known city or a marked region) |
 | L0G | Ontario Centre (Queensville) | Queensville, ON | assumed region before the brackets: first place in the brackets |
-| M2M | Willowdale East (Newtonbrook) | Newtonbrook, ON | assumed region before the brackets: first place in the brackets |
-| M3C | Don Mills South (Flemingdon Park) | Flemingdon Park, ON | assumed region before the brackets: first place in the brackets |
-| M3K | Downsview East (CFB Toronto) | Downsview, ON | kept the name before the brackets (not a known city or a marked region) |
-| M5W | Downtown Toronto Stn A PO Boxes 25 The Esplanade (Enclave of M5E) | Toronto Stn A PO Boxes 25 The Esplanade, ON | kept the name before the brackets (not a known city or a marked region) |
 | N0A | West Haldimand (Port Dover) | Port Dover, ON | assumed region before the brackets: first place in the brackets |
 | N0B | Wellington (Elora) | Elora, ON | assumed region before the brackets: first place in the brackets |
 | N0E | Brant and Norfolk (Waterford) | Waterford, ON | assumed region before the brackets: first place in the brackets |
@@ -252,7 +259,6 @@ The part before the brackets is neither a known city nor a marked region. Where 
 | P0B | Nipissing South (Utterson) | Utterson, ON | assumed region before the brackets: first place in the brackets |
 | P0H | Nipissing North (Callander) | Callander, ON | assumed region before the brackets: first place in the brackets |
 | P0J | Timiskaming South (Temiskaming Shores) | Temiskaming Shores, ON | assumed region before the brackets: first place in the brackets |
-| P0K | Timiskaming North (Iroquois Falls A) | Iroquois Falls A, ON | assumed region before the brackets: first place in the brackets |
 | P0P | Manitoulin (Little Current) | Little Current, ON | assumed region before the brackets: first place in the brackets |
 | P0R | Algoma Southwest (Blind River) | Blind River, ON | assumed region before the brackets: first place in the brackets |
 | R0C | North Interlake (Stonewall) | Stonewall, MB | assumed region before the brackets: first place in the brackets |

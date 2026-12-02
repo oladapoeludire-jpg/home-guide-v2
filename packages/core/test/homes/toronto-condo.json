@@ -1,0 +1,11 @@
+{
+  "about": "Toronto condo (docs/architecture.md, Tests). As of 2027-03-01.",
+  "as_of": "2027-03-01",
+  "answers": {
+    "postal_code": "M5V 2T6", "home_type": "condo", "year_built": "2000_14",
+    "heating_type": "electric_baseboard", "heating_age": "not_sure", "cooling_type": "central_ac",
+    "water_heater_type": "tank_electric", "foundation": "not_sure", "flood": "no",
+    "roof_material": "not_sure", "owned_years": "under_1", "has_dishwasher": true, "has_dryer": true,
+    "has_leak_sensors": true, "has_balcony": true
+  }
+}

@@ -5,6 +5,8 @@ export { ANSWERS_VERSION, validateAnswers, fillAnswers, type Answers } from './a
 export { loadData, defaultDataDir, buildManifest, dataVersionOf, ENGINE_FILES } from './data/load.ts';
 export { decodeEntry, lookupKey, normalisePostal, LOOKUP_VERSION } from './data/lookup.ts';
 export { holds, allHold, parseCondition } from './data/conditions.ts';
+export { deriveKeys, conditionsTri } from './engine/derive.ts';
+export { selectTasks, dateTasks } from './engine/tasks.ts';
 export { validateData } from './validate/validate.ts';
 export type * from './data/types.ts';
 

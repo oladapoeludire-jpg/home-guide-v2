@@ -1,11 +1,11 @@
-// Plan format v1.0.0: the one fixed schema between the engine and everything else.
+// Plan format v1.1.0: the one fixed schema between the engine and everything else.
 // The JSON Schema (plan.schema.json) is the source of truth; these types mirror it for TypeScript code.
 import { readFileSync } from 'node:fs';
 import { checkSchema, type Schema } from './schema-check.ts';
 
 export { checkSchema, realDate, type Schema } from './schema-check.ts';
 
-export const PLAN_VERSION = '1.0.0';
+export const PLAN_VERSION = '1.1.0';
 /** Major versions a writer built for this package accepts. */
 export const PLAN_MAJOR = 1;
 
@@ -26,6 +26,8 @@ export interface PlanTask {
   every_years: number | null; repeat_rule: string; priority: number; safety: boolean; condo_note: string | null;
   sources: SourceRef[]; plan_dates: DateString[]; season_windows: { start: MMDD; end: MMDD }[];
   due_month_label: string; task_url: string | null;
+  /** 1.1.0: set when the task is a catch-up; plan_dates keep the usual climate dates. */
+  catch_up_date?: string | null;
 }
 
 export interface AfterStormTask {
@@ -48,13 +50,13 @@ export interface Shutoff { id: string; label: string; how: string; where_to_look
 export interface Call { id: string; label: string; number: string | null; where_to_find: string | null; extra_blanks: string[] }
 
 export interface Plan {
-  meta: { plan_version: '1.0.0'; engine_version: string; data_version: string; lookup_version: string; answers_version: string; as_of: DateString };
+  meta: { plan_version: '1.1.0'; engine_version: string; data_version: string; lookup_version: string; answers_version: string; as_of: DateString };
   home: {
     first_name: string | null; postal_code: string; lookup_key: string; country: Country; province_state: string | null;
     place_name: { text: string; kind: 'near' | 'in' };
     home_type: 'detached' | 'townhouse' | 'condo' | 'mobile';
     year_built: 'before_1950' | '1950_79' | '1980_99' | '2000_14' | '2015_plus' | 'not_sure';
-    answers: Record<string, string | boolean>;
+    answers: Record<string, string | boolean | null>;
   };
   units: { currency: 'CAD' | 'USD'; currency_label: 'Cost (CAD)' | 'Cost (USD)'; temperature: 'C' | 'F'; date_format: 'mmm d, yyyy' };
   climate: {

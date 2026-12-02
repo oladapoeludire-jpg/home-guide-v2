@@ -5,6 +5,13 @@ Versions follow three numbers (docs/architecture.md, Block 3):
 - **Minor:** a new optional field. Old writers keep working.
 - **Patch:** wording in the schema's descriptions only.
 
+## 1.1.0 (2026-12-01, engine stage 2)
+
+Minor: old writers keep working.
+- `tasks[].catch_up_date` (new, optional): the Saturday a missed task is caught up on. `plan_dates` keep the usual climate dates, so the workbook's repeat formulas stay on them.
+- `home.answers` values may be null: a derived key that depends on a "not sure" answer.
+- `after_storm[].event` also takes `freeze_warning` and `after_freeze` (freezes-some-years places).
+
 ## 1.0.0 (2026-12-01)
 
 First version, from docs/architecture.md and the worksheet spec's "What the writer step needs from the engine".
