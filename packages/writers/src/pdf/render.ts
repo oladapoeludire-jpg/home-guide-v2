@@ -201,7 +201,7 @@ function block(b: Block, i: number, bg = false): React.ReactElement | null {
           h(Text, { style: s.name }, b.title),
           b.badge ? h(Text, { style: [s.badge, overdue ? { backgroundColor: COLOURS.alert } : {}] }, b.badge) : null),
         h(Text, { style: [s.why, B.why ?? {}] }, b.why),
-        ...b.steps.map((st, j) => h(View, { key: `st${j}`, style: [s.step, B.step ?? {}] }, h(Text, { style: { width: 16, fontWeight: 900 } }, `${j + 1}.`), h(Text, { style: { flex: 1 } }, st))),
+        ...b.steps.map((st, j) => h(View, { key: `st${j}`, style: [s.step, B.step ?? {}] }, h(Text, { style: { width: bg ? 16 : 14, fontWeight: 900 } }, `${j + 1}.`), h(Text, { style: bg ? { flex: 1 } : { flexShrink: 1 } }, st))),
         b.blank ? h(View, { style: [s.fill, { marginTop: px(4) }] }, h(Text, { style: { fontWeight: 900 } }, `${b.blank}:`), h(View, { style: s.fillLine })) : null,
         h(View, { style: [s.meta, B.meta ?? {}] }, ...meta),
         safety ? h(Text, { style: s.safety }, h(Text, { style: { fontWeight: 900 } }, 'Safety: '), 'a safety job. Do it first.') : null);
@@ -209,10 +209,12 @@ function block(b: Block, i: number, bg = false): React.ReactElement | null {
     case 'stepGrid': {
       const cards = b.items.map((x, j) => h(View, { key: j, style: [s.task, { width: '49%', paddingHorizontal: px(12), paddingVertical: px(8), marginBottom: px(8) }], wrap: false },
         h(Text, { style: [s.name, { fontSize: px(16), marginBottom: px(3), paddingRight: 0 }] }, x.title),
-        ...x.steps.map((st, k) => h(View, { key: k, style: [s.step, { fontSize: px(13), marginBottom: px(2) }] }, h(Text, { style: { width: 14, fontWeight: 900 } }, `${k + 1}.`), h(Text, { style: { flex: 1 } }, st)))));
+        ...x.steps.map((st, k) => h(View, { key: k, style: [s.step, { fontSize: px(b.items.length >= 6 ? 13 : 13.5), marginBottom: px(1.5) }] }, h(Text, { style: { width: 15, fontWeight: 900 } }, `${k + 1}.`), h(Text, { style: { flex: 1 } }, st)))));
       const fills = b.fills ? h(View, { key: 'fills', style: [s.note, { width: b.items.length % 2 ? '49%' : '100%', marginBottom: px(8), paddingVertical: px(8) }], wrap: false },
         h(Text, { style: { fontWeight: 900, fontSize: px(16), marginBottom: px(6) } }, b.fills.title),
-        ...b.fills.items.map((x, k) => h(View, { key: k, style: [s.fill, { marginBottom: px(10) }] }, h(Text, { style: { fontWeight: 900, fontSize: px(13) } }, `${x}:`), h(View, { style: s.fillLine })))) : null;
+        // In the grid's last slot (odd number of cards) the lines stack; full width, they sit in two columns.
+        h(View, { style: { flexDirection: 'row', flexWrap: 'wrap' } }, ...b.fills.items.map((x, k) => h(View, { key: k, style: [s.fill, { marginBottom: px(7) },
+          b.items.length % 2 ? { width: '100%' } : { width: '48%', marginRight: k % 2 ? 0 : '4%' }] }, h(Text, { style: { fontWeight: 900, fontSize: px(13) } }, `${x}:`), h(View, { style: s.fillLine }))))) : null;
       return h(View, { key: i, style: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' } }, ...cards, fills);
     }
     case 'cover': return h(View, { key: i },
@@ -233,8 +235,8 @@ function block(b: Block, i: number, bg = false): React.ReactElement | null {
     case 'tiles': return h(View, { key: i, style: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: px(4) } }, ...b.items.map((x, j) => h(View, { key: j, style: [s.tile, (j + 1) % 3 === 0 ? { marginRight: 0 } : {}, x.confirmed ? {} : { borderStyle: 'dashed', backgroundColor: COLOURS.paper }], wrap: false },
       h(Text, { style: { fontWeight: 900, fontSize: px(15), textAlign: 'center' } }, x.label),
       x.confirmed ? null : h(Text, { style: { fontSize: px(12), marginTop: 2 } }, 'Not confirmed'))));
-    case 'fills': return h(View, { key: i, style: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: px(4) }, wrap: false }, ...b.items.map((x, j) => h(View, { key: j, style: [s.fill, { width: '48%', marginRight: j % 2 ? 0 : '4%', marginBottom: px(12) }] },
-      h(Text, { style: { fontWeight: 900, fontSize: px(13.5) } }, `${x.label}:`), x.value ? h(Text, { style: { marginLeft: 6, fontWeight: 900, fontSize: px(15) } }, x.value) : h(View, { style: s.fillLine }))));
+    case 'fills': return h(View, { key: i, style: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: px(4) }, wrap: false }, ...b.items.map((x, j) => h(View, { key: j, style: [s.fill, b.dense ? { width: '32%', marginRight: j % 3 === 2 ? 0 : '2%', marginBottom: px(4) } : { width: '48%', marginRight: j % 2 ? 0 : '4%', marginBottom: px(9) }] },
+      h(Text, { style: { fontWeight: 900, fontSize: px(b.dense ? 12.5 : 13.5) } }, `${x.label}:`), x.value ? h(Text, { style: { marginLeft: 6, fontWeight: 900, fontSize: px(15) } }, x.value) : h(View, { style: [s.fillLine, b.dense ? { minWidth: 30 } : {}] }))));
     case 'table': return h(View, { key: i, style: { marginBottom: 10 }, wrap: b.rows.length > 12 },
       h(View, { style: { flexDirection: 'row' } }, ...b.head.map((c, j) => h(Text, { key: j, style: [s.th, { width: `${b.widths[j]}%` }] }, c))),
       ...b.rows.map((r, j) => h(View, { key: j, style: { flexDirection: 'row' }, wrap: false }, ...r.map((c, k) => h(Text, { key: k, style: [s.td, B.td ?? {}, { width: `${b.widths[k]}%`, minHeight: bg ? 24 : 0 }, k === 0 ? { fontWeight: 900 } : {}] }, c)))));

@@ -2,7 +2,7 @@
   "meta": {
     "plan_version": "1.3.0",
     "engine_version": "0.6.0",
-    "data_version": "9209decf27ec",
+    "data_version": "99c03596d0af",
     "lookup_version": "step9",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
@@ -4645,7 +4645,7 @@
         "steps": [
           "Get everyone out. If there's smoke, crawl low under it to your exit.",
           "Before you open a door, feel it. If it's hot or smoke is coming around it, keep it closed and use your second way out.",
-          "Don't call from inside. Once you're safely outside at your meeting place, call 911."
+          "Once you're safely outside at your meeting place, call 911."
         ],
         "sources": [
           {
@@ -4707,7 +4707,7 @@
         ],
         "who": "DIY",
         "blank": "Where it is",
-        "safety": false,
+        "safety": true,
         "sources": [
           {
             "publisher": "FEMA (Ready.gov)",

@@ -159,7 +159,7 @@
       "steps": [
         "Get everyone out. If there's smoke, crawl low under it to your exit.",
         "Before you open a door, feel it. If it's hot or smoke is coming around it, keep it closed and use your second way out.",
-        "Don't call from inside. Once you're safely outside at your meeting place, call 911."
+        "Once you're safely outside at your meeting place, call 911."
       ],
       "sources": [
         {
@@ -190,7 +190,7 @@
           "retrieved": "2026-12-02",
           "supports": [
             {
-              "claim": "Use a window or an alternate route if the door is blocked by smoke or fire. Don't call the fire department from inside a burning building; once safely outside at your meeting place, call 9-1-1.",
+              "claim": "Use a window or an alternate route if the door is blocked by smoke or fire. Once you are safely outside at your meeting place, call 9-1-1.",
               "fields": [
                 "steps[1]",
                 "steps[2]"

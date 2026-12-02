@@ -60,7 +60,7 @@ test('If something goes wrong: the plan\'s sourced steps word for word, shutoff 
     const grid = page.blocks.find((b) => b.t === 'stepGrid')!;
     assert.deepEqual(grid.t === 'stepGrid' ? grid.items.map((x) => [x.title, x.steps]) : null, p.emergency.if_this_happens.map((x) => [x.title, x.steps]), home);
     for (const x of p.emergency.if_this_happens) assert.ok(x.sources.length, `${home} ${x.id} has a source`);
-    assert.ok(grid.t === 'stepGrid' && grid.fills!.items.length === p.emergency.shutoffs.length);
+    assert.ok(grid.t === 'stepGrid' && grid.fills!.items.length === p.emergency.shutoffs.length);   // five cards: blanks fill the sixth slot
     const calls = page.blocks.find((b) => b.t === 'fills')!;
     assert.ok(calls.t === 'fills' && calls.items[0].label === 'Fire, police, ambulance' && calls.items[0].value === '911');
   }
@@ -174,6 +174,27 @@ test('greyscale-safe: text colours keep at least 4.5:1 contrast on white when pr
   // orange is never the only signal: overdue cards also carry the words "PAST ITS USUAL DATE"
   const m = buildPdfModel(plan('miami-house'), notes, links);
   for (const p of m.pages) for (const b of p.blocks) if (b.t === 'task' && b.marks.includes('overdue')) assert.equal(b.badge, 'PAST ITS USUAL DATE');
+});
+
+test('If something goes wrong prints on one page, even with gas and US propane both shown (gas type not sure)', async () => {
+  const E = JSON.parse(readFileSync(join(repo, 'data', 'emergency.json'), 'utf8'));
+  const row = (id: string) => E.shutoffs.find((s: any) => s.id === id);
+  const worst = (() => {
+    const p = plan('rural-propane'), cal = plan('calgary-house');
+    const us = row('propane_us');
+    const gas = cal.emergency.if_this_happens.find((x) => x.id === 'gas')!;
+    const rest = p.emergency.if_this_happens.filter((x) => !x.id.startsWith('propane'));
+    return { ...p, emergency: { ...p.emergency,
+      shutoffs: [...p.emergency.shutoffs, { id: 'gas', label: 'Gas', how: gas.steps.join(' '), where_to_look: '', sources: [] }],
+      who_to_call: [...p.emergency.who_to_call, ...cal.emergency.who_to_call.filter((c) => c.id === 'gas_emergency')],
+      if_this_happens: [gas, { id: 'propane_us', title: 'If you smell propane', steps: us.how.replace(/^If you smell propane: (.)/, (_m: string, c: string) => c.toUpperCase()).split(/(?<=\.)\s+/), sources: [] }, ...rest] } };
+  })();
+  const pages = (pdf: Buffer) => (pdf.toString('latin1').match(/\/Type \/Page\b/g) ?? []).length;
+  for (const [name, p] of [...readdirSync(golden).filter((f) => f.endsWith('.plan.json')).map((f) => [f, plan(f.replace('.plan.json', ''))] as const), ['worst case', worst] as const]) {
+    const m = buildPdfModel(p as Plan, notes, links);
+    const pdf = await renderPdf({ ...m, pages: m.pages.filter((x) => x.kind === 'emergency') });
+    assert.equal(pages(pdf), 1, `${name}: If something goes wrong runs over one page`);
+  }
 });
 
 test('renders the five golden plans: valid PDFs under 2 MB, within 10 seconds', async () => {

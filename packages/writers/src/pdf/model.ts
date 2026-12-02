@@ -18,7 +18,7 @@ export type Block =
   | { t: 'systems'; rows: SystemRow[] }
   | { t: 'timeline'; rows: TimelineRow[] }
   | { t: 'tiles'; items: { label: string; confirmed: boolean }[] }
-  | { t: 'fills'; items: { label: string; value: string | null }[] }
+  | { t: 'fills'; items: { label: string; value: string | null }[]; dense?: boolean }
   | { t: 'note'; lead: string; text: string }
   | { t: 'table'; head: string[]; rows: string[][]; widths: number[] }
   | { t: 'fill'; label: string }
@@ -267,8 +267,8 @@ function knowYourHome(plan: Plan): Page {
   ];
   for (const it of items) {
     blocks.push({
-      t: 'task', title: it.title, badge: 'DO ONCE, NOW', why: it.note, steps: it.steps, doBy: null, time: `${it.minutes} min`, who: it.who,
-      cost: null, watch: null, marks: it.safety ? ['safety'] : [], blank: it.blank,
+      t: 'task', title: it.title, badge: 'DO ONCE, NOW', why: it.note, steps: it.steps ?? [], doBy: null, time: `${it.minutes} min`, who: it.who ?? 'DIY',
+      cost: null, watch: null, marks: it.safety ? ['safety'] : [], blank: it.blank ?? null,
     });
   }
   return { kind: 'know', title: 'Know your home', footer: KNOW_FOOTER, big: true, blocks };
@@ -277,16 +277,22 @@ function knowYourHome(plan: Plan): Page {
 /** If something goes wrong (Dapo 2026-12-02): the plan's sourced steps, where things are, and who to call. */
 function ifSomethingGoesWrong(plan: Plan): Page {
   const e = plan.emergency;
-  const blocks: Block[] = [{ t: 'text', text: 'Your safety comes first. If in doubt, get out and call 911.', style: 'lead' }];
-  blocks.push({ t: 'stepGrid', items: e.if_this_happens.map((x) => ({ title: x.title, steps: x.steps })),
-    fills: { title: 'Where things are', items: e.shutoffs.map((s) => s.label.replace(/^Propane, (Canada|US)$/, 'Propane tank valve')) } });
+  const steps = (e.if_this_happens ?? []).map((x) => ({ title: x.title, steps: x.steps }));   // 1.2.0 plans have none
+  const where = e.shutoffs.map((s) => s.label.replace(/^Propane, (Canada|US)$/, 'Propane tank valve'));
   // Who to call: compact write-in lines (911 pre-filled), so the page prints on one sheet.
   const calls: { label: string; value: string | null }[] = [];
   for (const c of e.who_to_call) {
     calls.push({ label: c.label.replace(/ \(with (the|a) .*\)$/, ''), value: c.number });
     for (const x of c.extra_blanks) if (x !== 'Name') calls.push({ label: c.id === 'neighbour' && x === 'Phone' ? "Neighbour's phone" : c.id === 'insurer' && x === 'Policy number' ? 'Insurance policy number' : x, value: null });
   }
-  blocks.push({ t: 'heading', text: 'Who to call' }, { t: 'fills', items: calls });
+  // Six or more cards (gas and propane both shown, when the gas type is "not sure"): a tighter layout keeps it on one sheet.
+  const compact = steps.length >= 6;
+  const blocks: Block[] = compact
+    ? [{ t: 'stepGrid', items: steps, fills: null }, { t: 'heading', text: 'Where things are, and who to call' },
+       { t: 'fills', items: [...where.map((label) => ({ label, value: null })), ...calls], dense: true }]
+    : [{ t: 'text', text: 'Find what\'s happening below, and follow its steps in order.', style: 'lead' },
+       { t: 'stepGrid', items: steps, fills: { title: 'Where things are', items: where } },
+       { t: 'heading', text: 'Who to call' }, { t: 'fills', items: calls }];
   return { kind: 'emergency', title: 'If something goes wrong', footer: EMERGENCY_FOOTER, big: true, blocks };
 }
 
@@ -344,7 +350,7 @@ function credits(plan: Plan): Page {
       { t: 'list', items: [
         { text: 'Costs are rough ranges, not quotes. Get a quote from a licensed pro before you budget.', marks: [] },
         { text: 'Jobs on gas, electrical panels and roofs are for a licensed pro.', marks: [] },
-        { text: 'Safety steps in this guide are worded to match government and utility safety advice.', marks: [] },
+        { text: 'Safety steps in this guide follow published advice from governments, utilities and safety organizations.', marks: [] },
       ] },
       { t: 'heading', text: 'Credits' },
       ...plan.credits.map((c) => ({ t: 'text' as const, text: c.text })),

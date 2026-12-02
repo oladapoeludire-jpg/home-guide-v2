@@ -21,7 +21,7 @@
       "conditions": [
         "!home_type=condo"
       ],
-      "safety": false,
+      "safety": true,
       "sources": [
         {
           "publisher": "FEMA (Ready.gov)",

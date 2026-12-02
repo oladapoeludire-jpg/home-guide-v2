@@ -112,4 +112,5 @@ test('checklist: First 90 days for under a year, Catch-up otherwise; items follo
   const ns = buildPlan({ postal_code: 'T2E 1A1' }, data(), '2027-03-01').checklist!;
   assert.ok(!ns.items.some((i) => i.id === 'find-furnace-switch'));   // heating type not sure: no heating items
   assert.ok(ns.items.some((i) => i.id === 'co-alarm-every-level'));          // "not sure" counts as a CO source
+  assert.ok(ns.items.some((i) => i.id === 'find-water-shutoff'));            // home type not sure: the water card still shows
 });
