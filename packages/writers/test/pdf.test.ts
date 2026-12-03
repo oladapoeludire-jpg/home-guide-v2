@@ -19,7 +19,7 @@ test('matches the Start here mock: title, five cards with badges, Do by, Time an
   const m = buildPdfModel(plan('calgary-house'), notes, links);
   const start = m.pages[1];
   assert.equal(start.title, 'Start here: your next 30 days');
-  assert.equal(start.footer, 'Track these in your sheet.');
+  assert.equal(start.footer, 'Track these in your home maintenance log.');
   assert.match(m.header, /^Dana's home plan · Calgary, AB · Detached, built 1980–99$/);
   const cards = start.blocks.filter((b) => b.t === 'task');
   assert.equal(cards.length, 5);

@@ -2,7 +2,7 @@
 // with the values the spec's own wording says each formula should give. Open or import it in a spreadsheet app,
 // read My tasks!A2:G and My home!A2:F back, and compare with `expected`.
 // The expected values come from the spec's examples, worked out by hand, not from a copy of the formulas.
-// Run: node packages/writers/scripts/formula-check.ts [today YYYY-MM-DD]  -> samples/sheet/formula-check.xlsx and .expected.json
+// Run: node packages/writers/scripts/formula-check.ts [today YYYY-MM-DD]  -> samples/log/formula-check.xlsx and .expected.json
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import type ExcelJS from 'exceljs';
@@ -77,7 +77,7 @@ for (const s of rows) if (!s.G && /^\d{4}-/.test(s.F)) {
   const days = (utc(s.F).getTime() - T.getTime()) / 864e5;
   s.G = days < 0 ? 'Overdue' : days <= 30 ? 'Due soon' : s.E ? 'Up to date' : 'Not due yet';
 }
-mkdirSync(join(repo, 'samples', 'sheet'), { recursive: true });
-writeFileSync(join(repo, 'samples', 'sheet', 'formula-check.xlsx'), Buffer.from(await wb.xlsx.writeBuffer()));
-writeFileSync(join(repo, 'samples', 'sheet', 'formula-check.expected.json'), JSON.stringify({ today, tasks: rows, home }, null, 1) + '\n');
-console.log(`samples/sheet/formula-check.xlsx: ${rows.length} task scenarios, ${home.length} home scenarios, today ${today}`);
+mkdirSync(join(repo, 'samples', 'log'), { recursive: true });
+writeFileSync(join(repo, 'samples', 'log', 'formula-check.xlsx'), Buffer.from(await wb.xlsx.writeBuffer()));
+writeFileSync(join(repo, 'samples', 'log', 'formula-check.expected.json'), JSON.stringify({ today, tasks: rows, home }, null, 1) + '\n');
+console.log(`samples/log/formula-check.xlsx: ${rows.length} task scenarios, ${home.length} home scenarios, today ${today}`);

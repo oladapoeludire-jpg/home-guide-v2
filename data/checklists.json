@@ -324,7 +324,7 @@
       "note": "You'll need it to cut power before any work on the water heater.",
       "steps": [
         "Find the breaker for the water heater in your panel.",
-        "Write the breaker number on the My home tab of your Sheet."
+        "Write the breaker number on the My home tab of your log."
       ],
       "who": "DIY",
       "blank": "Breaker number",
@@ -341,7 +341,7 @@
       "note": "It makes buying parts and booking service much faster.",
       "steps": [
         "Find the labels on your furnace, water heater, air conditioner and big appliances.",
-        "Write the model numbers and your furnace filter size on the My home tab of your Sheet."
+        "Write the model numbers and your furnace filter size on the My home tab of your log."
       ],
       "who": "DIY",
       "blank": null,

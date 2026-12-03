@@ -57,7 +57,7 @@ const EVENT: Record<string, string> = {
 };
 const MERGED_ALARMS = 'Check you have enough smoke and CO alarms, and test them';
 
-const TRACK = 'Track these in your sheet.';
+const TRACK = 'Track these in your home maintenance log.';
 const GUIDE = 'Dave Says Fix It · Home maintenance guide';
 
 export function taskMeta(t: { minutes: number[]; who: string; cost: PlanTask['cost'] }): { time: string; who: string; cost: string | null } {
@@ -160,7 +160,7 @@ function cover(plan: Plan, notes: Notes, links: Links | null): Page {
         'Start with the next 30 days on the next page.',
         'Do the Know your home jobs once, now, so you know where everything is.',
         'Each month page lists that month\'s jobs. Any day that week is fine.',
-        'Mark jobs done in your sheet. It works out the next date for you.',
+        'Mark jobs done in your home maintenance log. It works out the next date for you.',
         'Keep the If something goes wrong page by your main water shutoff.',
       ] },
       { t: 'text', text: notes.welcome },
@@ -174,7 +174,7 @@ function startHere(plan: Plan, _notes: Notes): Page {
   const lines = next30(plan);
   const blocks: Block[] = [
     { t: 'text', text: 'The five jobs that matter most for your home right now. Do these first.', style: 'lead' },
-    { t: 'note', lead: 'Already done one of these?', text: 'Skip it, and mark it done in your sheet. That sets the next due date for you.' },
+    { t: 'note', lead: 'Already done one of these?', text: 'Skip it, and mark it done in your log. That sets the next due date for you.' },
   ];
   for (const l of lines) {
     const t = plan.tasks.find((x) => x.id === l.ids[0])!;
@@ -256,7 +256,7 @@ function yourClimate(plan: Plan): Page {
   };
 }
 
-const KNOW_FOOTER = 'Do these once, now. Then mark them done in your sheet.';
+const KNOW_FOOTER = 'Do these once, now. Then mark them done in your log.';
 const EMERGENCY_FOOTER = 'Print this page and keep it by your main water shutoff.';
 
 /** Know your home (Dapo 2026-12-02): one-time find, label and test jobs, styled like the month cards. */

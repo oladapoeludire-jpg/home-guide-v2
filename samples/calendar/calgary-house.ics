@@ -219,7 +219,7 @@ DTEND;VALUE=DATE:20270411
 RRULE:FREQ=YEARLY
 SUMMARY:Get ready for the spring melt
 DESCRIPTION:1. Shovel snow away from the foundation and window wells.\n2. C
- lear downspout outlets and the street drain.\n\nTime: 30–60 min · Who: 
+ lear the street drain in front of your home.\n\nTime: 30–60 min · Who: 
  DIY
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -253,9 +253,9 @@ DTEND;VALUE=DATE:20270425
 RRULE:FREQ=YEARLY
 SUMMARY:Check the basement for moisture and mould
 DESCRIPTION:1. Look for damp spots\, stains\, white deposits and musty smel
- ls.\n2. Tape foil to the wall to find the source\, and store things off th
- e floor.\n\nTime: 20–30 min · Who: DIY\nSafety: a safety job. Do it fir
- st.
+ ls.\n2. Tape foil to the wall for 2 days. Damp outside: humid room air. Da
+ mp underneath: water coming in.\n\nTime: 20–30 min · Who: DIY\nSafety: 
+ a safety job. Do it first.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY

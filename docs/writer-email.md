@@ -37,17 +37,20 @@ Sources: [CRTC CASL FAQ](https://crtc.gc.ca/eng/com500/faq500.htm), [CRTC: what 
 
 ## 2. Welcome email (always sent)
 
-**Subject:** "Dana, your home plan is ready". **Preview:** "Your guide, calendar and Sheet for your home near Calgary, AB."
+**Subject:** "Dana, your home plan is ready". **Preview:** "Your guide, home maintenance log and calendar for your home near Calgary, AB."
 
-**In order:**
+**In order** (rewritten from Dapo's review of 7161a83):
 1. A greeting and the PDF's welcome line from `notes.json`.
 2. **Your plan page:** a big button to their private plan page (`/g/<token>`), with the line "Bookmark it. It's the same page the QR codes in your guide open."
-3. **Your guide (PDF):** a download link.
-4. **Your calendar:** a download link for the .ics, with one line on how to add it in Google and Apple. Then the Google Calendar notifications line: "Google Calendar doesn't keep the reminders in the file. To get reminders, set a default notification for the calendar (Settings > your calendar > Event notifications)."
-5. **Your Sheet:** "Make your copy in Google Sheets" (the `/copy` link) and "Download for Excel" (the .xlsx). Then one line: "Type the date in Last done when you finish a job. The rest updates by itself."
-6. **Start with:** the next 30 days list from the PDF's Start here page (the same `next30()`), as titles only, so the email agrees with the guide.
-7. **Help:** "Questions? Reply to this email or write to help@davesaysfixit.com."
-8. The footer.
+3. **Your guide**, two parts that work together:
+   - **Your home guide (PDF):** "Every job for your home, month by month, with the steps, rough costs and what to do in an emergency. Print it or keep it on your phone." Link: "Download your guide".
+   - **Your home maintenance log:** "Mark jobs done as you go, and it shows what's due and what's overdue. Over time it builds a dated record of the care your home gets. That's handy for insurance claims, and it shows buyers the home was looked after when you sell." Links: "Make your copy in Google Sheets" (the `/copy` link) · "Download for Excel" (the .xlsx). No claim about resale value or price.
+4. **Never miss a job:** "Add your plan to your calendar, and each job reminds you a couple of days before it's due, even if you never open another email from us." Link: "Add to your calendar" (the .ics). Then "On an iPhone or Mac, open the file to add every job to Apple Calendar. In Google Calendar, choose Settings > Import and pick the file." Then the Google Calendar notifications line: "Google Calendar doesn't keep the reminders in the file. To get reminders, set a default notification for the calendar (Settings > your calendar > Event notifications)." (The calendar file's reminder fires about two and a half days before each job.)
+5. **Start with:** the next 30 days list from the PDF's Start here page (the same `next30()`), as titles only, so the email agrees with the guide.
+6. **Help:** "Questions? Reply to this email or write to help@davesaysfixit.com."
+7. The footer.
+
+**The name buyers see:** "home maintenance log", or "your log" for short, everywhere: emails, PDF, the workbook's title and Start here tab, and the file name `home-maintenance-log.xlsx`. "Google Sheets" stays only as the product name. The Excel menu item "Review > Unprotect Sheet" also stays, because that's what Excel calls it.
 
 ## 3. Monthly email (only with consent)
 
@@ -59,12 +62,14 @@ Sources: [CRTC CASL FAQ](https://crtc.gc.ca/eng/com500/faq500.htm), [CRTC: what 
 
 **Which jobs:**
 - **Dated jobs:** the jobs with a plan date or catch-up date in that month, the same list as the PDF's month page.
-- **Order:** safety jobs first, then catch-ups, then the rest by priority and date.
+- **Order:** safety jobs first, then catch-ups, then priority. Within the same priority, the earliest date first. A job's plan date is its do-by date: jobs tied to an event (snowmelt, first frost) are dated ahead of it by their offset.
 - **How many:** at most 5. When there are more, the email shows 5 and says "And 7 more this month on your plan page", with a link to the month page.
 - **Each job:** the title, a Safety mark when it's a safety job, the short steps, then "Time: 30–60 min · Who: DIY". Then its link:
-  - **"Watch Dave do it"** goes to the task page once `task_url` exists. Task pages carry the Dave video (architecture.md: writers never need video links, so the video can change without re-making plans).
-  - Until then, the link is **"See it on your plan page"**, which goes to the month page.
-- **Monthly checks** (smoke alarms, the filter in season and so on) go on one line, "Also this month: …". They don't count toward the 5.
+  - The link goes to the task page once `task_url` exists, and to the task on the month page until then.
+  - **"Watch Dave do it"** only where the task has a video. Otherwise **"See how to do it"** (Dapo's review of 7161a83).
+  - The plan has no video flag (architecture.md: the video can change without re-making plans). So the website passes in the list of tasks that have a video when it makes the email (`links.videos`). Today none do, so every link says "See how to do it".
+- **Monthly checks** (smoke alarms, the filter in season and so on) go on one line, "Also this month: …", with the Safety mark on the safety checks. They don't count toward the 5.
+- **Last line:** "Done one? Type the date in Last done in your log." 
 - **A month with no dated jobs:** "No dated jobs this month. Keep up with the monthly checks."
 
 ## 4. Weather alert email (only with consent): plan only, not built
@@ -92,15 +97,26 @@ Sources: [CRTC CASL FAQ](https://crtc.gc.ca/eng/com500/faq500.htm), [CRTC: what 
 | Rainfall warning; NWS Flood or Flash Flood Warning | heavy_rain, flood |
 | Wind warning; NWS High Wind Warning; hurricane or tropical storm warning | high_wind |
 | Severe thunderstorm warning (with hail mentioned) | hailstorm |
-| Freeze or frost warning; NWS Freeze Warning or Hard Freeze Warning | freeze_warning |
+| Frost advisory, flash freeze warning, extreme cold warning; NWS Frost Advisory, Freeze Warning, Hard Freeze Warning (where still issued), Extreme Cold Warning | freeze_warning |
+| Heat warning (ECCC); NWS Extreme Heat Warning (formerly Excessive Heat Warning) | extreme heat (see below) |
 | Special air quality statement, smoke; NWS Air Quality Alert | wildfire_smoke |
 | Any alert that can bring power cuts (ice storm, high wind, blizzard) | power_outage, added to the above |
+
+**Heat.** The heat jobs aren't After a storm items today. `extreme-heat-prep` is a yearly task in the plan's tasks, dated before summer. So a heat warning would send the heat jobs from the plan's tasks (`extreme-heat-prep` and any task tagged for extreme heat), or we add an `extreme_heat` After a storm event to the data. I recommend adding the event when alerts are built, so every alert email reads from one place.
+
+**Names to confirm at build.** NWS names are from its hazards map list (last updated 10 March 2025): Frost Advisory, Freeze Warning, Extreme Cold Warning, Extreme Heat Warning, Heat Advisory. That list no longer shows Hard Freeze Warning or Excessive Heat Warning. ECCC's criteria page is now organised as impact guides (Frost, Cold, Heat, Ice including flash freeze) and doesn't list the alert names. So the exact ECCC event names (frost advisory, flash freeze warning, heat warning) get checked against live CAP files before we build.
 
 ### When and how often
 
 - **How often we check:** every 15 minutes. Canada can also be pushed through AMQP, which is free.
 - **How often a buyer hears from us:** at most one alert email per buyer per event type in 72 hours, so a warning that's updated five times sends one email.
-- **Only these:** warnings, and air-quality statements for smoke. Watches and advisories don't send an email.
+- **Only these alerts send an email (an allow-list):**
+  - warnings that match a row in the table above;
+  - **frost advisories**, even though they're advisories, because frost is exactly when the freeze jobs matter (Dapo's review of 7161a83);
+  - **flash freeze warnings**, which go to the freeze jobs;
+  - **heat warnings**, which go to the extreme heat jobs;
+  - air-quality statements for smoke.
+- Everything else doesn't send an email: watches, other advisories and other statements. NWS Heat Advisory is left out for now, to keep heat emails to real warnings. That's your call.
 - **Timing:** the email goes out when the warning is issued, with "Before it hits" jobs (the freeze warning's) first and "After it passes" jobs second.
 
 ### Wording
@@ -124,6 +140,20 @@ Building the alerts is a later step.
 6. **Wording approval** for the email lines in this doc. They follow the PDF's voice.
 
 ## 6. What was built (2026-12-02)
+
+**Changes after Dapo's review of 7161a83:**
+- The welcome email was rewritten in Dapo's order and wording (§2).
+- "Sheet" became "home maintenance log" everywhere buyers see it (§2).
+- Monthly emails (§3):
+  - the foil step now says how to read it;
+  - the order is pinned by a test;
+  - spring melt no longer repeats the downspout job;
+  - safety checks in "Also this month" keep their Safety mark;
+  - links say "See how to do it" unless a video exists.
+- The alert plan now covers frost advisories, flash freeze warnings and heat warnings (§4).
+- The safety flag proposal is in `docs/safety-flags-proposal.md`.
+
+**First build:**
 
 - **Code:** `src/email/index.ts` makes `welcomeEmail()` and `monthlyEmail()`, each returning the subject, preview line, HTML and plain text. `monthJobs()` picks the month's jobs.
 - **Samples** for the Calgary house, in `samples/email/` (each also as `.txt`, the plain-text version):

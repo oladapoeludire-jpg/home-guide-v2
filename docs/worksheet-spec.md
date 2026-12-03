@@ -64,7 +64,7 @@ Each column says which field fills it, with a status tag:
 
 ## Tab 1: Start here
 
-**How to use this sheet** (short, fixed text):
+**How to use your home maintenance log** (short, fixed text; the heading was "How to use this sheet" until Dapo renamed the Sheet on 2026-12-02):
 1. My tasks lists every task in your plan once. When you finish one, type the date in **Last done**. The next date and the colour update by themselves.
 2. Red is overdue, yellow is due within 30 days, green is done.
 3. You can change **Last done**, **Repeat rule** and **Notes**. The other columns are worked out for you.

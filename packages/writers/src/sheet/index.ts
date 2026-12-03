@@ -38,6 +38,10 @@ export const REPEAT_RULES = [
   ...[7, 30, 90, 180, 365, 730, 1095].map((n) => `Every ${n} days`),
 ];
 
+/** The buyer-facing name of the workbook (Dapo 2026-12-02), used as its title and file name. */
+export const LOG_TITLE = 'Home maintenance log';
+export const LOG_FILE = 'home-maintenance-log.xlsx';
+
 const HOW_TO = [
   'My tasks lists every task in your plan once. When you finish one, type the date in Last done. The next date and the colour update by themselves.',
   'Red is overdue, yellow is due within 30 days, green is done.',
@@ -76,6 +80,7 @@ export async function buildWorkbook(plan: Plan, opts: SheetOptions = {}): Promis
   const today = opts.today ?? new Date().toISOString().slice(0, 10);
   const wb = new ExcelJS.Workbook();
   wb.creator = 'Dave Says Fix It';
+  wb.title = LOG_TITLE;
   wb.created = wb.modified = utc(plan.meta.as_of);
   wb.calcProperties.fullCalcOnLoad = true;
   const sheets = Object.fromEntries(TABS.map((t) => [t, wb.addWorksheet(t, { views: [{ state: 'frozen', ySplit: 1 }] })])) as Record<typeof TABS[number], ExcelJS.Worksheet>;
@@ -109,7 +114,7 @@ const rule = (expr: string, hex: string, priority: number) => ({ type: 'expressi
 
 // ---------- Start here ----------
 function startHere(ws: ExcelJS.Worksheet, plan: Plan) {
-  header(ws, ['How to use this sheet', ''], [22, 110]);
+  header(ws, ['How to use your home maintenance log', ''], [22, 110]);
   HOW_TO.forEach((line, i) => { ws.getCell(i + 2, 1).value = i + 1; ws.getCell(i + 2, 2).value = line; ws.getCell(i + 2, 2).alignment = { wrapText: true }; });
   const h = plan.home;
   const top = HOW_TO.length + 3; // blank row, then the Your home table

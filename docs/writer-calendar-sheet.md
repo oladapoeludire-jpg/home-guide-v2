@@ -1,9 +1,11 @@
 # Writers 2 and 3: the calendar file and the Sheet
 
+Buyers see the Sheet as their **home maintenance log** (Dapo 2026-12-02). The workbook's title is "Home maintenance log", the Start here heading is "How to use your home maintenance log", and the file is `home-maintenance-log.xlsx`. "Sheet" stays below as this writer's working name.
+
 This is the plan for the calendar writer and the Sheet writer. It was written on 2026-12-02, after Dapo approved the PDF and asked for these two writers. Both writers read only the plan (`@homeguide/plan` 1.3.0), as the PDF writer does. They never import the core package and never read `data/`.
 
 - **Code:** `packages/writers/src/ics/` (calendar) and `packages/writers/src/sheet/` (Excel).
-- **Samples:** `npm run calendar-sheet-samples` writes `samples/calendar/<home>.ics` and `samples/sheet/<home>.xlsx`.
+- **Samples:** `npm run calendar-sheet-samples` writes `samples/calendar/<home>.ics` and `samples/log/<home>-home-maintenance-log.xlsx`.
 - **Tests:** `packages/writers/test/ics.test.ts` and `sheet.test.ts`.
 
 ## 1. Calendar file (.ics)
@@ -158,7 +160,7 @@ Nothing in either option is paid.
 - **File:** the same plan gives the same file, and lines are folded within 75 bytes.
 - **Not done yet:** a real import into Google Calendar and Apple Calendar. It needs throwaway calendars in Dapo's accounts (steps in §1), so it's left for Dapo.
 
-**Excel file.** `samples/sheet/calgary-house.xlsx`. The tests read the file back and check:
+**Excel file.** `samples/log/calgary-house-home-maintenance-log.xlsx`. The tests read the file back and check:
 - the six tabs in order;
 - the formulas, compared word for word with this repo's copy of the spec;
 - frozen headers and filters on every tab;
@@ -174,7 +176,7 @@ Nothing in either option is paid.
 An exceljs bug was worked around. Setting drop-downs cell by cell wrote overlapping ranges (D3:D81 and D10:D81), so drop-downs are now added by range, and a test checks for overlaps.
 
 **Formulas in Google Sheets: 25 of 25 scenarios match.**
-- **How:** `npm run formula-check` writes `samples/sheet/formula-check.xlsx`, with 18 My tasks rows and 7 My home rows built from the spec's own examples. The expected values are in `formula-check.expected.json`, worked out by hand from the spec's wording.
+- **How:** `npm run formula-check` writes `samples/log/formula-check.xlsx`, with 18 My tasks rows and 7 My home rows built from the spec's own examples. The expected values are in `formula-check.expected.json`, worked out by hand from the spec's wording.
 - **Run:** I uploaded it to Dapo's Drive as a private Google Sheet, read the values back on 2026-12-02, then trashed it.
 - **What matched:** every Next due, Status and My home Status. That covers:
   - the Dec 20 January task;

@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { inflateRawSync } from 'node:zlib';
 import ExcelJS from 'exceljs';
 import type { Plan } from '@homeguide/plan';
-import { writeXlsx, buildWorkbook, TASK_FORMULAS, HOME_FORMULAS, TABS, FILLS, REPEAT_RULES, sortTasks, atRow } from '../src/sheet/index.ts';
+import { writeXlsx, buildWorkbook, TASK_FORMULAS, HOME_FORMULAS, TABS, FILLS, REPEAT_RULES, sortTasks, atRow, LOG_TITLE } from '../src/sheet/index.ts';
 import { guardsFromWorkbook, guardRequests } from '../src/sheet/google.ts';
 
 const repo = join(import.meta.dirname, '..', '..', '..');
@@ -185,6 +185,10 @@ test('My home, Emergency, Service log, Contractors and Start here are filled fro
     assert.deepEqual([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map((r) => ct.getCell(`A${r}`).value ?? null).filter(Boolean), p.emergency.trades);
     assert.equal(ct.getCell('C2').numFmt, '@');
     const sh = wb.getWorksheet('Start here')!.getSheetValues().flat();
+    // Buyers see it as their home maintenance log (Dapo 2026-12-02), never as a "sheet".
+    assert.equal(wb.getWorksheet('Start here')!.getCell('A1').value, 'How to use your home maintenance log');
+    assert.equal(wb.title, LOG_TITLE);
+    assert.match(part(buf, 'docProps/core.xml'), /<dc:title>Home maintenance log<\/dc:title>/);
     assert.ok(sh.includes(p.home.place_name.text) && sh.includes('Home type') && sh.includes('Year built'));
     const links = sh.filter((v) => v && typeof v === 'object' && 'formula' in (v as object)).map((v) => (v as { formula: string }).formula);
     assert.deepEqual(links, p.credits.flatMap((c) => c.links.map((l) => `HYPERLINK("${l.url}","${l.label}")`)));

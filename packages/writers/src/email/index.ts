@@ -17,6 +17,11 @@ export interface EmailLinks {
   /** one-click unsubscribe pages */
   unsubscribeAll: string;
   unsubscribeThis?: string;
+  /**
+   * Task ids whose task page has a Dave video. Only these get "Watch Dave do it"; the rest get "See how to do it".
+   * Passed in rather than read from the plan, so a video can be added without re-making plans (architecture.md).
+   */
+  videos?: ReadonlySet<string>;
 }
 
 export interface Sender {
@@ -33,6 +38,8 @@ export const MONTHLY_MAX = 5;
 const ADDRESS_PLACEHOLDER = '[MAILING ADDRESS GOES HERE]';
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const GOOGLE_NOTIFY = "Google Calendar doesn't keep the reminders in the file. To get reminders, set a default notification for the calendar (Settings > your calendar > Event notifications).";
+// Buyer-facing name for the workbook (Dapo 2026-12-02): "home maintenance log", or "your log" for short.
+const LOG = 'home maintenance log';
 
 interface Options { draft?: boolean }
 
@@ -44,22 +51,25 @@ export function welcomeEmail(plan: Plan, notes: Notes, links: EmailLinks, sender
   const planPage = pageUrl(links);
   const start = next30(plan);
   const subject = name ? `${name}, your home plan is ready` : 'Your home plan is ready';
-  const preview = `Your guide, calendar and Sheet for your home ${place}.`;
+  const preview = `Your guide, ${LOG} and calendar for your home ${place}.`;
+  // Order and wording from Dapo's review of 7161a83. The log's line makes no claim about resale value or price.
   const body: Part[] = [
     { k: 'h1', text: name ? `Welcome, ${name}` : 'Welcome' },
     { k: 'p', text: notes.welcome },
     { k: 'button', text: 'Open your plan page', href: planPage },
     { k: 'small', text: "Bookmark it. It's the same page the QR codes in your guide open." },
     { k: 'h2', text: 'Your guide' },
-    { k: 'link', text: 'Download your guide (PDF)', href: links.pdf },
-    { k: 'h2', text: 'Your calendar' },
-    { k: 'link', text: 'Download your calendar file', href: links.ics },
-    { k: 'p', text: 'Open it to add every job to Apple Calendar. In Google Calendar, choose Settings > Import and pick the file.' },
+    { k: 'h3', text: 'Your home guide (PDF)' },
+    { k: 'p', text: 'Every job for your home, month by month, with the steps, rough costs and what to do in an emergency. Print it or keep it on your phone.' },
+    { k: 'link', text: 'Download your guide', href: links.pdf },
+    { k: 'h3', text: 'Your home maintenance log' },
+    { k: 'p', text: "Mark jobs done as you go, and it shows what's due and what's overdue. Over time it builds a dated record of the care your home gets. That's handy for insurance claims, and it shows buyers the home was looked after when you sell." },
+    { k: 'links', items: [{ text: 'Make your copy in Google Sheets', href: links.sheetCopy }, { text: 'Download for Excel', href: links.xlsx }] },
+    { k: 'h2', text: 'Never miss a job' },
+    { k: 'p', text: "Add your plan to your calendar, and each job reminds you a couple of days before it's due, even if you never open another email from us." },
+    { k: 'link', text: 'Add to your calendar', href: links.ics },
+    { k: 'p', text: 'On an iPhone or Mac, open the file to add every job to Apple Calendar. In Google Calendar, choose Settings > Import and pick the file.' },
     { k: 'note', text: GOOGLE_NOTIFY },
-    { k: 'h2', text: 'Your Sheet' },
-    { k: 'link', text: 'Make your copy in Google Sheets', href: links.sheetCopy },
-    { k: 'link', text: 'Download for Excel', href: links.xlsx },
-    { k: 'p', text: 'Type the date in Last done when you finish a job. The rest updates by itself.' },
     { k: 'h2', text: 'Start with' },
     { k: 'list', items: start.map((l) => ({ text: l.text, safety: l.safety, overdue: l.overdue })) },
     { k: 'p', text: `Questions? Reply to this email or write to ${sender.helpEmail}.` },
@@ -70,7 +80,11 @@ export function welcomeEmail(plan: Plan, notes: Notes, links: EmailLinks, sender
 // ------------------------------------------------------------------ monthly
 export interface MonthJob { t: PlanTask; date: string; catchUp: boolean }
 
-/** The month's dated jobs (same as the PDF month page), safety first, then catch-ups, priority, date, name. */
+/**
+ * The month's dated jobs (same as the PDF month page): safety first, then catch-ups, then priority.
+ * Within the same priority, the earliest date comes first, then the name. A job's plan date is its do-by date:
+ * jobs tied to an event (snowmelt, first frost) are dated ahead of it by their offset.
+ */
 export function monthJobs(plan: Plan, ym: string): { jobs: MonthJob[]; monthly: PlanTask[] } {
   const m = Number(ym.slice(5, 7));
   const jobs: MonthJob[] = [];
@@ -102,19 +116,22 @@ export function monthlyEmail(plan: Plan, ym: string, notes: Notes, links: EmailL
     const m = taskMeta(j.t);
     body.push({
       k: 'task', title: j.t.title, safety: j.t.safety, catchUp: j.catchUp, steps: j.t.how_short, meta: `Time: ${m.time} · Who: ${m.who}`,
-      link: j.t.task_url ? { text: 'Watch Dave do it', href: j.t.task_url } : { text: 'See it on your plan page', href: `${monthPage}#${j.t.id}` },
+      // "Watch Dave do it" only where a video exists; otherwise "See how to do it" (Dapo's review of 7161a83).
+      link: { text: links.videos?.has(j.t.id) ? 'Watch Dave do it' : 'See how to do it', href: j.t.task_url ?? `${monthPage}#${j.t.id}` },
     });
   }
   if (n > shown.length) body.push({ k: 'link', text: `And ${n - shown.length} more this month on your plan page`, href: monthPage });
-  if (monthly.length) body.push({ k: 'p', text: `Also this month: ${monthly.map((t) => t.title).join('; ')}.` });
-  body.push({ k: 'small', text: 'Done one? Type the date in Last done in your Sheet.' });
+  if (monthly.length) body.push({ k: 'also', lead: 'Also this month:', items: monthly.map((t) => ({ text: t.title, safety: t.safety })) });
+  body.push({ k: 'small', text: 'Done one? Type the date in Last done in your log.' });
   return render(subject, lead, body, sender, footerWhy('monthly'), links, true);
 }
 
 // ------------------------------------------------------------------ rendering
 type Part =
-  | { k: 'h1' | 'h2' | 'p' | 'small' | 'note'; text: string }
+  | { k: 'h1' | 'h2' | 'h3' | 'p' | 'small' | 'note'; text: string }
   | { k: 'button' | 'link'; text: string; href: string }
+  | { k: 'links'; items: { text: string; href: string }[] }
+  | { k: 'also'; lead: string; items: { text: string; safety: boolean }[] }
   | { k: 'list'; items: { text: string; safety: boolean; overdue: boolean }[] }
   | { k: 'task'; title: string; safety: boolean; catchUp: boolean; steps: string[]; meta: string; link: { text: string; href: string } };
 
@@ -174,11 +191,14 @@ function part(p: Part): string {
   switch (p.k) {
     case 'h1': return `<h1 style="margin:0 0 10px 0;font-family:${HEAD};font-size:30px;line-height:1.1;font-weight:normal;color:${C.ink};">${esc(p.text)}</h1>`;
     case 'h2': return `<h2 style="margin:22px 0 6px 0;font-family:${HEAD};font-size:20px;line-height:1.2;font-weight:normal;color:${C.ink};">${esc(p.text)}</h2>`;
+    case 'h3': return `<h3 style="margin:14px 0 4px 0;font-family:${FONT};font-size:17px;line-height:1.3;font-weight:700;color:${C.ink};">${esc(p.text)}</h3>`;
     case 'p': return `<p style="margin:0 0 12px 0;">${esc(p.text)}</p>`;
     case 'small': return `<p style="margin:0 0 12px 0;font-size:14px;">${esc(p.text)}</p>`;
     case 'note': return `<p style="margin:0 0 12px 0;padding:10px 12px;background:${C.cream};border-left:4px solid ${C.yellow};font-size:15px;">${esc(p.text)}</p>`;
     case 'button': return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 10px 0;"><tr><td style="background:${C.ink};"><a href="${attr(p.href)}" style="display:inline-block;padding:14px 22px;font-family:${FONT};font-size:17px;font-weight:700;color:${C.yellow};text-decoration:none;">${esc(p.text)}</a></td></tr></table>`;
     case 'link': return `<p style="margin:0 0 8px 0;"><a href="${attr(p.href)}" style="color:${C.ink};font-weight:700;">${esc(p.text)}</a></p>`;
+    case 'links': return `<p style="margin:0 0 8px 0;">${p.items.map((l) => `<a href="${attr(l.href)}" style="color:${C.ink};font-weight:700;">${esc(l.text)}</a>`).join(' &middot; ')}</p>`;
+    case 'also': return `<p style="margin:0 0 12px 0;"><b>${esc(p.lead)}</b> ${p.items.map((i) => `${esc(i.text)}${i.safety ? SAFETY_TAG : ''}`).join('; ')}.</p>`;
     case 'list': return `<ul style="margin:0 0 12px 0;padding-left:22px;">${p.items.map((i) => `<li style="margin:0 0 4px 0;">${esc(i.text)}${i.safety ? SAFETY_TAG : ''}${i.overdue ? CATCHUP_TAG : ''}</li>`).join('')}</ul>`;
     case 'task': return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 12px 0;background:${C.cream};border:1px solid ${C.line};">
 <tr><td style="padding:12px 14px;font-family:${FONT};color:${C.ink};">
@@ -194,8 +214,11 @@ function partText(p: Part): string {
   switch (p.k) {
     case 'h1': return `${p.text}\n`;
     case 'h2': return `\n${p.text.toUpperCase()}`;
+    case 'h3': return `\n${p.text}`;
     case 'p': case 'small': case 'note': return p.text;
     case 'button': case 'link': return `${p.text}: ${p.href}`;
+    case 'links': return p.items.map((l) => `${l.text}: ${l.href}`).join('\n');
+    case 'also': return `${p.lead} ${p.items.map((i) => `${i.text}${i.safety ? ' (Safety)' : ''}`).join('; ')}.`;
     case 'list': return p.items.map((i) => `- ${i.text}${i.safety ? ' (Safety)' : ''}${i.overdue ? ' (past its usual date)' : ''}`).join('\n');
     case 'task': return [`\n${p.title}${p.safety ? ' (Safety)' : ''}${p.catchUp ? ' (past its usual date)' : ''}`, ...p.steps.map((s, i) => `${i + 1}. ${s}`), p.meta, `${p.link.text}: ${p.link.href}`].join('\n');
   }

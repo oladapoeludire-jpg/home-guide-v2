@@ -2,7 +2,7 @@
   "meta": {
     "plan_version": "1.3.0",
     "engine_version": "0.6.0",
-    "data_version": "1e4caf702906",
+    "data_version": "f42286ff7297",
     "lookup_version": "step9",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
@@ -922,11 +922,11 @@
       "why": "A fast melt sends a winter's worth of snow toward your foundation at once. Clear paths for it before it starts.",
       "how": [
         "Shovel snow back a few feet from the foundation, window wells and basement doors.",
-        "Clear ice and snow from downspout outlets and from the street drain in front of your home."
+        "Clear ice and snow from the street drain in front of your home."
       ],
       "how_short": [
         "Shovel snow away from the foundation and window wells.",
-        "Clear downspout outlets and the street drain."
+        "Clear the street drain in front of your home."
       ],
       "minutes": [
         30,
@@ -4738,7 +4738,7 @@
         "note": "You'll need it to cut power before any work on the water heater.",
         "steps": [
           "Find the breaker for the water heater in your panel.",
-          "Write the breaker number on the My home tab of your Sheet."
+          "Write the breaker number on the My home tab of your log."
         ],
         "who": "DIY",
         "blank": "Breaker number",
@@ -4752,7 +4752,7 @@
         "note": "It makes buying parts and booking service much faster.",
         "steps": [
           "Find the labels on your furnace, water heater, air conditioner and big appliances.",
-          "Write the model numbers and your furnace filter size on the My home tab of your Sheet."
+          "Write the model numbers and your furnace filter size on the My home tab of your log."
         ],
         "who": "DIY",
         "blank": null,
