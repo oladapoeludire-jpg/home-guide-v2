@@ -16,7 +16,8 @@
     "golden": "node packages/core/scripts/update-golden.ts",
     "pdf-samples": "node packages/writers/scripts/render-samples.ts",
     "calendar-sheet-samples": "node packages/writers/scripts/render-calendar-sheet.ts",
-    "formula-check": "node packages/writers/scripts/formula-check.ts"
+    "formula-check": "node packages/writers/scripts/formula-check.ts",
+    "email-samples": "node packages/writers/scripts/render-emails.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

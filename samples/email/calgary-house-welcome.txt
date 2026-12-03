@@ -1,0 +1,33 @@
+Subject: Dana, your home plan is ready
+
+Welcome, Dana
+
+Here's your home's plan for the year. Start with the next few weeks, then take it one month at a time. Small jobs done on time save big repairs later.
+Open your plan page: https://davesaysfixit.test/g/sample
+Bookmark it. It's the same page the QR codes in your guide open.
+
+YOUR GUIDE
+Download your guide (PDF): https://davesaysfixit.test/files/sample/guide.pdf
+
+YOUR CALENDAR
+Download your calendar file: https://davesaysfixit.test/files/sample/calendar.ics
+Open it to add every job to Apple Calendar. In Google Calendar, choose Settings > Import and pick the file.
+Google Calendar doesn't keep the reminders in the file. To get reminders, set a default notification for the calendar (Settings > your calendar > Event notifications).
+
+YOUR SHEET
+Make your copy in Google Sheets: https://docs.google.com/spreadsheets/d/SAMPLE/copy
+Download for Excel: https://davesaysfixit.test/files/sample/sheet.xlsx
+Type the date in Last done when you finish a job. The rest updates by itself.
+
+START WITH
+- Check you have enough smoke and CO alarms, and test them (Safety)
+- Test the garage door's auto-reverse and sensors (Safety)
+- Clear the area closest to your home before wildfire season (Safety)
+- Check the furnace or air handler filter
+- Test for lead paint before scraping or sanding (Safety)
+Questions? Reply to this email or write to help@davesaysfixit.com.
+
+--
+You're getting this because you bought a home plan.
+Unsubscribe from all emails: https://davesaysfixit.test/u/sample?all=1
+Dave Says Fix It · [MAILING ADDRESS GOES HERE] · help@davesaysfixit.com

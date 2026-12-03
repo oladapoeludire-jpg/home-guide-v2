@@ -1,0 +1,218 @@
+// Writer 4: the emails (docs/writer-email.md). Reads only the plan, the fixed notes and the links passed in.
+// Makes subject, preview line, HTML and plain text. Never sends: the website sends through Resend.
+import type { Plan, PlanTask } from '@homeguide/plan';
+import { next30, taskMeta, type Notes } from '../pdf/model.ts';
+import { COLOURS } from '../pdf/render.ts';
+
+export interface EmailLinks {
+  /** e.g. https://davesaysfixit.com */
+  site: string;
+  /** the buyer's private plan token: /g/<token> */
+  token: string;
+  pdf: string;
+  ics: string;
+  /** Google Sheets "make a copy" link (…/copy) */
+  sheetCopy: string;
+  xlsx: string;
+  /** one-click unsubscribe pages */
+  unsubscribeAll: string;
+  unsubscribeThis?: string;
+}
+
+export interface Sender {
+  name: string;
+  helpEmail: string;
+  /** Both CASL and CAN-SPAM need a postal address. null only for samples (draft). */
+  mailingAddress: string | null;
+}
+
+export interface Email { subject: string; preview: string; html: string; text: string }
+
+export const SENDER_DEFAULTS: Omit<Sender, 'mailingAddress'> = { name: 'Dave Says Fix It', helpEmail: 'help@davesaysfixit.com' };
+export const MONTHLY_MAX = 5;
+const ADDRESS_PLACEHOLDER = '[MAILING ADDRESS GOES HERE]';
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const GOOGLE_NOTIFY = "Google Calendar doesn't keep the reminders in the file. To get reminders, set a default notification for the calendar (Settings > your calendar > Event notifications).";
+
+interface Options { draft?: boolean }
+
+// ------------------------------------------------------------------ welcome
+export function welcomeEmail(plan: Plan, notes: Notes, links: EmailLinks, sender: Sender, opts: Options = {}): Email {
+  checkSender(sender, opts);
+  const name = plan.home.first_name;
+  const place = plan.home.place_name.text;
+  const planPage = pageUrl(links);
+  const start = next30(plan);
+  const subject = name ? `${name}, your home plan is ready` : 'Your home plan is ready';
+  const preview = `Your guide, calendar and Sheet for your home ${place}.`;
+  const body: Part[] = [
+    { k: 'h1', text: name ? `Welcome, ${name}` : 'Welcome' },
+    { k: 'p', text: notes.welcome },
+    { k: 'button', text: 'Open your plan page', href: planPage },
+    { k: 'small', text: "Bookmark it. It's the same page the QR codes in your guide open." },
+    { k: 'h2', text: 'Your guide' },
+    { k: 'link', text: 'Download your guide (PDF)', href: links.pdf },
+    { k: 'h2', text: 'Your calendar' },
+    { k: 'link', text: 'Download your calendar file', href: links.ics },
+    { k: 'p', text: 'Open it to add every job to Apple Calendar. In Google Calendar, choose Settings > Import and pick the file.' },
+    { k: 'note', text: GOOGLE_NOTIFY },
+    { k: 'h2', text: 'Your Sheet' },
+    { k: 'link', text: 'Make your copy in Google Sheets', href: links.sheetCopy },
+    { k: 'link', text: 'Download for Excel', href: links.xlsx },
+    { k: 'p', text: 'Type the date in Last done when you finish a job. The rest updates by itself.' },
+    { k: 'h2', text: 'Start with' },
+    { k: 'list', items: start.map((l) => ({ text: l.text, safety: l.safety, overdue: l.overdue })) },
+    { k: 'p', text: `Questions? Reply to this email or write to ${sender.helpEmail}.` },
+  ];
+  return render(subject, preview, body, sender, footerWhy('welcome'), links, false);
+}
+
+// ------------------------------------------------------------------ monthly
+export interface MonthJob { t: PlanTask; date: string; catchUp: boolean }
+
+/** The month's dated jobs (same as the PDF month page), safety first, then catch-ups, priority, date, name. */
+export function monthJobs(plan: Plan, ym: string): { jobs: MonthJob[]; monthly: PlanTask[] } {
+  const m = Number(ym.slice(5, 7));
+  const jobs: MonthJob[] = [];
+  const repeating = (t: PlanTask) => t.repeat_rule === 'Every 30 days' || t.repeat_rule.startsWith('Seasonal, ');
+  for (const t of plan.tasks) {
+    if (repeating(t)) continue;
+    if (t.catch_up_date?.startsWith(ym)) jobs.push({ t, date: t.catch_up_date, catchUp: true });
+    for (const d of t.plan_dates) if (d.startsWith(ym)) jobs.push({ t, date: d, catchUp: false });
+  }
+  jobs.sort((a, b) => Number(b.t.safety) - Number(a.t.safety) || Number(b.catchUp) - Number(a.catchUp) || b.t.priority - a.t.priority
+    || (a.date < b.date ? -1 : a.date > b.date ? 1 : 0) || (a.t.title < b.t.title ? -1 : a.t.title > b.t.title ? 1 : 0));
+  const monthly = plan.tasks.filter(repeating).filter((t) => !t.season_windows.length || t.season_windows.some((w) => monthIn(m, w.start, w.end)));
+  return { jobs, monthly };
+}
+
+export function monthlyEmail(plan: Plan, ym: string, notes: Notes, links: EmailLinks, sender: Sender, opts: Options = {}): Email {
+  checkSender(sender, opts);
+  const month = MONTHS[Number(ym.slice(5, 7)) - 1];
+  const { jobs, monthly } = monthJobs(plan, ym);
+  const shown = jobs.slice(0, MONTHLY_MAX);
+  const safety = jobs.filter((j) => j.t.safety).length;
+  const n = jobs.length;
+  const subject = n === 0 ? `${month}: your monthly checks` : `${month}: ${n} ${n === 1 ? 'job' : 'jobs'} for your home${safety ? `, ${safety} for safety` : ''}`;
+  const lead = notes.months[String(Number(ym.slice(5, 7)))] ?? '';
+  const monthPage = `${pageUrl(links)}/${ym}`;
+  const body: Part[] = [{ k: 'h1', text: `${month} ${ym.slice(0, 4)}` }, { k: 'p', text: lead }];
+  if (!n) body.push({ k: 'note', text: 'No dated jobs this month. Keep up with the monthly checks.' });
+  for (const j of shown) {
+    const m = taskMeta(j.t);
+    body.push({
+      k: 'task', title: j.t.title, safety: j.t.safety, catchUp: j.catchUp, steps: j.t.how_short, meta: `Time: ${m.time} · Who: ${m.who}`,
+      link: j.t.task_url ? { text: 'Watch Dave do it', href: j.t.task_url } : { text: 'See it on your plan page', href: `${monthPage}#${j.t.id}` },
+    });
+  }
+  if (n > shown.length) body.push({ k: 'link', text: `And ${n - shown.length} more this month on your plan page`, href: monthPage });
+  if (monthly.length) body.push({ k: 'p', text: `Also this month: ${monthly.map((t) => t.title).join('; ')}.` });
+  body.push({ k: 'small', text: 'Done one? Type the date in Last done in your Sheet.' });
+  return render(subject, lead, body, sender, footerWhy('monthly'), links, true);
+}
+
+// ------------------------------------------------------------------ rendering
+type Part =
+  | { k: 'h1' | 'h2' | 'p' | 'small' | 'note'; text: string }
+  | { k: 'button' | 'link'; text: string; href: string }
+  | { k: 'list'; items: { text: string; safety: boolean; overdue: boolean }[] }
+  | { k: 'task'; title: string; safety: boolean; catchUp: boolean; steps: string[]; meta: string; link: { text: string; href: string } };
+
+const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+const HEAD = "Impact, 'Arial Narrow Bold', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif";
+const C = COLOURS;
+
+function footerWhy(kind: 'welcome' | 'monthly' | 'alert'): string {
+  return {
+    welcome: "You're getting this because you bought a home plan.",
+    monthly: "You're getting this because you asked for monthly emails about your home plan.",
+    alert: "You're getting this because you asked for weather alerts for your area.",
+  }[kind];
+}
+
+function render(subject: string, preview: string, body: Part[], sender: Sender, why: string, links: EmailLinks, canStopThis: boolean): Email {
+  const address = sender.mailingAddress ?? ADDRESS_PLACEHOLDER;
+  const html = `<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>${esc(subject)}</title>
+</head>
+<body style="margin:0;padding:0;background:${C.cream};">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:${C.cream};">${esc(preview)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.cream};">
+<tr><td align="center" style="padding:16px 8px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background:${C.paper};border:1px solid ${C.line};">
+<tr><td style="background:${C.yellow};padding:14px 20px;font-family:${HEAD};font-size:22px;letter-spacing:0.5px;color:${C.ink};text-transform:uppercase;">${esc(sender.name)}</td></tr>
+<tr><td style="padding:20px 20px 8px 20px;font-family:${FONT};font-size:16px;line-height:1.5;color:${C.ink};">
+${body.map(part).join('\n')}
+</td></tr>
+<tr><td style="padding:16px 20px 20px 20px;border-top:1px solid ${C.line};font-family:${FONT};font-size:13px;line-height:1.5;color:${C.ink};">
+<p style="margin:0 0 6px 0;">${esc(why)}</p>
+<p style="margin:0 0 6px 0;"><a href="${attr(links.unsubscribeAll)}" style="color:${C.ink};">Unsubscribe from all emails</a>${canStopThis && links.unsubscribeThis ? ` · <a href="${attr(links.unsubscribeThis)}" style="color:${C.ink};">Stop only these</a>` : ''}</p>
+<p style="margin:0;">${esc(sender.name)} · ${esc(address)} · <a href="mailto:${attr(sender.helpEmail)}" style="color:${C.ink};">${esc(sender.helpEmail)}</a></p>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>
+`;
+  const text = [...body.map(partText).filter(Boolean), '', '--', why,
+    `Unsubscribe from all emails: ${links.unsubscribeAll}`, ...(canStopThis && links.unsubscribeThis ? [`Stop only these: ${links.unsubscribeThis}`] : []),
+    `${sender.name} · ${address} · ${sender.helpEmail}`].join('\n') + '\n';
+  return { subject, preview, html, text };
+}
+
+const SAFETY_TAG = `<span style="display:inline-block;background:${C.ink};color:${C.yellow};font-size:12px;font-weight:700;padding:1px 6px;margin-left:6px;vertical-align:middle;">SAFETY</span>`;
+const CATCHUP_TAG = `<span style="display:inline-block;border:2px solid ${C.alert};color:${C.ink};font-size:12px;font-weight:700;padding:0 5px;margin-left:6px;vertical-align:middle;">PAST ITS USUAL DATE</span>`;
+
+function part(p: Part): string {
+  switch (p.k) {
+    case 'h1': return `<h1 style="margin:0 0 10px 0;font-family:${HEAD};font-size:30px;line-height:1.1;font-weight:normal;color:${C.ink};">${esc(p.text)}</h1>`;
+    case 'h2': return `<h2 style="margin:22px 0 6px 0;font-family:${HEAD};font-size:20px;line-height:1.2;font-weight:normal;color:${C.ink};">${esc(p.text)}</h2>`;
+    case 'p': return `<p style="margin:0 0 12px 0;">${esc(p.text)}</p>`;
+    case 'small': return `<p style="margin:0 0 12px 0;font-size:14px;">${esc(p.text)}</p>`;
+    case 'note': return `<p style="margin:0 0 12px 0;padding:10px 12px;background:${C.cream};border-left:4px solid ${C.yellow};font-size:15px;">${esc(p.text)}</p>`;
+    case 'button': return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 10px 0;"><tr><td style="background:${C.ink};"><a href="${attr(p.href)}" style="display:inline-block;padding:14px 22px;font-family:${FONT};font-size:17px;font-weight:700;color:${C.yellow};text-decoration:none;">${esc(p.text)}</a></td></tr></table>`;
+    case 'link': return `<p style="margin:0 0 8px 0;"><a href="${attr(p.href)}" style="color:${C.ink};font-weight:700;">${esc(p.text)}</a></p>`;
+    case 'list': return `<ul style="margin:0 0 12px 0;padding-left:22px;">${p.items.map((i) => `<li style="margin:0 0 4px 0;">${esc(i.text)}${i.safety ? SAFETY_TAG : ''}${i.overdue ? CATCHUP_TAG : ''}</li>`).join('')}</ul>`;
+    case 'task': return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 12px 0;background:${C.cream};border:1px solid ${C.line};">
+<tr><td style="padding:12px 14px;font-family:${FONT};color:${C.ink};">
+<p style="margin:0 0 6px 0;font-size:17px;font-weight:700;line-height:1.3;">${esc(p.title)}${p.safety ? SAFETY_TAG : ''}${p.catchUp ? CATCHUP_TAG : ''}</p>
+<ol style="margin:0 0 6px 0;padding-left:22px;font-size:15px;line-height:1.45;">${p.steps.map((s) => `<li style="margin:0 0 2px 0;">${esc(s)}</li>`).join('')}</ol>
+<p style="margin:0 0 6px 0;font-size:14px;">${esc(p.meta)}</p>
+<p style="margin:0;font-size:15px;"><a href="${attr(p.link.href)}" style="color:${C.ink};font-weight:700;">${esc(p.link.text)}</a></p>
+</td></tr></table>`;
+  }
+}
+
+function partText(p: Part): string {
+  switch (p.k) {
+    case 'h1': return `${p.text}\n`;
+    case 'h2': return `\n${p.text.toUpperCase()}`;
+    case 'p': case 'small': case 'note': return p.text;
+    case 'button': case 'link': return `${p.text}: ${p.href}`;
+    case 'list': return p.items.map((i) => `- ${i.text}${i.safety ? ' (Safety)' : ''}${i.overdue ? ' (past its usual date)' : ''}`).join('\n');
+    case 'task': return [`\n${p.title}${p.safety ? ' (Safety)' : ''}${p.catchUp ? ' (past its usual date)' : ''}`, ...p.steps.map((s, i) => `${i + 1}. ${s}`), p.meta, `${p.link.text}: ${p.link.href}`].join('\n');
+  }
+}
+
+function checkSender(sender: Sender, opts: Options) {
+  if (!sender.mailingAddress && !opts.draft) throw new Error('A mailing address is required in every email (CASL, CAN-SPAM). Pass draft: true for samples.');
+}
+
+const pageUrl = (l: EmailLinks) => `${l.site.replace(/\/$/, '')}/g/${l.token}`;
+
+function monthIn(month: number, start: string, end: string): boolean {
+  const s = Number(start.slice(0, 2)), e = Number(end.slice(0, 2));
+  return s <= e ? month >= s && month <= e : month >= s || month <= e;
+}
+
+export function esc(s: string): string {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+const attr = esc;
