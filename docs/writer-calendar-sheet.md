@@ -78,15 +78,17 @@ Plan dates fall on a Saturday, but later years keep the same month and day, as t
 
 The Excel file is built with exceljs (MIT, free). It follows `docs/worksheet-spec.md`:
 
-- **Six tabs** in order: Start here, My tasks, My home, Emergency, Service log, Contractors.
+- **Six tabs** in order: Start here, Service log, My tasks, My home, Emergency, Contractors (since 2026-12-03; the Service log is second because it is the only tab buyers use regularly).
 - **Formulas** are the spec's formulas word for word, one per row. Calculated values are written into the file too, so it opens showing numbers even before a recalculation. Excel is also told to recalculate on open, so TODAY() is always current.
-- **Status colours** come from conditional formatting rules, for example `$G2="Overdue"` on My tasks and `$F2="Watch"` on My home. They use the spec's fills, red #F4C7C3, yellow #FCE8B2 and green #B7E1CD, with dark text.
+- **Status colours** come from conditional formatting rules, for example `$H2="Overdue"` on My tasks and `$F2="Watch"` on My home. They use the spec's fills, red #F4C7C3, yellow #FCE8B2 and green #B7E1CD, with dark text.
 - **Drop-downs** show a warning but still allow other entries:
-  - **Service log Job** (since 2026-12-03): a hidden range on the Service log (column I) with every task in the plan, then "Other repair or replacement". My tasks has no drop-down any more: How often (D) is locked, and the repeat rule moved to hidden column AA.
+  - **Service log Job**: a hidden range on the Service log (column K) with every task in the plan, named exactly as on My tasks and in the same order, then "Other repair or replacement". A test checks the match for all five golden plans. My tasks has no drop-down: How often (D) is locked, and the repeat rule is in hidden column AB.
+  - **Service log Done by**: "Me (DIY)" or "A pro". **Pro's name**: the names on Contractors, with typing allowed (no error shown).
+  - **Service log Date** is the one hard stop: a date after Jan 1, 2000, or nothing. Google Sheets shows its date picker on it; Excel rejects anything that isn't a real date.
   - (Until 2026-12-03: a Repeat rule list on My tasks, and a Service log System list from the My home names.)
 - **Soft guard:** the buyer's cells are unlocked and every tab is protected with no password. Protection still allows selecting, formatting columns, sorting and the filter.
 - **Every tab:** a one-line header in row 1, column headings in row 2 (both frozen), data from row 3, and a filter.
-- **Columns:** hidden helper columns J–AA on My tasks, J–M on My home, H–I on the Service log. Column H on My tasks stays hidden until `task_url` exists.
+- **Columns:** hidden helper columns K–AB on My tasks, J–M on My home, J–L on the Service log. Column I (Task page) on My tasks stays hidden until `task_url` exists.
 - **Emergency tab:** prints on one portrait page, with a print area and no gridlines.
 - **Dates** are formatted `mmm d, yyyy`. Phone numbers are stored as text.
 - **Sort:** Next due, then priority (highest first), then task name, the same way the PDF sorts.
@@ -157,6 +159,18 @@ Nothing in either option is paid.
 - **Notes is the only column a buyer edits on My tasks.**
 - **My home:** Source "From your answers" or "Estimated from year built"; status by age only; a When to plan column; the "Replaced something?" note under the table.
 - **Formula check:** `formula-check.ts` now writes Service log rows instead of Last done, including Dapo's test (a filter check logged twice, and the mower service in May and October over two years), and checks Last done as well as Next due and Status. My home scenarios cover the exact boundary years and When to plan.
+
+## 4b. Log follow-up (Dapo, 2026-12-03)
+
+Column letters in §4 and earlier are as they were then; since this change every My tasks column from F on is one to the right (F2 in §3 is now G2, Z is AA, K is L).
+
+- **Tab order:** Start here, Service log, My tasks, My home, Emergency, Contractors. Every header line says whether the buyer fills the tab in or it fills itself in.
+- **Service log columns:** A Date, B Job, C What you found or did (optional, with a grey example in the first row), D Done by, E Pro's name, F Cost (currency), G Receipt, H Photo, I Notes. Hidden: J date as a number, K jobs list, L who did it (`IF(D2="A pro",IF(E2<>"",E2,"A pro"),D2)`).
+- **Pictures:** the header line says Insert > Image > Image in cell (Google) or Insert > Pictures > Place in Cell (Excel 365), one per cell, or a Drive/OneDrive folder link. It never suggests dragging, which floats the picture over the cells.
+- **My tasks:** Last done (E) reads `'Service log'!$J`; the new Last done by (F) is `INDEX('Service log'!$L:$L, the row of the latest matching entry)`. Functions: SUMPRODUCT, MAX, IF, ISNUMBER, INDEX, ROW, all in Excel 2016. Every column except Notes (J) is locked: Excel protection with no password; in Google, warning-only protected ranges.
+- **Start here:** four steps that follow the flow (check Your home, do a job, add a row to the Service log, see what's next on My tasks), then a short "Good to know".
+- **Google date test** (test copy, 2026-12-03): "2027-04-03" typed, "April 3 2027" typed, and a date picked from the calendar all show "Apr 3, 2027" and update Last done, Last done by, Next due and Status. Google keeps the date check as a strict date rule, so it rejects text and offers the picker. The error text is shown by Google as help text, so it reads "Enter a date, for example Apr 3, 2027 or 2027-04-03."
+- **Not checked here:** Excel desktop (no Excel on this Mac). Excel normally accepts both typed forms as dates; that is for Dapo's check.
 
 ## 5. What was built and checked (2026-12-02)
 

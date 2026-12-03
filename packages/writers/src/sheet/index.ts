@@ -10,26 +10,27 @@ export const FILLS = { red: 'F4C7C3', yellow: 'FCE8B2', green: 'B7E1CD' } as con
 const DARK = 'FF1F1F1F';
 const WALL = 'FFF1E6D3';
 const DATE = 'mmm d, yyyy';
-export const TABS = ['Start here', 'My tasks', 'My home', 'Emergency', 'Service log', 'Contractors'] as const;
+export const TABS = ['Start here', 'Service log', 'My tasks', 'My home', 'Emergency', 'Contractors'] as const;
 
 /**
  * Row 2 formulas from docs/worksheet-spec.md, verbatim; the writer moves them to each row (data starts on row 3, under the
- * tab's header line and column headings). Since Dapo's review of e0a31e9 the machine repeat rule sits in hidden column AA
- * (D shows How often in plain words), and Last done (E) is the latest Service log date for the task.
+ * tab's header line and column headings). The machine repeat rule sits in hidden column AB (D shows How often in plain
+ * words). Last done (E) is the latest Service log date for the task, and Last done by (F) comes from that same Service log row.
  */
 export const TASK_FORMULAS: Record<string, string> = {
-  E: `IF(SUMPRODUCT(MAX(('Service log'!$B$3:$B$2002=A2)*'Service log'!$H$3:$H$2002))=0,"",SUMPRODUCT(MAX(('Service log'!$B$3:$B$2002=A2)*'Service log'!$H$3:$H$2002)))`,
-  M: 'IF(LEFT(AA2,21)="Climate event, every ",VALUE(MID(AA2,22,FIND(" ",AA2,22)-22)),1)',
-  N: 'IF(E2="","",E2+IF(L2="",365*M2-183,45))',
-  O: 'IF(N2="","",IF(DATE(YEAR(N2),MONTH(K2),DAY(K2))>N2,DATE(YEAR(N2),MONTH(K2),DAY(K2)),DATE(YEAR(N2)+1,MONTH(K2),DAY(K2))))',
-  P: 'IF(OR(N2="",L2=""),"",IF(DATE(YEAR(N2),MONTH(L2),DAY(L2))>N2,DATE(YEAR(N2),MONTH(L2),DAY(L2)),DATE(YEAR(N2)+1,MONTH(L2),DAY(L2))))',
-  U: 'IF(OR(E2="",LEFT(AA2,10)<>"Seasonal, "),"",E2+VALUE(MID(AA2,17,FIND(" ",AA2,17)-17)))',
-  V: 'IF(U2="","",OR(IF(Q2<=R2,AND(MONTH(U2)*100+DAY(U2)>=Q2,MONTH(U2)*100+DAY(U2)<=R2),OR(MONTH(U2)*100+DAY(U2)>=Q2,MONTH(U2)*100+DAY(U2)<=R2)),AND(S2<>"",IF(S2<=T2,AND(MONTH(U2)*100+DAY(U2)>=S2,MONTH(U2)*100+DAY(U2)<=T2),OR(MONTH(U2)*100+DAY(U2)>=S2,MONTH(U2)*100+DAY(U2)<=T2)))))',
-  W: 'IF(U2="","",IF(DATE(YEAR(U2),INT(Q2/100),MOD(Q2,100))>U2,DATE(YEAR(U2),INT(Q2/100),MOD(Q2,100)),DATE(YEAR(U2)+1,INT(Q2/100),MOD(Q2,100))))',
-  X: 'IF(OR(U2="",S2=""),"",IF(DATE(YEAR(U2),INT(S2/100),MOD(S2,100))>U2,DATE(YEAR(U2),INT(S2/100),MOD(S2,100)),DATE(YEAR(U2)+1,INT(S2/100),MOD(S2,100))))',
-  Y: 'IF(Q2="","",OR(IF(Q2<=R2,AND(MONTH(TODAY())*100+DAY(TODAY())>=Q2,MONTH(TODAY())*100+DAY(TODAY())<=R2),OR(MONTH(TODAY())*100+DAY(TODAY())>=Q2,MONTH(TODAY())*100+DAY(TODAY())<=R2)),AND(S2<>"",IF(S2<=T2,AND(MONTH(TODAY())*100+DAY(TODAY())>=S2,MONTH(TODAY())*100+DAY(TODAY())<=T2),OR(MONTH(TODAY())*100+DAY(TODAY())>=S2,MONTH(TODAY())*100+DAY(TODAY())<=T2)))))',
-  F: 'IFERROR(IF(E2="",IF(Z2<>"",Z2,K2),IF(AA2="One time","",IF(LEFT(AA2,10)="Seasonal, ",IF(Q2="","Check last done or repeat rule",IF(V2,U2,IF(X2="",W2,MIN(W2,X2)))),IF(LEFT(AA2,6)="Every ",E2+VALUE(MID(AA2,7,FIND(" ",AA2,7)-7)),IF(P2="",O2,MIN(O2,P2)))))),"Check last done or repeat rule")',
-  G: 'IF(AND(AA2="One time",E2<>""),"Done",IF(NOT(ISNUMBER(F2)),"",IF(AND(LEFT(AA2,10)="Seasonal, ",Y2=FALSE),"Off season",IF(F2<TODAY(),"Overdue",IF(F2<=TODAY()+30,"Due soon",IF(E2<>"","Up to date","Not due yet"))))))',
+  E: `IF(SUMPRODUCT(MAX(('Service log'!$B$3:$B$2002=A2)*'Service log'!$J$3:$J$2002))=0,"",SUMPRODUCT(MAX(('Service log'!$B$3:$B$2002=A2)*'Service log'!$J$3:$J$2002)))`,
+  F: `IF(E2="","",INDEX('Service log'!$L:$L,SUMPRODUCT(MAX(('Service log'!$B$3:$B$2002=A2)*('Service log'!$J$3:$J$2002=E2)*ROW('Service log'!$B$3:$B$2002))))&"")`,
+  N: 'IF(LEFT(AB2,21)="Climate event, every ",VALUE(MID(AB2,22,FIND(" ",AB2,22)-22)),1)',
+  O: 'IF(E2="","",E2+IF(M2="",365*N2-183,45))',
+  P: 'IF(O2="","",IF(DATE(YEAR(O2),MONTH(L2),DAY(L2))>O2,DATE(YEAR(O2),MONTH(L2),DAY(L2)),DATE(YEAR(O2)+1,MONTH(L2),DAY(L2))))',
+  Q: 'IF(OR(O2="",M2=""),"",IF(DATE(YEAR(O2),MONTH(M2),DAY(M2))>O2,DATE(YEAR(O2),MONTH(M2),DAY(M2)),DATE(YEAR(O2)+1,MONTH(M2),DAY(M2))))',
+  V: 'IF(OR(E2="",LEFT(AB2,10)<>"Seasonal, "),"",E2+VALUE(MID(AB2,17,FIND(" ",AB2,17)-17)))',
+  W: 'IF(V2="","",OR(IF(R2<=S2,AND(MONTH(V2)*100+DAY(V2)>=R2,MONTH(V2)*100+DAY(V2)<=S2),OR(MONTH(V2)*100+DAY(V2)>=R2,MONTH(V2)*100+DAY(V2)<=S2)),AND(T2<>"",IF(T2<=U2,AND(MONTH(V2)*100+DAY(V2)>=T2,MONTH(V2)*100+DAY(V2)<=U2),OR(MONTH(V2)*100+DAY(V2)>=T2,MONTH(V2)*100+DAY(V2)<=U2)))))',
+  X: 'IF(V2="","",IF(DATE(YEAR(V2),INT(R2/100),MOD(R2,100))>V2,DATE(YEAR(V2),INT(R2/100),MOD(R2,100)),DATE(YEAR(V2)+1,INT(R2/100),MOD(R2,100))))',
+  Y: 'IF(OR(V2="",T2=""),"",IF(DATE(YEAR(V2),INT(T2/100),MOD(T2,100))>V2,DATE(YEAR(V2),INT(T2/100),MOD(T2,100)),DATE(YEAR(V2)+1,INT(T2/100),MOD(T2,100))))',
+  Z: 'IF(R2="","",OR(IF(R2<=S2,AND(MONTH(TODAY())*100+DAY(TODAY())>=R2,MONTH(TODAY())*100+DAY(TODAY())<=S2),OR(MONTH(TODAY())*100+DAY(TODAY())>=R2,MONTH(TODAY())*100+DAY(TODAY())<=S2)),AND(T2<>"",IF(T2<=U2,AND(MONTH(TODAY())*100+DAY(TODAY())>=T2,MONTH(TODAY())*100+DAY(TODAY())<=U2),OR(MONTH(TODAY())*100+DAY(TODAY())>=T2,MONTH(TODAY())*100+DAY(TODAY())<=U2)))))',
+  G: 'IFERROR(IF(E2="",IF(AA2<>"",AA2,L2),IF(AB2="One time","",IF(LEFT(AB2,10)="Seasonal, ",IF(R2="","Check last done or repeat rule",IF(W2,V2,IF(Y2="",X2,MIN(X2,Y2)))),IF(LEFT(AB2,6)="Every ",E2+VALUE(MID(AB2,7,FIND(" ",AB2,7)-7)),IF(Q2="",P2,MIN(P2,Q2)))))),"Check last done or repeat rule")',
+  H: 'IF(AND(AB2="One time",E2<>""),"Done",IF(NOT(ISNUMBER(G2)),"",IF(AND(LEFT(AB2,10)="Seasonal, ",Z2=FALSE),"Off season",IF(G2<TODAY(),"Overdue",IF(G2<=TODAY()+30,"Due soon",IF(E2<>"","Up to date","Not due yet"))))))',
 };
 /** My home row 2 formulas. Status by age only (Dapo 2026-12-03); When to plan works from the year installed. */
 export const HOME_FORMULAS: Record<string, string> = {
@@ -38,12 +39,20 @@ export const HOME_FORMULAS: Record<string, string> = {
   F: 'IF(L2="","No typical life on record. Ask a pro at your next service.",IF(D2="","",IF(AND(M2<>"",D2>M2),"Plan to replace",IF(D2>=L2,"Watch","OK"))))',
   G: 'IF(OR(B2="",L2=""),"",IF(M2="","OK until "&(B2+L2)&" · Watch from "&(B2+L2),"OK until "&(B2+L2)&" · Watch "&(B2+L2)&"–"&(B2+M2)&" · Replace after "&(B2+M2)))',
 };
-/** Service log helper (hidden H): the date as a number, 0 when the cell is blank or holds text, so Last done never breaks. */
-export const LOG_FORMULAS: Record<string, string> = { H: 'IF(ISNUMBER(A2),A2,0)' };
+/** Service log helpers: J, the date as a number (0 when blank or text, so Last done never breaks); L, who did the job. */
+export const LOG_FORMULAS: Record<string, string> = {
+  J: 'IF(ISNUMBER(A2),A2,0)',
+  // Who did it, for My tasks' Last done by: the pro's name if there is one, else "Me (DIY)" or "A pro".
+  L: 'IF(D2="A pro",IF(E2<>"",E2,"A pro"),D2)',
+};
 /** Service log rows with the drop-down, formats and unlocked cells (Dapo: at least 2,000). */
 export const LOG_ROWS = 2000;
 /** The last choice in the Service log's Job list. */
 export const OTHER_JOB = 'Other repair or replacement';
+/** Done by choices on the Service log. */
+export const DONE_BY = ['Me (DIY)', 'A pro'] as const;
+/** The grey example in the first Service log row. */
+export const LOG_EXAMPLE = 'Filter was dirty, replaced it, 16x25x1';
 
 /** The buyer-facing name of the workbook (Dapo 2026-12-02), used as its title and file name. */
 export const LOG_TITLE = 'Home maintenance log';
@@ -51,23 +60,27 @@ export const LOG_FILE = 'home-maintenance-log.xlsx';
 
 /** One line at the top of every tab: what it's for and when to use it (Dapo's review of e0a31e9). */
 export const TAB_LINES: Record<typeof TABS[number], string> = {
-  'Start here': 'Start here. Your home, how this log works, and where to find things.',
-  'My tasks': 'Every job in your plan, once. When you finish one, add it to your Service log. Last done, Next due and Status update by themselves.',
-  'My home': 'Your big systems and when to plan for replacements. Change the year installed when you replace something.',
+  'Start here': 'Start here. Check your home details, then see how this log works. This tab fills itself in.',
+  'Service log': "Write down every job you do here, one row each. This is your home's record. Your next due dates update from it. Add a picture straight into the cell: in Google Sheets, Insert > Image > Image in cell; in Excel 365, Insert > Pictures > Place in Cell. One picture per cell. For more than one, put them in a folder for that job in Google Drive or OneDrive and paste the folder's link.",
+  'My tasks': "Filled in for you from your plan. You don't need to type anything here except Notes. Last done, Next due and Status update by themselves when you add a row to the Service log. Please don't type over them.",
+  'My home': 'Filled in for you from your answers. When you replace something, change the year installed, and add the make, model and serial if you like. The rest updates by itself.',
   Emergency: 'Use this page in an emergency. Fill in where everything is now, print it, and keep it by your main water shutoff.',
-  'Service log': "Write down every job you do here, one row each. Keep a 'Home records' folder in Google Drive or OneDrive. Upload the receipt or photo, copy its share link and paste it here. Or insert it straight into the cell: Google Sheets: Insert > Image > Image in cell. Excel 365: Insert > Pictures > Place in Cell.",
-  Contractors: 'The people you call. Add them once, and their names and numbers show up on your Emergency tab.',
+  Contractors: "You fill this in. Add the people you call once. Their names and numbers show up on your Emergency tab and in the Service log's Pro's name list.",
 };
 
 const HOW_TO = [
-  'My tasks lists every job in your plan once, with when it\'s due.',
-  'When you do a job, add a row to the Service log: the date, the job (pick it from the list) and what was done. Last done, Next due and Status on My tasks update by themselves.',
+  'Check the details under Your home, above.',
+  'Do a job. My tasks lists every job in your plan, with when it\'s due.',
+  'Add a row to the Service log: the date, the job (pick it from the list) and who did it.',
+  'See what\'s next on My tasks. Last done, Next due and Status update by themselves.',
+];
+/** Short notes under the four steps. */
+const GOOD_TO_KNOW = [
   'Red is overdue, yellow is due within 30 days, green is done or up to date.',
-  'On My tasks you can only change Notes. The other columns are worked out for you.',
-  'To re-sort, use the filter button on the Next due heading. In Excel, first choose Review > Unprotect Sheet (no password).',
+  'To re-sort My tasks, use the filter button on the Next due heading. In Excel, first choose Review > Unprotect Sheet (no password).',
   'On My home, change the year installed when you replace something, and the status resets.',
   'Fill in the Emergency tab and print it. Keep it by your main water shutoff.',
-  'Add your contractors once. Their names and numbers show up on the Emergency tab.',
+  'Add your contractors once. They show up on the Emergency tab and in the Service log.',
 ];
 const HOME_TYPE: Record<string, string> = { detached: 'Detached', townhouse: 'Townhouse', condo: 'Condo', mobile: 'Mobile home' };
 const YEAR_BUILT: Record<string, string> = {
@@ -166,6 +179,10 @@ function startHere(ws: ExcelJS.Worksheet, plan: Plan) {
   ws.getRow(r).font = { bold: true };
   HOW_TO.forEach((line, i) => { r++; ws.getCell(r, 1).value = i + 1; ws.getCell(r, 1).alignment = { horizontal: 'left', vertical: 'top' }; ws.getCell(r, 2).value = line; ws.getCell(r, 2).alignment = { wrapText: true, vertical: 'top' }; });
   r += 2;
+  ws.getRow(r).values = ['Good to know', ''];
+  ws.getRow(r).font = { bold: true };
+  GOOD_TO_KNOW.forEach((line) => { r++; ws.getCell(r, 2).value = line; ws.getCell(r, 2).alignment = { wrapText: true, vertical: 'top' }; });
+  r += 2;
   const grey = { size: 9, color: { argb: 'FF6B6B6B' } };
   for (const c of plan.credits) {
     ws.getCell(r, 1).value = c.text.replace(/ \(https?:[^)]+\)/g, '');
@@ -183,12 +200,12 @@ function startHere(ws: ExcelJS.Worksheet, plan: Plan) {
 
 // ---------- My tasks ----------
 function myTasks(ws: ExcelJS.Worksheet, plan: Plan, today: string) {
-  const heads = ['Task', 'Part of home', 'Due month', 'How often', 'Last done', 'Next due', 'Status', 'Task page', 'Notes',
+  const heads = ['Task', 'Part of home', 'Due month', 'How often', 'Last done', 'Last done by', 'Next due', 'Status', 'Task page', 'Notes',
     'Task ID', 'Plan date 1', 'Plan date 2', 'Years', 'Count from', 'Candidate 1', 'Candidate 2', 'Season 1 start', 'Season 1 end',
     'Season 2 start', 'Season 2 end', 'Seasonal count', 'Count in season', 'Next start 1', 'Next start 2', 'Today in season',
     'Catch-up date', 'Repeat rule'];
-  tabLine(ws, 'My tasks', 9);
-  header(ws, heads, [44, 20, 24, 34, 14, 16, 14, 10, 30, ...Array(18).fill(14)]);
+  tabLine(ws, 'My tasks', 10, 48);
+  header(ws, heads, [44, 20, 24, 34, 14, 18, 16, 14, 10, 30, ...Array(18).fill(14)]);
   const tasks = sortTasks(plan.tasks);
   const anyUrl = tasks.some((t) => t.task_url);
   const todayD = utc(today);
@@ -197,11 +214,11 @@ function myTasks(ws: ExcelJS.Worksheet, plan: Plan, today: string) {
     const set = (c: string, v: ExcelJS.CellValue) => { ws.getCell(`${c}${r}`).value = v; };
     const [w1, w2] = t.season_windows;
     set('A', t.title); set('B', t.category_label); set('C', t.due_month_label); set('D', t.how_often);
-    set('H', t.task_url ? { formula: `HYPERLINK("${t.task_url}","Open")`, result: 'Open' } : null);
-    set('J', t.id); set('K', utc(t.plan_dates[0])); set('L', t.plan_dates[1] ? utc(t.plan_dates[1]) : null);
-    set('Q', mmdd(w1?.start)); set('R', mmdd(w1?.end)); set('S', mmdd(w2?.start)); set('T', mmdd(w2?.end));
-    set('Z', t.catch_up_date ? utc(t.catch_up_date) : null);
-    set('AA', t.repeat_rule);
+    set('I', t.task_url ? { formula: `HYPERLINK("${t.task_url}","Open")`, result: 'Open' } : null);
+    set('K', t.id); set('L', utc(t.plan_dates[0])); set('M', t.plan_dates[1] ? utc(t.plan_dates[1]) : null);
+    set('R', mmdd(w1?.start)); set('S', mmdd(w1?.end)); set('T', mmdd(w2?.start)); set('U', mmdd(w2?.end));
+    set('AA', t.catch_up_date ? utc(t.catch_up_date) : null);
+    set('AB', t.repeat_rule);
     // Cached results for the state at build (empty Service log); Excel recalculates on open, Google on import.
     const nextDue = utc(t.catch_up_date ?? t.plan_dates[0]);
     const seasonal = t.repeat_rule.startsWith('Seasonal, ');
@@ -209,20 +226,20 @@ function myTasks(ws: ExcelJS.Worksheet, plan: Plan, today: string) {
     const years = /^Climate event, every (\d+) /.exec(t.repeat_rule);
     const days = (nextDue.getTime() - todayD.getTime()) / 864e5;
     const status = seasonal && todayIn === false ? 'Off season' : days < 0 ? 'Overdue' : days <= 30 ? 'Due soon' : 'Not due yet';
-    const results: Record<string, ExcelJS.CellValue> = { M: years ? Number(years[1]) : 1, F: nextDue, G: status, Y: todayIn };
+    const results: Record<string, ExcelJS.CellValue> = { N: years ? Number(years[1]) : 1, G: nextDue, H: status, Z: todayIn };
     for (const [c, f] of Object.entries(TASK_FORMULAS)) set(c, { formula: atRow(f, r), result: (results[c] ?? '') as never });
-    for (const c of ['E', 'F', 'K', 'L', 'N', 'O', 'P', 'U', 'W', 'X', 'Z']) ws.getCell(`${c}${r}`).numFmt = DATE;
-    unlock(ws.getCell(`I${r}`));   // Notes is the only column a buyer edits here (Dapo's review of e0a31e9)
-    ['A', 'D', 'I'].forEach((c) => { ws.getCell(`${c}${r}`).alignment = { wrapText: true, vertical: 'top' }; });
+    for (const c of ['E', 'G', 'L', 'M', 'O', 'P', 'Q', 'V', 'X', 'Y', 'AA']) ws.getCell(`${c}${r}`).numFmt = DATE;
+    unlock(ws.getCell(`J${r}`));   // Notes is the only column a buyer edits here (Dapo, 2026-12-03)
+    ['A', 'D', 'J'].forEach((c) => { ws.getCell(`${c}${r}`).alignment = { wrapText: true, vertical: 'top' }; });
   });
   const last = tasks.length + FIRST - 1;
   ws.addConditionalFormatting({
-    ref: `G${FIRST}:G${last}`,
-    rules: [rule(`$G${FIRST}="Overdue"`, FILLS.red, 1), rule(`$G${FIRST}="Due soon"`, FILLS.yellow, 2), rule(`OR($G${FIRST}="Done",$G${FIRST}="Up to date")`, FILLS.green, 3)],
+    ref: `H${FIRST}:H${last}`,
+    rules: [rule(`$H${FIRST}="Overdue"`, FILLS.red, 1), rule(`$H${FIRST}="Due soon"`, FILLS.yellow, 2), rule(`OR($H${FIRST}="Done",$H${FIRST}="Up to date")`, FILLS.green, 3)],
   });
-  ws.autoFilter = `A2:I${last}`;
-  for (let c = col('J'); c <= col('AA'); c++) ws.getColumn(c).hidden = true;
-  ws.getColumn('H').hidden = !anyUrl;
+  ws.autoFilter = `A2:J${last}`;
+  for (let c = col('K'); c <= col('AB'); c++) ws.getColumn(c).hidden = true;
+  ws.getColumn('I').hidden = !anyUrl;
 }
 
 // ---------- My home ----------
@@ -309,31 +326,47 @@ function emergency(ws: ExcelJS.Worksheet, plan: Plan) {
 }
 
 // ---------- Service log ----------
-// The one place buyers record work (Dapo's review of e0a31e9). My tasks' Last done reads the latest date for each job from here.
+// The one place buyers record work, and the tab they use most (Dapo, 2026-12-03). My tasks' Last done and Last done by read it.
 function serviceLog(ws: ExcelJS.Worksheet, plan: Plan) {
-  tabLine(ws, 'Service log', 7, 64);
-  header(ws, ['Date', 'Job', 'What was done', 'Who did it', plan.units.currency_label, 'Receipt or photo link', 'Notes', 'Date as number', 'Jobs'],
-    [14, 40, 40, 22, 14, 36, 30, 6, 30]);
-  // Hidden list for the Job drop-down (I): every task in the plan, in My tasks order, then "Other repair or replacement".
-  // A range, not a typed-in list: Excel caps typed-in lists at 255 characters.
+  tabLine(ws, 'Service log', 9, 64);
+  header(ws, ['Date', 'Job', 'What you found or did (optional)', 'Done by', "Pro's name", plan.units.currency_label, 'Receipt', 'Photo', 'Notes',
+    'Date as number', 'Jobs', 'Who did it'], [14, 40, 40, 12, 22, 12, 16, 16, 26, 6, 30, 16]);
+  // Hidden list for the Job drop-down (K): every task in the plan, exactly as named on My tasks and in the same order,
+  // then "Other repair or replacement". A range, not a typed-in list: Excel caps typed-in lists at 255 characters.
   const jobs = [...sortTasks(plan.tasks).map((t) => t.title), OTHER_JOB];
-  jobs.forEach((j, i) => { ws.getCell(i + FIRST, 9).value = j; });
+  jobs.forEach((j, i) => { ws.getCell(i + FIRST, 11).value = j; });
   for (let r = FIRST; r <= LAST_LOG; r++) {
-    for (let c = 1; c <= 7; c++) unlock(ws.getCell(r, c));
+    for (let c = 1; c <= 9; c++) unlock(ws.getCell(r, c));
     ws.getCell(r, 1).numFmt = DATE;
-    ws.getCell(r, 5).numFmt = '$#,##0.00';
-    ws.getCell(r, 8).value = { formula: atRow(LOG_FORMULAS.H, r), result: 0 };
+    ws.getCell(r, 6).numFmt = '$#,##0.00';
+    ws.getCell(r, 10).value = { formula: atRow(LOG_FORMULAS.J, r), result: 0 };
+    ws.getCell(r, 12).value = { formula: atRow(LOG_FORMULAS.L, r), result: '' };
   }
+  // The grey example in the first row: the buyer types over it.
+  const ex = ws.getCell(FIRST, 3);
+  ex.value = LOG_EXAMPLE;
+  ex.font = { italic: true, color: { argb: 'FF9AA0A6' } };
+  // Dates only: Google shows its date picker on a date-checked cell; Excel rejects anything that isn't a real date.
   dv(ws).add(`A${FIRST}:A${LAST_LOG}`, {
-    type: 'date', operator: 'greaterThan', allowBlank: true, showErrorMessage: true, errorStyle: 'warning',
-    error: 'Type the date you did it, for example Apr 12, 2027.', formulae: [new Date(Date.UTC(2000, 0, 1))],
+    type: 'date', operator: 'greaterThan', allowBlank: true, showErrorMessage: true, errorStyle: 'stop',
+    // Google shows this text as help on the cell, Excel as the message when it rejects an entry, so it reads well as both.
+    error: 'Enter a date, for example Apr 3, 2027 or 2027-04-03.', formulae: [new Date(Date.UTC(2000, 0, 1))],
   });
   dv(ws).add(`B${FIRST}:B${LAST_LOG}`, {
     type: 'list', allowBlank: true, showErrorMessage: true, errorStyle: 'warning', error: 'Pick the job from the list, or Other repair or replacement.',
-    formulae: [`$I$${FIRST}:$I$${FIRST + jobs.length - 1}`],
+    formulae: [`$K$${FIRST}:$K$${FIRST + jobs.length - 1}`],
   });
-  ws.autoFilter = `A2:G${LAST_LOG}`;
-  ws.getColumn(8).hidden = true; ws.getColumn(9).hidden = true;
+  dv(ws).add(`D${FIRST}:D${LAST_LOG}`, {
+    type: 'list', allowBlank: true, showErrorMessage: true, errorStyle: 'warning', error: 'Pick Me (DIY) or A pro.',
+    formulae: [`"${DONE_BY.join(',')}"`],
+  });
+  // Pro's name: the names on Contractors, and the buyer can still type another.
+  dv(ws).add(`E${FIRST}:E${LAST_LOG}`, {
+    type: 'list', allowBlank: true, showErrorMessage: false, errorStyle: 'information',
+    formulae: [`Contractors!$B$${FIRST}:$B$${FIRST + 11}`],
+  });
+  ws.autoFilter = `A2:I${LAST_LOG}`;
+  for (const c of [10, 11, 12]) ws.getColumn(c).hidden = true;
 }
 
 // ---------- Contractors ----------

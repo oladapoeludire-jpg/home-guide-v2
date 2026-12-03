@@ -8,7 +8,8 @@
    "K": "2027-01-09",
    "F": "2027-01-09",
    "G": "Up to date",
-   "Eexp": "2025-12-20"
+   "Eexp": "2025-12-20",
+   "Fexp": "Me (DIY)"
   },
   {
    "name": "Feb 29 plan date rolls to Mar 1 in other years",
@@ -17,7 +18,8 @@
    "K": "2028-02-29",
    "F": "2027-03-01",
    "G": "Up to date",
-   "Eexp": "2026-03-15"
+   "Eexp": "2026-03-15",
+   "Fexp": "Me (DIY)"
   },
   {
    "name": "Every 30 days, done 40 days ago: overdue",
@@ -26,7 +28,8 @@
    "K": "2026-12-08",
    "F": "2026-11-23",
    "G": "Overdue",
-   "Eexp": "2026-10-24"
+   "Eexp": "2026-10-24",
+   "Fexp": "Me (DIY)"
   },
   {
    "name": "Every 365 days, done 350 days ago: due soon",
@@ -35,16 +38,24 @@
    "K": "2026-12-08",
    "F": "2026-12-18",
    "G": "Due soon",
-   "Eexp": "2025-12-18"
+   "Eexp": "2025-12-18",
+   "Fexp": "Me (DIY)"
   },
   {
-   "name": "Every 90 days, done today: up to date",
+   "name": "Every 90 days, done today by a pro with no name given: up to date, Last done by A pro",
    "D": "Every 90 days",
    "E": "2026-12-03",
+   "by": [
+    [
+     "A pro",
+     ""
+    ]
+   ],
    "K": "2026-12-08",
    "F": "2027-03-03",
    "G": "Up to date",
-   "Eexp": "2026-12-03"
+   "Eexp": "2026-12-03",
+   "Fexp": "A pro"
   },
   {
    "name": "One time, done: blank next due, Done",
@@ -53,7 +64,8 @@
    "K": "2026-11-30",
    "F": "",
    "G": "Done",
-   "Eexp": "2026-11-30"
+   "Eexp": "2026-11-30",
+   "Fexp": "Me (DIY)"
   },
   {
    "name": "One time, not done, 60 days away: not due yet",
@@ -61,7 +73,8 @@
    "K": "2027-02-01",
    "F": "2027-02-01",
    "G": "Not due yet",
-   "Eexp": ""
+   "Eexp": "",
+   "Fexp": ""
   },
   {
    "name": "One time, not done, 10 days away: due soon",
@@ -69,7 +82,8 @@
    "K": "2026-12-13",
    "F": "2026-12-13",
    "G": "Due soon",
-   "Eexp": ""
+   "Eexp": "",
+   "Fexp": ""
   },
   {
    "name": "Twice a year: next date is the nearer of the two, 45 days or more after last done",
@@ -79,7 +93,8 @@
    "L": "2027-09-04",
    "F": "2026-09-04",
    "G": "Overdue",
-   "Eexp": "2026-04-10"
+   "Eexp": "2026-04-10",
+   "Fexp": "Me (DIY)"
   },
   {
    "name": "Every 3 years: done 2025-06-21, next is the plan date in 2028",
@@ -88,7 +103,8 @@
    "K": "2027-06-19",
    "F": "2028-06-19",
    "G": "Up to date",
-   "Eexp": "2025-06-21"
+   "Eexp": "2025-06-21",
+   "Fexp": "Me (DIY)"
   },
   {
    "name": "Seasonal, window across New Year (Oct 1 to Apr 30): count lands in May, jumps to Oct 1",
@@ -103,7 +119,8 @@
    ],
    "F": "2026-10-01",
    "G": "Overdue",
-   "Eexp": "2026-04-20"
+   "Eexp": "2026-04-20",
+   "Fexp": "Me (DIY)"
   },
   {
    "name": "Seasonal, two windows (Calgary): count lands in the June gap, jumps to Jun 17",
@@ -122,7 +139,8 @@
    ],
    "F": "2026-06-17",
    "G": "Overdue",
-   "Eexp": "2026-05-10"
+   "Eexp": "2026-05-10",
+   "Fexp": "Me (DIY)"
   },
   {
    "name": "Seasonal, count stays inside the window",
@@ -137,7 +155,8 @@
    ],
    "F": "2026-12-23",
    "G": "Due soon",
-   "Eexp": "2026-11-23"
+   "Eexp": "2026-11-23",
+   "Fexp": "Me (DIY)"
   },
   {
    "name": "Seasonal, today outside every window: Off season",
@@ -152,7 +171,8 @@
    ],
    "F": "2027-01-12",
    "G": "Off season",
-   "Eexp": "2026-05-17"
+   "Eexp": "2026-05-17",
+   "Fexp": "Me (DIY)"
   },
   {
    "name": "Text typed in the Service log date is ignored: Last done stays blank, next due is the plan date",
@@ -161,22 +181,34 @@
    "K": "2026-12-08",
    "F": "2026-12-08",
    "G": "Due soon",
-   "Eexp": ""
+   "Eexp": "",
+   "Fexp": ""
   },
   {
-   "name": "Filter check logged twice: Last done is the later date",
+   "name": "Filter check logged twice (a pro, then me): Last done is the later date, Last done by Me (DIY)",
    "D": "Every 30 days",
    "log": [
     "2026-10-14",
     "2026-11-13"
    ],
+   "by": [
+    [
+     "A pro",
+     "Bow Valley Heating"
+    ],
+    [
+     "Me (DIY)",
+     ""
+    ]
+   ],
    "K": "2026-12-08",
    "F": "2026-12-13",
    "G": "Due soon",
-   "Eexp": "2026-11-13"
+   "Eexp": "2026-11-13",
+   "Fexp": "Me (DIY)"
   },
   {
-   "name": "Mower service logged May and October over two years: Last done is the latest October",
+   "name": "Mower service logged May and October over two years: Last done is the latest October, by the named pro",
    "D": "Climate event",
    "log": [
     "2025-05-17",
@@ -184,10 +216,29 @@
     "2026-05-16",
     "2026-10-17"
    ],
+   "by": [
+    [
+     "Me (DIY)",
+     ""
+    ],
+    [
+     "A pro",
+     "Small Engine Shop"
+    ],
+    [
+     "Me (DIY)",
+     ""
+    ],
+    [
+     "A pro",
+     "Small Engine Shop"
+    ]
+   ],
    "K": "2027-05-15",
    "F": "2027-05-15",
    "G": "Up to date",
-   "Eexp": "2026-10-17"
+   "Eexp": "2026-10-17",
+   "Fexp": "Small Engine Shop"
   },
   {
    "name": "Seasonal rule on a row with no season window (spec says: Check last done or repeat rule)",
@@ -196,7 +247,8 @@
    "K": "2026-12-08",
    "F": "Check last done or repeat rule",
    "G": "",
-   "Eexp": "2026-11-28"
+   "Eexp": "2026-11-28",
+   "Fexp": "Me (DIY)"
   },
   {
    "name": "Catch-up date, not done yet: next due is the catch-up date",
@@ -205,7 +257,8 @@
    "Z": "2026-11-29",
    "F": "2026-11-29",
    "G": "Overdue",
-   "Eexp": ""
+   "Eexp": "",
+   "Fexp": ""
   },
   {
    "name": "Catch-up done: back to the usual Feb 5, half a year or more later",
@@ -215,7 +268,8 @@
    "Z": "2026-11-29",
    "F": "2028-02-05",
    "G": "Up to date",
-   "Eexp": "2026-11-29"
+   "Eexp": "2026-11-29",
+   "Fexp": "Me (DIY)"
   }
  ],
  "home": [

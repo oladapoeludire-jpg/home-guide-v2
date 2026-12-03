@@ -59,16 +59,18 @@ Each column says which field fills it, with a status tag:
 
 **Labels.** Plain English and sentence case, with no codes or field names visible. Each tab freezes its header rows and puts a filter on the column headings.
 
+**Tab order (Dapo, 2026-12-03):** Start here, Service log, My tasks, My home, Emergency, Contractors. The Service log comes second because it's the only tab buyers use regularly; the header line on every tab says whether the buyer fills it in or it fills itself in.
+
 **Layout on every tab (Dapo's review of e0a31e9).** Row 1 is a one-line header that says what the tab is for and when to use it, in bold and merged across the tab. Row 2 holds the column headings. Data starts on row 3. Rows 1 and 2 stay frozen (only row 1 on Start here, which has no column headings). The formulas below are written for row 2, as before; the writer moves each one to its row.
 
 | Tab | Header line (row 1) |
 |---|---|
-| Start here | Start here. Your home, how this log works, and where to find things. |
-| My tasks | Every job in your plan, once. When you finish one, add it to your Service log. Last done, Next due and Status update by themselves. |
-| My home | Your big systems and when to plan for replacements. Change the year installed when you replace something. |
+| Start here | Start here. Check your home details, then see how this log works. This tab fills itself in. |
+| Service log | Write down every job you do here, one row each. This is your home's record. Your next due dates update from it. Add a picture straight into the cell: in Google Sheets, Insert > Image > Image in cell; in Excel 365, Insert > Pictures > Place in Cell. One picture per cell. For more than one, put them in a folder for that job in Google Drive or OneDrive and paste the folder's link. |
+| My tasks | Filled in for you from your plan. You don't need to type anything here except Notes. Last done, Next due and Status update by themselves when you add a row to the Service log. Please don't type over them. |
+| My home | Filled in for you from your answers. When you replace something, change the year installed, and add the make, model and serial if you like. The rest updates by itself. |
 | Emergency | Use this page in an emergency. Fill in where everything is now, print it, and keep it by your main water shutoff. |
-| Service log | Write down every job you do here, one row each. Keep a 'Home records' folder in Google Drive or OneDrive. Upload the receipt or photo, copy its share link and paste it here. Or insert it straight into the cell: Google Sheets: Insert > Image > Image in cell. Excel 365: Insert > Pictures > Place in Cell. |
-| Contractors | The people you call. Add them once, and their names and numbers show up on your Emergency tab. |
+| Contractors | You fill this in. Add the people you call once. Their names and numbers show up on your Emergency tab and in the Service log's Pro's name list. |
 
 **Colours.** Status cells are coloured by conditional formatting on the status text, not by the formula. That makes both apps show the same colours. Fill colours: red `#F4C7C3`, yellow `#FCE8B2`, green `#B7E1CD`, with dark text.
 
@@ -78,15 +80,13 @@ Each column says which field fills it, with a status tag:
 
 **Order (Dapo's review of e0a31e9):** the header line, then **Your home**, then **How to use your home maintenance log**, then the credits at the bottom in small grey text.
 
-**How to use your home maintenance log** (short, fixed text; rewritten 2026-12-03 for the Service log way of working):
-1. My tasks lists every job in your plan once, with when it's due.
-2. When you do a job, add a row to the Service log: the date, the job (pick it from the list) and what was done. Last done, Next due and Status on My tasks update by themselves.
-3. Red is overdue, yellow is due within 30 days, green is done or up to date.
-4. On My tasks you can only change Notes. The other columns are worked out for you.
-5. To re-sort, use the filter button on the Next due heading. In Excel, first choose Review > Unprotect Sheet (no password).
-6. On My home, change the year installed when you replace something, and the status resets.
-7. Fill in the Emergency tab and print it. Keep it by your main water shutoff.
-8. Add your contractors once. Their names and numbers show up on the Emergency tab.
+**How to use your home maintenance log** (four steps that follow the flow, Dapo 2026-12-03):
+1. Check the details under Your home, above.
+2. Do a job. My tasks lists every job in your plan, with when it's due.
+3. Add a row to the Service log: the date, the job (pick it from the list) and who did it.
+4. See what's next on My tasks. Last done, Next due and Status update by themselves.
+
+**Good to know** (short notes under the steps): the colours; re-sorting (and Excel's Review > Unprotect Sheet, no password); changing the year installed on My home; filling in and printing the Emergency tab; adding contractors once.
 
 **Credits** (foot of the tab, small grey text): the GeoNames credit above.
 
@@ -101,7 +101,30 @@ Each column says which field fills it, with a status tag:
 
 ---
 
-## Tab 2: My tasks
+## Tab 2: Service log
+
+The one place buyers record work, and the only tab they use regularly (Dapo, 2026-12-03). Empty at build, with 2,000 rows (rows 3 to 2002) that carry the drop-downs, the formats and unlocked cells. Every visible column is buyer-edited.
+
+| Col | Heading | Format |
+|---|---|---|
+| A | Date | dates only. Date validation (after Jan 1, 2000) gives Google Sheets its date picker; in Excel it's a stop, so anything that isn't a real date is rejected. Every date shows as `mmm d, yyyy` ("Mar 6, 2027") however it was typed, so day and month can't be mixed up. |
+| B | Job | drop-down, warning only: every job on My tasks with exactly the same names, in the same order, then "Other repair or replacement". The exact match feeds Last done (tested for all five golden plans). The list is a hidden range (column K), because Excel caps a typed-in list at 255 characters. Task titles are unique within a plan (tested). |
+| C | What you found or did (optional) | text; the first row holds a grey example, "Filter was dirty, replaced it, 16x25x1", which the buyer types over |
+| D | Done by | drop-down, warning only: "Me (DIY)" or "A pro" |
+| E | Pro's name | optional; a drop-down from the names on Contractors (B3:B14), with typing allowed |
+| F | Cost (CAD) / Cost (USD) | `$#,##0.00`; heading from `country` **[new]** |
+| G | Receipt | a picture in the cell, or a link |
+| H | Photo | a picture in the cell, or a link |
+| I | Notes | text |
+| J | (hidden) Date as number | `J2  =IF(ISNUMBER(A2),A2,0)` (row 2 form; one per row) |
+| K | (hidden) Jobs | the list for the Job drop-down |
+| L | (hidden) Who did it | `L2  =IF(D2="A pro",IF(E2<>"",E2,"A pro"),D2)`, read by My tasks' Last done by |
+
+**Pictures:** the header line says to add a picture straight into the cell (Google Sheets: Insert > Image > Image in cell; Excel 365: Insert > Pictures > Place in Cell), one per cell, and to use a Drive or OneDrive folder link for more than one. It never suggests dragging a picture onto the sheet, which floats it over the cells instead of putting it in one.
+
+---
+
+## Tab 3: My tasks
 
 One row per task the plan selected, never repeated by month. Rows are sorted by **Next due** when the file is built, then by priority (highest first), then by task name.
 
@@ -115,31 +138,32 @@ One row per task the plan selected, never repeated by month. Rows are sorted by 
 | B | Part of home | no | text | `category` **[v2]**, shown as its label ("Heating & cooling" and so on). The label map exists only as `data/schema.json` `categories` **[old]**. |
 | C | Due month | no | text from the plan, e.g. "April", "April and October", "Monthly, October to April" | months of the plan's scheduled dates: `Task.slots` / `Task.months` **[old]**. The label is `due_month_label` **[new]**. |
 | D | How often | no (locked, no drop-down) | plain words, e.g. "Every month", "Yearly, around snowmelt (mid-April)", "Every 3 years", "Once" | `how_often` **[plan 1.4.0]**, see [How often](#how-often) |
-| E | Last done | no | formula: the latest Service log date for this job, blank if none | Service log columns B and H |
-| F | Next due | no | formula | uses K–Y |
-| G | Status | no | formula | uses D, E, F |
-| H | Task page | no | `=HYPERLINK(url,"Open")` | `task_url` **[new]**. Hidden until task pages exist (decided); the writer shows it once `task_url` is filled in. |
-| I | Notes | **yes** (the only column a buyer edits on this tab) | blank at build | — |
-| J | (hidden) Task ID | no | text | `id` **[v2]** |
-| K | (hidden) Plan date 1 | no | date | the plan's first upcoming date for this task: `Occurrence.date` / `Task.once_date` **[old]** |
-| L | (hidden) Plan date 2 | no | date or blank | second date for twice-yearly tasks (a second `Occurrence.date` **[old]**) |
-| M | (hidden) Years | no | formula | years between climate-event repeats |
-| N | (hidden) Count from | no | formula | last done plus a gap, see below |
-| O | (hidden) Candidate 1 | no | formula | |
-| P | (hidden) Candidate 2 | no | formula | |
-| Q | (hidden) Season 1 start | no | number, month and day as MMDD (e.g. 1001) | seasonal tasks only: `season_windows` **[new]**, from the climate lookup dates `heating_season_start`, `cooling_season_start`, `humid_season_start` **[v2]** |
-| R | (hidden) Season 1 end | no | number, MMDD (e.g. 430) | `heating_season_end`, `cooling_season_end` **[v2]**. The humid season has no end date in the lookup; the old engine used 4 months from the start and fell back to the cooling season when there was no humid season **[old]**. |
-| S | (hidden) Season 2 start | no | MMDD or blank | a second window, for a task with two seasons (hvac-filter-check: heating, plus cooling when there's central AC or a heat pump) |
-| T | (hidden) Season 2 end | no | MMDD or blank | |
-| U | (hidden) Seasonal count | no | formula | last done + N, for seasonal rules |
-| V | (hidden) Count in season | no | formula | TRUE if U falls inside a window |
-| W | (hidden) Next start 1 | no | formula | next start of window 1 after U |
-| X | (hidden) Next start 2 | no | formula | next start of window 2 after U |
-| Y | (hidden) Today in season | no | formula | TRUE if today falls inside a window |
-| Z | (hidden) Catch-up date | no | date or blank | `catch_up_date`; used for Next due only while Last done is blank |
-| AA | (hidden) Repeat rule | no | text, see [Repeat rules](#repeat-rules) | `repeat_rule`, from `frequency`, `every_years`, `timing` **[v2]**. It was the buyer-facing column D until 2026-12-03. |
+| E | Last done | no (locked) | formula: the latest Service log date for this job, blank if none | Service log columns B and J |
+| F | Last done by | no (locked) | formula: "Me (DIY)", the pro's name, or "A pro", from the same Service log row as Last done | Service log column L |
+| G | Next due | no | formula | uses L–AA |
+| H | Status | no | formula | uses E, G and the repeat rule (AB) |
+| I | Task page | no | `=HYPERLINK(url,"Open")` | `task_url` **[new]**. Hidden until task pages exist (decided); the writer shows it once `task_url` is filled in. |
+| J | Notes | **yes** (the only column a buyer edits on this tab) | blank at build | — |
+| K | (hidden) Task ID | no | text | `id` **[v2]** |
+| L | (hidden) Plan date 1 | no | date | the plan's first upcoming date for this task: `Occurrence.date` / `Task.once_date` **[old]** |
+| M | (hidden) Plan date 2 | no | date or blank | second date for twice-yearly tasks (a second `Occurrence.date` **[old]**) |
+| N | (hidden) Years | no | formula | years between climate-event repeats |
+| O | (hidden) Count from | no | formula | last done plus a gap, see below |
+| P | (hidden) Candidate 1 | no | formula | |
+| Q | (hidden) Candidate 2 | no | formula | |
+| R | (hidden) Season 1 start | no | number, month and day as MMDD (e.g. 1001) | seasonal tasks only: `season_windows` **[new]**, from the climate lookup dates `heating_season_start`, `cooling_season_start`, `humid_season_start` **[v2]** |
+| S | (hidden) Season 1 end | no | number, MMDD (e.g. 430) | `heating_season_end`, `cooling_season_end` **[v2]**. The humid season has no end date in the lookup; the old engine used 4 months from the start and fell back to the cooling season when there was no humid season **[old]**. |
+| T | (hidden) Season 2 start | no | MMDD or blank | a second window, for a task with two seasons (hvac-filter-check: heating, plus cooling when there's central AC or a heat pump) |
+| U | (hidden) Season 2 end | no | MMDD or blank | |
+| V | (hidden) Seasonal count | no | formula | last done + N, for seasonal rules |
+| W | (hidden) Count in season | no | formula | TRUE if U falls inside a window |
+| X | (hidden) Next start 1 | no | formula | next start of window 1 after U |
+| Y | (hidden) Next start 2 | no | formula | next start of window 2 after U |
+| Z | (hidden) Today in season | no | formula | TRUE if today falls inside a window |
+| AA | (hidden) Catch-up date | no | date or blank | `catch_up_date`; used for Next due only while Last done is blank |
+| AB | (hidden) Repeat rule | no | text, see [Repeat rules](#repeat-rules) | `repeat_rule`, from `frequency`, `every_years`, `timing` **[v2]**. It was the buyer-facing column D until 2026-12-03, and hidden column AA until Last done by was added. |
 
-Every column from J to AA is hidden.
+Every column from K to AB is hidden. Every column except Notes (J) is locked: Excel protection with no password, and in Google Sheets a warning if someone edits a locked cell.
 
 ### How often
 
@@ -152,7 +176,7 @@ Column D says how often the job comes round, in plain words the engine writes (`
 
 ### Repeat rules
 
-The machine rule now sits in hidden column AA and has no drop-down (2026-12-03). It used to offer: `One time`, `Seasonal, every 30 days` (only on rows that have a season window), `Climate event`, `Climate event, every 2 years` up to `every 6 years`, and `Every 7 days`, `Every 30 days`, `Every 90 days`, `Every 180 days`, `Every 365 days`, `Every 730 days`, `Every 1095 days`. The formulas still read any of these, and "Every N days" for any N.
+The machine rule now sits in hidden column AB and has no drop-down (2026-12-03). It used to offer: `One time`, `Seasonal, every 30 days` (only on rows that have a season window), `Climate event`, `Climate event, every 2 years` up to `every 6 years`, and `Every 7 days`, `Every 30 days`, `Every 90 days`, `Every 180 days`, `Every 365 days`, `Every 730 days`, `Every 1095 days`. The formulas still read any of these, and "Every N days" for any N.
 
 How each `frequency` value maps when the file is built:
 
@@ -172,34 +196,36 @@ Seasonal tasks count every N days inside the task's season window only. When the
 
 ### Formulas (row 2; copy down)
 
-As built, word for word (a test checks the writer against this block). Since 2026-12-03 they read the repeat rule from AA, and E is a formula. F includes the two changes Dapo approved on 2026-12-02 (catch-up date in Z; "Check last done or repeat rule" for a Seasonal rule with no season window).
+As built, word for word (a test checks the writer against this block). The repeat rule is read from AB. Since 2026-12-03 (Last done by in F) every helper column sits one to the right of where it was; the logic is unchanged. G includes the two changes Dapo approved on 2026-12-02 (catch-up date in AA; "Check last done or repeat rule" for a Seasonal rule with no season window).
 
 ```
-E2  =IF(SUMPRODUCT(MAX(('Service log'!$B$3:$B$2002=A2)*'Service log'!$H$3:$H$2002))=0,"",SUMPRODUCT(MAX(('Service log'!$B$3:$B$2002=A2)*'Service log'!$H$3:$H$2002)))
-M2  =IF(LEFT(AA2,21)="Climate event, every ",VALUE(MID(AA2,22,FIND(" ",AA2,22)-22)),1)
-N2  =IF(E2="","",E2+IF(L2="",365*M2-183,45))
-O2  =IF(N2="","",IF(DATE(YEAR(N2),MONTH(K2),DAY(K2))>N2,DATE(YEAR(N2),MONTH(K2),DAY(K2)),DATE(YEAR(N2)+1,MONTH(K2),DAY(K2))))
-P2  =IF(OR(N2="",L2=""),"",IF(DATE(YEAR(N2),MONTH(L2),DAY(L2))>N2,DATE(YEAR(N2),MONTH(L2),DAY(L2)),DATE(YEAR(N2)+1,MONTH(L2),DAY(L2))))
-U2  =IF(OR(E2="",LEFT(AA2,10)<>"Seasonal, "),"",E2+VALUE(MID(AA2,17,FIND(" ",AA2,17)-17)))
-V2  =IF(U2="","",OR(IF(Q2<=R2,AND(MONTH(U2)*100+DAY(U2)>=Q2,MONTH(U2)*100+DAY(U2)<=R2),OR(MONTH(U2)*100+DAY(U2)>=Q2,MONTH(U2)*100+DAY(U2)<=R2)),AND(S2<>"",IF(S2<=T2,AND(MONTH(U2)*100+DAY(U2)>=S2,MONTH(U2)*100+DAY(U2)<=T2),OR(MONTH(U2)*100+DAY(U2)>=S2,MONTH(U2)*100+DAY(U2)<=T2)))))
-W2  =IF(U2="","",IF(DATE(YEAR(U2),INT(Q2/100),MOD(Q2,100))>U2,DATE(YEAR(U2),INT(Q2/100),MOD(Q2,100)),DATE(YEAR(U2)+1,INT(Q2/100),MOD(Q2,100))))
-X2  =IF(OR(U2="",S2=""),"",IF(DATE(YEAR(U2),INT(S2/100),MOD(S2,100))>U2,DATE(YEAR(U2),INT(S2/100),MOD(S2,100)),DATE(YEAR(U2)+1,INT(S2/100),MOD(S2,100))))
-Y2  =IF(Q2="","",OR(IF(Q2<=R2,AND(MONTH(TODAY())*100+DAY(TODAY())>=Q2,MONTH(TODAY())*100+DAY(TODAY())<=R2),OR(MONTH(TODAY())*100+DAY(TODAY())>=Q2,MONTH(TODAY())*100+DAY(TODAY())<=R2)),AND(S2<>"",IF(S2<=T2,AND(MONTH(TODAY())*100+DAY(TODAY())>=S2,MONTH(TODAY())*100+DAY(TODAY())<=T2),OR(MONTH(TODAY())*100+DAY(TODAY())>=S2,MONTH(TODAY())*100+DAY(TODAY())<=T2)))))
-F2  =IFERROR(IF(E2="",IF(Z2<>"",Z2,K2),IF(AA2="One time","",IF(LEFT(AA2,10)="Seasonal, ",IF(Q2="","Check last done or repeat rule",IF(V2,U2,IF(X2="",W2,MIN(W2,X2)))),IF(LEFT(AA2,6)="Every ",E2+VALUE(MID(AA2,7,FIND(" ",AA2,7)-7)),IF(P2="",O2,MIN(O2,P2)))))),"Check last done or repeat rule")
-G2  =IF(AND(AA2="One time",E2<>""),"Done",IF(NOT(ISNUMBER(F2)),"",IF(AND(LEFT(AA2,10)="Seasonal, ",Y2=FALSE),"Off season",IF(F2<TODAY(),"Overdue",IF(F2<=TODAY()+30,"Due soon",IF(E2<>"","Up to date","Not due yet"))))))
+E2  =IF(SUMPRODUCT(MAX(('Service log'!$B$3:$B$2002=A2)*'Service log'!$J$3:$J$2002))=0,"",SUMPRODUCT(MAX(('Service log'!$B$3:$B$2002=A2)*'Service log'!$J$3:$J$2002)))
+F2  =IF(E2="","",INDEX('Service log'!$L:$L,SUMPRODUCT(MAX(('Service log'!$B$3:$B$2002=A2)*('Service log'!$J$3:$J$2002=E2)*ROW('Service log'!$B$3:$B$2002))))&"")
+N2  =IF(LEFT(AB2,21)="Climate event, every ",VALUE(MID(AB2,22,FIND(" ",AB2,22)-22)),1)
+O2  =IF(E2="","",E2+IF(M2="",365*N2-183,45))
+P2  =IF(O2="","",IF(DATE(YEAR(O2),MONTH(L2),DAY(L2))>O2,DATE(YEAR(O2),MONTH(L2),DAY(L2)),DATE(YEAR(O2)+1,MONTH(L2),DAY(L2))))
+Q2  =IF(OR(O2="",M2=""),"",IF(DATE(YEAR(O2),MONTH(M2),DAY(M2))>O2,DATE(YEAR(O2),MONTH(M2),DAY(M2)),DATE(YEAR(O2)+1,MONTH(M2),DAY(M2))))
+V2  =IF(OR(E2="",LEFT(AB2,10)<>"Seasonal, "),"",E2+VALUE(MID(AB2,17,FIND(" ",AB2,17)-17)))
+W2  =IF(V2="","",OR(IF(R2<=S2,AND(MONTH(V2)*100+DAY(V2)>=R2,MONTH(V2)*100+DAY(V2)<=S2),OR(MONTH(V2)*100+DAY(V2)>=R2,MONTH(V2)*100+DAY(V2)<=S2)),AND(T2<>"",IF(T2<=U2,AND(MONTH(V2)*100+DAY(V2)>=T2,MONTH(V2)*100+DAY(V2)<=U2),OR(MONTH(V2)*100+DAY(V2)>=T2,MONTH(V2)*100+DAY(V2)<=U2)))))
+X2  =IF(V2="","",IF(DATE(YEAR(V2),INT(R2/100),MOD(R2,100))>V2,DATE(YEAR(V2),INT(R2/100),MOD(R2,100)),DATE(YEAR(V2)+1,INT(R2/100),MOD(R2,100))))
+Y2  =IF(OR(V2="",T2=""),"",IF(DATE(YEAR(V2),INT(T2/100),MOD(T2,100))>V2,DATE(YEAR(V2),INT(T2/100),MOD(T2,100)),DATE(YEAR(V2)+1,INT(T2/100),MOD(T2,100))))
+Z2  =IF(R2="","",OR(IF(R2<=S2,AND(MONTH(TODAY())*100+DAY(TODAY())>=R2,MONTH(TODAY())*100+DAY(TODAY())<=S2),OR(MONTH(TODAY())*100+DAY(TODAY())>=R2,MONTH(TODAY())*100+DAY(TODAY())<=S2)),AND(T2<>"",IF(T2<=U2,AND(MONTH(TODAY())*100+DAY(TODAY())>=T2,MONTH(TODAY())*100+DAY(TODAY())<=U2),OR(MONTH(TODAY())*100+DAY(TODAY())>=T2,MONTH(TODAY())*100+DAY(TODAY())<=U2)))))
+G2  =IFERROR(IF(E2="",IF(AA2<>"",AA2,L2),IF(AB2="One time","",IF(LEFT(AB2,10)="Seasonal, ",IF(R2="","Check last done or repeat rule",IF(W2,V2,IF(Y2="",X2,MIN(X2,Y2)))),IF(LEFT(AB2,6)="Every ",E2+VALUE(MID(AB2,7,FIND(" ",AB2,7)-7)),IF(Q2="",P2,MIN(P2,Q2)))))),"Check last done or repeat rule")
+H2  =IF(AND(AB2="One time",E2<>""),"Done",IF(NOT(ISNUMBER(G2)),"",IF(AND(LEFT(AB2,10)="Seasonal, ",Z2=FALSE),"Off season",IF(G2<TODAY(),"Overdue",IF(G2<=TODAY()+30,"Due soon",IF(E2<>"","Up to date","Not due yet"))))))
 ```
 
 What they do:
-- **Last done** is the latest date in the Service log whose Job matches this task's name (column A). Every entry stays in the Service log; Last done just picks the newest. Text typed in the Service log date column counts as no date (hidden column H turns it into 0).
-- **No last done yet:** Next due is the catch-up date (Z) if there is one, otherwise the plan's date (K).
+- **Last done** is the latest date in the Service log whose Job matches this task's name (column A). Every entry stays in the Service log; Last done just picks the newest. Text in the Service log date column counts as no date (hidden column J turns it into 0), though the date check normally stops it going in.
+- **Last done by** reads hidden Service log column L on the latest row for this job with that date (the last such row, if two match).
+- **No last done yet:** Next due is the catch-up date (AA) if there is one, otherwise the plan's date (L).
 - **One time:** once last done is filled in, Next due goes blank and Status says Done.
 - **Every N days:** Next due is last done + N.
-- **Seasonal, every N days:** Next due is last done + N if that date falls inside a season window. Otherwise it's the start of the next window (the earlier one, for a task with two windows). Windows can run across New Year (for example, heating season Oct 1 to Apr 30 is stored as 1001 to 430). Before any last-done date, Next due is the plan's first in-season date (K).
+- **Seasonal, every N days:** Next due is last done + N if that date falls inside a season window. Otherwise it's the start of the next window (the earlier one, for a task with two windows). Windows can run across New Year (for example, heating season Oct 1 to Apr 30 is stored as 1001 to 430). Before any last-done date, Next due is the plan's first in-season date (L).
 - **Climate event:** Next due is the next plan date (same month and day as the plan) that falls at least half a cycle after last done. That gap is 182 days for a yearly task, N × 365 − 183 days for every N years, and 45 days between the two dates of a twice-yearly task. Without the gap, "next year's date" breaks at the year end. For example, a January task done late, on December 20, would come up again in three weeks.
 - **Plan dates fall on Saturdays** (from the engine), and later years keep the same month and day, so they won't always fall on a Saturday. A plan date of Feb 29 rolls to Mar 1 in other years, the same in both apps.
 - **A seasonal rule on a row with no season window**, or a repeat rule the formulas can't read, shows "Check last done or repeat rule" instead of an error.
 
-### Status colours (conditional formatting on G)
+### Status colours (conditional formatting on H)
 
 | Status | Colour | Meaning |
 |---|---|---|
@@ -214,7 +240,7 @@ A task whose plan date is a catch-up date (the old engine's `catch_up` occurrenc
 
 ---
 
-## Tab 3: My home
+## Tab 4: My home
 
 One row per big system the home has. There are no cost ranges here; they stay in the PDF.
 
@@ -293,7 +319,7 @@ The same figures go to both countries. Canada has federal figures only for heat 
 
 ---
 
-## Tab 4: Emergency
+## Tab 5: Emergency
 
 One printable page: portrait, fit to one page, print area set, gridlines off. The header line at the top: "Use this page in an emergency. Fill in where everything is now, print it, and keep it by your main water shutoff." Blanks are bordered boxes to write in by hand or type in.
 
@@ -368,23 +394,6 @@ All three are formula cells under the soft guard. Changes are made on the Contra
 
 ---
 
-## Tab 5: Service log
-
-The one place buyers record work (Dapo's review of e0a31e9). Empty at build, with 2,000 rows (rows 3 to 2002) that carry the Job drop-down, the formats and unlocked cells. Every visible column is buyer-edited.
-
-| Col | Heading | Format |
-|---|---|---|
-| A | Date | date, `mmm d, yyyy`; warning-only check that it's a date |
-| B | Job | drop-down, warning only: every task in the plan by its title, in My tasks order, then "Other repair or replacement". The list is a hidden range (column I), because Excel caps a typed-in list at 255 characters. Task titles are unique within a plan (tested), so two jobs never share a Last done. |
-| C | What was done | text |
-| D | Who did it | text |
-| E | Cost (CAD) / Cost (USD) | `$#,##0.00`; heading from `country` **[new]** |
-| F | Receipt or photo link | text or link (the header line explains Drive or OneDrive links, or an image in the cell) |
-| G | Notes | text |
-| H | (hidden) Date as number | `H2  =IF(ISNUMBER(A2),A2,0)` (row 2 form; one per row) |
-| I | (hidden) Jobs | the list for the Job drop-down |
-
----
 
 ## Tab 6: Contractors
 
@@ -442,9 +451,15 @@ One input object per buyer. All of it is **[new]** as a v2 contract, even where 
 
 **Decided by Dapo (review of e0a31e9, 2026-12-03):**
 17. The Service log is the one place buyers record work. My tasks Last done is a formula: the latest Service log date for that job, blank if none. Buyers can edit only Notes on My tasks.
-18. "Repeat rule" is replaced by a locked "How often" column in plain words; the machine rule moves to hidden column AA. Every helper column from J on is hidden.
+18. "Repeat rule" is replaced by a locked "How often" column in plain words; the machine rule moves to a hidden column (AB since item 22). Every helper column is hidden.
 19. Status depends on age only, everywhere (My home, What's coming, the plan). An estimated age never sets Watch by itself. Source says "From your answers", never "You told us". My home gets a When to plan column and a note under the table.
 20. Emergency: the header line is Dapo's sentence, "How" is renamed "What to do in an emergency", and the electrical panel's Where to look names real places.
 21. Every tab gets a one-line header. Start here: Your home first, then How to use, then the GeoNames credit in small text.
+
+**Decided by Dapo (log follow-up, 2026-12-03):**
+22. Tab order: Start here, Service log, My tasks, My home, Emergency, Contractors. Every header line says whether the buyer fills the tab in or it fills itself in.
+23. Service log: dates only (picker in Google, rejected in Excel if not a date, one display format); Job list matches My tasks exactly; "What you found or did (optional)" with a grey example; Done by (Me (DIY) or A pro) and an optional Pro's name from Contractors; separate Receipt and Photo columns, pictures in the cell.
+24. My tasks: new header line; a locked Last done by column; every column but Notes locked.
+25. Start here: four steps that follow the flow.
 
 **Open:** a typical life for tile or slate roofs (no figure on record until Dapo picks one).
