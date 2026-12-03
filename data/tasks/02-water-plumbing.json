@@ -1965,7 +1965,7 @@
       "climate_requires": [],
       "climate_boost": [],
       "priority": 4,
-      "safety": true,
+      "safety": false,
       "sources": [
         {
           "publisher": "NOAA National Weather Service (Albany, NY office)",

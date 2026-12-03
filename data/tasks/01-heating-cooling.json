@@ -1716,7 +1716,7 @@
         "extreme_heat"
       ],
       "priority": 3,
-      "safety": true,
+      "safety": false,
       "sources": [
         {
           "publisher": "Electrical Safety Authority (Ontario)",
@@ -2455,7 +2455,7 @@
         "flood_prone"
       ],
       "priority": 3,
-      "safety": true,
+      "safety": false,
       "sources": [
         {
           "publisher": "Health Canada",

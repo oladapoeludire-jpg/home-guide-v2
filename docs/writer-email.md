@@ -20,6 +20,16 @@ This is the plan for the email writer, written on 2026-12-02 after Dapo approved
 - Headings in a bold condensed system font (Impact, Arial Narrow), standing in for Anton. Body text in the system font, standing in for Nunito.
 - Every email also has a plain-text version, and the HTML is built to read top to bottom with styles off.
 
+**Links and buttons** (Dapo's review of 6d3910c). Every link is either a button or underlined, so it looks tappable:
+- **Buttons** are table cells with the link filling them, so the whole button is tappable in Outlook, Gmail and Apple Mail. Each is 50 px tall and full width on a phone.
+  - The plan page button is dark (#2A2019 with yellow text), so it stays the main action.
+  - The download buttons are yellow #FFD23F with dark text and a dark border. Dark on yellow is 11.0:1, well above WCAG AA's 4.5:1.
+  - The log's two buttons sit side by side up to 272 px each, and a small phone rule (`@media (max-width:480px)`) stacks them full width. Outlook on Windows gets a two-cell table.
+  - The reason line sits above each button. The calendar's how-to lines sit below its button.
+- **Smaller links** are underlined. Links that lead somewhere end with an arrow: "See how to do it →", "And 7 more this month on your plan page →". The help email in "Questions?" is an underlined mail link. Footer links stay small and underlined.
+- **Plain text:** each button or link is its label, then the address on its own line.
+- A test checks every link in every email is a button or underlined, and that each button is at least 44 px tall.
+
 **Footer, the same in every email.** This covers Canada's anti-spam law (CASL) and the US CAN-SPAM Act:
 - **Who it's from:** "Dave Says Fix It" plus the mailing address. Both laws ask for a postal address.
 - **Another way to reach us:** help@davesaysfixit.com. CASL asks for a second contact method that stays valid for 60 days.
@@ -43,9 +53,9 @@ Sources: [CRTC CASL FAQ](https://crtc.gc.ca/eng/com500/faq500.htm), [CRTC: what 
 1. A greeting and the PDF's welcome line from `notes.json`.
 2. **Your plan page:** a big button to their private plan page (`/g/<token>`), with the line "Bookmark it. It's the same page the QR codes in your guide open."
 3. **Your guide**, two parts that work together:
-   - **Your home guide (PDF):** "Every job for your home, month by month, with the steps, rough costs and what to do in an emergency. Print it or keep it on your phone." Link: "Download your guide".
-   - **Your home maintenance log:** "Mark jobs done as you go, and it shows what's due and what's overdue. Over time it builds a dated record of the care your home gets. That's handy for insurance claims, and it shows buyers the home was looked after when you sell." Links: "Make your copy in Google Sheets" (the `/copy` link) · "Download for Excel" (the .xlsx). No claim about resale value or price.
-4. **Never miss a job:** "Add your plan to your calendar, and each job reminds you a couple of days before it's due, even if you never open another email from us." Link: "Add to your calendar" (the .ics). Then "On an iPhone or Mac, open the file to add every job to Apple Calendar. In Google Calendar, choose Settings > Import and pick the file." Then the Google Calendar notifications line: "Google Calendar doesn't keep the reminders in the file. To get reminders, set a default notification for the calendar (Settings > your calendar > Event notifications)." (The calendar file's reminder fires about two and a half days before each job.)
+   - **Your home guide (PDF):** "Every job for your home, month by month, with the steps, rough costs and what to do in an emergency. Print it or keep it on your phone." Button: "Download your guide (PDF)".
+   - **Your home maintenance log:** "Mark jobs done as you go, and it shows what's due and what's overdue. Over time it builds a dated record of the care your home gets. That's handy for insurance claims, and it shows buyers the home was looked after when you sell." Two buttons: "Copy your log to Google Sheets" (the `/copy` link) and "Download your log for Excel" (the .xlsx), side by side on wide screens and stacked on phones. No claim about resale value or price.
+4. **Never miss a job:** "Add your plan to your calendar, and each job reminds you a couple of days before it's due, even if you never open another email from us." Button: "Add all jobs to your calendar" (the .ics). Then "On an iPhone or Mac, open the file to add every job to Apple Calendar. In Google Calendar, choose Settings > Import and pick the file." Then the Google Calendar notifications line: "Google Calendar doesn't keep the reminders in the file. To get reminders, set a default notification for the calendar (Settings > your calendar > Event notifications)." (The calendar file's reminder fires about two and a half days before each job.)
 5. **Start with:** the next 30 days list from the PDF's Start here page (the same `next30()`), as titles only, so the email agrees with the guide.
 6. **Help:** "Questions? Reply to this email or write to help@davesaysfixit.com."
 7. The footer.
@@ -66,7 +76,7 @@ Sources: [CRTC CASL FAQ](https://crtc.gc.ca/eng/com500/faq500.htm), [CRTC: what 
 - **How many:** at most 5. When there are more, the email shows 5 and says "And 7 more this month on your plan page", with a link to the month page.
 - **Each job:** the title, a Safety mark when it's a safety job, the short steps, then "Time: 30–60 min · Who: DIY". Then its link:
   - The link goes to the task page once `task_url` exists, and to the task on the month page until then.
-  - **"Watch Dave do it"** only where the task has a video. Otherwise **"See how to do it"** (Dapo's review of 7161a83).
+  - **"Watch Dave do it →"** only where the task has a video. Otherwise **"See how to do it →"** (Dapo's review of 7161a83).
   - The plan has no video flag (architecture.md: the video can change without re-making plans). So the website passes in the list of tasks that have a video when it makes the email (`links.videos`). Today none do, so every link says "See how to do it".
 - **Monthly checks** (smoke alarms, the filter in season and so on) go on one line, "Also this month: …", with the Safety mark on the safety checks. They don't count toward the 5.
 - **Last line:** "Done one? Type the date in Last done in your log." 
@@ -140,6 +150,8 @@ Building the alerts is a later step.
 6. **Wording approval** for the email lines in this doc. They follow the PDF's voice.
 
 ## 6. What was built (2026-12-02)
+
+**Changes after Dapo's review of 6d3910c (2026-12-03):** buttons for every download in the welcome email, underlined links with arrows in every email, labels then addresses in the plain text (§1, §2). Checked at 375 px and 600 px in Chrome.
 
 **Changes after Dapo's review of 7161a83:**
 - The welcome email was rewritten in Dapo's order and wording (§2).

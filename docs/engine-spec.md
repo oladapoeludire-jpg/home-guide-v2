@@ -55,6 +55,13 @@ Each condition is **yes**, **no** or **not known**. A condition is "not known" w
 - **`climate_boost`:** +1 priority if any boost flag is yes (unknown doesn't count), capped at 5 (old).
 - **Termites:** `termite_zone` comes from the Step 9 lookup. It's yes in Regions I and II of the Forest Service map, unknown in Puerto Rico and the territories, and no in Canada (decided).
 
+### 3.3a What makes a task a safety task (decided 2026-12-03)
+
+**A task is safety when skipping it puts people at risk:** fire, carbon monoxide or gas, electric shock, injury, poisoning, contaminated water or a serious health hazard such as mould.
+- A hazard in **doing** the job goes in the steps ("turn off the power first", "stay off the roof"), not in the flag.
+- Applied 2026-12-03: the flag came off ac-spring-startup, roof-ground-inspection, roof-pro-inspection, flat-roof-inspect, skylight-check, soffit-fascia-check, shed-check, garage-door-tuneup, flood-season-prep, pipe-freeze-warning, gutter-clean and humid-season-humidity-check. The other 12 health tasks in `docs/safety-flags-proposal.md` keep it. 54 safety tasks remain.
+- The flag still decides what "not sure" shows (§3.1), what happens to a seasonal task with no local season (§4.5), the next-30-days tie-break and the Safety badge. So a task that needs to stay for climate reasons gets a climate rule, as `pipe-freeze-warning` does (§3.4).
+
 ### 3.4 Frost groups (decided 2026-12-01)
 
 | Group | Freeze-only tasks (the 7 that need `hard_freeze`) | Other frost-dated tasks |
@@ -64,7 +71,7 @@ Each condition is **yes**, **no** or **not known**. A condition is "not known" w
 | Never freezes | off | fixed dates (§4.3) |
 
 - Freeze-warning items go to the plan's `after_storm` list, with event `freeze_warning` or `after_freeze`.
-- **`pipe-freeze-warning` (safety) stays everywhere** (decided); it only fires on a freeze warning.
+- **`pipe-freeze-warning` stays wherever it can freeze**, in both the "freezes most years" and the "freezes some years" groups, and is left out where it never freezes (Dapo 2026-12-03). It only fires on a freeze warning. This is a climate rule in the engine (`NEEDS_A_FREEZE`), not the safety flag: the task is no longer a safety task. A test checks Houston (77002, kept), Orlando (32801, freezes some years, kept) and Miami (33133, never freezes, left out).
 
 ### 3.5 Condo or house
 

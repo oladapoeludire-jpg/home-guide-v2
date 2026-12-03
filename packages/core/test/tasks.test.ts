@@ -37,8 +37,8 @@ for (const [name, h] of Object.entries(homes)) {
     const all = [...h.plan.tasks.map((t: any) => t.id), ...h.plan.after_storm.map((t: any) => t.id)];
     assert.equal(new Set(all).size, all.length);
   });
-  test(`${name}: pipe-freeze-warning is always on the after-storm list`, () => {
-    assert.equal(storm(h.plan).get('pipe-freeze-warning'), 'freeze_warning');
+  test(`${name}: pipe-freeze-warning is on the after-storm list wherever it can freeze, and not where it never does`, () => {
+    assert.equal(storm(h.plan).get('pipe-freeze-warning'), h.plan.climate.frost_group === 'never' ? undefined : 'freeze_warning');
   });
 }
 
@@ -173,4 +173,20 @@ test('lead paint follows each source\'s cutoff: Canada before 1990, US before 19
   assert.equal(has({ postal_code: '33133', year_built: '1980_99' }), false);
   assert.equal(has({ postal_code: '33133', year_built: '1950_79' }), true);
   assert.equal(has({ postal_code: '33133', year_built: 'not_sure' }), true);
+});
+
+test('pipe-freeze-warning is kept by the climate rule, not the safety flag: Houston and Orlando keep it, Miami never freezes', () => {
+  const all = data().tasks.flatMap((f) => f.tasks);
+  assert.equal(all.find((t) => t.id === 'pipe-freeze-warning')!.safety, false, 'no longer a safety task (Dapo 2026-12-03)');
+  const at = (zip: string) => buildPlan({ postal_code: zip, home_type: 'detached' }, data(), '2027-03-01');
+  const houston = at('77002'), orlando = at('32801'), miami = at('33133');
+  // Our climate data puts Houston in the "freezes most years" group (hard freezes on record); Orlando is the "freezes some years" case.
+  assert.equal(houston.climate.frost_group, 'regular');
+  assert.equal(orlando.climate.frost_group, 'some_years');
+  assert.equal(miami.climate.frost_group, 'never');
+  assert.equal(storm(houston).get('pipe-freeze-warning'), 'freeze_warning');
+  assert.equal(storm(orlando).get('pipe-freeze-warning'), 'freeze_warning');
+  assert.ok(!storm(miami).has('pipe-freeze-warning') && !ids(miami).has('pipe-freeze-warning'));
+  // A second Houston ZIP, for good measure.
+  assert.equal(storm(at('77024')).get('pipe-freeze-warning'), 'freeze_warning');
 });

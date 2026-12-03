@@ -634,7 +634,7 @@
         "termite_zone"
       ],
       "priority": 1,
-      "safety": true,
+      "safety": false,
       "sources": [
         {
           "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",

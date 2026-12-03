@@ -265,7 +265,7 @@
       "timing": [
         {
           "anchor": "snowmelt",
-          "offset_days": -7,
+          "offset_days": -14,
           "fallback": {
             "anchor": "last_frost",
             "offset_days": 0
@@ -282,7 +282,7 @@
         "flood_prone",
         "freeze_thaw"
       ],
-      "priority": 3,
+      "priority": 5,
       "safety": false,
       "sources": [],
       "condo_note": {
@@ -1158,7 +1158,7 @@
         "heavy_rain"
       ],
       "priority": 4,
-      "safety": true,
+      "safety": false,
       "sources": [
         {
           "publisher": "Public Safety Canada (Get Prepared)",

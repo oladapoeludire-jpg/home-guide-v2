@@ -67,7 +67,7 @@
         "ice_dam_risk"
       ],
       "priority": 4,
-      "safety": true,
+      "safety": false,
       "sources": [
         {
           "publisher": "Maine Emergency Management Agency",
@@ -207,7 +207,7 @@
         "hurricane_prone"
       ],
       "priority": 2,
-      "safety": true,
+      "safety": false,
       "sources": [
         {
           "publisher": "U.S. Federal Trade Commission (FTC)",
@@ -362,7 +362,7 @@
         "extreme_heat"
       ],
       "priority": 4,
-      "safety": true,
+      "safety": false,
       "sources": [
         {
           "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
@@ -688,7 +688,7 @@
         "wildfire_risk"
       ],
       "priority": 4,
-      "safety": true,
+      "safety": false,
       "sources": [
         {
           "publisher": "Public Safety Canada (Get Prepared)",
@@ -849,7 +849,7 @@
         "ice_dam_risk"
       ],
       "priority": 3,
-      "safety": true,
+      "safety": false,
       "sources": [
         {
           "publisher": "Ontario Ministry of Labour, Immigration, Training and Skills Development",
@@ -1049,7 +1049,7 @@
         "ice_dam_risk"
       ],
       "priority": 2,
-      "safety": true,
+      "safety": false,
       "sources": [
         {
           "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",

@@ -2,7 +2,7 @@
   "meta": {
     "plan_version": "1.3.0",
     "engine_version": "0.6.0",
-    "data_version": "f42286ff7297",
+    "data_version": "7b341f486fe7",
     "lookup_version": "step9",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
@@ -974,7 +974,7 @@
       "who": "DIY",
       "cost": null,
       "priority": 4,
-      "safety": true,
+      "safety": false,
       "condo_note": null,
       "sources": [
         {
@@ -1144,7 +1144,7 @@
         "estimate": true
       },
       "priority": 3,
-      "safety": true,
+      "safety": false,
       "condo_note": null,
       "sources": [
         {
@@ -2845,7 +2845,7 @@
       "who": "DIY",
       "cost": null,
       "priority": 4,
-      "safety": true,
+      "safety": false,
       "condo_note": null,
       "sources": [
         {

@@ -1,39 +1,45 @@
-Subject: May: 12 jobs for your home, 5 for safety
+Subject: May: 12 jobs for your home, 3 for safety
 
 May 2027
 
 Outdoor season is here. Start the outside jobs once the weather settles.
 
-Inspect the roof from the ground (Safety)
-1. Look over the roof from the ground.
-2. Look for missing pieces, flashing gaps and debris in valleys.
-Time: 15–20 min · Who: DIY
-See how to do it: https://davesaysfixit.test/g/sample/2027-05#roof-ground-inspection
-
 Pick and practise your tornado shelter spot (Safety)
 1. Pick the lowest, most interior room with no windows.
 2. Stock it with a flashlight and radio and practise getting there.
 Time: 20–30 min · Who: DIY
-See how to do it: https://davesaysfixit.test/g/sample/2027-05#tornado-shelter-plan
+See how to do it →
+https://davesaysfixit.test/g/sample/2027-05#tornado-shelter-plan
 
 Test GFCI outlets and breakers (Safety)
 1. Press TEST on each GFCI outlet: power should cut off.
 2. Press RESET; call an electrician if one won't trip or reset.
 Time: 10–20 min · Who: DIY
-See how to do it: https://davesaysfixit.test/g/sample/2027-05#gfci-test
+See how to do it →
+https://davesaysfixit.test/g/sample/2027-05#gfci-test
 
 Get ready for extreme heat (Safety)
 1. Check AC or fans and shade sun-facing windows.
 2. Know where to cool off and plan to check on others.
 Time: 20–30 min · Who: DIY
-See how to do it: https://davesaysfixit.test/g/sample/2027-05#extreme-heat-prep
+See how to do it →
+https://davesaysfixit.test/g/sample/2027-05#extreme-heat-prep
 
-Get the central AC ready for summer (Safety)
-1. Power off, clear debris and gently hose the outdoor fins.
-2. Turn power back on and test it on a warm day.
-Time: 30 min · Who: DIY
-See how to do it: https://davesaysfixit.test/g/sample/2027-05#ac-spring-startup
-And 7 more this month on your plan page: https://davesaysfixit.test/g/sample/2027-05
+Check the ground slopes away from the house
+1. Look for puddles or soggy soil against the foundation.
+2. Fill low spots so the ground slopes away from the walls.
+Time: 30–120 min · Who: DIY
+See how to do it →
+https://davesaysfixit.test/g/sample/2027-05#grading-check
+
+Inspect the roof from the ground
+1. Look over the roof from the ground.
+2. Look for missing pieces, flashing gaps and debris in valleys.
+Time: 15–20 min · Who: DIY
+See how to do it →
+https://davesaysfixit.test/g/sample/2027-05#roof-ground-inspection
+And 7 more this month on your plan page →
+https://davesaysfixit.test/g/sample/2027-05
 Also this month: Check the furnace or air handler filter; Test smoke and CO alarms (Safety); Test the garage door's auto-reverse and sensors (Safety).
 Done one? Type the date in Last done in your log.
 

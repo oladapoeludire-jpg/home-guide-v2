@@ -1,6 +1,8 @@
 # Safety flags: proposal (not applied)
 
-Written 2026-12-02 for Dapo's review of 7161a83, item 4. **This is a proposal. No task data has changed.**
+Written 2026-12-02 for Dapo's review of 7161a83, item 4.
+
+**Applied 2026-12-03** (Dapo's review of 6d3910c): the 11 tasks below plus humid-season-humidity-check lost the flag; the other 12 health tasks keep it. The rule is in `docs/engine-spec.md` §3.3a. pipe-freeze-warning is now kept by a climate rule instead (§3.4).
 
 ## Why AC spring startup and the roof check are marked safety today
 

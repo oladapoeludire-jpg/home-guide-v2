@@ -22,6 +22,9 @@ const FREEZE_WARNING_TASKS: Record<string, string> = {
   'outdoor-tap-winterize': 'freeze_warning', 'pipe-insulate': 'freeze_warning', 'sprinkler-winterize': 'freeze_warning',
   'pool-close': 'freeze_warning', 'outdoor-tap-reopen': 'after_freeze',
 };
+// §3.4 tasks kept wherever it can freeze (frost group regular or some years) and left out where it never freezes.
+// A climate rule, not the safety flag (Dapo 2026-12-03): pipe-freeze-warning is no longer a safety task.
+const NEEDS_A_FREEZE = new Set(['pipe-freeze-warning']);
 
 export interface Selected {
   task: Task;
@@ -49,6 +52,7 @@ export function selectTasks(data: Data, a: Answers, climate: Climate): { selecte
     if (c === null && !t.safety) { excluded.push({ id: t.id, reason: 'depends on a "not sure" answer (not a safety task)' }); continue; }
     // §3.1 heating "not sure": no equipment-specific heating tasks, even safety ones; heating-service-general instead (decided).
     if (c === null && unknownKeys(t.conditions, a).includes('heating_type')) { excluded.push({ id: t.id, reason: 'equipment-specific heating task; heating type not sure' }); continue; }
+    if (NEEDS_A_FREEZE.has(t.id) && climate.frostGroup === 'never') { excluded.push({ id: t.id, reason: 'climate: it never freezes here' }); continue; }
     // §3.3 climate: every required flag must be yes; unknown counts as yes (decided)
     let event: string | null = t.frequency === 'as_needed' ? (Array.isArray(t.timing) ? t.timing[0].after! : t.timing.after!) : null;
     const missing = t.climate_requires.filter((fl) => climateYes(fl, climate) === false);

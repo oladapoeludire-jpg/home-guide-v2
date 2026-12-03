@@ -56,23 +56,23 @@ export function welcomeEmail(plan: Plan, notes: Notes, links: EmailLinks, sender
   const body: Part[] = [
     { k: 'h1', text: name ? `Welcome, ${name}` : 'Welcome' },
     { k: 'p', text: notes.welcome },
-    { k: 'button', text: 'Open your plan page', href: planPage },
+    { k: 'button', text: 'Open your plan page', href: planPage, main: true },
     { k: 'small', text: "Bookmark it. It's the same page the QR codes in your guide open." },
     { k: 'h2', text: 'Your guide' },
     { k: 'h3', text: 'Your home guide (PDF)' },
     { k: 'p', text: 'Every job for your home, month by month, with the steps, rough costs and what to do in an emergency. Print it or keep it on your phone.' },
-    { k: 'link', text: 'Download your guide', href: links.pdf },
+    { k: 'button', text: 'Download your guide (PDF)', href: links.pdf },
     { k: 'h3', text: 'Your home maintenance log' },
     { k: 'p', text: "Mark jobs done as you go, and it shows what's due and what's overdue. Over time it builds a dated record of the care your home gets. That's handy for insurance claims, and it shows buyers the home was looked after when you sell." },
-    { k: 'links', items: [{ text: 'Make your copy in Google Sheets', href: links.sheetCopy }, { text: 'Download for Excel', href: links.xlsx }] },
+    { k: 'buttons', items: [{ text: 'Copy your log to Google Sheets', href: links.sheetCopy }, { text: 'Download your log for Excel', href: links.xlsx }] },
     { k: 'h2', text: 'Never miss a job' },
     { k: 'p', text: "Add your plan to your calendar, and each job reminds you a couple of days before it's due, even if you never open another email from us." },
-    { k: 'link', text: 'Add to your calendar', href: links.ics },
+    { k: 'button', text: 'Add all jobs to your calendar', href: links.ics },
     { k: 'p', text: 'On an iPhone or Mac, open the file to add every job to Apple Calendar. In Google Calendar, choose Settings > Import and pick the file.' },
     { k: 'note', text: GOOGLE_NOTIFY },
     { k: 'h2', text: 'Start with' },
     { k: 'list', items: start.map((l) => ({ text: l.text, safety: l.safety, overdue: l.overdue })) },
-    { k: 'p', text: `Questions? Reply to this email or write to ${sender.helpEmail}.` },
+    { k: 'help', email: sender.helpEmail },
   ];
   return render(subject, preview, body, sender, footerWhy('welcome'), links, false);
 }
@@ -117,10 +117,10 @@ export function monthlyEmail(plan: Plan, ym: string, notes: Notes, links: EmailL
     body.push({
       k: 'task', title: j.t.title, safety: j.t.safety, catchUp: j.catchUp, steps: j.t.how_short, meta: `Time: ${m.time} · Who: ${m.who}`,
       // "Watch Dave do it" only where a video exists; otherwise "See how to do it" (Dapo's review of 7161a83).
-      link: { text: links.videos?.has(j.t.id) ? 'Watch Dave do it' : 'See how to do it', href: j.t.task_url ?? `${monthPage}#${j.t.id}` },
+      link: { text: links.videos?.has(j.t.id) ? 'Watch Dave do it →' : 'See how to do it →', href: j.t.task_url ?? `${monthPage}#${j.t.id}` },
     });
   }
-  if (n > shown.length) body.push({ k: 'link', text: `And ${n - shown.length} more this month on your plan page`, href: monthPage });
+  if (n > shown.length) body.push({ k: 'link', text: `And ${n - shown.length} more this month on your plan page →`, href: monthPage });
   if (monthly.length) body.push({ k: 'also', lead: 'Also this month:', items: monthly.map((t) => ({ text: t.title, safety: t.safety })) });
   body.push({ k: 'small', text: 'Done one? Type the date in Last done in your log.' });
   return render(subject, lead, body, sender, footerWhy('monthly'), links, true);
@@ -129,8 +129,12 @@ export function monthlyEmail(plan: Plan, ym: string, notes: Notes, links: EmailL
 // ------------------------------------------------------------------ rendering
 type Part =
   | { k: 'h1' | 'h2' | 'h3' | 'p' | 'small' | 'note'; text: string }
-  | { k: 'button' | 'link'; text: string; href: string }
-  | { k: 'links'; items: { text: string; href: string }[] }
+  | { k: 'link'; text: string; href: string }
+  /** main: the dark plan page button; otherwise a yellow secondary button */
+  | { k: 'button'; text: string; href: string; main?: boolean }
+  /** two secondary buttons, side by side on wide screens and stacked on phones */
+  | { k: 'buttons'; items: { text: string; href: string }[] }
+  | { k: 'help'; email: string }
   | { k: 'also'; lead: string; items: { text: string; safety: boolean }[] }
   | { k: 'list'; items: { text: string; safety: boolean; overdue: boolean }[] }
   | { k: 'task'; title: string; safety: boolean; catchUp: boolean; steps: string[]; meta: string; link: { text: string; href: string } };
@@ -156,6 +160,7 @@ function render(subject: string, preview: string, body: Part[], sender: Sender, 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="supported-color-schemes" content="light">
+<style>@media only screen and (max-width:480px){.stack{max-width:100%!important;margin-right:0!important;}}</style>
 <title>${esc(subject)}</title>
 </head>
 <body style="margin:0;padding:0;background:${C.cream};">
@@ -169,8 +174,8 @@ ${body.map(part).join('\n')}
 </td></tr>
 <tr><td style="padding:16px 20px 20px 20px;border-top:1px solid ${C.line};font-family:${FONT};font-size:13px;line-height:1.5;color:${C.ink};">
 <p style="margin:0 0 6px 0;">${esc(why)}</p>
-<p style="margin:0 0 6px 0;"><a href="${attr(links.unsubscribeAll)}" style="color:${C.ink};">Unsubscribe from all emails</a>${canStopThis && links.unsubscribeThis ? ` · <a href="${attr(links.unsubscribeThis)}" style="color:${C.ink};">Stop only these</a>` : ''}</p>
-<p style="margin:0;">${esc(sender.name)} · ${esc(address)} · <a href="mailto:${attr(sender.helpEmail)}" style="color:${C.ink};">${esc(sender.helpEmail)}</a></p>
+<p style="margin:0 0 6px 0;"><a href="${attr(links.unsubscribeAll)}" style="${LINK}">Unsubscribe from all emails</a>${canStopThis && links.unsubscribeThis ? ` · <a href="${attr(links.unsubscribeThis)}" style="${LINK}">Stop only these</a>` : ''}</p>
+<p style="margin:0;">${esc(sender.name)} · ${esc(address)} · <a href="mailto:${attr(sender.helpEmail)}" style="${LINK}">${esc(sender.helpEmail)}</a></p>
 </td></tr>
 </table>
 </td></tr>
@@ -184,6 +189,24 @@ ${body.map(part).join('\n')}
   return { subject, preview, html, text };
 }
 
+// Links (Dapo's review of 6d3910c): every link is either a button or underlined, so it looks tappable.
+const LINK = `color:${C.ink};text-decoration:underline;`;
+const LINK_BOLD = `${LINK}font-weight:700;`;
+
+/**
+ * A bulletproof button: a table cell with the colour, and the link filling it as a block, so the whole button is tappable
+ * in Outlook, Gmail and Apple Mail. 15px padding top and bottom plus a 20px line gives 50px (main), or 13px padding plus a 2px border
+ * each side, also 50px (secondary): over 44px either way. It fills the width it's given, so it's full width on a phone.
+ * Contrast: #2A2019 on #FFD23F is 11.0:1 (WCAG AA needs 4.5:1).
+ */
+function buttonCell(text: string, href: string, main: boolean, pair = false): string {
+  const cell = main ? `background:${C.ink};` : `background:${C.yellow};border:2px solid ${C.ink};`;
+  const pad = main ? '15px 18px' : pair ? '13px 8px' : '13px 16px';
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="${cell}">`
+    + `<a class="btn" href="${attr(href)}" style="display:block;padding:${pad};font-family:${FONT};font-size:${pair ? 16 : 17}px;line-height:20px;font-weight:700;color:${main ? C.yellow : C.ink};text-decoration:none;text-align:center;">${esc(text)}</a>`
+    + `</td></tr></table>`;
+}
+
 const SAFETY_TAG = `<span style="display:inline-block;background:${C.ink};color:${C.yellow};font-size:12px;font-weight:700;padding:1px 6px;margin-left:6px;vertical-align:middle;">SAFETY</span>`;
 const CATCHUP_TAG = `<span style="display:inline-block;border:2px solid ${C.alert};color:${C.ink};font-size:12px;font-weight:700;padding:0 5px;margin-left:6px;vertical-align:middle;">PAST ITS USUAL DATE</span>`;
 
@@ -195,9 +218,15 @@ function part(p: Part): string {
     case 'p': return `<p style="margin:0 0 12px 0;">${esc(p.text)}</p>`;
     case 'small': return `<p style="margin:0 0 12px 0;font-size:14px;">${esc(p.text)}</p>`;
     case 'note': return `<p style="margin:0 0 12px 0;padding:10px 12px;background:${C.cream};border-left:4px solid ${C.yellow};font-size:15px;">${esc(p.text)}</p>`;
-    case 'button': return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 10px 0;"><tr><td style="background:${C.ink};"><a href="${attr(p.href)}" style="display:inline-block;padding:14px 22px;font-family:${FONT};font-size:17px;font-weight:700;color:${C.yellow};text-decoration:none;">${esc(p.text)}</a></td></tr></table>`;
-    case 'link': return `<p style="margin:0 0 8px 0;"><a href="${attr(p.href)}" style="color:${C.ink};font-weight:700;">${esc(p.text)}</a></p>`;
-    case 'links': return `<p style="margin:0 0 8px 0;">${p.items.map((l) => `<a href="${attr(l.href)}" style="color:${C.ink};font-weight:700;">${esc(l.text)}</a>`).join(' &middot; ')}</p>`;
+    // Single buttons: up to 360px wide on wide screens (Outlook on Windows ignores max-width and shows them full width), full width on phones.
+    case 'button': return `<div style="margin:6px 0 14px 0;max-width:360px;">${buttonCell(p.text, p.href, !!p.main)}</div>`;
+    // Two buttons: each up to 272px, so they sit side by side in the 560px column. On a phone the .stack rule makes each full width.
+    // Outlook on Windows gets a two-cell table.
+    case 'buttons': return `<div style="margin:6px 0 6px 0;font-size:0;"><!--[if mso]><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><![endif]-->`
+      + p.items.map((l, i) => `<!--[if mso]><td width="50%" valign="top" style="padding:0 ${i === 0 ? '8px' : '0'} 0 0;"><![endif]--><div class="stack" style="display:inline-block;width:100%;max-width:272px;vertical-align:top;margin:0 ${i === 0 ? '8px' : '0'} 8px 0;font-size:16px;">${buttonCell(l.text, l.href, false, true)}</div><!--[if mso]></td><![endif]-->`).join('')
+      + `<!--[if mso]></tr></table><![endif]--></div>`;
+    case 'link': return `<p style="margin:0 0 8px 0;"><a href="${attr(p.href)}" style="${LINK_BOLD}">${linkText(p.text)}</a></p>`;
+    case 'help': return `<p style="margin:0 0 12px 0;">Questions? Reply to this email or write to <a href="mailto:${attr(p.email)}" style="${LINK}">${esc(p.email)}</a>.</p>`;
     case 'also': return `<p style="margin:0 0 12px 0;"><b>${esc(p.lead)}</b> ${p.items.map((i) => `${esc(i.text)}${i.safety ? SAFETY_TAG : ''}`).join('; ')}.</p>`;
     case 'list': return `<ul style="margin:0 0 12px 0;padding-left:22px;">${p.items.map((i) => `<li style="margin:0 0 4px 0;">${esc(i.text)}${i.safety ? SAFETY_TAG : ''}${i.overdue ? CATCHUP_TAG : ''}</li>`).join('')}</ul>`;
     case 'task': return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 12px 0;background:${C.cream};border:1px solid ${C.line};">
@@ -205,7 +234,7 @@ function part(p: Part): string {
 <p style="margin:0 0 6px 0;font-size:17px;font-weight:700;line-height:1.3;">${esc(p.title)}${p.safety ? SAFETY_TAG : ''}${p.catchUp ? CATCHUP_TAG : ''}</p>
 <ol style="margin:0 0 6px 0;padding-left:22px;font-size:15px;line-height:1.45;">${p.steps.map((s) => `<li style="margin:0 0 2px 0;">${esc(s)}</li>`).join('')}</ol>
 <p style="margin:0 0 6px 0;font-size:14px;">${esc(p.meta)}</p>
-<p style="margin:0;font-size:15px;"><a href="${attr(p.link.href)}" style="color:${C.ink};font-weight:700;">${esc(p.link.text)}</a></p>
+<p style="margin:0;font-size:15px;"><a href="${attr(p.link.href)}" style="${LINK_BOLD}">${linkText(p.link.text)}</a></p>
 </td></tr></table>`;
   }
 }
@@ -216,11 +245,13 @@ function partText(p: Part): string {
     case 'h2': return `\n${p.text.toUpperCase()}`;
     case 'h3': return `\n${p.text}`;
     case 'p': case 'small': case 'note': return p.text;
-    case 'button': case 'link': return `${p.text}: ${p.href}`;
-    case 'links': return p.items.map((l) => `${l.text}: ${l.href}`).join('\n');
+    // Plain text: the label, then the address on its own line.
+    case 'button': case 'link': return `${p.text}\n${p.href}`;
+    case 'buttons': return p.items.map((l) => `${l.text}\n${l.href}`).join('\n\n');
+    case 'help': return `Questions? Reply to this email or write to ${p.email}.`;
     case 'also': return `${p.lead} ${p.items.map((i) => `${i.text}${i.safety ? ' (Safety)' : ''}`).join('; ')}.`;
     case 'list': return p.items.map((i) => `- ${i.text}${i.safety ? ' (Safety)' : ''}${i.overdue ? ' (past its usual date)' : ''}`).join('\n');
-    case 'task': return [`\n${p.title}${p.safety ? ' (Safety)' : ''}${p.catchUp ? ' (past its usual date)' : ''}`, ...p.steps.map((s, i) => `${i + 1}. ${s}`), p.meta, `${p.link.text}: ${p.link.href}`].join('\n');
+    case 'task': return [`\n${p.title}${p.safety ? ' (Safety)' : ''}${p.catchUp ? ' (past its usual date)' : ''}`, ...p.steps.map((s, i) => `${i + 1}. ${s}`), p.meta, p.link.text, p.link.href].join('\n');
   }
 }
 
@@ -234,6 +265,9 @@ function monthIn(month: number, start: string, end: string): boolean {
   const s = Number(start.slice(0, 2)), e = Number(end.slice(0, 2));
   return s <= e ? month >= s && month <= e : month >= s || month <= e;
 }
+
+/** Link text for HTML: escaped, with a no-break space before a trailing arrow so the arrow never wraps onto a line alone. */
+const linkText = (s: string) => esc(s).replace(/ →$/, '&nbsp;→');
 
 export function esc(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

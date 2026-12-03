@@ -2,7 +2,7 @@
   "meta": {
     "plan_version": "1.3.0",
     "engine_version": "0.6.0",
-    "data_version": "f42286ff7297",
+    "data_version": "7b341f486fe7",
     "lookup_version": "step9",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
@@ -176,7 +176,7 @@
       "who": "DIY",
       "cost": null,
       "priority": 5,
-      "safety": true,
+      "safety": false,
       "condo_note": null,
       "sources": [
         {
@@ -853,7 +853,7 @@
         "estimate": true
       },
       "priority": 5,
-      "safety": true,
+      "safety": false,
       "condo_note": null,
       "sources": [
         {
@@ -1188,7 +1188,7 @@
       "who": "DIY",
       "cost": null,
       "priority": 4,
-      "safety": true,
+      "safety": false,
       "condo_note": null,
       "sources": [
         {
@@ -1318,7 +1318,7 @@
       "who": "DIY",
       "cost": null,
       "priority": 3,
-      "safety": true,
+      "safety": false,
       "condo_note": null,
       "sources": [
         {
@@ -1381,7 +1381,7 @@
         "estimate": true
       },
       "priority": 3,
-      "safety": true,
+      "safety": false,
       "condo_note": null,
       "sources": [
         {
@@ -1765,7 +1765,7 @@
       "who": "DIY",
       "cost": null,
       "priority": 4,
-      "safety": true,
+      "safety": false,
       "condo_note": null,
       "sources": [
         {
@@ -1944,7 +1944,7 @@
         "estimate": true
       },
       "priority": 4,
-      "safety": true,
+      "safety": false,
       "condo_note": null,
       "sources": [
         {
@@ -3743,56 +3743,6 @@
       ],
       "task_url": null,
       "event": "heavy_snow"
-    },
-    {
-      "id": "pipe-freeze-warning",
-      "title": "Protect pipes when a deep freeze is forecast",
-      "category": "water_plumbing",
-      "category_label": "Water & plumbing",
-      "why": "During extreme cold, pipes in outside walls can freeze even in a heated home.",
-      "how": [
-        "Open cabinet doors under sinks on outside walls to let warm air in.",
-        "Let a cold tap drip slightly at the faucet farthest from where water enters the house.",
-        "Keep the heat on and set no lower than usual, even if you're away.",
-        "If a pipe freezes and may burst, turn off the main water. Thaw it slowly with warm air, a heating pad or warm towels, and don't leave it unattended. Never use an open flame."
-      ],
-      "how_short": [
-        "Open sink cabinets on outside walls and let a tap drip.",
-        "Keep the heat on; never thaw pipes with a flame."
-      ],
-      "minutes": [
-        10,
-        10
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 4,
-      "safety": true,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "NOAA National Weather Service (Albany, NY office)",
-          "title": "Cold Weather Safety Tips",
-          "url": "https://www.weather.gov/media/aly/PSAs/ExtremeCold.pdf"
-        },
-        {
-          "publisher": "City of Toronto",
-          "title": "Prevent or Thaw Frozen Pipes",
-          "url": "https://www.toronto.ca/services-payments/water-environment/your-water-pipes-meter/water-related-help-advice/prevent-or-thaw-frozen-pipes/"
-        },
-        {
-          "publisher": "City of Ottawa",
-          "title": "Frozen water service pipes - Drinking water advisories and planned work",
-          "url": "https://ottawa.ca/en/living-ottawa/drinking-water-stormwater-and-wastewater/drinking-water/drinking-water-advisories-and-planned-work/frozen-water-service-pipes"
-        },
-        {
-          "publisher": "City of Winnipeg",
-          "title": "Thaw frozen pipes",
-          "url": "https://www.winnipeg.ca/services-programs/water-wastewater/water/frozen-water-pipes/thawing-services"
-        }
-      ],
-      "task_url": null,
-      "event": "freeze_warning"
     },
     {
       "id": "wildfire-smoke-actions",

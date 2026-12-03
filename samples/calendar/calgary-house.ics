@@ -133,7 +133,7 @@ RRULE:FREQ=YEARLY
 SUMMARY:Flood-proof the basement before the wet season
 DESCRIPTION:1. Move valuables off the basement floor.\n2. Know how to shut 
  off power\; never touch the panel if there's water.\n\nTime: 30–60 min 
- · Who: DIY\nSafety: a safety job. Do it first.
+ · Who: DIY
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -157,6 +157,23 @@ ACTION:DISPLAY
 TRIGGER:-P2DT15H
 DESCRIPTION:Compare attic insulation to recommended levels is coming up in 
  3 days.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:spring-melt-prep-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+RRULE:FREQ=YEARLY
+SUMMARY:Get ready for the spring melt
+DESCRIPTION:1. Shovel snow away from the foundation and window wells.\n2. C
+ lear the street drain in front of your home.\n\nTime: 30–60 min · Who: 
+ DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Get ready for the spring melt is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -209,23 +226,6 @@ ACTION:DISPLAY
 TRIGGER:-P2DT15H
 DESCRIPTION:Make sure downspouts drain away from the foundation is coming u
  p in 3 days.
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:spring-melt-prep-1@4db1622a0bd21186.davesaysfixit
-DTSTAMP:20270301T000000Z
-DTSTART;VALUE=DATE:20270410
-DTEND;VALUE=DATE:20270411
-RRULE:FREQ=YEARLY
-SUMMARY:Get ready for the spring melt
-DESCRIPTION:1. Shovel snow away from the foundation and window wells.\n2. C
- lear the street drain in front of your home.\n\nTime: 30–60 min · Who: 
- DIY
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P2DT15H
-DESCRIPTION:Get ready for the spring melt is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -395,7 +395,7 @@ RRULE:FREQ=YEARLY
 SUMMARY:Inspect the roof from the ground
 DESCRIPTION:1. Look over the roof from the ground.\n2. Look for missing pie
  ces\, flashing gaps and debris in valleys.\n\nTime: 15–20 min · Who: DI
- Y\nSafety: a safety job. Do it first.
+ Y
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -497,7 +497,7 @@ RRULE:FREQ=YEARLY
 SUMMARY:Get the central AC ready for summer
 DESCRIPTION:1. Power off\, clear debris and gently hose the outdoor fins.\n
  2. Turn power back on and test it on a warm day.\n\nTime: 30 min · Who: D
- IY\nSafety: a safety job. Do it first.
+ IY
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -548,8 +548,7 @@ RRULE:FREQ=YEARLY
 SUMMARY:Clean and check the gutters
 DESCRIPTION:1. Scoop out debris and flush gutters and downspouts with a hos
  e.\n2. Fix sagging sections and leaky seams\; use a ladder safely or hire 
- out.\n\nTime: 60–120 min · Who: DIY or Pro\nSafety: a safety job. Do it
-  first.
+ out.\n\nTime: 60–120 min · Who: DIY or Pro
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -566,8 +565,7 @@ RRULE:FREQ=YEARLY
 SUMMARY:Clean and check the gutters
 DESCRIPTION:1. Scoop out debris and flush gutters and downspouts with a hos
  e.\n2. Fix sagging sections and leaky seams\; use a ladder safely or hire 
- out.\n\nTime: 60–120 min · Who: DIY or Pro\nSafety: a safety job. Do it
-  first.
+ out.\n\nTime: 60–120 min · Who: DIY or Pro
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -585,7 +583,7 @@ SUMMARY:Tune up the garage door
 DESCRIPTION:1. Lubricate rollers\, hinges and springs\; tighten loose bolts
  .\n2. Worn springs or cables? Call a technician\; never adjust them yourse
  lf.\n3. Never run engines in the garage\, even with the door open.\n\nTime
- : 20–30 min · Who: DIY\nSafety: a safety job. Do it first.
+ : 20–30 min · Who: DIY
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -603,7 +601,7 @@ SUMMARY:Tune up the garage door
 DESCRIPTION:1. Lubricate rollers\, hinges and springs\; tighten loose bolts
  .\n2. Worn springs or cables? Call a technician\; never adjust them yourse
  lf.\n3. Never run engines in the garage\, even with the door open.\n\nTime
- : 20–30 min · Who: DIY\nSafety: a safety job. Do it first.
+ : 20–30 min · Who: DIY
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -706,7 +704,7 @@ RRULE:FREQ=YEARLY
 SUMMARY:Keep indoor humidity in check during humid months
 DESCRIPTION:1. Check a hygrometer in the basement and a main room.\n2. Too 
  high? Run the AC or a dehumidifier and look for musty spots.\n\nTime: 15
- –20 min · Who: DIY\nSafety: a safety job. Do it first.
+ –20 min · Who: DIY
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -742,7 +740,7 @@ RRULE:FREQ=YEARLY
 SUMMARY:Check soffits and fascia boards
 DESCRIPTION:1. Look along the roof edge for stains\, soft boards and missin
  g soffits.\n2. Repair rot and seal holes that let animals into the attic.\
- n\nTime: 15–20 min · Who: DIY\nSafety: a safety job. Do it first.
+ n\nTime: 15–20 min · Who: DIY
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -759,7 +757,6 @@ RRULE:FREQ=YEARLY;INTERVAL=3
 SUMMARY:Have a roofer inspect the roof
 DESCRIPTION:1. Book an insured roofer for an inspection with photos.\n2. Ha
  ve flashing and vent boots resealed as needed.\n\nTime: 15 min · Who: Pro
- \nSafety: a safety job. Do it first.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
