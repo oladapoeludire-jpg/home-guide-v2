@@ -21,7 +21,7 @@ Written 2026-12-02 after the engine golden plans were approved (8a30842); **buil
 - **Cover:** yellow panel with a thick ink border and offset shadow, owner's name, place and home type in large type, an ink band, numbered "how to use" discs, and a QR code to the phone page (`<site>/g/<token>`; text line when there are no links).
 - Larger body text on every page except Start here and the month pages.
 - Greyscale: the test checks every text-on-background pair the renderer uses (`TEXT_PAIRS`), plus row shading and season bars against white. The cover, Know your home, What's coming, Your climate and If something goes wrong were also checked by eye in grey.
-- Plan format 1.3.0, engine 0.6.0.
+- Plan format 1.4.0 (since 2026-12-03; 1.3.0 before), engine 0.7.0 (0.6.0 before).
 
 **Build notes:**
 - Samples: `npm run pdf-samples` writes `samples/pdf/calgary-house.pdf` and `toronto-condo.pdf`.

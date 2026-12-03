@@ -1,8 +1,8 @@
 {
   "meta": {
-    "plan_version": "1.3.0",
-    "engine_version": "0.6.0",
-    "data_version": "c00cd2e64f8e",
+    "plan_version": "1.4.0",
+    "engine_version": "0.7.0",
+    "data_version": "95dea9963a0e",
     "lookup_version": "step9",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
@@ -201,7 +201,8 @@
           "end": "0522"
         }
       ],
-      "due_month_label": "Monthly, August to May"
+      "due_month_label": "Monthly, August to May",
+      "how_often": "Every month, August to May"
     },
     {
       "id": "wood-burning-ash-check",
@@ -263,7 +264,8 @@
           "end": "0522"
         }
       ],
-      "due_month_label": "Monthly, August to May"
+      "due_month_label": "Monthly, August to May",
+      "how_often": "Every month, August to May"
     },
     {
       "id": "alarm-coverage-check",
@@ -331,7 +333,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "March"
+      "due_month_label": "March",
+      "how_often": "Once"
     },
     {
       "id": "alarm-test-monthly",
@@ -389,7 +392,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "Monthly"
+      "due_month_label": "Monthly",
+      "how_often": "Every month"
     },
     {
       "id": "garage-door-safety-test",
@@ -431,7 +435,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "Monthly"
+      "due_month_label": "Monthly",
+      "how_often": "Every month"
     },
     {
       "id": "lead-service-line",
@@ -489,7 +494,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "March"
+      "due_month_label": "March",
+      "how_often": "Once"
     },
     {
       "id": "attic-insulation-level",
@@ -525,7 +531,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "March"
+      "due_month_label": "March",
+      "how_often": "Once"
     },
     {
       "id": "wildfire-defensible-space",
@@ -578,7 +585,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "March"
+      "due_month_label": "March",
+      "how_often": "Yearly, before the start of wildfire season (late March)"
     },
     {
       "id": "oven-range-check",
@@ -664,7 +672,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "March"
+      "due_month_label": "March",
+      "how_often": "Yearly"
     },
     {
       "id": "sill-rim-joist-check",
@@ -700,7 +709,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "April"
+      "due_month_label": "April",
+      "how_often": "Yearly"
     },
     {
       "id": "supply-pipe-material",
@@ -736,7 +746,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "April"
+      "due_month_label": "April",
+      "how_often": "Once"
     },
     {
       "id": "hail-season-prep",
@@ -772,7 +783,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "April"
+      "due_month_label": "April",
+      "how_often": "Yearly, around the start of hail season (mid-April)"
     },
     {
       "id": "fixture-leak-check",
@@ -808,7 +820,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "April"
+      "due_month_label": "April",
+      "how_often": "Yearly"
     },
     {
       "id": "flood-season-prep",
@@ -870,7 +883,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "May"
+      "due_month_label": "May",
+      "how_often": "Yearly, before snowmelt (early May)"
     },
     {
       "id": "spring-melt-prep",
@@ -905,7 +919,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "May"
+      "due_month_label": "May",
+      "how_often": "Yearly, around snowmelt (early May)"
     },
     {
       "id": "downspout-extensions",
@@ -947,7 +962,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "May"
+      "due_month_label": "May",
+      "how_often": "Yearly, around snowmelt (mid-May)"
     },
     {
       "id": "extreme-heat-prep",
@@ -994,7 +1010,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "May"
+      "due_month_label": "May",
+      "how_often": "Yearly, around the start of the cooling season (late May)"
     },
     {
       "id": "condensate-line-flush",
@@ -1030,7 +1047,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "May"
+      "due_month_label": "May",
+      "how_often": "Yearly, around the start of the cooling season (late May)"
     },
     {
       "id": "gfci-test",
@@ -1083,7 +1101,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "May and September"
+      "due_month_label": "May and September",
+      "how_often": "Twice a year (late May and early September)"
     },
     {
       "id": "garage-door-tuneup",
@@ -1165,7 +1184,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "May and August"
+      "due_month_label": "May and August",
+      "how_often": "Twice a year (late May and mid-August)"
     },
     {
       "id": "firewood-prepare",
@@ -1201,7 +1221,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "May"
+      "due_month_label": "May",
+      "how_often": "Yearly, after the last frost (late May)"
     },
     {
       "id": "window-tracks-weep-holes",
@@ -1237,7 +1258,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "May"
+      "due_month_label": "May",
+      "how_often": "Yearly, after the last frost (late May)"
     },
     {
       "id": "foundation-crack-check",
@@ -1274,7 +1296,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "June"
+      "due_month_label": "June",
+      "how_often": "Yearly, around snowmelt (early June)"
     },
     {
       "id": "outdoor-tap-reopen",
@@ -1310,7 +1333,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "June"
+      "due_month_label": "June",
+      "how_often": "Yearly, around the last frost (early June)"
     },
     {
       "id": "carpenter-ant-check",
@@ -1346,7 +1370,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "June"
+      "due_month_label": "June",
+      "how_often": "Yearly, around the last frost (early June)"
     },
     {
       "id": "garage-floor-care",
@@ -1387,7 +1412,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "June"
+      "due_month_label": "June",
+      "how_often": "Yearly, around the last frost (early June)"
     },
     {
       "id": "grading-check",
@@ -1429,7 +1455,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "June"
+      "due_month_label": "June",
+      "how_often": "Yearly, around snowmelt (mid-June)"
     },
     {
       "id": "gutter-clean",
@@ -1494,7 +1521,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "June and October"
+      "due_month_label": "June and October",
+      "how_often": "Twice a year (mid-June and early October)"
     },
     {
       "id": "humid-season-humidity-check",
@@ -1548,7 +1576,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "June"
+      "due_month_label": "June",
+      "how_often": "Yearly, around the start of the humid season (mid-June)"
     },
     {
       "id": "septic-drainfield-care",
@@ -1595,7 +1624,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "June"
+      "due_month_label": "June",
+      "how_often": "Yearly, around snowmelt (mid-June)"
     },
     {
       "id": "deck-structure-check",
@@ -1643,7 +1673,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "June"
+      "due_month_label": "June",
+      "how_often": "Yearly, after the last frost (mid-June)"
     },
     {
       "id": "shed-check",
@@ -1705,7 +1736,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "June"
+      "due_month_label": "June",
+      "how_often": "Yearly, after the last frost (mid-June)"
     },
     {
       "id": "deck-clean",
@@ -1747,7 +1779,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "June"
+      "due_month_label": "June",
+      "how_often": "Yearly, after the last frost (mid-June)"
     },
     {
       "id": "roof-pro-inspection",
@@ -1810,7 +1843,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "June"
+      "due_month_label": "June",
+      "how_often": "Every 3 years"
     },
     {
       "id": "septic-pump-inspect",
@@ -1852,7 +1886,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "June"
+      "due_month_label": "June",
+      "how_often": "Every 3 years"
     },
     {
       "id": "roof-ground-inspection",
@@ -1904,7 +1939,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "June"
+      "due_month_label": "June",
+      "how_often": "Yearly, after snowmelt (late June)"
     },
     {
       "id": "well-cap-inspect",
@@ -1951,7 +1987,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "June"
+      "due_month_label": "June",
+      "how_often": "Yearly, after the last frost (late June)"
     },
     {
       "id": "well-water-test",
@@ -2011,7 +2048,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "June and July"
+      "due_month_label": "June and July",
+      "how_often": "Twice a year (late June and late July)"
     },
     {
       "id": "chimney-exterior-check",
@@ -2060,7 +2098,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "July"
+      "due_month_label": "July",
+      "how_often": "Yearly, after snowmelt (early July)"
     },
     {
       "id": "crawlspace-inspect",
@@ -2118,7 +2157,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "July"
+      "due_month_label": "July",
+      "how_often": "Yearly, after snowmelt (early July)"
     },
     {
       "id": "exterior-caulking",
@@ -2160,7 +2200,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "July"
+      "due_month_label": "July",
+      "how_often": "Yearly, after the last frost (early July)"
     },
     {
       "id": "soffit-fascia-check",
@@ -2217,7 +2258,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "July"
+      "due_month_label": "July",
+      "how_often": "Yearly, after the last frost (early July)"
     },
     {
       "id": "chimney-inspect-sweep",
@@ -2290,7 +2332,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "July"
+      "due_month_label": "July",
+      "how_often": "Yearly, before the start of the heating season (early July)"
     },
     {
       "id": "fire-escape-drill",
@@ -2343,7 +2386,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "July and October"
+      "due_month_label": "July and October",
+      "how_often": "Twice a year (early July and early October)"
     },
     {
       "id": "deck-seal-stain",
@@ -2385,7 +2429,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "July"
+      "due_month_label": "July",
+      "how_often": "Every 2 years"
     },
     {
       "id": "trim-paint-touchup",
@@ -2427,7 +2472,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "July"
+      "due_month_label": "July",
+      "how_often": "Yearly, after the last frost (early July)"
     },
     {
       "id": "skylight-check",
@@ -2474,7 +2520,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "July"
+      "due_month_label": "July",
+      "how_often": "Yearly, after snowmelt (mid-July)"
     },
     {
       "id": "driveway-walkway-check",
@@ -2515,7 +2562,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "July"
+      "due_month_label": "July",
+      "how_often": "Yearly, before the first frost (mid-July)"
     },
     {
       "id": "pipe-insulate",
@@ -2557,7 +2605,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "July"
+      "due_month_label": "July",
+      "how_often": "Yearly, before the first frost (mid-July)"
     },
     {
       "id": "rodent-proofing",
@@ -2610,7 +2659,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "July"
+      "due_month_label": "July",
+      "how_often": "Yearly, before the first frost (mid-July)"
     },
     {
       "id": "fuel-furnace-service",
@@ -2683,7 +2733,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "July"
+      "due_month_label": "July",
+      "how_often": "Yearly, before the start of the heating season (late July)"
     },
     {
       "id": "oil-tank-inspect",
@@ -2736,7 +2787,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "July"
+      "due_month_label": "July",
+      "how_often": "Yearly, before the start of the heating season (late July)"
     },
     {
       "id": "door-weatherstripping",
@@ -2778,7 +2830,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "July"
+      "due_month_label": "July",
+      "how_often": "Yearly, before the start of the heating season (late July)"
     },
     {
       "id": "exterior-vent-hoods",
@@ -2814,7 +2867,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "July"
+      "due_month_label": "July",
+      "how_often": "Yearly, before the first frost (late July)"
     },
     {
       "id": "window-check",
@@ -2850,7 +2904,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "July"
+      "due_month_label": "July",
+      "how_often": "Yearly, before the first frost (late July)"
     },
     {
       "id": "attic-inspect",
@@ -2887,7 +2942,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "July"
+      "due_month_label": "July",
+      "how_often": "Yearly, before the first frost (late July)"
     },
     {
       "id": "generator-service",
@@ -2951,7 +3007,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "July"
+      "due_month_label": "July",
+      "how_often": "Yearly, before the first frost (late July)"
     },
     {
       "id": "heating-clearance",
@@ -3008,7 +3065,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "August"
+      "due_month_label": "August",
+      "how_often": "Yearly, around the start of the heating season (early August)"
     },
     {
       "id": "thermostat-check",
@@ -3044,7 +3102,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "August"
+      "due_month_label": "August",
+      "how_often": "Yearly, around the start of the heating season (early August)"
     },
     {
       "id": "outdoor-tap-winterize",
@@ -3080,7 +3139,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "August"
+      "due_month_label": "August",
+      "how_often": "Yearly, before the first frost (mid-August)"
     },
     {
       "id": "winter-supplies",
@@ -3122,7 +3182,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "August"
+      "due_month_label": "August",
+      "how_often": "Yearly, before the first frost (mid-August)"
     },
     {
       "id": "outdoor-furniture-store",
@@ -3164,7 +3225,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "August"
+      "due_month_label": "August",
+      "how_often": "Yearly, before the first frost (mid-August)"
     },
     {
       "id": "radon-test",
@@ -3218,7 +3280,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "August"
+      "due_month_label": "August",
+      "how_often": "Once"
     },
     {
       "id": "heating-vents-clear",
@@ -3274,7 +3337,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "September"
+      "due_month_label": "September",
+      "how_often": "Yearly, around the first frost (early September)"
     },
     {
       "id": "door-hardware",
@@ -3310,7 +3374,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "September"
+      "due_month_label": "September",
+      "how_often": "Yearly"
     },
     {
       "id": "range-hood-filter",
@@ -3352,7 +3417,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "September"
+      "due_month_label": "September",
+      "how_often": "Yearly"
     },
     {
       "id": "registers-returns-clear",
@@ -3388,7 +3454,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "October"
+      "due_month_label": "October",
+      "how_often": "Yearly"
     },
     {
       "id": "well-pressure-tank-check",
@@ -3424,7 +3491,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "October"
+      "due_month_label": "October",
+      "how_often": "Yearly"
     },
     {
       "id": "winter-humidity-check",
@@ -3459,7 +3527,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "November"
+      "due_month_label": "November",
+      "how_often": "Yearly, after the first frost (early November)"
     },
     {
       "id": "appliance-supply-lines",
@@ -3501,7 +3570,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "November"
+      "due_month_label": "November",
+      "how_often": "Yearly"
     },
     {
       "id": "wet-area-caulking",
@@ -3542,7 +3612,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "November"
+      "due_month_label": "November",
+      "how_often": "Yearly"
     },
     {
       "id": "alarm-batteries-dates",
@@ -3606,7 +3677,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "December"
+      "due_month_label": "December",
+      "how_often": "Yearly"
     },
     {
       "id": "dryer-vent-clean",
@@ -3670,7 +3742,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "December"
+      "due_month_label": "December",
+      "how_often": "Yearly"
     },
     {
       "id": "wh-anode-check",
@@ -3712,7 +3785,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "December"
+      "due_month_label": "December",
+      "how_often": "Every 3 years"
     },
     {
       "id": "electrical-panel-check",
@@ -3765,7 +3839,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "January"
+      "due_month_label": "January",
+      "how_often": "Yearly"
     },
     {
       "id": "extinguisher-check",
@@ -3823,7 +3898,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "January"
+      "due_month_label": "January",
+      "how_often": "Yearly"
     },
     {
       "id": "wh-tank-flush",
@@ -3860,7 +3936,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "January"
+      "due_month_label": "January",
+      "how_often": "Yearly"
     },
     {
       "id": "shutoffs-test",
@@ -3896,7 +3973,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "February"
+      "due_month_label": "February",
+      "how_often": "Yearly"
     },
     {
       "id": "wh-relief-valve-test",
@@ -3943,7 +4021,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "February"
+      "due_month_label": "February",
+      "how_often": "Yearly"
     },
     {
       "id": "fridge-care",
@@ -3985,7 +4064,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "February"
+      "due_month_label": "February",
+      "how_often": "Yearly"
     }
   ],
   "after_storm": [
@@ -4484,7 +4564,7 @@
       "system_id": "roof_asphalt",
       "label": "Roof: asphalt shingle",
       "plan_year": 2009,
-      "plan_source": "You told us",
+      "plan_source": "From your answers",
       "life_low": 15,
       "life_high": 30,
       "life_text": "15–30 years",
@@ -4505,7 +4585,7 @@
       "system_id": "furnace_oil",
       "label": "Heating: oil furnace",
       "plan_year": 2019,
-      "plan_source": "You told us",
+      "plan_source": "From your answers",
       "life_low": 15,
       "life_high": 30,
       "life_text": "15–30 years",
@@ -4531,7 +4611,7 @@
       "life_high": 15,
       "life_text": "10–15 years",
       "watch_at_least": true,
-      "status": "Watch",
+      "status": "OK",
       "status_text": null,
       "tip": "Check the label on the side of the tank. Most brands put the year and month in the first characters of the serial number.",
       "cost": {
@@ -4567,7 +4647,7 @@
         "id": "electrical",
         "label": "Electrical panel",
         "how": "To cut all power, switch off each breaker first, then the main one. Never touch the panel with wet hands, on a damp floor, or if there's any water nearby.",
-        "where_to_look": "Write down where it is as part of your emergency plan.",
+        "where_to_look": "Usually in the basement, garage, utility room or a utility closet. Write down where yours is.",
         "sources": [
           {
             "publisher": "Public Safety Canada (Get Prepared)",
@@ -4588,6 +4668,16 @@
             "publisher": "FEMA (Ready.gov)",
             "title": "Safety Skills | Ready.gov",
             "url": "https://www.ready.gov/safety-skills"
+          },
+          {
+            "publisher": "MidAmerican Energy (utility)",
+            "title": "Electrical panel safety tips",
+            "url": "https://midamericanenergy.com/articles/electrical-panel-safety-tips"
+          },
+          {
+            "publisher": "Touchstone Energy Cooperatives",
+            "title": "Understanding the Ins and Outs of Your Electrical Panel",
+            "url": "https://www.touchstoneenergy.com/understanding-ins-and-outs-your-electrical-panel"
           }
         ]
       },
@@ -4775,7 +4865,7 @@
         ],
         "who": "DIY",
         "blank": "Where it is",
-        "safety": true,
+        "safety": false,
         "sources": [
           {
             "publisher": "FEMA (Ready.gov)",
@@ -4801,7 +4891,7 @@
         ],
         "who": "DIY",
         "blank": "Where it is",
-        "safety": false,
+        "safety": true,
         "sources": [
           {
             "publisher": "Public Safety Canada (Get Prepared)",

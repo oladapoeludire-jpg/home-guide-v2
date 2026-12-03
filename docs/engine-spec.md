@@ -68,6 +68,7 @@ Each condition is **yes**, **no** or **not known**. A condition is "not known" w
 **A task is safety when skipping it puts people at risk:** fire, carbon monoxide or gas, electric shock, injury, poisoning, contaminated water or a serious health hazard such as mould.
 - A hazard in **doing** the job goes in the steps ("turn off the power first", "stay off the roof"), not in the flag.
 - Applied 2026-12-03: the flag came off ac-spring-startup, roof-ground-inspection, roof-pro-inspection, flat-roof-inspect, skylight-check, soffit-fascia-check, shed-check, garage-door-tuneup, flood-season-prep, pipe-freeze-warning, gutter-clean and humid-season-humidity-check. The other 12 health tasks in `docs/safety-flags-proposal.md` keep it. 54 safety tasks remain.
+- Know your home, checked against the same rule (Dapo, 2026-12-03): find-furnace-switch and find-water-shutoff are not safety (the hazard is in doing the job, or the risk is property damage from a burst pipe). panel-labels is safety (cutting power fast in a fire or shock protects people). find-gas-valve, find-propane-valve and co-alarm-every-level stay safety.
 - The flag still decides what "not sure" shows (§3.1), what happens to a seasonal task with no local season (§4.5), the next-30-days tie-break and the Safety badge. So a task that needs to stay for climate reasons gets a climate rule, as `pipe-freeze-warning` does (§3.4).
 
 ### 3.4 Frost groups (decided 2026-12-01)
@@ -91,6 +92,16 @@ Each condition is **yes**, **no** or **not known**. A condition is "not known" w
 
 As-needed tasks go to `after_storm` with their event. They're never dated.
 
+**Only events the home can have (Dapo's review of e0a31e9, 2026-12-03).** A storm task tied to a climate risk carries `climate_requires`, so it only appears where that risk is listed:
+
+| Task | Event | Needs |
+|---|---|---|
+| `after-heavy-snow-roof` | heavy snow | `heavy_snow` |
+| `heating-vents-after-snow` | heavy snow | `heavy_snow` |
+| `basement-after-heavy-rain` | heavy rain | `heavy_rain` or `flood_prone` |
+
+Flood, high wind, power outage and wildfire smoke stay for everyone (§3.5 keeps smoke steps for everyone). Gating them by risk too would change other homes: the Toronto condo would lose the flood check, Fairbanks the wind warning, and Miami the smoke steps. That is listed for Dapo, not built.
+
 ### 3.7 Year-built cutoffs for lead (decided 2026-12-02)
 
 Each lead task shows only when the year built fits its sources' own cutoffs. "Not sure" still shows them (§3.1). A year-built range that contains the cutoff year counts, so homes in that range still get the task.
@@ -101,6 +112,17 @@ Each lead task shows only when the year built fits its sources' own cutoffs. "No
 | `lead-paint-check` | built before 2000 | Health Canada, same page: "Your home probably contains lead-based paint if it was built before 1960. If built between 1960 and 1990, the exterior may contain lead-based paint." | built before 1980 | EPA, "Post-Disaster Renovations and Lead-Based Paint": the renovation rule covers homes "built before 1978". |
 
 The quotes are recorded in each task's source notes. The lead paint conditions already matched these cutoffs, so only the lead service line changed: Canadian homes built 1980–99 no longer get it.
+
+### 3.8 Wording for homes with no frost or no heating season (Dapo's review of e0a31e9, 2026-12-03)
+
+A task can carry `variants`: other wording for a kind of climate. Each variant has `when` and any of `title`, `why`, `how` and `how_short` (with `how_short` the same length as the task's own). The engine picks the variant in task selection, so the plan, PDF, log, calendar and emails all carry the same words.
+
+- **`no_frost`:** the home's frost group is "never" (§3.4). For tasks whose steps mention snow, ice, frost or meltwater, the variant gives the same job without them (gutters, sump pump, window wells, grading, downspouts, attic, flat roof, siding, brick, pergola, lawn, trees, driveway, hot tub, heat pump outdoor unit, furnace vents, HRV hoods, oil tank, firewood).
+- **`no_heating_season`:** the climate lookup has no heating season. Tasks tied to a heating season (thermostat check, heat pump, furnace, boiler and gas fireplace service, furnace humidifier, window AC) get a version that says "once a year, before the cooler months" or "before and after the hot months". None is skipped: each still applies where the system exists, and its sources describe a yearly job.
+- A variant is used only when its `when` holds; otherwise the task's own text is used. No task has both kinds.
+- `data/notes.json` `months_no_frost` holds month introductions for a home with no frost and no heating season (April, September and November so far); the writers use them in place of the usual line for those months.
+
+Still worded for cold climates, and listed for Dapo: `radon-test` ("Fall and winter are the best times", from its sources about a closed-up house) and `hvac-filter-check` ("freeze the indoor coil", which happens to AC coils anywhere).
 
 ## 4. Dates
 
@@ -156,6 +178,7 @@ Each is placed in the month with the fewest tasks in the next 12. Next month com
   - Every N×365 days (flexible every-N-years)
   - Seasonal, every 30 days
   - Every 30 days
+- **How often** (`how_often`, plan 1.4.0, the log's How often column): plain words. "Once", "Every month", "Every month, April to October", "Every 3 years", "Yearly" (flexible), "Twice a year (mid-May and late October)", or "Yearly, around snowmelt (mid-April)". Within 14 days of the climate date it says "around", earlier "before", later "after"; first-frost preparation always says "before". The part of the month is early (days 1–10), mid- (11–20) or late (21 on). When a fixed date stands in for a climate date the home doesn't have, the words leave the climate date out ("Yearly (mid-September)").
 - **Month label** ("Due month" column): the months of the plan dates ("April and October"), "Monthly, October to April" for one window, "Monthly, in season" for two, or "Monthly".
 
 ### 4.8 Season windows (decided 2026-12-02: a task never moves outside its season)
@@ -223,17 +246,17 @@ Rules from the worksheet spec, Tab 3 (decided 2026-11-30 and 2026-12-01).
 **Label:** for example "Heating: gas furnace" or "Roof: asphalt shingle". The system's name comes from `data/systems.json`, without a trailing "roof" or "water heater".
 
 **Year installed:**
-- **Age range given** ("You told us"): this year minus the middle of the range (2.5, 7.5, 12.5 or 17.5 years), rounded to the nearest year with halves rounded down, e.g. 2027 − 12.5 = 2014.5 → 2014, so status errs toward an earlier warning (decided 2026-12-02). Estimated years round the same way.
+- **Age range given** ("From your answers"; it said "You told us" until 2026-12-03): this year minus the middle of the range (2.5, 7.5, 12.5 or 17.5 years), rounded to the nearest year with halves rounded down, e.g. 2027 − 12.5 = 2014.5 → 2014, so status errs toward an earlier warning (decided 2026-12-02). Estimated years round the same way.
 - **Not asked or "not sure"** ("Estimated from year built"):
   - If the home is younger than the low end of the system's life, the system is assumed original: the middle of the build-year range (1940, 1965, 1990, 2007, 2019).
-  - Otherwise, or if the build year isn't known, the system is assumed replaced once: age = (low + high) ÷ 4, or low ÷ 2 when there's no high figure. "Watch at least" is then yes.
+  - Otherwise, or if the build year isn't known, the system is assumed replaced once: age = (low + high) ÷ 4, or low ÷ 2 when there's no high figure. `watch_at_least` is then true, but since 2026-12-03 it no longer sets the status.
   - The find-the-real-age tip is added on estimated rows.
 - **No life figure on record:** the year is only set when the buyer gave an age.
 
-**Status** as of `asOf`:
+**Status** as of `asOf`, by age only (Dapo's review of e0a31e9, 2026-12-03):
 - Past the high end: Plan to replace.
-- From the low end, or "watch at least": Watch.
-- Otherwise: OK.
+- From the low end to the high end: Watch.
+- Below the low end: OK. An estimated age never sets Watch by itself; estimated rows say "Estimated age. Check the label to be sure."
 - Open-ended figures never reach Plan to replace. No figure on record means no status, and the text "No typical life on record. Ask a pro at your next service."
 
 **What's coming cost:**

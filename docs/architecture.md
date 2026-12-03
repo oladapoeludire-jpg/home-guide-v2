@@ -109,7 +109,7 @@ Built in engine stage 1 (`packages/core/src/validate/validate.ts`, run with `npm
 2. **Climate.** Look up the postal code (FSA, then ZCTA, then ZIP3 fallback), decode the flags and dates, and set the flood flag from the answer, not the lookup.
 3. **Tasks.** Pick the tasks whose conditions and climate rules match. Resolve the how-step `if` rules. Apply `climate_boost` to priority.
 4. **Dates.** Schedule each task from its anchor and offset, or its season window. Every rule (Saturdays, levelling, catch-ups, frost-free and freeze-warning rules) is in [engine-spec.md](engine-spec.md) (stage 2).
-5. **Systems.** Build the My home and What's coming rows: plan year, source, life, status as of `asOf`, "watch at least", and cost range.
+5. **Systems.** Build the My home and What's coming rows: plan year, source, life, status as of `asOf` (by age only since 2026-12-03), and cost range.
 6. **Emergency and contractors.** Pick the rows whose "shows when" rules match.
 7. **Place name and units.** Look up the place name. Set currency (CAD or USD) and temperature unit (°C or °F) from the postal code's shape.
 8. **Stamp the plan** with its schema version, the engine version, the data version and the `asOf` date.
@@ -136,7 +136,7 @@ Writers never see Data. So everything a writer shows has to be in the plan alrea
 | `climate` | the climate box: the flags that apply (by name, with labels), key dates, confidence (normal, low, ZIP3 fallback), the "frost dates estimated" mark, and which flags were unknown |
 | `tasks` | one entry per selected task: id, title, category and its label, why, resolved how steps, how-short, minutes, who, cost range and label for the buyer's currency, frequency, `every_years`, repeat rule text, priority after boost, safety, condo note, sources to show, plan dates (one or two, after levelling and catch-ups), season windows as MMDD, due-month label, `task_url` |
 | `after_storm` | the 10 as-needed tasks for the PDF's "After a storm" page, with the same fields minus dates |
-| `systems` | one entry per My home row: row, type label, plan year, plan source, life low, high and text, "watch at least", status as of `as_of`, status text, tip, What's coming cost range and note |
+| `systems` | one entry per My home row: row, type label, plan year, plan source, life low, high and text, "watch at least" (kept, no longer sets the status), status as of `as_of`, status text, tip, What's coming cost range and note |
 | `emergency` | shutoff rows (where to look, how, sources), who-to-call rows, the trade list for Contractors in order |
 | `credits` | the GeoNames credit and any other credit lines writers must print |
 

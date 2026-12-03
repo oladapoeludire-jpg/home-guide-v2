@@ -55,7 +55,9 @@
           }
         }
       ],
-      "conditions": ["!home_type=condo"],
+      "conditions": [
+        "!home_type=condo"
+      ],
       "climate_requires": [],
       "climate_boost": [
         "hail_prone",
@@ -488,7 +490,23 @@
       ],
       "condo_note": {
         "reason": "Condo owners don't have roof access; drains are the corporation's job."
-      }
+      },
+      "variants": [
+        {
+          "when": "no_frost",
+          "how": [
+            {
+              "text": "From the ground, look for blocked scuppers or downspouts and water stains on the walls below them. Inside, check top-floor ceilings for stains."
+            },
+            {
+              "text": "Don't go onto the roof yourself. Hire a roofer to clear the surface, drains, scuppers and gutters, and to look for ponding, blisters, cracks, open seams and damaged flashing at walls and penetrations."
+            },
+            {
+              "text": "Have the roofer repair any damage before the next rainy season."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "roof-moss-control",
@@ -797,7 +815,13 @@
       ],
       "condo_note": {
         "covered_by": "condo-building-walkaround"
-      }
+      },
+      "variants": [
+        {
+          "when": "no_frost",
+          "why": "Clogged gutters overflow at the walls and foundation and rot fascia boards. Dry leaves in gutters can also catch wind-blown embers."
+        }
+      ]
     },
     {
       "id": "skylight-check",

@@ -49,7 +49,7 @@ test('welcome: subject, every link Dapo listed, the Google Calendar notification
     const at = order.map((s) => e.html.indexOf(s));
     assert.ok(at.every((x, i) => x > 0 && (i === 0 || x > at[i - 1])), `${home}: welcome order ${at}`);
     for (const s of ['Every job for your home, month by month, with the steps, rough costs and what to do in an emergency. Print it or keep it on your phone.',
-      "Mark jobs done as you go, and it shows what's due and what's overdue. Over time it builds a dated record of the care your home gets. That's handy for insurance claims, and it shows buyers the home was looked after when you sell.",
+      "Add each job to your Service log as you go, and it shows what's due and what's overdue. Over time it builds a dated record of the care your home gets. That's handy for insurance claims, and it shows buyers the home was looked after when you sell.",
       "Add your plan to your calendar, and each job reminds you a couple of days before it's due, even if you never open another email from us."]) assert.ok(e.text.includes(s), `${home}: ${s.slice(0, 30)}`);
     assert.ok(!/resale|value|price/i.test(e.text.split('\n--\n')[0]), `${home}: no resale value claim`);
     noSheet(e.html, home); noSheet(e.text, home); noSheet(e.preview, home);
@@ -81,7 +81,7 @@ test('monthly: at most five jobs, safety first, then catch-ups; the rest counted
       for (const a of p.after_storm) assert.ok(!e.text.includes(a.title) || p.tasks.some((t) => t.title === a.title), `${home}: no after-storm jobs`);
       assert.ok(e.html.includes('Stop only these'));
       assert.ok(!e.html.includes('Watch Dave do it'), 'no video links passed in');
-      assert.ok(e.text.includes('Done one? Type the date in Last done in your log.'));
+      assert.ok(e.text.includes('Done one? Add it to your Service log.'));
       noSheet(e.html, `${home} ${ym}`); noSheet(e.text, `${home} ${ym}`);
       footerChecks(e.html, e.text);
     }
@@ -185,6 +185,6 @@ test('welcome buttons: the dark plan page button, then yellow buttons for the gu
     ['Download your log for Excel', links.xlsx], ['Add all jobs to your calendar', links.ics]]) assert.ok(e.text.includes(`${label}\n${href}\n`), label);
   // reason line above each download button, how-to lines below the calendar button
   const at = (x: string) => e.html.indexOf(x);
-  assert.ok(at('Every job for your home') < at('Download your guide (PDF)<') && at('Mark jobs done as you go') < at('Copy your log to Google Sheets<'));
+  assert.ok(at('Every job for your home') < at('Download your guide (PDF)<') && at('Add each job to your Service log as you go') < at('Copy your log to Google Sheets<'));
   assert.ok(at('Add your plan to your calendar') < at('Add all jobs to your calendar<') && at('Add all jobs to your calendar<') < at('On an iPhone or Mac'));
 });

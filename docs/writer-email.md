@@ -54,7 +54,7 @@ Sources: [CRTC CASL FAQ](https://crtc.gc.ca/eng/com500/faq500.htm), [CRTC: what 
 2. **Your plan page:** a big button to their private plan page (`/g/<token>`), with the line "Bookmark it. It's the same page the QR codes in your guide open."
 3. **Your guide**, two parts that work together:
    - **Your home guide (PDF):** "Every job for your home, month by month, with the steps, rough costs and what to do in an emergency. Print it or keep it on your phone." Button: "Download your guide (PDF)".
-   - **Your home maintenance log:** "Mark jobs done as you go, and it shows what's due and what's overdue. Over time it builds a dated record of the care your home gets. That's handy for insurance claims, and it shows buyers the home was looked after when you sell." Two buttons: "Copy your log to Google Sheets" (the `/copy` link) and "Download your log for Excel" (the .xlsx), side by side on wide screens and stacked on phones. No claim about resale value or price.
+   - **Your home maintenance log:** "Add each job to your Service log as you go, and it shows what's due and what's overdue. Over time it builds a dated record of the care your home gets. That's handy for insurance claims, and it shows buyers the home was looked after when you sell." Two buttons: "Copy your log to Google Sheets" (the `/copy` link) and "Download your log for Excel" (the .xlsx), side by side on wide screens and stacked on phones. No claim about resale value or price.
 4. **Never miss a job:** "Add your plan to your calendar, and each job reminds you a couple of days before it's due, even if you never open another email from us." Button: "Add all jobs to your calendar" (the .ics). Then "On an iPhone or Mac, open the file to add every job to Apple Calendar. In Google Calendar, choose Settings > Import and pick the file." Then the Google Calendar notifications line: "Google Calendar doesn't keep the reminders in the file. To get reminders, set a default notification for the calendar (Settings > your calendar > Event notifications)." (The calendar file's reminder fires about two and a half days before each job.)
 5. **Start with:** the next 30 days list from the PDF's Start here page (the same `next30()`), as titles only, so the email agrees with the guide.
 6. **Help:** "Questions? Reply to this email or write to help@davesaysfixit.com."
@@ -79,7 +79,7 @@ Sources: [CRTC CASL FAQ](https://crtc.gc.ca/eng/com500/faq500.htm), [CRTC: what 
   - **"Watch Dave do it →"** only where the task has a video. Otherwise **"See how to do it →"** (Dapo's review of 7161a83).
   - The plan has no video flag (architecture.md: the video can change without re-making plans). So the website passes in the list of tasks that have a video when it makes the email (`links.videos`). Today none do, so every link says "See how to do it".
 - **Monthly checks** (smoke alarms, the filter in season and so on) go on one line, "Also this month: …", with the Safety mark on the safety checks. They don't count toward the 5.
-- **Last line:** "Done one? Type the date in Last done in your log." 
+- **Last line:** "Done one? Add it to your Service log." (Dapo's review of e0a31e9; it said "Type the date in Last done in your log." before) 
 - **A month with no dated jobs:** "No dated jobs this month. Keep up with the monthly checks."
 
 ## 4. Weather alert email (only with consent): plan only, not built

@@ -264,6 +264,18 @@ function block(b: Block, i: number, bg = false, compact = false): React.ReactEle
   return null;
 }
 
+/**
+ * A page's blocks. On month pages the QR block never sits alone (Dapo 2026-12-03): it travels with the block before it
+ * (the month's last job card, or the "no dated jobs" note), so both move to the next page together.
+ */
+function pageBlocks(p: PdfModel['pages'][number]): (React.ReactElement | null)[] {
+  const out = p.blocks.map((b, i) => block(b, i, !!p.big, p.kind === 'start'));
+  const q = p.blocks.findIndex((b) => b.t === 'qr');
+  if (p.kind !== 'month' || q < 1) return out;
+  const kept = h(View, { key: `keep${q}`, wrap: false }, out[q - 1], out[q]);
+  return [...out.slice(0, q - 1), kept, ...out.slice(q + 1)];
+}
+
 export function pdfDocument(model: PdfModel) {
   registerFonts();
   return h(Document, { title: model.title, author: 'Dave Says Fix It', creator: 'home-guide-v2', producer: 'home-guide-v2' },
@@ -271,7 +283,7 @@ export function pdfDocument(model: PdfModel) {
       p.kind === 'cover' ? null : topBar(model.header),
       p.kind === 'cover' ? null : h(Text, { style: [s.h1, p.kind === 'start' ? tight.h1 : {}] }, p.title),
       p.subtitle ? h(Text, { style: s.sub }, p.subtitle) : null,
-      ...p.blocks.map((b, i) => block(b, i, !!p.big, p.kind === 'start')),
+      ...pageBlocks(p),
       // Footer with the page number (a fixed View; the page-number Text takes no style of its own).
       h(View, { style: s.foot, fixed: true },
         h(Text, {}, p.footer),

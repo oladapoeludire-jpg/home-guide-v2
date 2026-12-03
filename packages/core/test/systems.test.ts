@@ -20,19 +20,19 @@ test('rows: condos have no roof row; heat pump for heating and cooling is one ro
   assert.deepEqual(H['calgary-house'].systems.map((s) => s.row), ['roof', 'heating', 'water_heater', 'air_conditioning', 'sump_pump']);
 });
 
-test('a given age range sets the year: this year minus the middle of the range, "You told us"', () => {
+test('a given age range sets the year: this year minus the middle of the range, "From your answers"', () => {
   const roof = sys(H['calgary-house'], 'roof')!;   // 10-15 years in 2027 -> 2027 - 12.5 = 2014.5 -> 2014 (halves round down)
-  assert.deepEqual([roof.label, roof.plan_year, roof.plan_source, roof.status], ['Roof: asphalt shingle', 2014, 'You told us', 'OK']);
+  assert.deepEqual([roof.label, roof.plan_year, roof.plan_source, roof.status], ['Roof: asphalt shingle', 2014, 'From your answers', 'OK']);
   const furnace = sys(H['rural-propane'], 'heating')!;   // over 15 -> 2027 - 17.5 = 2009.5 -> 2009, age 18: Watch (15-30)
   assert.deepEqual([furnace.plan_year, furnace.status], [2009, 'Watch']);
 });
 
-test('not asked or not sure: replaced once in an older home, at least Watch', () => {
+test('not asked or not sure: replaced once in an older home; status by age only, so an estimate alone never sets Watch (Dapo 2026-12-03)', () => {
   const ac = sys(H['calgary-house'], 'air_conditioning')!;   // home ~1990, life 15-20: (15+20)/4 = 8.75 -> 2018
-  assert.deepEqual([ac.plan_year, ac.plan_source, ac.watch_at_least, ac.status], [2018, 'Estimated from year built', true, 'Watch']);
+  assert.deepEqual([ac.plan_year, ac.plan_source, ac.watch_at_least, ac.status], [2018, 'Estimated from year built', true, 'OK']);
   assert.ok(ac.tip);
   const sump = sys(H['calgary-house'], 'sump_pump')!;   // "about 10 years", no high figure: 10 / 2 = 5 -> 2022
-  assert.deepEqual([sump.plan_year, sump.life_text, sump.status], [2022, 'about 10 years', 'Watch']);
+  assert.deepEqual([sump.plan_year, sump.life_text, sump.status], [2022, 'about 10 years', 'OK']);
 });
 
 test('a home younger than the low end keeps its original system', () => {
@@ -113,4 +113,18 @@ test('checklist: First 90 days for under a year, Catch-up otherwise; items follo
   assert.ok(!ns.items.some((i) => i.id === 'find-furnace-switch'));   // heating type not sure: no heating items
   assert.ok(ns.items.some((i) => i.id === 'co-alarm-every-level'));          // "not sure" counts as a CO source
   assert.ok(ns.items.some((i) => i.id === 'find-water-shutoff'));            // home type not sure: the water card still shows
+});
+
+test('status boundaries: OK below the low end, Watch from low to high, Plan to replace only past the high end', () => {
+  // Calgary build year 2027 (as_of 2027-03-01). Gas furnace 15-30 years; over_15 gives 2009 (age 18).
+  const at = (age: string) => sys(buildPlan({ postal_code: 'T2E 1A1', heating_type: 'gas_furnace', heating_age: age }, data(), '2027-03-01'), 'heating')!;
+  assert.equal(at('10_15').status, 'OK');      // 2015, age 12 < 15
+  assert.equal(at('over_15').status, 'Watch'); // 2009, age 18
+  for (const h of Object.values(H)) for (const s of h.systems) {
+    if (s.life_low == null || s.plan_year == null) continue;
+    const age = 2027 - s.plan_year;
+    const want = s.life_high != null && age > s.life_high ? 'Plan to replace' : age >= s.life_low ? 'Watch' : 'OK';
+    assert.equal(s.status, want, `${s.label}: age ${age}`);
+    assert.notEqual(s.plan_source, 'You told us');
+  }
 });

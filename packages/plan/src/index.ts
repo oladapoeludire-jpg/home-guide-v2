@@ -1,11 +1,11 @@
-// Plan format v1.3.0: the one fixed schema between the engine and everything else.
+// Plan format v1.4.0: the one fixed schema between the engine and everything else.
 // The JSON Schema (plan.schema.json) is the source of truth; these types mirror it for TypeScript code.
 import { readFileSync } from 'node:fs';
 import { checkSchema, type Schema } from './schema-check.ts';
 
 export { checkSchema, realDate, type Schema } from './schema-check.ts';
 
-export const PLAN_VERSION = '1.3.0';
+export const PLAN_VERSION = '1.4.0';
 /** Major versions a writer built for this package accepts. */
 export const PLAN_MAJOR = 1;
 
@@ -26,6 +26,8 @@ export interface PlanTask {
   every_years: number | null; repeat_rule: string; priority: number; safety: boolean; condo_note: string | null;
   sources: SourceRef[]; plan_dates: DateString[]; season_windows: { start: MMDD; end: MMDD }[];
   due_month_label: string; task_url: string | null;
+  /** 1.4.0: how often the job comes round, in plain words ("Yearly, around snowmelt (mid-April)") */
+  how_often: string;
   /** 1.1.0: set when the task is a catch-up; plan_dates keep the usual climate dates. */
   catch_up_date?: string | null;
 }
@@ -40,7 +42,7 @@ export interface AfterStormTask {
 export interface PlanSystem {
   row: 'heating' | 'air_conditioning' | 'water_heater' | 'roof' | 'sump_pump';
   system_id: string; label: string; plan_year: number | null;
-  plan_source: 'You told us' | 'Estimated from year built' | null;
+  plan_source: 'From your answers' | 'Estimated from year built' | null;
   life_low: number | null; life_high: number | null; life_text: string | null; watch_at_least: boolean;
   status: 'OK' | 'Watch' | 'Plan to replace' | null; status_text: string | null; tip: string | null;
   cost: { low: number | null; high: number | null; open_ended: boolean; currency: 'CAD' | 'USD'; note: string | null } | null;
@@ -51,7 +53,7 @@ export interface IfThisHappens { id: string; title: string; steps: string[]; sou
 export interface Call { id: string; label: string; number: string | null; where_to_find: string | null; extra_blanks: string[] }
 
 export interface Plan {
-  meta: { plan_version: '1.3.0'; engine_version: string; data_version: string; lookup_version: string; answers_version: string; as_of: DateString };
+  meta: { plan_version: '1.4.0'; engine_version: string; data_version: string; lookup_version: string; answers_version: string; as_of: DateString };
   home: {
     first_name: string | null; postal_code: string; lookup_key: string; country: Country; province_state: string | null;
     place_name: { text: string; kind: 'near' | 'in' };

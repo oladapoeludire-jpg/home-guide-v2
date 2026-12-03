@@ -2184,6 +2184,26 @@
           "org": "Manufacturer guidance",
           "title": "Sump pump owner's manual"
         }
+      ],
+      "variants": [
+        {
+          "when": "no_frost",
+          "why": "A sump pump only matters during a storm, so a failure usually isn't found until the basement floods.",
+          "how": [
+            {
+              "text": "Slowly pour a bucket of water into the pit until the float rises; the pump should start and empty it."
+            },
+            {
+              "text": "Clear debris from the pit and check the check valve isn't leaking back."
+            },
+            {
+              "text": "Outside, check the discharge pipe is clear and empties well away from the house."
+            },
+            {
+              "text": "If you have a battery backup, test it by unplugging the main pump, and check the battery's age."
+            }
+          ]
+        }
       ]
     },
     {

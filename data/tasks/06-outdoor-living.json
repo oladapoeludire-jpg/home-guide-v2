@@ -591,7 +591,28 @@
       ],
       "priority": 2,
       "safety": false,
-      "sources": []
+      "sources": [],
+      "variants": [
+        {
+          "when": "no_frost",
+          "why": "Wind and rot at the posts can loosen these structures until they lean or come down.",
+          "how": [
+            {
+              "text": "Check posts are plumb and firmly anchored, and probe post bases for rot."
+            },
+            {
+              "text": "Tighten bolts and brackets, and look for cracked beams or rafters."
+            },
+            {
+              "text": "Check any roof or canopy for tears or damage, and take fabric canopies down before high winds."
+            }
+          ],
+          "how_short": [
+            "Check posts are firm and not rotting at the base.",
+            "Tighten hardware; take down fabric canopies before storms."
+          ]
+        }
+      ]
     },
     {
       "id": "patio-check",

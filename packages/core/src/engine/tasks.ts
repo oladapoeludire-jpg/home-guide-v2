@@ -37,6 +37,24 @@ export interface Selected {
 
 export interface Excluded { id: string; reason: string }
 
+// ------------------------------------------------------------------ §3.8 climate-fit wording
+/** No frost here: the frost group is "never". No heating season: the lookup has no heating season start. */
+export function climateKinds(climate: Climate): Set<'no_frost' | 'no_heating_season'> {
+  const out = new Set<'no_frost' | 'no_heating_season'>();
+  if (climate.frostGroup === 'never') out.add('no_frost');
+  const hs = climate.dates.heating_season_start;
+  if (!hs || hs === 'none') out.add('no_heating_season');
+  return out;
+}
+
+/** The task with the first matching variant's wording (engine-spec §3.8). */
+export function withVariant(t: Task, climate: Climate): Task {
+  const kinds = climateKinds(climate);
+  const v = t.variants?.find((x) => kinds.has(x.when));
+  if (!v) return t;
+  return { ...t, title: v.title ?? t.title, why: v.why ?? t.why, how: v.how ?? t.how, how_short: v.how_short ?? t.how_short };
+}
+
 // ------------------------------------------------------------------ §3 selection
 function climateYes(flag: string, climate: Climate): boolean | null {
   return flag.split('|').some((f) => climate.flags[f] === true) ? true
@@ -62,8 +80,9 @@ export function selectTasks(data: Data, a: Answers, climate: Climate): { selecte
       else { excluded.push({ id: t.id, reason: `climate: needs ${missing.join(', ')}` }); continue; }
     }
     const boost = t.climate_boost.some((fl) => climateYes(fl, climate) === true) ? 1 : 0;
-    const how = t.how.filter((h) => !h.if || conditionTri(h.if, a) === true).map((h) => h.text);
-    selected.push({ task: t, priority: Math.min(5, t.priority + boost), how, event, reason: c === null ? 'safety task shown although an answer was "not sure"' : 'matches' });
+    const tv = withVariant(t, climate);
+    const how = tv.how.filter((h) => !h.if || conditionTri(h.if, a) === true).map((h) => h.text);
+    selected.push({ task: tv, priority: Math.min(5, t.priority + boost), how, event, reason: c === null ? 'safety task shown although an answer was "not sure"' : 'matches' });
   }
   return { selected, excluded };
 }
@@ -194,6 +213,10 @@ export interface Dated {
   yearlyFromSeasonal?: boolean;
   /** per climate-dated occurrence: the anchor date and the season window it must stay in (§4.8) */
   anchorDates: string[];
+  /** per dated occurrence: the climate date it hangs on, or null when a fixed date stood in (for How often) */
+  anchorNames: (string | null)[];
+  /** How often, in plain words (plan 1.4.0) */
+  howOften: string;
   wins: { start: string; end: string }[];
 }
 
@@ -215,7 +238,7 @@ export function dateTasks(sel: Selected[], ctx: Ctx): { dated: Dated[]; notes: s
     if (s.event) continue;
     const t = s.task;
     const timing: TaskTiming[] = Array.isArray(t.timing) ? t.timing : [t.timing];
-    const d: Dated = { sel: s, dates: [], windows: [], repeat: '', monthLabel: '', kind: 'anchored', offsets: [], notes: [], catchUp: null, anchorDates: [], wins: [] };
+    const d: Dated = { sel: s, dates: [], windows: [], repeat: '', monthLabel: '', kind: 'anchored', offsets: [], notes: [], catchUp: null, anchorDates: [], wins: [], anchorNames: [], howOften: '' };
     if (t.frequency === 'monthly') {
       // §4.5 seasonal monthly tasks: every 30 days inside the season windows
       const wins = timing.filter((e) => !e.if || conditionTri(e.if, ctx.answers) === true)
@@ -231,6 +254,7 @@ export function dateTasks(sel: Selected[], ctx: Ctx): { dated: Dated[]; notes: s
         d.notes.push(`no ${condOk[0].season} season here: once a year (${a.note})`);
         const o = nextOcc(a.md, 0, ctx.asOf);
         d.dates = [o.date];
+        d.anchorNames = [a.note === startAnchor ? startAnchor : null];
         d.offsets = [0];
         d.anchorDates = [o.anchor];
         d.wins = [o.win];
@@ -247,7 +271,8 @@ export function dateTasks(sel: Selected[], ctx: Ctx): { dated: Dated[]; notes: s
         if (e.anchor === 'flexible') { d.kind = 'flexible'; continue; }
         let a = e.anchor ? anchorDay(e.anchor, ctx) : null;
         let off = e.offset_days ?? 0;
-        if (!a && e.fallback) { a = anchorDay(e.fallback.anchor, ctx); off = e.fallback.offset_days; }
+        let name = e.anchor ?? null;
+        if (!a && e.fallback) { a = anchorDay(e.fallback.anchor, ctx); off = e.fallback.offset_days; name = e.fallback.anchor; }
         if (!a) { d.notes.push(`no date for ${e.anchor}`); continue; }
         if (a.note !== e.anchor) d.notes.push(a.note);
         // §4.2 one-time tasks tied to a season that is already under way: the next Saturday
@@ -256,13 +281,14 @@ export function dateTasks(sel: Selected[], ctx: Ctx): { dated: Dated[]; notes: s
           if (w && inWindow(ctx.asOf.slice(5).replace('-', ''), w.start, w.end)) {
             const sat = saturday(addDays(ctx.asOf, 1), 1);
             // Dapo 2026-12-03: a long-term radon test needs at least three months of heating season; with less left, wait for the next season.
-            if (!e.min_months_left || addMonths(sat, e.min_months_left) <= windowEnd(sat, w)) { d.dates.push(sat); d.offsets.push(0); continue; }
+            if (!e.min_months_left || addMonths(sat, e.min_months_left) <= windowEnd(sat, w)) { d.dates.push(sat); d.offsets.push(0); d.anchorNames.push(null); continue; }
             d.notes.push(`fewer than ${e.min_months_left} months of heating season left: start of the next one`);
           }
         }
         const o = nextOcc(a.md, off, ctx.asOf, e.window as Season | undefined);
         if (e.window) d.notes.push(`kept in ${e.window}`);
         d.dates.push(o.date);
+        d.anchorNames.push(a.note === name ? name : null);
         d.offsets.push(off);
         d.anchorDates.push(o.anchor);
         d.wins.push(o.win);
@@ -279,6 +305,7 @@ export function dateTasks(sel: Selected[], ctx: Ctx): { dated: Dated[]; notes: s
   spread(dated, ctx, notes);
   catchUps(dated, ctx, notes);
   for (const d of dated) {
+    d.howOften = howOften(d);
     d.dates = [...new Set(d.dates)].sort();
     d.monthLabel = monthLabel(d);
   }
@@ -406,6 +433,47 @@ function catchUps(dated: Dated[], ctx: Ctx, notes: string[]): void {
 }
 
 // ------------------------------------------------------------------ labels and plan entries
+/** The climate date each anchor names, for How often. */
+const ANCHOR_WORDS: Record<string, string> = {
+  last_frost: 'the last frost', first_frost: 'the first frost', first_frost_prep: 'the first frost', snowmelt: 'snowmelt', leaf_drop: 'leaf fall',
+  heating_season_start: 'the start of the heating season', heating_season_end: 'the end of the heating season',
+  cooling_season_start: 'the start of the cooling season', cooling_season_end: 'the end of the cooling season',
+  humid_season_start: 'the start of the humid season', hail_season_start: 'the start of hail season',
+  hurricane_season_start: 'the start of hurricane season', wildfire_season_start: 'the start of wildfire season',
+};
+/** "2027-04-17" -> "mid-April" (1st to 10th early, 11th to 20th mid, then late). */
+function partOfMonth(x: string): string {
+  const day = Number(x.slice(8, 10)), m = MONTHS[Number(x.slice(5, 7)) - 1];
+  return day <= 10 ? `early ${m}` : day <= 20 ? `mid-${m}` : `late ${m}`;
+}
+
+/**
+ * How often, in plain words (Dapo 2026-12-03, plan 1.4.0): "Every month, April to October", "Yearly, around snowmelt (mid-April)",
+ * "Twice a year (mid-May and late October)", "Every 3 years", "Once". A climate date that doesn't exist here, where a fixed
+ * date stood in, is never named.
+ */
+function howOften(d: Dated): string {
+  const t = d.sel.task;
+  if (t.frequency === 'once') return 'Once';
+  if (d.kind === 'monthly') return 'Every month';
+  if (d.kind === 'seasonal') {
+    const span = (w: { start: string; end: string }) => `${MONTHS[Number(w.start.slice(0, 2)) - 1]} to ${MONTHS[Number(w.end.slice(0, 2)) - 1]}`;
+    return `Every month, ${d.windows.map(span).join(' and ')}`;
+  }
+  if (t.frequency === 'every_n_years') return `Every ${t.every_years} years`;
+  if (d.kind === 'flexible' || !d.dates.length) return 'Yearly';
+  if (t.frequency === 'twice_yearly' && d.dates.length > 1) {
+    const parts = [...d.dates].sort((a, b) => (a.slice(5) < b.slice(5) ? -1 : 1)).map(partOfMonth);
+    return `Twice a year (${parts.join(' and ')})`;
+  }
+  const name = d.anchorNames[0], off = d.offsets[0] ?? 0;
+  const when = partOfMonth(d.dates[0]);
+  // Within two weeks of the climate date: "around"; further before or after it: "before" or "after".
+  // first_frost_prep is itself a date ahead of the first frost, so anything not well after it is "before the first frost".
+  const rel = off < -14 || (name === 'first_frost_prep' && off <= 14) ? 'before' : off > 14 ? 'after' : 'around';
+  return name && ANCHOR_WORDS[name] ? `Yearly, ${rel} ${ANCHOR_WORDS[name]} (${when})` : `Yearly (${when})`;
+}
+
 function monthLabel(d: Dated): string {
   if (d.kind === 'seasonal') {
     const w = d.windows[0];
@@ -435,7 +503,7 @@ export function toPlanTask(d: Dated, data: Data, currency: 'CAD' | 'USD'): PlanT
     ...base(d.sel, data, currency),
     frequency: (d.yearlyFromSeasonal ? 'yearly' : t.frequency) as PlanTask['frequency'], every_years: t.every_years ?? null, repeat_rule: d.repeat,
     plan_dates: d.dates.slice(0, 2), catch_up_date: d.catchUp,
-    season_windows: d.windows, due_month_label: d.monthLabel,
+    season_windows: d.windows, due_month_label: d.monthLabel, how_often: d.howOften,
   };
 }
 

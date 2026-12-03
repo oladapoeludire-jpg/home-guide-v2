@@ -45,7 +45,7 @@ function row(data: Data, rowId: PlanSystem['row'], sys: Sys | undefined, typeLab
   let planYear: number | null = null, source: PlanSystem['plan_source'] = null, watch = false;
   if (ageAnswer && AGE_MID[ageAnswer] !== undefined) {
     planYear = roundHalfDown(year - AGE_MID[ageAnswer]);
-    source = 'You told us';
+    source = 'From your answers';
   } else if (low !== null) {
     // Not asked or "not sure" (PRODUCT §6.1, old engine; worksheet spec Tab 3)
     const built = YEAR_MID[a.year_built as string];
@@ -59,7 +59,9 @@ function row(data: Data, rowId: PlanSystem['row'], sys: Sys | undefined, typeLab
   let status: PlanSystem['status'] = null;
   if (low !== null && planYear !== null) {
     const age = year - planYear;
-    status = high !== null && age > high ? 'Plan to replace' : age >= low || watch ? 'Watch' : 'OK';
+    // Age only (Dapo 2026-12-03): OK below the low end, Watch from low to high, Plan to replace past the high end.
+    // An estimated age never sets Watch by itself.
+    status = high !== null && age > high ? 'Plan to replace' : age >= low ? 'Watch' : 'OK';
   }
   return {
     row: rowId,

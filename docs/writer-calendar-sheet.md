@@ -2,7 +2,7 @@
 
 Buyers see the Sheet as their **home maintenance log** (Dapo 2026-12-02). The workbook's title is "Home maintenance log", the Start here heading is "How to use your home maintenance log", and the file is `home-maintenance-log.xlsx`. "Sheet" stays below as this writer's working name.
 
-This is the plan for the calendar writer and the Sheet writer. It was written on 2026-12-02, after Dapo approved the PDF and asked for these two writers. Both writers read only the plan (`@homeguide/plan` 1.3.0), as the PDF writer does. They never import the core package and never read `data/`.
+This is the plan for the calendar writer and the Sheet writer. It was written on 2026-12-02, after Dapo approved the PDF and asked for these two writers. Both writers read only the plan (`@homeguide/plan`, 1.4.0 since 2026-12-03), as the PDF writer does. They never import the core package and never read `data/`.
 
 - **Code:** `packages/writers/src/ics/` (calendar) and `packages/writers/src/sheet/` (Excel).
 - **Samples:** `npm run calendar-sheet-samples` writes `samples/calendar/<home>.ics` and `samples/log/<home>-home-maintenance-log.xlsx`.
@@ -82,11 +82,11 @@ The Excel file is built with exceljs (MIT, free). It follows `docs/worksheet-spe
 - **Formulas** are the spec's formulas word for word, one per row. Calculated values are written into the file too, so it opens showing numbers even before a recalculation. Excel is also told to recalculate on open, so TODAY() is always current.
 - **Status colours** come from conditional formatting rules, for example `$G2="Overdue"` on My tasks and `$F2="Watch"` on My home. They use the spec's fills, red #F4C7C3, yellow #FCE8B2 and green #B7E1CD, with dark text.
 - **Drop-downs** show a warning but still allow other entries:
-  - **Repeat rule:** the lists sit in hidden cells on My tasks (column AA). They can't be typed into the rule directly, because "Seasonal, every 30 days" contains a comma. Rows with a season window get the list that includes "Seasonal"; the others don't.
-  - **Service log System:** a range of the My home names plus "Other".
+  - **Service log Job** (since 2026-12-03): a hidden range on the Service log (column I) with every task in the plan, then "Other repair or replacement". My tasks has no drop-down any more: How often (D) is locked, and the repeat rule moved to hidden column AA.
+  - (Until 2026-12-03: a Repeat rule list on My tasks, and a Service log System list from the My home names.)
 - **Soft guard:** the buyer's cells are unlocked and every tab is protected with no password. Protection still allows selecting, formatting columns, sorting and the filter.
-- **Every tab:** a frozen header row and a filter.
-- **Columns:** hidden helper columns J–Y. Column H stays hidden until `task_url` exists.
+- **Every tab:** a one-line header in row 1, column headings in row 2 (both frozen), data from row 3, and a filter.
+- **Columns:** hidden helper columns J–AA on My tasks, J–M on My home, H–I on the Service log. Column H on My tasks stays hidden until `task_url` exists.
 - **Emergency tab:** prints on one portrait page, with a print area and no gridlines.
 - **Dates** are formatted `mmm d, yyyy`. Phone numbers are stored as text.
 - **Sort:** Next due, then priority (highest first), then task name, the same way the PDF sorts.
@@ -150,7 +150,15 @@ Nothing in either option is paid.
   - the validation, conditional formats, protection flags, hidden columns, freeze panes, filters and print setup are all there.
 - **The last check is Dapo's:** opening the file in Excel itself. Free Excel for the web works for this.
 
-## 4. What was built and checked (2026-12-02)
+## 4. Log review (Dapo's review of e0a31e9, 2026-12-03)
+
+- **The Service log is the one place buyers record work.** Last done on My tasks is `SUMPRODUCT(MAX(('Service log'!$B$3:$B$2002=A3)*'Service log'!$H$3:$H$2002))`, blank when 0. Hidden Service log column H is `IF(ISNUMBER(A3),A3,0)`, so text typed in the date column can't break it. Functions: SUMPRODUCT, MAX, IF, ISNUMBER, all in Excel 2016, 365, the web and Google Sheets, with no array entry. MAXIFS (not in Excel 2016) was avoided.
+- **2,000 Service log rows** (3 to 2002) carry the Job drop-down, the date check, the formats and unlocked cells.
+- **Notes is the only column a buyer edits on My tasks.**
+- **My home:** Source "From your answers" or "Estimated from year built"; status by age only; a When to plan column; the "Replaced something?" note under the table.
+- **Formula check:** `formula-check.ts` now writes Service log rows instead of Last done, including Dapo's test (a filter check logged twice, and the mower service in May and October over two years), and checks Last done as well as Next due and Status. My home scenarios cover the exact boundary years and When to plan.
+
+## 5. What was built and checked (2026-12-02)
 
 **Calendar.** `samples/calendar/calgary-house.ics` has 88 events for Calgary's 81 tasks. Twice-yearly tasks have two series each, and nothing comes from After a storm.
 - **Tests:** 8 tests run on all five test homes.
@@ -169,7 +177,7 @@ Nothing in either option is paid.
 - the three fills on the status rules;
 - the hidden helpers and date formats;
 - the Emergency print setup (portrait, one page, print area, no gridlines);
-- the Service log currency heading and 50 rows;
+- the Service log currency heading and 50 rows (2,000 since 2026-12-03);
 - the Contractors trades;
 - the GeoNames HYPERLINKs.
 

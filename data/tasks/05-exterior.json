@@ -180,7 +180,23 @@
       "sources": [],
       "condo_note": {
         "reason": "Repainting the building is a condo corporation project."
-      }
+      },
+      "variants": [
+        {
+          "when": "no_frost",
+          "how": [
+            {
+              "text": "Get quotes early so the work can be booked for dry, mild weather."
+            },
+            {
+              "text": "Make sure the job includes washing, scraping, repairing rot and priming bare wood before the top coats."
+            },
+            {
+              "text": "If the home was built before 1980, the painter must use lead-safe work practices."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "brick-mortar-check",
@@ -233,7 +249,13 @@
       "sources": [],
       "condo_note": {
         "covered_by": "condo-building-walkaround"
-      }
+      },
+      "variants": [
+        {
+          "when": "no_frost",
+          "why": "Cracked mortar and flaking brick let water into the wall, and the damage grows if it isn't repaired."
+        }
+      ]
     },
     {
       "id": "stucco-check",

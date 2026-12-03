@@ -307,6 +307,30 @@
           "org": "Manufacturer guidance",
           "title": "Furnace owner's manual: annual maintenance"
         }
+      ],
+      "variants": [
+        {
+          "when": "no_heating_season",
+          "how": [
+            {
+              "text": "Call a qualified heating technician, licensed where your province or state requires it, once a year, before the cooler months."
+            },
+            {
+              "text": "Ask for a combustion and safety check, not just a cleaning."
+            },
+            {
+              "text": "If you have central AC, ask them to look at it on the same visit.",
+              "if": "cooling_type=central_ac"
+            },
+            {
+              "text": "Write the date and any findings in your service log."
+            }
+          ],
+          "how_short": [
+            "Book a qualified heating tech once a year.",
+            "Ask for a combustion and safety check, and log the visit."
+          ]
+        }
       ]
     },
     {
@@ -532,6 +556,29 @@
           "link_status": "ok",
           "note": "Reused from fuel-furnace-service (same page and claims), for homes whose heating type is not sure (Dapo 2026-12-01)."
         }
+      ],
+      "variants": [
+        {
+          "when": "no_heating_season",
+          "how": [
+            {
+              "text": "Book a qualified heating technician, licensed where your province or state requires it, once a year, before the cooler months."
+            },
+            {
+              "text": "Ask them to tell you what kind of heating system you have and how old it is."
+            },
+            {
+              "text": "If it burns fuel, ask for a combustion and safety check, not just a cleaning."
+            },
+            {
+              "text": "Write the date, the system type and any findings in your service log."
+            }
+          ],
+          "how_short": [
+            "Book a qualified heating tech once a year.",
+            "Ask what system you have, and for a safety check if it burns fuel."
+          ]
+        }
       ]
     },
     {
@@ -705,6 +752,25 @@
           "org": "Manufacturer guidance",
           "title": "Oil tank and heating-oil supplier inspection guidance"
         }
+      ],
+      "variants": [
+        {
+          "when": "no_frost",
+          "how": [
+            {
+              "text": "Look over the tank, legs and lines for rust, wet spots, drips or a fuel smell. Don't press on rust bubbles or damp spots; a corroded tank can start leaking."
+            },
+            {
+              "text": "Check the vent and fill pipes outside are capped and not blocked by plants or debris."
+            },
+            {
+              "text": "Make sure the gauge works and the filter housing isn't weeping."
+            },
+            {
+              "text": "Call your oil supplier or a licensed tank installer right away if you see a leak, and report any spill to your provincial or state environment department."
+            }
+          ]
+        }
       ]
     },
     {
@@ -859,6 +925,24 @@
           "org": "Manufacturer guidance",
           "title": "Furnace and boiler installation manuals: vent terminal clearances"
         }
+      ],
+      "variants": [
+        {
+          "when": "no_frost",
+          "why": "High-efficiency furnaces and boilers often vent through the wall. If leaves, nests or plants block the pipes, the system can shut down or exhaust can back up inside.",
+          "how": [
+            {
+              "text": "Find the vent pipes on the outside wall (often two white plastic pipes) and any chimney or vent cap."
+            },
+            {
+              "text": "Clear leaves, nests and plants from around them."
+            }
+          ],
+          "how_short": [
+            "Find the furnace vent pipes outside.",
+            "Clear leaves, nests and plants from around them."
+          ]
+        }
       ]
     },
     {
@@ -891,7 +975,9 @@
       "conditions": [
         "fuel_burning_heat"
       ],
-      "climate_requires": [],
+      "climate_requires": [
+        "heavy_snow"
+      ],
       "climate_boost": [],
       "priority": 5,
       "safety": true,
@@ -1353,6 +1439,26 @@
           "org": "energy.gov",
           "title": "Furnaces and Boilers"
         }
+      ],
+      "variants": [
+        {
+          "when": "no_heating_season",
+          "how": [
+            {
+              "text": "Book a qualified heating technician, licensed where your province or state requires it, once a year, before the cooler months."
+            },
+            {
+              "text": "Ask them to check combustion, venting, the relief valve and the expansion tank."
+            },
+            {
+              "text": "Log the visit and any findings."
+            }
+          ],
+          "how_short": [
+            "Book a qualified heating tech once a year.",
+            "Ask for combustion, venting and relief-valve checks."
+          ]
+        }
       ]
     },
     {
@@ -1608,6 +1714,24 @@
           "org": "energy.gov",
           "title": "Heat Pump Systems"
         }
+      ],
+      "variants": [
+        {
+          "when": "no_frost",
+          "why": "The outdoor unit needs free airflow. Leaves, plants or debris around it cut efficiency and can damage the fan or coil.",
+          "how": [
+            {
+              "text": "Clear leaves, plants and debris from around the outdoor unit."
+            },
+            {
+              "text": "Trim back plants so air can move freely on all sides."
+            }
+          ],
+          "how_short": [
+            "Clear leaves and debris from around the outdoor unit.",
+            "Trim back plants so air can move freely."
+          ]
+        }
       ]
     },
     {
@@ -1669,6 +1793,26 @@
         {
           "org": "energy.gov",
           "title": "Heat Pump Systems"
+        }
+      ],
+      "variants": [
+        {
+          "when": "no_heating_season",
+          "how": [
+            {
+              "text": "Book a licensed HVAC technician once a year."
+            },
+            {
+              "text": "Ask them to check refrigerant charge, defrost operation, electrical connections and airflow."
+            },
+            {
+              "text": "Log the visit."
+            }
+          ],
+          "how_short": [
+            "Book a licensed HVAC tech once a year.",
+            "Ask for refrigerant, defrost and airflow checks."
+          ]
         }
       ]
     },
@@ -2077,6 +2221,24 @@
           "org": "energy.gov",
           "title": "Room Air Conditioners"
         }
+      ],
+      "variants": [
+        {
+          "when": "no_heating_season",
+          "why": "A clean, securely mounted unit cools better and won't fall.",
+          "how": [
+            {
+              "text": "Before the hot months: wash the filter, check the cord for damage, and install the unit with its brackets and side panels secured."
+            },
+            {
+              "text": "After the hot months: if you won't use it until next year, unplug it, take it out (or fit a cover), and store it upright."
+            }
+          ],
+          "how_short": [
+            "Before the hot months: wash the filter and install with brackets secured.",
+            "After: remove it or fit a cover if you won't use it."
+          ]
+        }
       ]
     },
     {
@@ -2192,6 +2354,22 @@
           "org": "CMHC",
           "title": "Maintaining Your Heat Recovery Ventilator (HRV)"
         }
+      ],
+      "variants": [
+        {
+          "when": "no_frost",
+          "how": [
+            {
+              "text": "With the unit unplugged, remove the core and clean it as the manual says. Some cores can be washed, others only vacuumed."
+            },
+            {
+              "text": "Outside, clear leaves, lint and insect nests from the intake and exhaust hoods."
+            },
+            {
+              "text": "Check the condensate drain (if any) is clear."
+            }
+          ]
+        }
       ]
     },
     {
@@ -2254,6 +2432,12 @@
         {
           "org": "Manufacturer guidance",
           "title": "Whole-house humidifier manual"
+        }
+      ],
+      "variants": [
+        {
+          "when": "no_heating_season",
+          "title": "Service the furnace humidifier"
         }
       ]
     },
@@ -2936,6 +3120,12 @@
           "org": "EPA",
           "title": "Burn Wise"
         }
+      ],
+      "variants": [
+        {
+          "when": "no_frost",
+          "title": "Stack firewood so it dries before you burn it"
+        }
       ]
     },
     {
@@ -3132,6 +3322,26 @@
           "org": "Health Canada",
           "title": "Carbon monoxide (consumer safety guidance)"
         }
+      ],
+      "variants": [
+        {
+          "when": "no_heating_season",
+          "how": [
+            {
+              "text": "Book a qualified gas technician, licensed where your province or state requires it, once a year, before the cooler months."
+            },
+            {
+              "text": "Ask for a burner, pilot, venting and glass gasket check."
+            },
+            {
+              "text": "If you have small children, put a barrier or safety screen in front of the fireplace. The glass gets very hot and stays hot after it's turned off."
+            }
+          ],
+          "how_short": [
+            "Book a qualified gas tech once a year.",
+            "Ask for burner, pilot, venting and glass checks."
+          ]
+        }
       ]
     },
     {
@@ -3179,6 +3389,28 @@
         {
           "org": "energy.gov",
           "title": "Programmable Thermostats"
+        }
+      ],
+      "variants": [
+        {
+          "when": "no_heating_season",
+          "title": "Check the thermostat once a year",
+          "why": "Dead batteries can leave you without cooling or heat, and an old schedule wastes energy.",
+          "how": [
+            {
+              "text": "Replace the batteries if your thermostat uses them."
+            },
+            {
+              "text": "Check the schedule still fits your routine; ease off the cooling or heating when you're asleep or away."
+            },
+            {
+              "text": "Switch it to heat for a few minutes and confirm the system starts, then set it back."
+            }
+          ],
+          "how_short": [
+            "Replace thermostat batteries if it has them.",
+            "Update the schedule and check the system starts."
+          ]
         }
       ]
     },

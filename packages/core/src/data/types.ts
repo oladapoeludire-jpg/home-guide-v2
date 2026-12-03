@@ -39,6 +39,19 @@ export interface Task {
   replaces?: string[];
   sources: Record<string, unknown>[];
   legacy_sources?: { org: string; title: string }[];
+  /**
+   * Climate-fit wording (Dapo 2026-12-03, engine-spec §3.8): where the home has no frost, or no heating season, the first
+   * matching variant's fields replace the task's own. Fields left out keep the task's own text.
+   */
+  variants?: TaskVariant[];
+}
+
+export interface TaskVariant {
+  when: 'no_frost' | 'no_heating_season';
+  title?: string;
+  why?: string;
+  how?: { text: string; if?: Condition }[];
+  how_short?: string[];
 }
 
 export interface TaskFile { file: string; category: string; tasks: Task[] }

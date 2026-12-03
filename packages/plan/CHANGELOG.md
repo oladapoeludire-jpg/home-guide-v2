@@ -5,6 +5,13 @@ Versions follow three numbers (docs/architecture.md, Block 3):
 - **Minor:** a new optional field. Old writers keep working.
 - **Patch:** wording in the schema's descriptions only.
 
+## 1.4.0 (2026-12-03, review of e0a31e9)
+
+Minor in practice: no plans are stored yet, so the one changed value doesn't break anything in use.
+- `tasks[].how_often` (new, required): how often the job comes round, in plain words, for the log's How often column. A climate date that doesn't exist where the home is (a fixed date stood in) is never named.
+- `systems[].plan_source`: "You told us" becomes "From your answers" (Dapo: never "You told us").
+- `systems[].status` depends on age only: OK below the low end of typical life, Watch from the low end to the high end, Plan to replace past the high end. `watch_at_least` stays and still marks an age estimated by the half-life rule, but no longer sets Watch.
+
 ## 1.3.0 (2026-12-02, PDF review round 2)
 
 Minor: old writers keep working (they ignore the new fields). The new fields are required in 1.3.0 plans; the PDF writer still reads a 1.2.0 plan (no If something goes wrong steps, no card steps).

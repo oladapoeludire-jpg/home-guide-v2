@@ -1,7 +1,7 @@
 // Writer 4: the emails (docs/writer-email.md). Reads only the plan, the fixed notes and the links passed in.
 // Makes subject, preview line, HTML and plain text. Never sends: the website sends through Resend.
 import type { Plan, PlanTask } from '@homeguide/plan';
-import { next30, taskMeta, type Notes } from '../pdf/model.ts';
+import { monthNote, next30, taskMeta, type Notes } from '../pdf/model.ts';
 import { COLOURS } from '../pdf/render.ts';
 
 export interface EmailLinks {
@@ -63,7 +63,7 @@ export function welcomeEmail(plan: Plan, notes: Notes, links: EmailLinks, sender
     { k: 'p', text: 'Every job for your home, month by month, with the steps, rough costs and what to do in an emergency. Print it or keep it on your phone.' },
     { k: 'button', text: 'Download your guide (PDF)', href: links.pdf },
     { k: 'h3', text: 'Your home maintenance log' },
-    { k: 'p', text: "Mark jobs done as you go, and it shows what's due and what's overdue. Over time it builds a dated record of the care your home gets. That's handy for insurance claims, and it shows buyers the home was looked after when you sell." },
+    { k: 'p', text: "Add each job to your Service log as you go, and it shows what's due and what's overdue. Over time it builds a dated record of the care your home gets. That's handy for insurance claims, and it shows buyers the home was looked after when you sell." },
     { k: 'buttons', items: [{ text: 'Copy your log to Google Sheets', href: links.sheetCopy }, { text: 'Download your log for Excel', href: links.xlsx }] },
     { k: 'h2', text: 'Never miss a job' },
     { k: 'p', text: "Add your plan to your calendar, and each job reminds you a couple of days before it's due, even if you never open another email from us." },
@@ -108,7 +108,7 @@ export function monthlyEmail(plan: Plan, ym: string, notes: Notes, links: EmailL
   const safety = jobs.filter((j) => j.t.safety).length;
   const n = jobs.length;
   const subject = n === 0 ? `${month}: your monthly checks` : `${month}: ${n} ${n === 1 ? 'job' : 'jobs'} for your home${safety ? `, ${safety} for safety` : ''}`;
-  const lead = notes.months[String(Number(ym.slice(5, 7)))] ?? '';
+  const lead = monthNote(notes, plan, Number(ym.slice(5, 7)));
   const monthPage = `${pageUrl(links)}/${ym}`;
   const body: Part[] = [{ k: 'h1', text: `${month} ${ym.slice(0, 4)}` }, { k: 'p', text: lead }];
   if (!n) body.push({ k: 'note', text: 'No dated jobs this month. Keep up with the monthly checks.' });
@@ -122,7 +122,7 @@ export function monthlyEmail(plan: Plan, ym: string, notes: Notes, links: EmailL
   }
   if (n > shown.length) body.push({ k: 'link', text: `And ${n - shown.length} more this month on your plan page →`, href: monthPage });
   if (monthly.length) body.push({ k: 'also', lead: 'Also this month:', items: monthly.map((t) => ({ text: t.title, safety: t.safety })) });
-  body.push({ k: 'small', text: 'Done one? Type the date in Last done in your log.' });
+  body.push({ k: 'small', text: 'Done one? Add it to your Service log.' });
   return render(subject, lead, body, sender, footerWhy('monthly'), links, true);
 }
 

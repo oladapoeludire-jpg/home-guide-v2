@@ -2,7 +2,14 @@
 // its two small inputs (notes, links). No clock, network or randomness, so the same plan always gives the same model.
 import { assertPlanVersion, type Plan, type PlanTask } from '@homeguide/plan';
 
-export interface Notes { welcome: string; months: Record<string, string> }
+export interface Notes { welcome: string; months: Record<string, string>; /** places with no frost and no heating season (Dapo 2026-12-03) */ months_no_frost?: Record<string, string> }
+
+/** The month's opening line: the no-frost version where the home has no frost and no heating season, else the usual one. */
+export function monthNote(notes: Notes, plan: Plan, month: number): string {
+  const hs = plan.climate.dates.heating_season_start;
+  const warm = plan.climate.frost_group === 'never' && (!hs || hs === 'none');
+  return (warm ? notes.months_no_frost?.[String(month)] : undefined) ?? notes.months[String(month)] ?? '';
+}
 export interface Links { site: string; token: string }
 
 export type Mark = 'safety' | 'overdue' | null;
@@ -57,7 +64,7 @@ const EVENT: Record<string, string> = {
 };
 const MERGED_ALARMS = 'Check you have enough smoke and CO alarms, and test them';
 
-const TRACK = 'Track these in your home maintenance log.';
+const TRACK = 'Done one? Add it to the Service log in your home maintenance log.';
 const GUIDE = 'Dave Says Fix It · Home maintenance guide';
 
 export function taskMeta(t: { minutes: number[]; who: string; cost: PlanTask['cost'] }): { time: string; who: string; cost: string | null } {
@@ -160,7 +167,7 @@ function cover(plan: Plan, notes: Notes, links: Links | null): Page {
         'Start with the next 30 days on the next page.',
         'Do the Know your home jobs once, now, so you know where everything is.',
         'Each month page lists that month\'s jobs. Any day that week is fine.',
-        'Mark jobs done in your home maintenance log. It works out the next date for you.',
+        'When you do a job, add it to the Service log in your home maintenance log. It works out the next date for you.',
         'Keep the If something goes wrong page by your main water shutoff.',
       ] },
       { t: 'text', text: notes.welcome },
@@ -174,7 +181,7 @@ function startHere(plan: Plan, _notes: Notes): Page {
   const lines = next30(plan);
   const blocks: Block[] = [
     { t: 'text', text: 'The five jobs that matter most for your home right now. Do these first.', style: 'lead' },
-    { t: 'note', lead: 'Already done one of these?', text: 'Skip it, and mark it done in your log. That sets the next due date for you.' },
+    { t: 'note', lead: 'Already done one of these?', text: 'Skip it, and add it to the Service log in your log. That sets the next due date for you.' },
   ];
   for (const l of lines) {
     const t = plan.tasks.find((x) => x.id === l.ids[0])!;
@@ -256,7 +263,7 @@ function yourClimate(plan: Plan): Page {
   };
 }
 
-const KNOW_FOOTER = 'Do these once, now. Then mark them done in your log.';
+const KNOW_FOOTER = 'Do these once, now. Then add them to your Service log.';
 const EMERGENCY_FOOTER = 'Print this page and keep it by your main water shutoff.';
 
 /** Know your home (Dapo 2026-12-02): one-time find, label and test jobs, styled like the month cards. */
@@ -312,7 +319,7 @@ function monthPages(plan: Plan, notes: Notes, links: Links | null): Page[] {
     rows.sort((a, b) => Number(b.overdue) - Number(a.overdue) || (a.date < b.date ? -1 : a.date > b.date ? 1 : 0) || b.t.priority - a.t.priority || (a.t.title < b.t.title ? -1 : 1));
     const monthly = plan.tasks.filter(isRepeating).filter((t) => !t.season_windows.length || t.season_windows.some((w) => monthInWindow(m + 1, w.start, w.end)));
     const events = localEvents(plan, String(m + 1).padStart(2, '0'));
-    const blocks: Block[] = [{ t: 'text', text: notes.months[String(m + 1)], style: 'lead' }];
+    const blocks: Block[] = [{ t: 'text', text: monthNote(notes, plan, m + 1), style: 'lead' }];
     if (monthly.length) blocks.push({ t: 'box', title: 'Every month', items: monthly.map((t) => `${t.title}${t.safety ? ' (Safety)' : ''}`) });
     if (!rows.length) blocks.push({ t: 'text', text: 'No dated jobs this month. Keep up with the monthly checks.', style: 'note' });
     for (const r of rows) blocks.push(card(r.t, r.date, r.overdue, 'month', plan.meta.as_of));

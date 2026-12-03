@@ -30,7 +30,7 @@
       "additionalProperties": false,
       "properties": {
         "plan_version": {
-          "const": "1.3.0",
+          "const": "1.4.0",
           "description": "This schema's version."
         },
         "engine_version": {
@@ -563,6 +563,7 @@
         "plan_dates",
         "season_windows",
         "due_month_label",
+        "how_often",
         "task_url"
       ],
       "additionalProperties": false,
@@ -686,6 +687,10 @@
         },
         "due_month_label": {
           "type": "string"
+        },
+        "how_often": {
+          "type": "string",
+          "description": "1.4.0: how often the job comes round, in plain words, e.g. \"Every month, April to October\", \"Yearly, around snowmelt (mid-April)\", \"Every 3 years\", \"Once\"."
         },
         "task_url": {
           "type": [
@@ -850,7 +855,7 @@
         },
         "plan_source": {
           "enum": [
-            "You told us",
+            "From your answers",
             "Estimated from year built",
             null
           ]
@@ -874,7 +879,8 @@
           ]
         },
         "watch_at_least": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "1.4.0: true when the age is estimated from year built by the half-life rule. It no longer sets Watch: status depends on age only."
         },
         "status": {
           "enum": [

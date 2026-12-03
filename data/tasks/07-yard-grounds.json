@@ -42,7 +42,13 @@
       "climate_boost": [],
       "priority": 1,
       "safety": false,
-      "sources": []
+      "sources": [],
+      "variants": [
+        {
+          "when": "no_frost",
+          "why": "Matted leaves and debris smother grass and beds, and spring is when you spot low spots and storm damage."
+        }
+      ]
     },
     {
       "id": "yard-equipment-service",
@@ -349,6 +355,12 @@
           "last_checked": "2026-11-28",
           "link_status": "ok"
         }
+      ],
+      "variants": [
+        {
+          "when": "no_frost",
+          "why": "Dead branches and weak trees fall in wind storms. Branches touching the roof wear shingles, drop debris into gutters and give pests a path in."
+        }
       ]
     },
     {
@@ -527,6 +539,12 @@
           "org": "Manufacturer guidance",
           "title": "Driveway sealer label instructions"
         }
+      ],
+      "variants": [
+        {
+          "when": "no_frost",
+          "why": "Water gets into cracks and sun dries out asphalt. Sealing every few years makes a driveway last much longer."
+        }
       ]
     },
     {
@@ -588,7 +606,33 @@
       ],
       "priority": 2,
       "safety": false,
-      "sources": []
+      "sources": [],
+      "variants": [
+        {
+          "when": "no_frost",
+          "why": "Cracks let water under the surface, and lifted slabs and loose stones are trip hazards.",
+          "how": [
+            {
+              "text": "Look for cracks, heaved or sunken slabs, potholes and loose pavers or stones on the driveway, walkways and steps."
+            },
+            {
+              "text": "Fill small cracks, and mark or fix trip hazards."
+            },
+            {
+              "text": "Reseal concrete every few years.",
+              "if": "driveway_material=concrete"
+            },
+            {
+              "text": "Top up and regrade gravel where it has washed out or rutted.",
+              "if": "driveway_material=gravel"
+            }
+          ],
+          "how_short": [
+            "Look for cracks, heaved slabs and trip hazards.",
+            "Fill small cracks and fix trip hazards."
+          ]
+        }
+      ]
     },
     {
       "id": "shed-check",
@@ -1365,6 +1409,19 @@
         {
           "org": "Manufacturer guidance",
           "title": "Hot tub owner's manual: draining and refilling"
+        }
+      ],
+      "variants": [
+        {
+          "when": "no_frost",
+          "how": [
+            {
+              "text": "Turn off power at the breaker, then drain the tub and clean the shell, jets and cover."
+            },
+            {
+              "text": "Refill, restore power and balance the water."
+            }
+          ]
         }
       ]
     }

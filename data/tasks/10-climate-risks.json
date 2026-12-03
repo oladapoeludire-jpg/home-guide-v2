@@ -49,7 +49,9 @@
       "conditions": [
         "has_attic|roof_material=flat"
       ],
-      "climate_requires": [],
+      "climate_requires": [
+        "heavy_snow"
+      ],
       "climate_boost": [
         "ice_dam_risk"
       ],
@@ -1128,10 +1130,10 @@
         {
           "text": "Know how to shut off the main power and water, and keep the area around the electrical panel clear. Never touch the panel if there's water; stay out and call your utility."
         },
-  {
-   "text": "Start with the basement, where water gets in first.",
-   "if": "foundation=finished_basement,unfinished_basement"
-  }
+        {
+          "text": "Start with the basement, where water gets in first.",
+          "if": "foundation=finished_basement,unfinished_basement"
+        }
       ],
       "how_short": [
         "Move valuables off the floor, onto shelves or upstairs.",

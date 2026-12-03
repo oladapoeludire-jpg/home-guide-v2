@@ -21,7 +21,7 @@
       "conditions": [
         "!home_type=condo"
       ],
-      "safety": true,
+      "safety": false,
       "sources": [
         {
           "publisher": "FEMA (Ready.gov)",
@@ -92,7 +92,7 @@
       "who": "DIY",
       "blank": "Where it is",
       "conditions": [],
-      "safety": false,
+      "safety": true,
       "sources": [
         {
           "publisher": "Public Safety Canada (Get Prepared)",

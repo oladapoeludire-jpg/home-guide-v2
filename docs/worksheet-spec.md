@@ -19,7 +19,8 @@ Each column says which field fills it, with a status tag:
 ## Workbook-wide rules
 
 **Formulas.** Every formula sits in its own row (no array formulas), so it works in Google Sheets and Excel 2016 or later.
-- **Allowed:** IF, AND, OR, NOT, IFERROR, ISNUMBER, INT, MOD, DATE, YEAR, MONTH, DAY, TODAY, MIN, MAX, LEFT, MID, FIND, VALUE, COUNTIF, INDEX, MATCH, HYPERLINK.
+- **Allowed:** IF, AND, OR, NOT, IFERROR, ISNUMBER, INT, MOD, DATE, YEAR, MONTH, DAY, TODAY, MIN, MAX, SUMPRODUCT, LEFT, MID, FIND, VALUE, COUNTIF, INDEX, MATCH, HYPERLINK.
+- **SUMPRODUCT** (added 2026-12-03 for Last done): `SUMPRODUCT(MAX((range=value)*dates))` works through the whole range without array entry (no Ctrl+Shift+Enter) in Excel 2016, Excel 365, Excel for the web and Google Sheets. It stands in for MAXIFS, which Excel 2016 doesn't have.
 - **Not allowed:** ARRAYFORMULA, QUERY, FILTER, SORT, UNIQUE, SPARKLINE, IFS, SWITCH, XLOOKUP, MAXIFS, MINIFS, LET, LAMBDA, IMPORTRANGE, GOOGLEFINANCE, structured table references, Google Sheets tick boxes, and TEXT with a date or number format string (format codes differ by locale).
 - **Dates:** formulas always build dates with DATE() and never parse date text. Date cells use the format `mmm d, yyyy` (for example "Apr 12, 2027"). That way 03/04 can't be read as two different days.
 - **Blank cells:** a reference to another tab that might be blank adds `&""`, so an empty cell shows nothing instead of 0.
@@ -56,7 +57,18 @@ Each column says which field fills it, with a status tag:
   - Built as `data/places.json` by `scripts/places/build_places.py` (engine stage 1), with the names the rule can't settle listed in `data/review/places-review.md` for a person to check.
   - US names are single places ("Akutan, AK") and only need the state code.
 
-**Labels.** Plain English and sentence case, with no codes or field names visible. Each tab freezes its header row and puts a filter on it.
+**Labels.** Plain English and sentence case, with no codes or field names visible. Each tab freezes its header rows and puts a filter on the column headings.
+
+**Layout on every tab (Dapo's review of e0a31e9).** Row 1 is a one-line header that says what the tab is for and when to use it, in bold and merged across the tab. Row 2 holds the column headings. Data starts on row 3. Rows 1 and 2 stay frozen (only row 1 on Start here, which has no column headings). The formulas below are written for row 2, as before; the writer moves each one to its row.
+
+| Tab | Header line (row 1) |
+|---|---|
+| Start here | Start here. Your home, how this log works, and where to find things. |
+| My tasks | Every job in your plan, once. When you finish one, add it to your Service log. Last done, Next due and Status update by themselves. |
+| My home | Your big systems and when to plan for replacements. Change the year installed when you replace something. |
+| Emergency | Use this page in an emergency. Fill in where everything is now, print it, and keep it by your main water shutoff. |
+| Service log | Write down every job you do here, one row each. Keep a 'Home records' folder in Google Drive or OneDrive. Upload the receipt or photo, copy its share link and paste it here. Or insert it straight into the cell: Google Sheets: Insert > Image > Image in cell. Excel 365: Insert > Pictures > Place in Cell. |
+| Contractors | The people you call. Add them once, and their names and numbers show up on your Emergency tab. |
 
 **Colours.** Status cells are coloured by conditional formatting on the status text, not by the formula. That makes both apps show the same colours. Fill colours: red `#F4C7C3`, yellow `#FCE8B2`, green `#B7E1CD`, with dark text.
 
@@ -64,15 +76,19 @@ Each column says which field fills it, with a status tag:
 
 ## Tab 1: Start here
 
-**How to use your home maintenance log** (short, fixed text; the heading was "How to use this sheet" until Dapo renamed the Sheet on 2026-12-02):
-1. My tasks lists every task in your plan once. When you finish one, type the date in **Last done**. The next date and the colour update by themselves.
-2. Red is overdue, yellow is due within 30 days, green is done.
-3. You can change **Last done**, **Repeat rule** and **Notes**. The other columns are worked out for you.
-4. To re-sort, use the filter button on the **Next due** heading. In Excel, first choose Review > Unprotect Sheet (no password).
-5. Fill in the Emergency tab and print it. Keep it near your main water shutoff or on the fridge.
-6. Add your contractors once. Their names and numbers show up on the Emergency tab.
+**Order (Dapo's review of e0a31e9):** the header line, then **Your home**, then **How to use your home maintenance log**, then the credits at the bottom in small grey text.
 
-**Credits** (foot of the tab): the GeoNames credit above.
+**How to use your home maintenance log** (short, fixed text; rewritten 2026-12-03 for the Service log way of working):
+1. My tasks lists every job in your plan once, with when it's due.
+2. When you do a job, add a row to the Service log: the date, the job (pick it from the list) and what was done. Last done, Next due and Status on My tasks update by themselves.
+3. Red is overdue, yellow is due within 30 days, green is done or up to date.
+4. On My tasks you can only change Notes. The other columns are worked out for you.
+5. To re-sort, use the filter button on the Next due heading. In Excel, first choose Review > Unprotect Sheet (no password).
+6. On My home, change the year installed when you replace something, and the status resets.
+7. Fill in the Emergency tab and print it. Keep it by your main water shutoff.
+8. Add your contractors once. Their names and numbers show up on the Emergency tab.
+
+**Credits** (foot of the tab, small grey text): the GeoNames credit above.
 
 **Your home:**
 
@@ -98,12 +114,12 @@ One row per task the plan selected, never repeated by month. Rows are sorted by 
 | A | Task | no | text | `title` **[v2]** |
 | B | Part of home | no | text | `category` **[v2]**, shown as its label ("Heating & cooling" and so on). The label map exists only as `data/schema.json` `categories` **[old]**. |
 | C | Due month | no | text from the plan, e.g. "April", "April and October", "Monthly, October to April" | months of the plan's scheduled dates: `Task.slots` / `Task.months` **[old]**. The label is `due_month_label` **[new]**. |
-| D | Repeat rule | **yes** (drop-down, warning only) | text, see [Repeat rules](#repeat-rules) | from `frequency`, `every_years`, `timing` **[v2]** |
-| E | Last done | **yes** (date, warning only) | blank at build | — |
+| D | How often | no (locked, no drop-down) | plain words, e.g. "Every month", "Yearly, around snowmelt (mid-April)", "Every 3 years", "Once" | `how_often` **[plan 1.4.0]**, see [How often](#how-often) |
+| E | Last done | no | formula: the latest Service log date for this job, blank if none | Service log columns B and H |
 | F | Next due | no | formula | uses K–Y |
 | G | Status | no | formula | uses D, E, F |
 | H | Task page | no | `=HYPERLINK(url,"Open")` | `task_url` **[new]**. Hidden until task pages exist (decided); the writer shows it once `task_url` is filled in. |
-| I | Notes | **yes** | blank at build | — |
+| I | Notes | **yes** (the only column a buyer edits on this tab) | blank at build | — |
 | J | (hidden) Task ID | no | text | `id` **[v2]** |
 | K | (hidden) Plan date 1 | no | date | the plan's first upcoming date for this task: `Occurrence.date` / `Task.once_date` **[old]** |
 | L | (hidden) Plan date 2 | no | date or blank | second date for twice-yearly tasks (a second `Occurrence.date` **[old]**) |
@@ -120,10 +136,23 @@ One row per task the plan selected, never repeated by month. Rows are sorted by 
 | W | (hidden) Next start 1 | no | formula | next start of window 1 after U |
 | X | (hidden) Next start 2 | no | formula | next start of window 2 after U |
 | Y | (hidden) Today in season | no | formula | TRUE if today falls inside a window |
+| Z | (hidden) Catch-up date | no | date or blank | `catch_up_date`; used for Next due only while Last done is blank |
+| AA | (hidden) Repeat rule | no | text, see [Repeat rules](#repeat-rules) | `repeat_rule`, from `frequency`, `every_years`, `timing` **[v2]**. It was the buyer-facing column D until 2026-12-03. |
+
+Every column from J to AA is hidden.
+
+### How often
+
+Column D says how often the job comes round, in plain words the engine writes (`tasks[].how_often`, plan format 1.4.0; only the engine knows which climate date a job hangs on):
+
+- "Once", "Every month", "Every month, April to October" (seasonal monthly jobs name their season months), "Every 3 years", "Yearly" (flexible yearly jobs).
+- Yearly jobs tied to a climate date: "Yearly, around snowmelt (mid-April)". Within 14 days of the climate date it says "around"; earlier, "before"; later, "after". The date in brackets is the plan date's part of the month: early (days 1–10), mid- (11–20) or late (21 on).
+- Twice-yearly jobs: "Twice a year (mid-May and late October)".
+- When the climate date doesn't exist for the home and a fixed date stands in, the words don't name the missing date (Miami gets "Yearly (mid-September)", never "around the start of the heating season").
 
 ### Repeat rules
 
-The drop-down offers: `One time`, `Seasonal, every 30 days` (only on rows that have a season window), `Climate event`, `Climate event, every 2 years` up to `every 6 years`, and `Every 7 days`, `Every 30 days`, `Every 90 days`, `Every 180 days`, `Every 365 days`, `Every 730 days`, `Every 1095 days`. Because it only warns, a buyer can also type their own, like "Every 45 days".
+The machine rule now sits in hidden column AA and has no drop-down (2026-12-03). It used to offer: `One time`, `Seasonal, every 30 days` (only on rows that have a season window), `Climate event`, `Climate event, every 2 years` up to `every 6 years`, and `Every 7 days`, `Every 30 days`, `Every 90 days`, `Every 180 days`, `Every 365 days`, `Every 730 days`, `Every 1095 days`. The formulas still read any of these, and "Every N days" for any N.
 
 How each `frequency` value maps when the file is built:
 
@@ -143,31 +172,32 @@ Seasonal tasks count every N days inside the task's season window only. When the
 
 ### Formulas (row 2; copy down)
 
-**Proposed changes to F2 (2026-12-02, built this way, waiting for Dapo's OK):** see [writer-calendar-sheet.md §2](writer-calendar-sheet.md#one-proposed-change-to-the-spec-catch-up-dates). They add a hidden column Z (Catch-up date), used for Next due only while Last done is blank, and show "Check last done or repeat rule" for a Seasonal rule on a row with no season window (the formula below gives a date there, found in the Google check). The F2 below is the original.
+As built, word for word (a test checks the writer against this block). Since 2026-12-03 they read the repeat rule from AA, and E is a formula. F includes the two changes Dapo approved on 2026-12-02 (catch-up date in Z; "Check last done or repeat rule" for a Seasonal rule with no season window).
 
 ```
-M2  =IF(LEFT(D2,21)="Climate event, every ",VALUE(MID(D2,22,FIND(" ",D2,22)-22)),1)
+E2  =IF(SUMPRODUCT(MAX(('Service log'!$B$3:$B$2002=A2)*'Service log'!$H$3:$H$2002))=0,"",SUMPRODUCT(MAX(('Service log'!$B$3:$B$2002=A2)*'Service log'!$H$3:$H$2002)))
+M2  =IF(LEFT(AA2,21)="Climate event, every ",VALUE(MID(AA2,22,FIND(" ",AA2,22)-22)),1)
 N2  =IF(E2="","",E2+IF(L2="",365*M2-183,45))
 O2  =IF(N2="","",IF(DATE(YEAR(N2),MONTH(K2),DAY(K2))>N2,DATE(YEAR(N2),MONTH(K2),DAY(K2)),DATE(YEAR(N2)+1,MONTH(K2),DAY(K2))))
 P2  =IF(OR(N2="",L2=""),"",IF(DATE(YEAR(N2),MONTH(L2),DAY(L2))>N2,DATE(YEAR(N2),MONTH(L2),DAY(L2)),DATE(YEAR(N2)+1,MONTH(L2),DAY(L2))))
-U2  =IF(OR(E2="",LEFT(D2,10)<>"Seasonal, "),"",E2+VALUE(MID(D2,17,FIND(" ",D2,17)-17)))
+U2  =IF(OR(E2="",LEFT(AA2,10)<>"Seasonal, "),"",E2+VALUE(MID(AA2,17,FIND(" ",AA2,17)-17)))
 V2  =IF(U2="","",OR(IF(Q2<=R2,AND(MONTH(U2)*100+DAY(U2)>=Q2,MONTH(U2)*100+DAY(U2)<=R2),OR(MONTH(U2)*100+DAY(U2)>=Q2,MONTH(U2)*100+DAY(U2)<=R2)),AND(S2<>"",IF(S2<=T2,AND(MONTH(U2)*100+DAY(U2)>=S2,MONTH(U2)*100+DAY(U2)<=T2),OR(MONTH(U2)*100+DAY(U2)>=S2,MONTH(U2)*100+DAY(U2)<=T2)))))
 W2  =IF(U2="","",IF(DATE(YEAR(U2),INT(Q2/100),MOD(Q2,100))>U2,DATE(YEAR(U2),INT(Q2/100),MOD(Q2,100)),DATE(YEAR(U2)+1,INT(Q2/100),MOD(Q2,100))))
 X2  =IF(OR(U2="",S2=""),"",IF(DATE(YEAR(U2),INT(S2/100),MOD(S2,100))>U2,DATE(YEAR(U2),INT(S2/100),MOD(S2,100)),DATE(YEAR(U2)+1,INT(S2/100),MOD(S2,100))))
 Y2  =IF(Q2="","",OR(IF(Q2<=R2,AND(MONTH(TODAY())*100+DAY(TODAY())>=Q2,MONTH(TODAY())*100+DAY(TODAY())<=R2),OR(MONTH(TODAY())*100+DAY(TODAY())>=Q2,MONTH(TODAY())*100+DAY(TODAY())<=R2)),AND(S2<>"",IF(S2<=T2,AND(MONTH(TODAY())*100+DAY(TODAY())>=S2,MONTH(TODAY())*100+DAY(TODAY())<=T2),OR(MONTH(TODAY())*100+DAY(TODAY())>=S2,MONTH(TODAY())*100+DAY(TODAY())<=T2)))))
-F2  =IFERROR(IF(E2="",K2,IF(D2="One time","",IF(LEFT(D2,10)="Seasonal, ",IF(V2,U2,IF(X2="",W2,MIN(W2,X2))),IF(LEFT(D2,6)="Every ",E2+VALUE(MID(D2,7,FIND(" ",D2,7)-7)),IF(P2="",O2,MIN(O2,P2)))))),"Check last done or repeat rule")
-G2  =IF(AND(D2="One time",E2<>""),"Done",IF(NOT(ISNUMBER(F2)),"",IF(AND(LEFT(D2,10)="Seasonal, ",Y2=FALSE),"Off season",IF(F2<TODAY(),"Overdue",IF(F2<=TODAY()+30,"Due soon",IF(E2<>"","Up to date","Not due yet"))))))
+F2  =IFERROR(IF(E2="",IF(Z2<>"",Z2,K2),IF(AA2="One time","",IF(LEFT(AA2,10)="Seasonal, ",IF(Q2="","Check last done or repeat rule",IF(V2,U2,IF(X2="",W2,MIN(W2,X2)))),IF(LEFT(AA2,6)="Every ",E2+VALUE(MID(AA2,7,FIND(" ",AA2,7)-7)),IF(P2="",O2,MIN(O2,P2)))))),"Check last done or repeat rule")
+G2  =IF(AND(AA2="One time",E2<>""),"Done",IF(NOT(ISNUMBER(F2)),"",IF(AND(LEFT(AA2,10)="Seasonal, ",Y2=FALSE),"Off season",IF(F2<TODAY(),"Overdue",IF(F2<=TODAY()+30,"Due soon",IF(E2<>"","Up to date","Not due yet"))))))
 ```
 
-
 What they do:
-- **No last done yet:** Next due is the plan's date (K).
+- **Last done** is the latest date in the Service log whose Job matches this task's name (column A). Every entry stays in the Service log; Last done just picks the newest. Text typed in the Service log date column counts as no date (hidden column H turns it into 0).
+- **No last done yet:** Next due is the catch-up date (Z) if there is one, otherwise the plan's date (K).
 - **One time:** once last done is filled in, Next due goes blank and Status says Done.
 - **Every N days:** Next due is last done + N.
 - **Seasonal, every N days:** Next due is last done + N if that date falls inside a season window. Otherwise it's the start of the next window (the earlier one, for a task with two windows). Windows can run across New Year (for example, heating season Oct 1 to Apr 30 is stored as 1001 to 430). Before any last-done date, Next due is the plan's first in-season date (K).
 - **Climate event:** Next due is the next plan date (same month and day as the plan) that falls at least half a cycle after last done. That gap is 182 days for a yearly task, N × 365 − 183 days for every N years, and 45 days between the two dates of a twice-yearly task. Without the gap, "next year's date" breaks at the year end. For example, a January task done late, on December 20, would come up again in three weeks.
 - **Plan dates fall on Saturdays** (from the engine), and later years keep the same month and day, so they won't always fall on a Saturday. A plan date of Feb 29 rolls to Mar 1 in other years, the same in both apps.
-- **Typed text** in Last done that isn't a date, or a seasonal rule on a row with no season window, shows "Check last done or repeat rule" instead of an error.
+- **A seasonal rule on a row with no season window**, or a repeat rule the formulas can't read, shows "Check last done or repeat rule" instead of an error.
 
 ### Status colours (conditional formatting on G)
 
@@ -206,33 +236,36 @@ A heat pump or mini-split used for both heating and cooling gets one row (Heatin
 |---|---|---|---|---|
 | A | System and type | no | text, e.g. "Heating: gas furnace" | type field above **[v2]** |
 | B | Year installed | **yes** | number, see rule below | see rule |
-| C | Source | no | formula | `=IF(B2=I2,J2,"You told us")` |
+| C | Source | no | formula | `=IF(B2=J2,K2,"From your answers")` |
 | D | Age (years) | no | formula | `=IF(B2="","",YEAR(TODAY())-B2)` |
 | E | Typical life | no | text, e.g. "15–30 years", "20+ years", "about 10 years" | `life_text` **[new]** (`data/systems.json`); see lifespans below |
 | F | Status | no | formula | below |
-| G | Make, model, serial | **yes** | blank | — |
-| H | Notes | **yes** | blank, or the "find the real age" tip for estimated rows | `tip` **[old]** |
-| I | (hidden) Plan year | no | number | year from the rule below |
-| J | (hidden) Plan source | no | "You told us" or "Estimated from year built" | |
-| K | (hidden) Life low | no | number | `life_low` **[new]** |
-| L | (hidden) Watch at least | no | "Yes" or blank | set when the rule assumes the system was replaced once **[old]** |
+| G | When to plan | no | formula, e.g. "OK until 2033 · Watch 2033–2038 · Replace after 2038"; "OK until 2032 · Watch from 2032" with no high figure; blank with no figure | below |
+| H | Make, model, serial | **yes** | blank | — |
+| I | Notes | **yes** | blank, or "Estimated age. Check the label to be sure." and the "find the real age" tip for estimated rows | `tip` **[old]** |
+| J | (hidden) Plan year | no | number | year from the rule below |
+| K | (hidden) Plan source | no | "From your answers" or "Estimated from year built" | `plan_source` |
+| L | (hidden) Life low | no | number | `life_low` **[new]** |
 | M | (hidden) Life high | no | number, or blank when the source gives no upper figure | `life_high` **[new]** |
 
+Under the table: "Replaced something? Change the year installed, and the status resets."
+
 ```
-F2  =IF(K2="","No typical life on record. Ask a pro at your next service.",IF(D2="","",IF(AND(M2<>"",D2>M2),"Plan to replace",IF(OR(D2>=K2,AND(B2=I2,L2="Yes")),"Watch","OK"))))
+F2  =IF(L2="","No typical life on record. Ask a pro at your next service.",IF(D2="","",IF(AND(M2<>"",D2>M2),"Plan to replace",IF(D2>=L2,"Watch","OK"))))
+G2  =IF(OR(B2="",L2=""),"",IF(M2="","OK until "&(B2+L2)&" · Watch from "&(B2+L2),"OK until "&(B2+L2)&" · Watch "&(B2+L2)&"–"&(B2+M2)&" · Replace after "&(B2+M2)))
 ```
 
-Status rule (decided 2026-11-30, replaces the old engine's 60% rule): age below the low end of the typical life is "OK", from the low end to the high end is "Watch", and past the high end is "Plan to replace". When the source gives no upper figure (tankless "20+ years", sump pump "about 10 years"), Watch starts at the stated number and the row never reaches Plan to replace. A system the rule assumes was replaced once is still at least Watch (old engine rule, kept). That floor drops away once the buyer types a different year, and Source then switches to "You told us". The same rule sets the status on the PDF's What's coming page. A system with no figure on record (Life low blank) shows "No typical life on record. Ask a pro at your next service." in Status, on My home and What's coming (decided 2026-12-01); Typical life stays blank and the cell has no fill colour.
+Status rule (Dapo's review of e0a31e9, 2026-12-03; replaces the 2026-11-30 rule): status depends on age only. Age below the low end of the typical life is "OK", from the low end to the high end is "Watch", and past the high end is "Plan to replace". An estimated age never sets Watch by itself: the old "Watch at least" floor for a system assumed to be replaced once is gone, and estimated rows keep "Estimated age. Check the label to be sure." in Notes. When the source gives no upper figure (tankless "20+ years", sump pump "about 10 years"), Watch starts at the stated number and the row never reaches Plan to replace. Source reads "From your answers" once the buyer types a different year (never "You told us"). When to plan works from Year installed, so it moves when the buyer changes the year. The same rule sets the status on the PDF's What's coming page and the plan. A system with no figure on record (Life low blank) shows "No typical life on record. Ask a pro at your next service." in Status, on My home and What's coming (decided 2026-12-01); Typical life and When to plan stay blank and the cell has no fill colour.
 
 **Colours (decided):** OK green, Watch yellow, Plan to replace red, using the same fills as My tasks.
 
 ### Year installed rule (filled at build)
 
-- **Buyer gave an age range:** year = this year minus the middle of the range: under 5 → 2.5, 5–10 → 7.5, 10–15 → 12.5, over 15 → 17.5, rounded. These come from `AGE_MID` **[old]**. Source: "You told us".
+- **Buyer gave an age range:** year = this year minus the middle of the range: under 5 → 2.5, 5–10 → 7.5, 10–15 → 12.5, over 15 → 17.5, rounded. These come from `AGE_MID` **[old]**. Source: "From your answers".
   - Age fields: `roof_age` **[v2]**. Heating and water heater ages are asked on screens 4 and 6, but the v2 spec doesn't name their keys. The old engine read `heating.age` and `water_heater.age` **[old]**; I propose `heating_age` and `water_heater_age` **[new]**.
 - **Buyer said "not sure", or wasn't asked** (AC and sump pump have no age question): this follows PRODUCT §6.1 and the old engine.
   - Home younger than the low end of the life: assume it's original. Year = build year, the middle of the `year_built` range (`YEAR_MID` **[old]**: 1940, 1965, 1990, 2007, 2019).
-  - Home older than that, or build year not sure: assume it was replaced once. Age = (low + high) ÷ 4, and "Watch at least" = Yes. When there's no high figure, age = low ÷ 2 (PRODUCT §6.1: "about half the typical lifespan").
+  - Home older than that, or build year not sure: assume it was replaced once. Age = (low + high) ÷ 4. (Until 2026-12-03 this also set "Watch at least"; an estimate no longer sets Watch.) When there's no high figure, age = low ÷ 2 (PRODUCT §6.1: "about half the typical lifespan").
   - Source: "Estimated from year built" in both cases. That label is a little off when the build year is also unknown, but it's one of the two labels the brief gives.
 
 ### Lifespans (`data/systems.json`)
@@ -262,19 +295,19 @@ The same figures go to both countries. Canada has federal figures only for heat 
 
 ## Tab 4: Emergency
 
-One printable page: portrait, fit to one page, print area set, gridlines off. Blanks are bordered boxes to write in by hand or type in.
+One printable page: portrait, fit to one page, print area set, gridlines off. The header line at the top: "Use this page in an emergency. Fill in where everything is now, print it, and keep it by your main water shutoff." Blanks are bordered boxes to write in by hand or type in.
 
 ### Shutoffs
 
-Every "How" and "Where to look" line below comes from a page I opened and read on 2026-11-30 (sources S1–S10 in the next table). The lines say only what the sources say. Where no source covers something, the line gives no instructions and points the buyer to someone who can show them.
+Every "What to do in an emergency" and "Where to look" line below comes from a page I opened and read (sources S1–S12 in the next table; S11 and S12 on 2026-12-03, the rest on 2026-11-30). The column was headed "How" until Dapo's review of e0a31e9. The lines say only what the sources say. Where no source covers something, the line gives no instructions and points the buyer to someone who can show them.
 
-| Shutoff | Shows when | Where it is | How (one line) | Where to look |
+| Shutoff | Shows when | Where it is | What to do in an emergency (one line) | Where to look |
 |---|---|---|---|---|
 | Main water shutoff | always | blank | "Close the main valve all the way." (S4; S2 says to learn how to shut off your water). The line about a stuck valve moved to the PDF's Know your home card (Dapo 2026-12-03). | "Where the main water line comes into the house. It's not the street valve in the box at the curb, which needs a special tool." (S4) In a condo, add: "Ask your building manager." |
 | Gas | `has_gas` **[new]** (any gas appliance: worked out from `heating_type`, `boiler_fuel`, `water_heater_type`, `has_gas_fireplace`, `has_gas_range` **[v2]**) and `gas_fuel` **[v2]** is natural gas or not sure | blank | "If you smell gas or hear hissing, leave right away, leaving the door open behind you if you can do it without delay. Don't use phones, switches or lights. Once you're safely away, call your gas company's emergency line or 911." (S5) | "Your main gas valve is usually near the gas meter. If the gas is ever shut off, only a qualified professional should turn it back on." (S6, S4) |
 | Propane, Canada | `has_gas` and `gas_fuel` is propane or not sure, Canadian buyers | blank | "If you smell propane: put out flames and don't use electronic devices. Get everyone out, and don't go back in until experts say it's safe. If it's safe to do so, shut off the main supply valve on your propane tank. Call your propane retailer; if you can't reach them, call fire services." (S8) | "On your propane tank. Ask your propane supplier how and where to shut off the outdoor supply and your indoor appliances." (S8) |
 | Propane, US | same, US buyers | blank | "If you smell propane: no flames or sparks. Put out all smoking materials and open flames, and don't operate lights, appliances or phones. Leave the area immediately and get everyone out. Turn off the main supply valve on your propane tank if it is safe to do so. From a neighbour's home, call your propane retailer; if you can't reach them, call 911 or the fire department. Don't go back until your propane retailer says it's safe." (S10; S9 agrees) | "On your propane tank. If you don't know how to shut it off, ask your propane supplier." (S9) |
-| Electrical panel | always | blank | "To cut all power, switch off each breaker first, then the main one. Never touch the panel with wet hands, on a damp floor, or if there's any water nearby." (S4, S2, S3) | "Write down where it is as part of your emergency plan." (S1) |
+| Electrical panel | always | blank | "To cut all power, switch off each breaker first, then the main one. Never touch the panel with wet hands, on a damp floor, or if there's any water nearby." (S4, S2, S3) | "Usually in the basement, garage, utility room or a utility closet. Write down where yours is." (S11, S12, S1) In a condo, add: "In a condo or apartment it may be in a hallway closet or a kitchen pantry." (S12) |
 | Furnace switch | `heating_type` = gas, oil or electric furnace **[v2]**. Boilers are left out: no source covers a boiler switch. | blank | "Turn this switch off before opening the furnace, and close the access panel before turning it back on." (S7) | "Ask your heating technician to show you at the next service." (no source gives a location) |
 
 **The gas line on purpose leaves out turning the valve.** Enbridge Gas (S5) says to leave and call once you're safely away, and not to try to deal with the leak yourself. Ready.gov (S4) and PG&E (S6) do tell people to turn the gas off at the outside valve if they can. Following Dapo's rule, the line follows the leave-and-call advice and never tells people to turn the valve. Enbridge serves Ontario, Quebec and several US states, so the same line works in both countries.
@@ -291,7 +324,7 @@ So, by the same rule as the gas line (match the source), the propane rows keep t
 
 ### Sources for the Emergency tab
 
-All retrieved 2026-11-30. They're in `data/emergency.json` in the house source format (`data/schema/source.schema.json`), with the row text copied word for word; a test checks the wording against this page on every run.
+S1–S10 retrieved 2026-11-30, S11 and S12 on 2026-12-03. They're in `data/emergency.json` in the house source format (`data/schema/source.schema.json`), with the row text copied word for word; a test checks the wording against this page on every run.
 
 | # | Publisher | Page title | URL | Country | Backs |
 |---|---|---|---|---|---|
@@ -305,6 +338,8 @@ All retrieved 2026-11-30. They're in `data/emergency.json` in the house source f
 | S8 | Canadian Propane Association | Wildfires Safety For Propane Users (fact sheet, PDF, 2023) | https://propane.ca/wp-content/uploads/2023/06/CPA_Wildfires-Safety-Fact-Sheet-2023.pdf | CA | "Any time you smell propane": flames out; people out, don't go back in until experts say it is safe; propane off if it is safe to do so, at the main supply valve on the tank; call your propane retailer, or fire services if you can't reach them; don't use the system until a qualified inspector checks it. Also: know how and where to shut off the outdoor propane supply and indoor appliances; ask your propane supplier. |
 | S9 | Railroad Commission of Texas, Alternative Fuels Research & Education Division | Propane Safety Tips for the Home (pamphlet, PDF) | https://www.rrc.texas.gov/media/rtyfcsh0/homesafehome.pdf | US | "What to do if you smell gas": put out flames; everyone leaves without using electric switches, appliances, thermostats or telephones; close the gas shutoff valve on the propane tank or cylinder; call your propane supplier and/or fire department from a cellphone or a neighbour's phone; don't reopen the supply valve or re-enter until a technician or emergency personnel say it's safe. Also: know how to shut off the gas supply from your tank; ask your propane supplier if you don't. |
 | S10 | Mississippi Insurance Department, State Fire Marshal (publisher); written by the Propane Education & Research Council (© 2005, PRC 003121) | Propane Safety Information (PDF) | https://www.mid.ms.gov/sfm/pdf/PropaneSafetyInformation.pdf | US | "If you smell gas": no flames or sparks (put out smoking materials and open flames; don't operate lights, appliances, telephones or cell phones); leave the area immediately, get everyone out; turn off the main gas supply valve on your propane tank if it is safe to do so; from a neighbour's home call your propane retailer, or 911 or the local fire department; don't return until the retailer says it's safe; get the system checked before using appliances. **Note:** an industry body (PERC) wrote the sheet, and the state fire marshal publishes it. |
+| S11 | MidAmerican Energy (utility) | Electrical panel safety tips | https://midamericanenergy.com/articles/electrical-panel-safety-tips | US | Panels are typically in a home's basement, utility closet or garage. |
+| S12 | Touchstone Energy Cooperatives | Understanding the Ins and Outs of Your Electrical Panel | https://www.touchstoneenergy.com/understanding-ins-and-outs-your-electrical-panel | US | Most panels are in basements, garages or utility rooms; some apartments have them in hallway closets or kitchen pantries. |
 
 ### Who to call
 
@@ -321,12 +356,12 @@ Utility numbers are never filled in for the buyer.
 
 ### Trades (pulled from Contractors)
 
-Eight rows that mirror Contractors rows 2–9: trade, name and phone.
+Eight rows that mirror Contractors rows 3–10 (the first eight trades): trade, name and phone.
 
 ```
-A  =Contractors!A2&""
-B  =Contractors!B2&""
-C  =Contractors!C2&""
+A  =Contractors!A3&""
+B  =Contractors!B3&""
+C  =Contractors!C3&""
 ```
 
 All three are formula cells under the soft guard. Changes are made on the Contractors tab.
@@ -335,22 +370,25 @@ All three are formula cells under the soft guard. Changes are made on the Contra
 
 ## Tab 5: Service log
 
-Empty at build, with 50 formatted rows. Every column is buyer-edited.
+The one place buyers record work (Dapo's review of e0a31e9). Empty at build, with 2,000 rows (rows 3 to 2002) that carry the Job drop-down, the formats and unlocked cells. Every visible column is buyer-edited.
 
-| Heading | Format |
-|---|---|
-| Date | date, `mmm d, yyyy` |
-| System | drop-down, warning only: the names in My home column A, plus "Other" (a list from a range, which works in both apps) |
-| What was done | text |
-| Who did it | text |
-| Cost (CAD) / Cost (USD) | `$#,##0.00`; heading from `country` **[new]** |
-| Receipt or photo link | text or link |
+| Col | Heading | Format |
+|---|---|---|
+| A | Date | date, `mmm d, yyyy`; warning-only check that it's a date |
+| B | Job | drop-down, warning only: every task in the plan by its title, in My tasks order, then "Other repair or replacement". The list is a hidden range (column I), because Excel caps a typed-in list at 255 characters. Task titles are unique within a plan (tested), so two jobs never share a Last done. |
+| C | What was done | text |
+| D | Who did it | text |
+| E | Cost (CAD) / Cost (USD) | `$#,##0.00`; heading from `country` **[new]** |
+| F | Receipt or photo link | text or link (the header line explains Drive or OneDrive links, or an image in the cell) |
+| G | Notes | text |
+| H | (hidden) Date as number | `H2  =IF(ISNUMBER(A2),A2,0)` (row 2 form; one per row) |
+| I | (hidden) Jobs | the list for the Job drop-down |
 
 ---
 
 ## Tab 6: Contractors
 
-Every column is buyer-edited. Trades are filled in at build, in this order. The first eight rows feed the Emergency tab, so the most urgent trades come first.
+Header line: "The people you call. Add them once, and their names and numbers show up on your Emergency tab." Every column is buyer-edited. Rows 3 to 14. Trades are filled in at build, in this order. The first eight rows feed the Emergency tab, so the most urgent trades come first.
 
 | Trade | Shows when |
 |---|---|
@@ -376,7 +414,8 @@ One input object per buyer. All of it is **[new]** as a v2 contract, even where 
 
 - **home:** `first_name`, `place_name`, `country`, `home_type`, `year_built`, the system type and age keys above, and `has_*` flags.
 - **tasks:** one entry per selected task: `id`, `title`, `category`, `frequency`, `every_years`, `priority` (after `climate_boost`), `plan_dates` (1 or 2 dates, after levelling and catch-ups), `due_month_label`, `task_url`.
-- **systems:** one entry per My home row: name and type, plan year, plan source, life low and high, watch at least, tip.
+- **systems:** one entry per My home row: name and type, plan year, plan source, life low and high, tip. (`watch_at_least` stays in the plan but no longer sets Watch.)
+- **tasks[].how_often** (plan 1.4.0): the plain-words How often.
 
 ---
 
@@ -401,4 +440,11 @@ One input object per buyer. All of it is **[new]** as a v2 contract, even where 
 15. Status rule for My home and What's coming: OK below the low end, Watch from the low end to the high end, Plan to replace past the high end; open-ended figures are Watch from the stated number. A system estimated as replaced once is at least Watch; an open-ended estimate uses half the stated number (approved).
 16. Mini-split uses the DOE chart's 12–15 years. Systems with no figure show "No typical life on record. Ask a pro at your next service." in Status (My home and What's coming).
 
-Nothing is open on this spec.
+**Decided by Dapo (review of e0a31e9, 2026-12-03):**
+17. The Service log is the one place buyers record work. My tasks Last done is a formula: the latest Service log date for that job, blank if none. Buyers can edit only Notes on My tasks.
+18. "Repeat rule" is replaced by a locked "How often" column in plain words; the machine rule moves to hidden column AA. Every helper column from J on is hidden.
+19. Status depends on age only, everywhere (My home, What's coming, the plan). An estimated age never sets Watch by itself. Source says "From your answers", never "You told us". My home gets a When to plan column and a note under the table.
+20. Emergency: the header line is Dapo's sentence, "How" is renamed "What to do in an emergency", and the electrical panel's Where to look names real places.
+21. Every tab gets a one-line header. Start here: Your home first, then How to use, then the GeoNames credit in small text.
+
+**Open:** a typical life for tile or slate roofs (no figure on record until Dapo picks one).

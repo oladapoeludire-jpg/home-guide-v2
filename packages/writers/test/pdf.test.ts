@@ -21,7 +21,7 @@ test('matches the Start here mock: title, five cards with badges, Do by, Time an
   const m = buildPdfModel(plan('calgary-house'), notes, links);
   const start = m.pages[1];
   assert.equal(start.title, 'Start here: your next 30 days');
-  assert.equal(start.footer, 'Track these in your home maintenance log.');
+  assert.equal(start.footer, 'Done one? Add it to the Service log in your home maintenance log.');
   assert.match(m.header, /^Dana's home plan · Calgary, AB · Detached, built 1980–99$/);
   const cards = start.blocks.filter((b) => b.t === 'task');
   assert.equal(cards.length, 5);
@@ -75,12 +75,19 @@ test('If something goes wrong: the plan\'s sourced steps word for word, shutoff 
 test("What's coming: Watch says what to do, estimated ages say to check the label", () => {
   const rows = buildPdfModel(plan('calgary-house'), notes, links).pages[3].blocks.find((b) => b.t === 'systems')!;
   if (rows.t !== 'systems') throw new Error();
+  // Status by age only (Dapo 2026-12-03): Calgary's 2018 AC and 2022 sump pump are estimates, and read OK.
   const ac = rows.rows.find((r) => r.name.startsWith('Air conditioning'))!;
-  assert.equal(ac.status, 'WATCH');
-  assert.equal(ac.action, 'Plan to replace around 2033–2038. Start budgeting.');
+  assert.equal(ac.status, 'OK');
   assert.ok(ac.estimated);
-  const ok = rows.rows.find((r) => r.status === 'OK')!;
-  assert.equal(ok.action, null);
+  assert.equal(rows.rows.find((r) => r.name.startsWith('Sump pump'))!.status, 'OK');
+  assert.equal(ac.action, null);
+  const rural = buildPdfModel(plan('rural-propane'), notes, links).pages[3].blocks.find((b) => b.t === 'systems')!;
+  if (rural.t !== 'systems') throw new Error();
+  const watch = rural.rows.find((r) => r.status === 'WATCH')!;
+  assert.match(watch.action!, /^Plan to replace around \d{4}–\d{4}\. Start budgeting\.$/);
+  const mia = buildPdfModel(plan('miami-house'), notes, links).pages[3].blocks.find((b) => b.t === 'systems')!;
+  if (mia.t !== 'systems') throw new Error();
+  assert.equal(mia.rows.find((r) => r.name.startsWith('Water heater'))!.status, 'OK');
 });
 
 test('Your climate: seasons on a year timeline (wrapping over New Year) and risks as tiles', () => {
@@ -242,4 +249,13 @@ test('PDF text copies cleanly: no ligatures, so "first", "fire" and "davesaysfix
     for (const hex of body.matchAll(/<([0-9a-fA-F\s]+)>/g)) assert.ok(hex[1].replace(/\s/g, '').length <= 4, `a glyph maps to several characters: <${hex[1]}>`);
   }
   assert.ok(maps >= 2, 'found the fonts');
+});
+
+test('the QR block never sits alone on a page: it stays with the month\'s last job card (Dapo 2026-12-03)', async () => {
+  for (const home of ['calgary-house', 'toronto-condo', 'miami-house', 'rural-propane', 'fairbanks-house']) {
+    const pages = await pdfText(new Uint8Array(await renderPdf(buildPdfModel(plan(home), notes, links))));
+    const qrPages = pages.map((t, i) => ({ t, i })).filter((p) => /Scan for this month's jobs/.test(p.t));
+    assert.equal(qrPages.length, 12, `${home}: one QR block per month`);
+    for (const p of qrPages) assert.match(p.t, /Do by|No dated jobs/, `${home} page ${p.i + 1}: the QR block is alone`);
+  }
 });

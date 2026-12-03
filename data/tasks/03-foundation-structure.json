@@ -216,7 +216,9 @@
       "conditions": [
         "foundation=finished_basement,unfinished_basement,crawlspace"
       ],
-      "climate_requires": [],
+      "climate_requires": [
+        "heavy_rain|flood_prone"
+      ],
       "climate_boost": [
         "heavy_rain",
         "flood_prone"
@@ -294,7 +296,28 @@
       ],
       "priority": 3,
       "safety": false,
-      "sources": []
+      "sources": [],
+      "variants": [
+        {
+          "when": "no_frost",
+          "why": "Leaves and debris in a window well hold water against the window and foundation, and a clogged well can flood the basement.",
+          "how": [
+            {
+              "text": "Remove leaves, garbage and debris from each window well."
+            },
+            {
+              "text": "Check the gravel or drain at the bottom lets water through; pour in a bucket of water to test."
+            },
+            {
+              "text": "Check covers are secure and that wells serving bedrooms still open easily for escape."
+            }
+          ],
+          "how_short": [
+            "Clear leaves and debris out of each window well.",
+            "Pour in water to check the drain works."
+          ]
+        }
+      ]
     },
     {
       "id": "grading-check",
@@ -362,7 +385,28 @@
       "sources": [],
       "condo_note": {
         "covered_by": "condo-building-walkaround"
-      }
+      },
+      "variants": [
+        {
+          "when": "no_frost",
+          "why": "Soil that settles toward the foundation sends rain straight to the walls, the most common cause of wet basements and crawl spaces.",
+          "how": [
+            {
+              "text": "After a heavy rain, look for puddles or soggy soil next to the foundation."
+            },
+            {
+              "text": "Fill low spots with packed soil so the ground slopes away from the walls. Don't use mulch or sand for this."
+            },
+            {
+              "text": "Keep soil and mulch a few inches below siding and away from window frames."
+            },
+            {
+              "text": "On a slab, water at the walls has nowhere to go but in, so fix low spots first.",
+              "if": "foundation=slab"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "downspout-extensions",
@@ -425,7 +469,23 @@
       "sources": [],
       "condo_note": {
         "covered_by": "condo-building-walkaround"
-      }
+      },
+      "variants": [
+        {
+          "when": "no_frost",
+          "how": [
+            {
+              "text": "Check every downspout has an extension or splash block that carries water well away from the walls."
+            },
+            {
+              "text": "Reattach extensions knocked loose by mowing."
+            },
+            {
+              "text": "Make sure the water runs toward the yard or street, not toward a neighbour's house, a walkway or a septic field."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "french-drain-check",
@@ -727,6 +787,26 @@
           "org": "energy.gov",
           "title": "Ventilation"
         }
+      ],
+      "variants": [
+        {
+          "when": "no_frost",
+          "why": "Leaks, blocked vents, missing insulation and pests in the attic go unnoticed for years and lead to rot, mould and high energy bills.",
+          "how": [
+            {
+              "text": "With a flashlight, step only on joists and look for water stains, dark roof sheathing, mould and daylight where it shouldn't be."
+            },
+            {
+              "text": "Check insulation is evenly spread and not pushed into the eaves, and that soffit vents aren't blocked (baffles keep the air path open)."
+            },
+            {
+              "text": "Check bathroom and kitchen fans vent outside, not into the attic."
+            },
+            {
+              "text": "Look for droppings, nests and chewed wiring."
+            }
+          ]
+        }
       ]
     },
     {
@@ -777,6 +857,12 @@
         {
           "org": "energy.gov",
           "title": "Insulation"
+        }
+      ],
+      "variants": [
+        {
+          "when": "no_frost",
+          "why": "Many older homes have far less attic insulation than today's guidance. Topping it up is one of the most cost-effective energy upgrades."
         }
       ]
     },

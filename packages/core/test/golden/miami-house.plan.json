@@ -1,8 +1,8 @@
 {
   "meta": {
-    "plan_version": "1.3.0",
-    "engine_version": "0.6.0",
-    "data_version": "c00cd2e64f8e",
+    "plan_version": "1.4.0",
+    "engine_version": "0.7.0",
+    "data_version": "95dea9963a0e",
     "lookup_version": "step9",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
@@ -214,7 +214,8 @@
       ],
       "catch_up_date": "2027-03-06",
       "season_windows": [],
-      "due_month_label": "February"
+      "due_month_label": "February",
+      "how_often": "Yearly (early February)"
     },
     {
       "id": "downspout-extensions",
@@ -224,8 +225,8 @@
       "why": "A downspout that dumps beside the house can put a roof's worth of water against the foundation in one storm.",
       "how": [
         "Check every downspout has an extension or splash block that carries water well away from the walls.",
-        "Reattach extensions knocked loose by mowing or snow clearing.",
-        "Make sure the water runs toward the yard or street, not toward a neighbour's house, a walkway that freezes, or a septic field."
+        "Reattach extensions knocked loose by mowing.",
+        "Make sure the water runs toward the yard or street, not toward a neighbour's house, a walkway or a septic field."
       ],
       "how_short": [
         "Check every downspout has an extension pointing away from the house.",
@@ -256,7 +257,8 @@
       ],
       "catch_up_date": "2027-03-06",
       "season_windows": [],
-      "due_month_label": "February"
+      "due_month_label": "February",
+      "how_often": "Yearly (mid-February)"
     },
     {
       "id": "alarm-coverage-check",
@@ -323,7 +325,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "March"
+      "due_month_label": "March",
+      "how_often": "Once"
     },
     {
       "id": "alarm-test-monthly",
@@ -380,7 +383,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "Monthly"
+      "due_month_label": "Monthly",
+      "how_often": "Every month"
     },
     {
       "id": "gfci-test",
@@ -433,7 +437,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "March and December"
+      "due_month_label": "March and December",
+      "how_often": "Twice a year (early March and early December)"
     },
     {
       "id": "lead-paint-check",
@@ -486,7 +491,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "March"
+      "due_month_label": "March",
+      "how_often": "Once"
     },
     {
       "id": "disposal-clean",
@@ -523,7 +529,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "March and December"
+      "due_month_label": "March and December",
+      "how_often": "Twice a year (early March and early December)"
     },
     {
       "id": "lead-service-line",
@@ -581,7 +588,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "March"
+      "due_month_label": "March",
+      "how_often": "Once"
     },
     {
       "id": "old-wiring-inspection",
@@ -639,7 +647,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "March"
+      "due_month_label": "March",
+      "how_often": "Once"
     },
     {
       "id": "tornado-shelter-plan",
@@ -706,7 +715,8 @@
       ],
       "catch_up_date": "2027-03-13",
       "season_windows": [],
-      "due_month_label": "February"
+      "due_month_label": "February",
+      "how_often": "Yearly (mid-February)"
     },
     {
       "id": "dishwasher-clean",
@@ -743,14 +753,15 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "March and November"
+      "due_month_label": "March and November",
+      "how_often": "Twice a year (mid-March and late November)"
     },
     {
       "id": "lawn-spring-cleanup",
       "title": "Do a spring yard cleanup",
       "category": "yard_grounds",
       "category_label": "Yard & grounds",
-      "why": "Matted leaves and winter debris smother grass and beds, and spring is when you spot low spots and winter damage.",
+      "why": "Matted leaves and debris smother grass and beds, and spring is when you spot low spots and storm damage.",
       "how": [
         "Rake up leaves, twigs and debris from the lawn and beds.",
         "Note soggy low spots and bare patches to fix with soil and seed.",
@@ -779,16 +790,17 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "March"
+      "due_month_label": "March",
+      "how_often": "Yearly (mid-March)"
     },
     {
       "id": "grading-check",
       "title": "Check the ground slopes away from the house",
       "category": "foundation_structure",
       "category_label": "Foundation & structure",
-      "why": "Soil that settles toward the foundation sends rain and snowmelt straight to the walls, the most common cause of wet basements and crawl spaces.",
+      "why": "Soil that settles toward the foundation sends rain straight to the walls, the most common cause of wet basements and crawl spaces.",
       "how": [
-        "After snowmelt or a rain, look for puddles or soggy soil next to the foundation.",
+        "After a heavy rain, look for puddles or soggy soil next to the foundation.",
         "Fill low spots with packed soil so the ground slopes away from the walls. Don't use mulch or sand for this.",
         "Keep soil and mulch a few inches below siding and away from window frames.",
         "On a slab, water at the walls has nowhere to go but in, so fix low spots first."
@@ -822,14 +834,15 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "March"
+      "due_month_label": "March",
+      "how_often": "Yearly (mid-March)"
     },
     {
       "id": "gutter-clean",
       "title": "Clean and check the gutters",
       "category": "roof_gutters",
       "category_label": "Roof & gutters",
-      "why": "Clogged gutters overflow at the walls and foundation, rot fascia boards, and in winter feed ice dams. Dry leaves in gutters can also catch wind-blown embers.",
+      "why": "Clogged gutters overflow at the walls and foundation and rot fascia boards. Dry leaves in gutters can also catch wind-blown embers.",
       "how": [
         "Use a sturdy ladder on firm, level ground, follow its label, and have someone steady it. Keep the ladder away from power lines, including the line to your house. Hire a pro for second-storey gutters if you're not comfortable.",
         "Scoop out leaves and debris, then flush each gutter and downspout with a hose.",
@@ -887,7 +900,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "March and December"
+      "due_month_label": "March and December",
+      "how_often": "Twice a year (mid-March and mid-December)"
     },
     {
       "id": "foundation-crack-check",
@@ -924,7 +938,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "March"
+      "due_month_label": "March",
+      "how_often": "Yearly (mid-March)"
     },
     {
       "id": "termite-prevention",
@@ -960,7 +975,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "March"
+      "due_month_label": "March",
+      "how_often": "Yearly (mid-March)"
     },
     {
       "id": "carpenter-ant-check",
@@ -996,7 +1012,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "March"
+      "due_month_label": "March",
+      "how_often": "Yearly (late March)"
     },
     {
       "id": "fire-escape-drill",
@@ -1049,7 +1066,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "January and March"
+      "due_month_label": "January and March",
+      "how_often": "Twice a year (early January and late March)"
     },
     {
       "id": "sprinkler-startup",
@@ -1086,7 +1104,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "March"
+      "due_month_label": "March",
+      "how_often": "Yearly (late March)"
     },
     {
       "id": "shed-check",
@@ -1148,7 +1167,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "March"
+      "due_month_label": "March",
+      "how_often": "Yearly (late March)"
     },
     {
       "id": "termite-inspection",
@@ -1190,7 +1210,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "April"
+      "due_month_label": "April",
+      "how_often": "Yearly (early April)"
     },
     {
       "id": "skylight-check",
@@ -1237,7 +1258,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "April"
+      "due_month_label": "April",
+      "how_often": "Yearly (early April)"
     },
     {
       "id": "roof-ground-inspection",
@@ -1289,7 +1311,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "April"
+      "due_month_label": "April",
+      "how_often": "Yearly (early April)"
     },
     {
       "id": "exterior-caulking",
@@ -1331,7 +1354,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "April"
+      "due_month_label": "April",
+      "how_often": "Yearly (early April)"
     },
     {
       "id": "soffit-fascia-check",
@@ -1388,7 +1412,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "April"
+      "due_month_label": "April",
+      "how_often": "Yearly (early April)"
     },
     {
       "id": "patio-check",
@@ -1424,7 +1449,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "April"
+      "due_month_label": "April",
+      "how_often": "Yearly (early April)"
     },
     {
       "id": "window-tracks-weep-holes",
@@ -1460,7 +1486,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "April"
+      "due_month_label": "April",
+      "how_often": "Yearly (early April)"
     },
     {
       "id": "roof-pro-inspection",
@@ -1523,7 +1550,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "April"
+      "due_month_label": "April",
+      "how_often": "Every 3 years"
     },
     {
       "id": "paver-joint-sand",
@@ -1565,7 +1593,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "April"
+      "due_month_label": "April",
+      "how_often": "Every 2 years"
     },
     {
       "id": "trim-paint-touchup",
@@ -1607,7 +1636,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "April"
+      "due_month_label": "April",
+      "how_often": "Yearly (mid-April)"
     },
     {
       "id": "condensate-line-flush",
@@ -1643,7 +1673,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "April"
+      "due_month_label": "April",
+      "how_often": "Yearly, around the start of the cooling season (late April)"
     },
     {
       "id": "pool-open",
@@ -1686,7 +1717,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "April"
+      "due_month_label": "April",
+      "how_often": "Yearly, around the start of the cooling season (late April)"
     },
     {
       "id": "pool-safety-check",
@@ -1738,7 +1770,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "May"
+      "due_month_label": "May",
+      "how_often": "Yearly, around the start of the cooling season (early May)"
     },
     {
       "id": "hurricane-season-prep",
@@ -1801,7 +1834,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "May"
+      "due_month_label": "May",
+      "how_often": "Yearly, before the start of hurricane season (early May)"
     },
     {
       "id": "extreme-heat-prep",
@@ -1849,7 +1883,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "May"
+      "due_month_label": "May",
+      "how_often": "Yearly, around the start of the cooling season (early May)"
     },
     {
       "id": "ac-spring-startup",
@@ -1902,7 +1937,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "May"
+      "due_month_label": "May",
+      "how_often": "Yearly, around the start of the cooling season (early May)"
     },
     {
       "id": "supply-pipe-material",
@@ -1938,14 +1974,15 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "May"
+      "due_month_label": "May",
+      "how_often": "Once"
     },
     {
       "id": "attic-insulation-level",
       "title": "Compare attic insulation to recommended levels",
       "category": "foundation_structure",
       "category_label": "Foundation & structure",
-      "why": "Many older homes have far less attic insulation than today's guidance. Topping it up is one of the most cost-effective energy upgrades and helps prevent ice dams.",
+      "why": "Many older homes have far less attic insulation than today's guidance. Topping it up is one of the most cost-effective energy upgrades.",
       "how": [
         "Measure the insulation depth in a few spots with a ruler.",
         "Compare it with the recommended level for your climate zone (energy.gov publishes these, and Canadian provinces list local levels).",
@@ -1974,7 +2011,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "May"
+      "due_month_label": "May",
+      "how_often": "Once"
     },
     {
       "id": "hvac-filter-check",
@@ -2022,7 +2060,8 @@
           "end": "1016"
         }
       ],
-      "due_month_label": "Monthly, May to October"
+      "due_month_label": "Monthly, May to October",
+      "how_often": "Every month, May to October"
     },
     {
       "id": "humid-season-humidity-check",
@@ -2076,7 +2115,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "May"
+      "due_month_label": "May",
+      "how_often": "Yearly, around the start of the humid season (late May)"
     },
     {
       "id": "pool-water-check",
@@ -2134,7 +2174,8 @@
           "end": "1016"
         }
       ],
-      "due_month_label": "Monthly, May to October"
+      "due_month_label": "Monthly, May to October",
+      "how_often": "Every month, May to October"
     },
     {
       "id": "sewer-line-scope",
@@ -2176,7 +2217,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "May"
+      "due_month_label": "May",
+      "how_often": "Once"
     },
     {
       "id": "wh-anode-check",
@@ -2218,7 +2260,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "June"
+      "due_month_label": "June",
+      "how_often": "Every 3 years"
     },
     {
       "id": "appliance-supply-lines",
@@ -2260,7 +2303,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "June"
+      "due_month_label": "June",
+      "how_often": "Yearly"
     },
     {
       "id": "drought-care",
@@ -2296,7 +2340,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "June"
+      "due_month_label": "June",
+      "how_often": "Yearly, after the start of the cooling season (mid-June)"
     },
     {
       "id": "registers-returns-clear",
@@ -2332,7 +2377,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "June"
+      "due_month_label": "June",
+      "how_often": "Yearly"
     },
     {
       "id": "wh-relief-valve-test",
@@ -2379,7 +2425,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "June"
+      "due_month_label": "June",
+      "how_often": "Yearly"
     },
     {
       "id": "alarm-batteries-dates",
@@ -2442,7 +2489,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "July"
+      "due_month_label": "July",
+      "how_often": "Yearly"
     },
     {
       "id": "wh-tank-flush",
@@ -2479,7 +2527,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "July"
+      "due_month_label": "July",
+      "how_often": "Yearly"
     },
     {
       "id": "dryer-vent-clean",
@@ -2543,7 +2592,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "July"
+      "due_month_label": "July",
+      "how_often": "Yearly"
     },
     {
       "id": "extinguisher-check",
@@ -2601,7 +2651,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "July"
+      "due_month_label": "July",
+      "how_often": "Yearly"
     },
     {
       "id": "electrical-panel-check",
@@ -2654,7 +2705,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "August"
+      "due_month_label": "August",
+      "how_often": "Yearly"
     },
     {
       "id": "fridge-care",
@@ -2696,7 +2748,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "August"
+      "due_month_label": "August",
+      "how_often": "Yearly"
     },
     {
       "id": "shutoffs-test",
@@ -2732,7 +2785,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "August"
+      "due_month_label": "August",
+      "how_often": "Yearly"
     },
     {
       "id": "fixture-leak-check",
@@ -2768,7 +2822,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "August"
+      "due_month_label": "August",
+      "how_often": "Yearly"
     },
     {
       "id": "heat-pump-service",
@@ -2777,12 +2832,12 @@
       "category_label": "Heating & cooling",
       "why": "A technician checks refrigerant, electrical connections, defrost controls and airflow, which homeowners can't check themselves.",
       "how": [
-        "Book a licensed HVAC technician before the heating season.",
+        "Book a licensed HVAC technician once a year.",
         "Ask them to check refrigerant charge, defrost operation, electrical connections and airflow.",
         "Log the visit."
       ],
       "how_short": [
-        "Book a licensed HVAC tech before the heating season.",
+        "Book a licensed HVAC tech once a year.",
         "Ask for refrigerant, defrost and airflow checks."
       ],
       "minutes": [
@@ -2810,7 +2865,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "September"
+      "due_month_label": "September",
+      "how_often": "Yearly (mid-September)"
     },
     {
       "id": "door-weatherstripping",
@@ -2851,7 +2907,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "September"
+      "due_month_label": "September",
+      "how_often": "Yearly (mid-September)"
     },
     {
       "id": "oven-range-check",
@@ -2937,22 +2994,23 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "September"
+      "due_month_label": "September",
+      "how_often": "Yearly"
     },
     {
       "id": "thermostat-check",
-      "title": "Check the thermostat before heating season",
+      "title": "Check the thermostat once a year",
       "category": "heating_cooling",
       "category_label": "Heating & cooling",
-      "why": "Dead batteries can leave you without heat, and an old schedule wastes energy.",
+      "why": "Dead batteries can leave you without cooling or heat, and an old schedule wastes energy.",
       "how": [
         "Replace the batteries if your thermostat uses them.",
-        "Check the heating schedule still fits your routine; set back the temperature when you're asleep or away.",
-        "Switch it to heat and confirm the system starts."
+        "Check the schedule still fits your routine; ease off the cooling or heating when you're asleep or away.",
+        "Switch it to heat for a few minutes and confirm the system starts, then set it back."
       ],
       "how_short": [
         "Replace thermostat batteries if it has them.",
-        "Update the schedule and confirm the heat starts."
+        "Update the schedule and check the system starts."
       ],
       "minutes": [
         10,
@@ -2973,7 +3031,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "September"
+      "due_month_label": "September",
+      "how_often": "Yearly (late September)"
     },
     {
       "id": "radon-test",
@@ -3027,7 +3086,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "October"
+      "due_month_label": "October",
+      "how_often": "Once"
     },
     {
       "id": "exterior-vent-hoods",
@@ -3063,16 +3123,17 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "October"
+      "due_month_label": "October",
+      "how_often": "Yearly (late October)"
     },
     {
       "id": "attic-inspect",
       "title": "Inspect the attic",
       "category": "foundation_structure",
       "category_label": "Foundation & structure",
-      "why": "Leaks, blocked vents, missing insulation and pests in the attic go unnoticed for years and lead to rot, mould, ice dams and high heating bills.",
+      "why": "Leaks, blocked vents, missing insulation and pests in the attic go unnoticed for years and lead to rot, mould and high energy bills.",
       "how": [
-        "With a flashlight, step only on joists and look for water stains, dark or frosty roof sheathing, mould and daylight where it shouldn't be.",
+        "With a flashlight, step only on joists and look for water stains, dark roof sheathing, mould and daylight where it shouldn't be.",
         "Check insulation is evenly spread and not pushed into the eaves, and that soffit vents aren't blocked (baffles keep the air path open).",
         "Check bathroom and kitchen fans vent outside, not into the attic.",
         "Look for droppings, nests and chewed wiring."
@@ -3100,7 +3161,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "October"
+      "due_month_label": "October",
+      "how_often": "Yearly (late October)"
     },
     {
       "id": "window-check",
@@ -3136,21 +3198,22 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "October"
+      "due_month_label": "October",
+      "how_often": "Yearly (late October)"
     },
     {
       "id": "driveway-walkway-check",
       "title": "Check the driveway and walkways",
       "category": "yard_grounds",
       "category_label": "Yard & grounds",
-      "why": "Cracks let water under the surface where freezing heaves it, and lifted slabs and loose stones are trip hazards.",
+      "why": "Cracks let water under the surface, and lifted slabs and loose stones are trip hazards.",
       "how": [
         "Look for cracks, heaved or sunken slabs, potholes and loose pavers or stones on the driveway, walkways and steps.",
-        "Fill small cracks before winter, and mark or fix trip hazards."
+        "Fill small cracks, and mark or fix trip hazards."
       ],
       "how_short": [
         "Look for cracks, heaved slabs and trip hazards.",
-        "Fill small cracks before winter."
+        "Fill small cracks and fix trip hazards."
       ],
       "minutes": [
         20,
@@ -3177,7 +3240,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "October"
+      "due_month_label": "October",
+      "how_often": "Yearly (late October)"
     },
     {
       "id": "rodent-proofing",
@@ -3230,7 +3294,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "October"
+      "due_month_label": "October",
+      "how_often": "Yearly (late October)"
     },
     {
       "id": "water-meter-leak-test",
@@ -3266,7 +3331,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "November"
+      "due_month_label": "November",
+      "how_often": "Yearly"
     },
     {
       "id": "outdoor-furniture-store",
@@ -3308,22 +3374,22 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "November"
+      "due_month_label": "November",
+      "how_often": "Yearly (mid-November)"
     },
     {
       "id": "heat-pump-outdoor-clear",
       "title": "Keep the heat pump's outdoor unit clear",
       "category": "heating_cooling",
       "category_label": "Heating & cooling",
-      "why": "The outdoor unit needs free airflow. Snow, ice, leaves or plants around it cut efficiency and can damage the fan or coil.",
+      "why": "The outdoor unit needs free airflow. Leaves, plants or debris around it cut efficiency and can damage the fan or coil.",
       "how": [
         "Clear leaves, plants and debris from around the outdoor unit.",
-        "Through winter, keep snow away from the sides and top. Don't chip ice off the coil; let the unit's defrost cycle melt it.",
-        "If ice stays on the coil for hours, call a technician."
+        "Trim back plants so air can move freely on all sides."
       ],
       "how_short": [
-        "Clear leaves and snow from around the outdoor unit.",
-        "Let defrost melt ice; call a tech if it stays iced up."
+        "Clear leaves and debris from around the outdoor unit.",
+        "Trim back plants so air can move freely."
       ],
       "minutes": [
         10,
@@ -3344,7 +3410,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "November"
+      "due_month_label": "November",
+      "how_often": "Yearly (mid-November)"
     },
     {
       "id": "fall-leaf-cleanup",
@@ -3380,7 +3447,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "December"
+      "due_month_label": "December",
+      "how_often": "Yearly (mid-December)"
     },
     {
       "id": "yard-equipment-service",
@@ -3423,14 +3491,15 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "February and December"
+      "due_month_label": "February and December",
+      "how_often": "Twice a year (mid-February and mid-December)"
     },
     {
       "id": "tree-check",
       "title": "Check trees near the house",
       "category": "yard_grounds",
       "category_label": "Yard & grounds",
-      "why": "Dead branches and weak trees fall in wind, ice and snow storms. Branches touching the roof wear shingles, drop debris into gutters and give pests a path in.",
+      "why": "Dead branches and weak trees fall in wind storms. Branches touching the roof wear shingles, drop debris into gutters and give pests a path in.",
       "how": [
         "With the leaves off, look for dead or hanging branches, cracks or splits in the trunk, mushrooms at the base, and trees leaning toward the house.",
         "Note branches over the roof or touching walls, and roots heaving walkways.",
@@ -3491,7 +3560,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "December"
+      "due_month_label": "December",
+      "how_often": "Yearly (mid-December)"
     },
     {
       "id": "door-hardware",
@@ -3527,7 +3597,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "January"
+      "due_month_label": "January",
+      "how_often": "Yearly"
     },
     {
       "id": "wet-area-caulking",
@@ -3568,7 +3639,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "January"
+      "due_month_label": "January",
+      "how_often": "Yearly"
     },
     {
       "id": "range-hood-filter",
@@ -3610,7 +3682,8 @@
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "January"
+      "due_month_label": "January",
+      "how_often": "Yearly"
     }
   ],
   "after_storm": [
@@ -3798,62 +3871,6 @@
       "event": "high_wind"
     },
     {
-      "id": "after-heavy-snow-roof",
-      "title": "Check the roof for ice dams and heavy snow",
-      "category": "climate_risks",
-      "category_label": "Climate risks",
-      "why": "Ice dams at the eaves back meltwater under shingles and into walls and ceilings, and very heavy snow can overload roofs, decks and carports.",
-      "how": [
-        "From the ground, look for thick ice ridges along the eaves and large icicles; inside, check top-floor ceilings and the attic for drips or stains.",
-        "Pull snow off the lower edge of the roof with a roof rake from the ground. Don't climb on a snowy roof.",
-        "Watch for warning signs of overload: sagging ceilings, new cracks, creaking, or interior doors that suddenly stick. If you see them, leave the building and have it inspected.",
-        "Have a roofer steam ice dams that are leaking, and note them; they usually point to attic air leaks or low insulation."
-      ],
-      "how_short": [
-        "Look for ice ridges at the eaves and drips inside.",
-        "Rake snow off the roof edge from the ground; never climb up."
-      ],
-      "minutes": [
-        20,
-        45
-      ],
-      "who": "DIY",
-      "cost": {
-        "low": 40,
-        "high": 100,
-        "currency": "USD",
-        "label": "for a roof rake",
-        "estimate": true
-      },
-      "priority": 4,
-      "safety": true,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Régie du bâtiment du Québec (RBQ)",
-          "title": "Accumulations of snow and ice: how to avoid problems",
-          "url": "https://www.rbq.gouv.qc.ca/en/you-are/owner-or-operator/your-duty-with-regard-to-public-safety/accumulations-of-snow-and-ice-how-to-avoid-problems/"
-        },
-        {
-          "publisher": "Maine Emergency Management Agency",
-          "title": "Removing Snow from Roofs",
-          "url": "https://www1.maine.gov/mema/hazards/natural-hazards/severe-winter-storms/roof-snow-removal"
-        },
-        {
-          "publisher": "NOAA National Weather Service (Grand Rapids, MI office)",
-          "title": "Preventing Roof Ice Dams",
-          "url": "https://www.weather.gov/grr/roofIceDams"
-        },
-        {
-          "publisher": "U.S. Occupational Safety and Health Administration (OSHA)",
-          "title": "Winter Weather - Hazards/Precautions",
-          "url": "https://www.osha.gov/winter-weather/hazards"
-        }
-      ],
-      "task_url": null,
-      "event": "heavy_snow"
-    },
-    {
       "id": "wildfire-smoke-actions",
       "title": "Keep wildfire smoke out of your home",
       "category": "climate_risks",
@@ -3905,7 +3922,7 @@
       "system_id": "roof_tile_slate",
       "label": "Roof: tile or slate",
       "plan_year": 2019,
-      "plan_source": "You told us",
+      "plan_source": "From your answers",
       "life_low": null,
       "life_high": null,
       "life_text": null,
@@ -3925,7 +3942,7 @@
       "life_high": 20,
       "life_text": "15–20 years",
       "watch_at_least": true,
-      "status": "Watch",
+      "status": "OK",
       "status_text": null,
       "tip": "Check the label on the outdoor unit for the manufacture date or serial number.",
       "cost": {
@@ -3946,7 +3963,7 @@
       "life_high": 15,
       "life_text": "10–15 years",
       "watch_at_least": true,
-      "status": "Watch",
+      "status": "OK",
       "status_text": null,
       "tip": "Check the label on the side of the tank. Most brands put the year and month in the first characters of the serial number.",
       "cost": {
@@ -3982,7 +3999,7 @@
         "id": "electrical",
         "label": "Electrical panel",
         "how": "To cut all power, switch off each breaker first, then the main one. Never touch the panel with wet hands, on a damp floor, or if there's any water nearby.",
-        "where_to_look": "Write down where it is as part of your emergency plan.",
+        "where_to_look": "Usually in the basement, garage, utility room or a utility closet. Write down where yours is.",
         "sources": [
           {
             "publisher": "Public Safety Canada (Get Prepared)",
@@ -4003,6 +4020,16 @@
             "publisher": "FEMA (Ready.gov)",
             "title": "Safety Skills | Ready.gov",
             "url": "https://www.ready.gov/safety-skills"
+          },
+          {
+            "publisher": "MidAmerican Energy (utility)",
+            "title": "Electrical panel safety tips",
+            "url": "https://midamericanenergy.com/articles/electrical-panel-safety-tips"
+          },
+          {
+            "publisher": "Touchstone Energy Cooperatives",
+            "title": "Understanding the Ins and Outs of Your Electrical Panel",
+            "url": "https://www.touchstoneenergy.com/understanding-ins-and-outs-your-electrical-panel"
           }
         ]
       }
@@ -4173,7 +4200,7 @@
         ],
         "who": "DIY",
         "blank": "Where it is",
-        "safety": true,
+        "safety": false,
         "sources": [
           {
             "publisher": "FEMA (Ready.gov)",
@@ -4199,7 +4226,7 @@
         ],
         "who": "DIY",
         "blank": "Where it is",
-        "safety": false,
+        "safety": true,
         "sources": [
           {
             "publisher": "Public Safety Canada (Get Prepared)",

@@ -12,7 +12,7 @@ const TASK_FIELDS: Record<string, string> = {
   who: 'string', frequency: 'string', conditions: 'array', climate_requires: 'array', climate_boost: 'array',
   priority: 'number', safety: 'boolean', sources: 'array',
 };
-const TASK_OPTIONAL = new Set(['every_years', 'section', 'condo_note', 'replaces', 'legacy_sources', 'cost', 'timing']);
+const TASK_OPTIONAL = new Set(['every_years', 'section', 'condo_note', 'replaces', 'legacy_sources', 'cost', 'timing', 'variants']);
 
 // ------------------------------------------------------------------ vocabulary
 interface KeyInfo { type: 'bool' | 'choice' | 'text'; values: Set<string> | null }
@@ -100,6 +100,25 @@ export function checkTasks(data: Data, sourceSchema: Schema): { errors: string[]
       if (h?.if !== undefined) errors.push(...checkConditions([h.if], keys, `${w} how[${i}]`));
     });
     if (Array.isArray(t.how_short) && !t.how_short.every((s) => typeof s === 'string' && s)) errors.push(`${w}: how_short must be text lines`);
+    if (t.variants !== undefined) {
+      if (!Array.isArray(t.variants)) errors.push(`${w}: variants must be a list`);
+      else t.variants.forEach((v: any, i) => {
+        const vw = `${w} variants[${i}]`;
+        if (!['no_frost', 'no_heating_season'].includes(v?.when)) errors.push(`${vw}: when must be no_frost or no_heating_season`);
+        for (const k of Object.keys(v ?? {})) if (!['when', 'title', 'why', 'how', 'how_short'].includes(k)) errors.push(`${vw}: unexpected field "${k}"`);
+        for (const k of ['title', 'why']) if (k in v && (typeof v[k] !== 'string' || !v[k])) errors.push(`${vw}: ${k} must be text`);
+        if ('how' in v) {
+          if (!Array.isArray(v.how) || !v.how.length) errors.push(`${vw}: how must be a list of steps`);
+          else v.how.forEach((h: any, j: number) => {
+            if (typeof h?.text !== 'string' || !h.text) errors.push(`${vw} how[${j}] needs text`);
+            for (const k of Object.keys(h ?? {})) if (k !== 'text' && k !== 'if') errors.push(`${vw} how[${j}] unexpected field "${k}"`);
+            if (h?.if !== undefined) errors.push(...checkConditions([h.if], keys, `${vw} how[${j}]`));
+          });
+        }
+        if ('how_short' in v && !(Array.isArray(v.how_short) && v.how_short.length === t.how_short.length && v.how_short.every((s: unknown) => typeof s === 'string' && s)))
+          errors.push(`${vw}: how_short must be text lines, as many as the task's own`);
+      });
+    }
     if (t.cost !== null && t.cost !== undefined) {
       const c = t.cost as any;
       for (const cur of ['USD', 'CAD']) if (!(Array.isArray(c[cur]) && c[cur].length === 2 && c[cur][0] <= c[cur][1] && c[cur][0] >= 0)) errors.push(`${w}: cost.${cur} must be [low, high] with low ≤ high`);
@@ -328,6 +347,12 @@ export function checkEmergencySteps(data: Data, sourceSchema: Schema): string[] 
 export function checkNotes(notes: any): string[] {
   const errs: string[] = [];
   const lines: [string, unknown][] = [['welcome', notes?.welcome], ...Array.from({ length: 12 }, (_, i) => [`month ${i + 1}`, notes?.months?.[String(i + 1)]] as [string, unknown])];
+  // No-frost month lines (Dapo 2026-12-03): optional, any of the twelve months.
+  for (const [k, v] of Object.entries(notes?.months_no_frost ?? {})) {
+    if (k === 'about') continue;
+    if (!/^([1-9]|1[0-2])$/.test(k)) errs.push(`notes: months_no_frost has an unknown month "${k}"`);
+    lines.push([`no-frost month ${k}`, v]);
+  }
   for (const [k, v] of lines) {
     if (typeof v !== 'string' || !v.trim()) errs.push(`notes: ${k} is missing`);
     else if (/[0-9$€£¢]/.test(v)) errs.push(`notes: ${k} has a digit or currency sign`);

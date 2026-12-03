@@ -16,5 +16,11 @@
     "10": "Keep gutters, drains and vents clear as the weather turns.",
     "11": "Close out the outdoor season and check your heating.",
     "12": "A lighter month. Keep an eye on your home through the holidays."
+  },
+  "months_no_frost": {
+    "about": "Used instead of the line above for places with no frost and no heating season (Dapo 2026-12-03), so the line fits the climate.",
+    "4": "See where rain goes around your home, and fix any low spots before the wet season.",
+    "9": "A good month to catch up on indoor jobs and plan for the cooler months.",
+    "11": "Milder weather is here. A good time for outside jobs and repairs."
   }
 }

@@ -15,7 +15,7 @@ Download your guide (PDF)
 https://davesaysfixit.test/files/sample/guide.pdf
 
 Your home maintenance log
-Mark jobs done as you go, and it shows what's due and what's overdue. Over time it builds a dated record of the care your home gets. That's handy for insurance claims, and it shows buyers the home was looked after when you sell.
+Add each job to your Service log as you go, and it shows what's due and what's overdue. Over time it builds a dated record of the care your home gets. That's handy for insurance claims, and it shows buyers the home was looked after when you sell.
 Copy your log to Google Sheets
 https://docs.google.com/spreadsheets/d/SAMPLE/copy
 

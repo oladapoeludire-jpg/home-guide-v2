@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { inflateRawSync } from 'node:zlib';
 import ExcelJS from 'exceljs';
 import type { Plan } from '@homeguide/plan';
-import { writeXlsx, buildWorkbook, TASK_FORMULAS, HOME_FORMULAS, TABS, FILLS, REPEAT_RULES, sortTasks, atRow, LOG_TITLE } from '../src/sheet/index.ts';
+import { writeXlsx, buildWorkbook, TASK_FORMULAS, HOME_FORMULAS, LOG_FORMULAS, TABS, TAB_LINES, FILLS, sortTasks, atRow, LOG_TITLE, FIRST, LOG_ROWS, OTHER_JOB, HOME_NOTE } from '../src/sheet/index.ts';
 import { guardsFromWorkbook, guardRequests } from '../src/sheet/google.ts';
 
 const repo = join(import.meta.dirname, '..', '..', '..');
@@ -59,22 +59,31 @@ test('six tabs in the spec order, every tab with a frozen header and a filter, e
   assert.match(part(buf, 'xl/workbook.xml'), /fullCalcOnLoad="1"/);
 });
 
-test('My tasks formulas are the spec\'s, word for word, in every row (F has the two proposed changes)', async () => {
+test('My tasks formulas are the spec\'s, word for word, in every row; My home and Service log formulas are in the spec', async () => {
   const s = specFormulas();
-  for (const c of ['M', 'N', 'O', 'P', 'U', 'V', 'W', 'X', 'Y', 'G']) assert.equal(TASK_FORMULAS[c], s[c], c);
-  const proposedF = s.F
-    .replace('IF(E2="",K2,', 'IF(E2="",IF(Z2<>"",Z2,K2),')
-    .replace('IF(LEFT(D2,10)="Seasonal, ",IF(V2,U2,IF(X2="",W2,MIN(W2,X2))),', 'IF(LEFT(D2,10)="Seasonal, ",IF(Q2="","Check last done or repeat rule",IF(V2,U2,IF(X2="",W2,MIN(W2,X2)))),');
-  assert.equal(TASK_FORMULAS.F, proposedF);
-  assert.ok(spec.includes(HOME_FORMULAS.F), 'My home F2 is in the spec');
-  assert.ok(spec.includes(`=${HOME_FORMULAS.C}`) && spec.includes(`=${HOME_FORMULAS.D}`));
+  for (const c of Object.keys(TASK_FORMULAS)) assert.equal(TASK_FORMULAS[c], s[c], c);
+  for (const c of ['C', 'D', 'F', 'G']) assert.ok(spec.includes(`=${HOME_FORMULAS[c]}`), `My home ${c}2 is in the spec`);
+  assert.ok(spec.includes(`H2  =${LOG_FORMULAS.H}`));
+  // Excel 2016 has none of these (Dapo: must work in Excel 2016).
+  for (const f of [...Object.values(TASK_FORMULAS), ...Object.values(HOME_FORMULAS), LOG_FORMULAS.H]) assert.ok(!/MAXIFS|MINIFS|\bIFS\(|TEXTJOIN|XLOOKUP|\bLET\(|FILTER\(/.test(f), f);
   const { wb } = await reread(plan('calgary-house'));
   const ws = wb.getWorksheet('My tasks')!;
   const n = plan('calgary-house').tasks.length;
-  for (const r of [2, 3, n + 1]) for (const [c, f] of Object.entries(TASK_FORMULAS)) {
+  for (const r of [FIRST, FIRST + 1, n + FIRST - 1]) for (const [c, f] of Object.entries(TASK_FORMULAS)) {
     assert.equal((ws.getCell(`${c}${r}`).value as { formula: string }).formula, atRow(f, r), `${c}${r}`);
   }
-  assert.equal(atRow(TASK_FORMULAS.M, 17), 'IF(LEFT(D17,21)="Climate event, every ",VALUE(MID(D17,22,FIND(" ",D17,22)-22)),1)');
+  assert.equal(atRow(TASK_FORMULAS.M, 17), 'IF(LEFT(AA17,21)="Climate event, every ",VALUE(MID(AA17,22,FIND(" ",AA17,22)-22)),1)');
+  // Absolute Service log ranges stay put when the formula moves.
+  assert.equal(atRow(TASK_FORMULAS.E, 9), `IF(SUMPRODUCT(MAX(('Service log'!$B$3:$B$2002=A9)*'Service log'!$H$3:$H$2002))=0,"",SUMPRODUCT(MAX(('Service log'!$B$3:$B$2002=A9)*'Service log'!$H$3:$H$2002)))`);
+});
+
+test('every tab starts with its one-line header, column headings on row 2', async () => {
+  const { wb } = await reread(plan('miami-house'));
+  for (const t of TABS) assert.equal(wb.getWorksheet(t)!.getCell('A1').value, TAB_LINES[t], t);
+  assert.equal(TAB_LINES.Emergency, 'Use this page in an emergency. Fill in where everything is now, print it, and keep it by your main water shutoff.');
+  assert.ok(TAB_LINES['Service log'].includes("Keep a 'Home records' folder in Google Drive or OneDrive. Upload the receipt or photo, copy its share link and paste it here. Or insert it straight into the cell: Google Sheets: Insert > Image > Image in cell. Excel 365: Insert > Pictures > Place in Cell."));
+  assert.equal(wb.getWorksheet('My tasks')!.getCell('D2').value, 'How often');
+  assert.equal(wb.getWorksheet('Emergency')!.getCell('C2').value, 'What to do in an emergency');
 });
 
 test('My tasks: one row per task, no after-storm items, sorted by next due, then priority, then name; plan fields in place', async () => {
@@ -83,12 +92,13 @@ test('My tasks: one row per task, no after-storm items, sorted by next due, then
     const { wb } = await reread(p);
     const ws = wb.getWorksheet('My tasks')!;
     const sorted = sortTasks(p.tasks);
-    assert.equal(ws.actualRowCount - 1 >= sorted.length, true);
+    assert.equal(ws.actualRowCount - 2 >= sorted.length, true);
     sorted.forEach((t, i) => {
-      const r = i + 2;
+      const r = i + FIRST;
       assert.equal(ws.getCell(`A${r}`).value, t.title, home);
       assert.equal(ws.getCell(`J${r}`).value, t.id);
-      assert.equal(ws.getCell(`D${r}`).value, t.repeat_rule);
+      assert.equal(ws.getCell(`D${r}`).value, t.how_often);
+      assert.equal(ws.getCell(`AA${r}`).value, t.repeat_rule);
       assert.equal((ws.getCell(`K${r}`).value as Date).toISOString().slice(0, 10), t.plan_dates[0]);
       if (t.season_windows[0]) assert.equal(ws.getCell(`Q${r}`).value, Number(t.season_windows[0].start));
       if (t.catch_up_date) assert.equal((ws.getCell(`Z${r}`).value as Date).toISOString().slice(0, 10), t.catch_up_date);
@@ -106,41 +116,54 @@ test('hidden columns, date formats, editable cells unlocked, task page hidden un
   const p = plan('calgary-house');
   const { wb } = await reread(p);
   const ws = wb.getWorksheet('My tasks')!;
-  for (const c of ['J', 'K', 'Y', 'Z', 'AA', 'AB']) assert.ok(ws.getColumn(c).hidden, `${c} hidden`);
-  for (const c of ['A', 'D', 'F', 'G', 'I']) assert.ok(!ws.getColumn(c).hidden, `${c} shown`);
+  // Every helper column from J on is hidden (Dapo's review of e0a31e9).
+  for (let c = 10; c <= 27; c++) assert.ok(ws.getColumn(c).hidden, `column ${c} hidden`);
+  for (const c of ['A', 'D', 'E', 'F', 'G', 'I']) assert.ok(!ws.getColumn(c).hidden, `${c} shown`);
   assert.ok(ws.getColumn('H').hidden);
-  for (const c of ['E', 'F', 'K']) assert.equal(ws.getCell(`${c}2`).numFmt, 'mmm d, yyyy');
-  for (const c of ['D', 'E', 'I']) assert.equal(ws.getCell(`${c}2`).protection?.locked, false, `${c} editable`);
-  for (const c of ['A', 'F', 'G', 'K']) assert.notEqual(ws.getCell(`${c}2`).protection?.locked, false, `${c} locked`);
+  for (const c of ['E', 'F', 'K']) assert.equal(ws.getCell(`${c}${FIRST}`).numFmt, 'mmm d, yyyy');
+  // Notes is the only column a buyer edits on My tasks.
+  const n = p.tasks.length;
+  for (let r = FIRST; r < FIRST + n; r++) for (let c = 1; c <= 27; c++) {
+    const locked = ws.getCell(r, c).protection?.locked !== false;
+    assert.equal(locked, c !== 9, `row ${r} column ${c}`);
+  }
   const linked = { ...p, tasks: p.tasks.map((t, i) => (i === 0 ? { ...t, task_url: 'https://davesaysfixit.test/t/a' } : t)) };
   const ws2 = (await reread(linked)).wb.getWorksheet('My tasks')!;
   assert.ok(!ws2.getColumn('H').hidden);
 });
 
-test('drop-downs are warning-only, from ranges (rules contain commas), with Seasonal only on rows with a season window', async () => {
+test('Service log: 2,000 rows with a warning-only Job drop-down from every task plus Other, no drop-down on My tasks', async () => {
   const p = plan('calgary-house');
   const { buf, wb } = await reread(p);
-  const xml = part(buf, 'xl/worksheets/sheet2.xml');
+  assert.ok(!/<dataValidation /.test(part(buf, 'xl/worksheets/sheet2.xml')), 'no drop-down on My tasks');
+  const xml = part(buf, 'xl/worksheets/sheet5.xml');
   const dvs = [...xml.matchAll(/<dataValidation ([^>]*)>(.*?)<\/dataValidation>/g)].map((m) => ({ attrs: m[1], f: /<formula1>(.*?)<\/formula1>/.exec(m[2])![1] }));
   for (const d of dvs) assert.match(d.attrs, /errorStyle="warning"/);
-  // No overlapping ranges (exceljs's per-cell merge used to write D3:D81 and D10:D81).
-  const cells = dvs.flatMap((d) => { const [a, b] = /sqref="([^"]+)"/.exec(d.attrs)![1].split(':'); const c = a.replace(/\d+/, ''); const r0 = Number(a.slice(c.length)), r1 = Number((b ?? a).slice(c.length)); return Array.from({ length: r1 - r0 + 1 }, (_, i) => `${c}${r0 + i}`); });
-  assert.equal(new Set(cells).size, cells.length);
-  const ws = wb.getWorksheet('My tasks')!;
-  const list = (f: string) => { const [, c, r0, r1] = /\$([A-Z]+)\$(\d+):\$[A-Z]+\$(\d+)/.exec(f)!; return Array.from({ length: Number(r1) - Number(r0) + 1 }, (_, i) => ws.getCell(`${c}${Number(r0) + i}`).value); };
-  const sorted = sortTasks(p.tasks);
-  for (const d of dvs.filter((x) => /sqref="D/.test(x.attrs))) {
-    const [a, b] = /sqref="D(\d+)(?::D(\d+))?"/.exec(d.attrs)!.slice(1).map(Number);
-    const seasonal = list(d.f).includes('Seasonal, every 30 days');
-    for (let r = a; r <= (b || a); r++) assert.equal(sorted[r - 2].season_windows.length > 0, seasonal, `D${r}`);
-  }
-  assert.deepEqual(list(dvs.find((x) => /sqref="D2/.test(x.attrs))!.f), REPEAT_RULES);
-  const sl = part(buf, 'xl/worksheets/sheet5.xml');
-  assert.match(sl, /sqref="B2:B51"[^>]*>|errorStyle="warning"[^>]*sqref="B2:B51"/);
+  const last = FIRST + LOG_ROWS - 1;
+  assert.equal(last, 2002);
+  const job = dvs.find((d) => d.attrs.includes(`sqref="B${FIRST}:B${last}"`))!;
+  assert.ok(job, 'Job drop-down covers B3:B2002');
+  assert.ok(dvs.some((d) => d.attrs.includes(`sqref="A${FIRST}:A${last}"`) && /type="date"/.test(d.attrs)), 'date check covers A3:A2002');
   const svc = wb.getWorksheet('Service log')!;
-  const n = p.systems.length;
-  assert.equal((svc.getCell(`H${n + 2}`).value), 'Other');
-  assert.equal((svc.getCell('H2').value as { formula: string }).formula, `'My home'!A2&""`);
+  const [, r0, r1] = /\$I\$(\d+):\$I\$(\d+)/.exec(job.f)!;
+  const list = Array.from({ length: Number(r1) - Number(r0) + 1 }, (_, i) => svc.getCell(`I${Number(r0) + i}`).value);
+  assert.deepEqual(list, [...sortTasks(p.tasks).map((t) => t.title), OTHER_JOB]);
+  for (const r of [FIRST, last]) {
+    assert.equal((svc.getCell(`H${r}`).value as { formula: string }).formula, atRow(LOG_FORMULAS.H, r));
+    for (let c = 1; c <= 7; c++) assert.equal(svc.getCell(r, c).protection?.locked, false, `row ${r} col ${c} editable`);
+    assert.equal(svc.getCell(`A${r}`).numFmt, 'mmm d, yyyy');
+    assert.equal(svc.getCell(`E${r}`).numFmt, '$#,##0.00');
+  }
+  assert.ok(svc.getColumn('H').hidden && svc.getColumn('I').hidden);
+  assert.deepEqual((svc.getRow(2).values as unknown[]).slice(1), ['Date', 'Job', 'What was done', 'Who did it', p.units.currency_label, 'Receipt or photo link', 'Notes', 'Date as number', 'Jobs']);
+});
+
+test('task titles are unique within every golden plan, so two jobs never share a Last done', () => {
+  for (const home of homes) {
+    const titles = plan(home).tasks.map((t) => t.title);
+    assert.equal(new Set(titles).size, titles.length, home);
+    assert.ok(!titles.includes(OTHER_JOB), home);
+  }
 });
 
 test('status colours: conditional formatting on the status text with the spec\'s three fills', async () => {
@@ -151,8 +174,8 @@ test('status colours: conditional formatting on the status text with the spec\'s
   const prios = (xml: string) => [...xml.matchAll(/<cfRule [^>]*priority="(\d+)"/g)].map((m) => Number(m[1]));
   assert.deepEqual(prios(part(buf, 'xl/worksheets/sheet2.xml')), [1, 2, 3]);
   const rules = (xml: string) => [...xml.matchAll(/<cfRule type="expression" dxfId="(\d+)"[^>]*><formula>(.*?)<\/formula>/g)].map((m) => [m[2].replaceAll('&quot;', '"'), fillOf(Number(m[1]))]);
-  assert.deepEqual(rules(part(buf, 'xl/worksheets/sheet2.xml')), [['$G2="Overdue"', FILLS.red], ['$G2="Due soon"', FILLS.yellow], ['OR($G2="Done",$G2="Up to date")', FILLS.green]]);
-  assert.deepEqual(rules(part(buf, 'xl/worksheets/sheet3.xml')), [['$F2="Plan to replace"', FILLS.red], ['$F2="Watch"', FILLS.yellow], ['$F2="OK"', FILLS.green]]);
+  assert.deepEqual(rules(part(buf, 'xl/worksheets/sheet2.xml')), [['$G3="Overdue"', FILLS.red], ['$G3="Due soon"', FILLS.yellow], ['OR($G3="Done",$G3="Up to date")', FILLS.green]]);
+  assert.deepEqual(rules(part(buf, 'xl/worksheets/sheet3.xml')), [['$F3="Plan to replace"', FILLS.red], ['$F3="Watch"', FILLS.yellow], ['$F3="OK"', FILLS.green]]);
 });
 
 test('My home, Emergency, Service log, Contractors and Start here are filled from the plan as the spec says', async () => {
@@ -160,33 +183,46 @@ test('My home, Emergency, Service log, Contractors and Start here are filled fro
     const p = plan(home);
     const { wb, buf } = await reread(p);
     const mh = wb.getWorksheet('My home')!;
+    assert.deepEqual((mh.getRow(2).values as unknown[]).slice(1), ['System and type', 'Year installed', 'Source', 'Age (years)', 'Typical life', 'Status', 'When to plan', 'Make, model, serial', 'Notes', 'Plan year', 'Plan source', 'Life low', 'Life high']);
     p.systems.forEach((s, i) => {
-      assert.equal(mh.getCell(`A${i + 2}`).value, s.label);
-      assert.equal(mh.getCell(`B${i + 2}`).value ?? null, s.plan_year);
-      assert.equal(mh.getCell(`L${i + 2}`).value, s.watch_at_least ? 'Yes' : '');
-      assert.equal(mh.getCell(`B${i + 2}`).protection?.locked, false);
+      const r = i + FIRST;
+      assert.equal(mh.getCell(`A${r}`).value, s.label);
+      assert.equal(mh.getCell(`B${r}`).value ?? null, s.plan_year);
+      assert.equal(mh.getCell(`K${r}`).value, s.plan_source ?? '');
+      assert.notEqual(s.plan_source, 'You told us' as never);
+      for (const c of ['B', 'H', 'I']) assert.equal(mh.getCell(`${c}${r}`).protection?.locked, false);
+      if (s.plan_source === 'Estimated from year built' && s.life_low != null) assert.match(String(mh.getCell(`I${r}`).value), /^Estimated age\. Check the label to be sure\./);
     });
+    for (const c of ['J', 'K', 'L', 'M']) assert.ok(mh.getColumn(c).hidden, `My home ${c} hidden`);
+    assert.equal(mh.getCell(p.systems.length + FIRST + 1, 1).value, HOME_NOTE);
     const em = wb.getWorksheet('Emergency')!;
     const texts = em.getSheetValues().flat().filter((v): v is string => typeof v === 'string');
     for (const s of p.emergency.shutoffs) { assert.ok(texts.includes(s.how), `${home}: ${s.id} how`); assert.ok(texts.includes(s.where_to_look)); }
+    const panel = p.emergency.shutoffs.find((s) => s.id === 'electrical')!;
+    assert.ok(/basement, garage, utility room/.test(panel.where_to_look) && !/^Write down where it is/.test(panel.where_to_look), `${home}: panel where to look`);
     assert.ok(em.getSheetValues().flat().includes('911'));
     const formulas = em.getSheetValues().flat().filter((v) => v && typeof v === 'object' && 'formula' in (v as object)).map((v) => (v as { formula: string }).formula);
-    assert.deepEqual(formulas.filter((f) => f.startsWith('Contractors!A')), [2, 3, 4, 5, 6, 7, 8, 9].map((r) => `Contractors!A${r}&""`));
+    assert.deepEqual(formulas.filter((f) => f.startsWith('Contractors!A')), [3, 4, 5, 6, 7, 8, 9, 10].map((r) => `Contractors!A${r}&""`));
     const xml = part(buf, 'xl/worksheets/sheet4.xml');
     assert.match(xml, /<pageSetup[^>]*orientation="portrait"/);
     assert.match(xml, /fitToHeight="1"/);
     assert.match(xml, /showGridLines="0"/);
     assert.match(part(buf, 'xl/workbook.xml'), /_xlnm\.Print_Area" localSheetId="3">&apos;Emergency&apos;!\$A\$1:\$D\$\d+</);
     const sl = wb.getWorksheet('Service log')!;
-    assert.equal(sl.getCell('E1').value, p.units.currency_label);
-    assert.equal(sl.getCell('E51').numFmt, '$#,##0.00');
-    assert.equal(sl.getCell('A51').protection?.locked, false);
+    assert.equal(sl.getCell('E2').value, p.units.currency_label);
     const ct = wb.getWorksheet('Contractors')!;
-    assert.deepEqual([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map((r) => ct.getCell(`A${r}`).value ?? null).filter(Boolean), p.emergency.trades);
-    assert.equal(ct.getCell('C2').numFmt, '@');
+    assert.deepEqual([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map((r) => ct.getCell(`A${r}`).value ?? null).filter(Boolean), p.emergency.trades);
+    assert.equal(ct.getCell('C3').numFmt, '@');
     const sh = wb.getWorksheet('Start here')!.getSheetValues().flat();
     // Buyers see it as their home maintenance log (Dapo 2026-12-02), never as a "sheet".
-    assert.equal(wb.getWorksheet('Start here')!.getCell('A1').value, 'How to use your home maintenance log');
+    // Order (Dapo's review of e0a31e9): Your home, then How to use, then the credits at the bottom.
+    const col = wb.getWorksheet('Start here')!.getColumn(1).values as unknown[];
+    const at = (v: string) => col.findIndex((x) => x === v);
+    assert.ok(at('Your home') > 1 && at('Your home') < at('How to use your home maintenance log'));
+    const credit = col.findIndex((x) => typeof x === 'string' && x.startsWith('Place names from GeoNames'));
+    assert.ok(credit > at('How to use your home maintenance log'), 'credit at the bottom');
+    assert.equal(wb.getWorksheet('Start here')!.getCell(credit, 1).font?.size, 9);
+    assert.ok(!sh.some((v) => typeof v === 'string' && /type the date in Last done|Repeat rule/i.test(v)), 'no old Last done wording');
     assert.equal(wb.title, LOG_TITLE);
     assert.match(part(buf, 'docProps/core.xml'), /<dc:title>Home maintenance log<\/dc:title>/);
     assert.ok(sh.includes(p.home.place_name.text) && sh.includes('Home type') && sh.includes('Year built'));
@@ -201,8 +237,9 @@ test('Google fix-up: one warning-only protection per tab, leaving out exactly th
   const wb = await buildWorkbook(p);
   const guards = guardsFromWorkbook(wb);
   assert.deepEqual(guards.map((g) => g.title), [...TABS]);
-  const n = p.tasks.length + 1;
-  assert.deepEqual(guards[1].unprotected, [{ row0: 1, row1: n, col0: 3, col1: 5 }, { row0: 1, row1: n, col0: 8, col1: 9 }]);
+  const n = p.tasks.length + FIRST - 1;
+  assert.deepEqual(guards[1].unprotected, [{ row0: FIRST - 1, row1: n, col0: 8, col1: 9 }]);
+  assert.deepEqual(guards[4].unprotected, [{ row0: FIRST - 1, row1: FIRST + LOG_ROWS - 1, col0: 0, col1: 7 }]);
   assert.deepEqual(guards[0].unprotected, []);
   const reqs = guardRequests(guards, Object.fromEntries(TABS.map((t, i) => [t, 100 + i]))) as { addProtectedRange: { protectedRange: { warningOnly: boolean; range: { sheetId: number } } } }[];
   assert.equal(reqs.length, 6);

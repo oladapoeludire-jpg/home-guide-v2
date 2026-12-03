@@ -111,7 +111,7 @@
       "label": "Electrical panel",
       "shows_when": [],
       "how": "To cut all power, switch off each breaker first, then the main one. Never touch the panel with wet hands, on a damp floor, or if there's any water nearby.",
-      "where_to_look": "Write down where it is as part of your emergency plan.",
+      "where_to_look": "Usually in the basement, garage, utility room or a utility closet. Write down where yours is.",
       "sources": [
         {
           "id": "S1",
@@ -136,7 +136,24 @@
           "fields": [
             "how"
           ]
+        },
+        {
+          "id": "S11",
+          "fields": [
+            "where_to_look"
+          ]
+        },
+        {
+          "id": "S12",
+          "fields": [
+            "where_to_look",
+            "where_to_look_condo"
+          ]
         }
+      ],
+      "where_to_look_condo": "In a condo or apartment it may be in a hallway closet or a kitchen pantry.",
+      "where_to_look_condo_when": [
+        "home_type=condo"
       ]
     },
     {
@@ -482,6 +499,43 @@
         }
       ],
       "note": "an industry body (PERC) wrote the sheet, and the state fire marshal publishes it."
+    },
+    {
+      "id": "S11",
+      "publisher": "MidAmerican Energy (utility)",
+      "title": "Electrical panel safety tips",
+      "url": "https://midamericanenergy.com/articles/electrical-panel-safety-tips",
+      "country": [
+        "US"
+      ],
+      "retrieved": "2026-12-03",
+      "supports": [
+        {
+          "claim": "Panels are typically in a home's basement, utility closet or garage.",
+          "fields": [
+            "where_to_look"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "publisher": "Touchstone Energy Cooperatives",
+      "title": "Understanding the Ins and Outs of Your Electrical Panel",
+      "url": "https://www.touchstoneenergy.com/understanding-ins-and-outs-your-electrical-panel",
+      "country": [
+        "US"
+      ],
+      "retrieved": "2026-12-03",
+      "supports": [
+        {
+          "claim": "Most panels are in basements, garages or utility rooms; some apartments have them in hallway closets or kitchen pantries.",
+          "fields": [
+            "where_to_look",
+            "where_to_look_condo"
+          ]
+        }
+      ]
     }
   ]
 }

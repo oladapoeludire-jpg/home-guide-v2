@@ -1095,8 +1095,8 @@ DTSTART;VALUE=DATE:20270911
 DTEND;VALUE=DATE:20270912
 RRULE:FREQ=YEARLY
 SUMMARY:Book a heat pump service
-DESCRIPTION:1. Book a licensed HVAC tech before the heating season.\n2. Ask
-  for refrigerant\, defrost and airflow checks.\n\nTime: 10 min · Who: Pro
+DESCRIPTION:1. Book a licensed HVAC tech once a year.\n2. Ask for refrigera
+ nt\, defrost and airflow checks.\n\nTime: 10 min · Who: Pro
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -1144,15 +1144,14 @@ DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20270925
 DTEND;VALUE=DATE:20270926
 RRULE:FREQ=YEARLY
-SUMMARY:Check the thermostat before heating season
+SUMMARY:Check the thermostat once a year
 DESCRIPTION:1. Replace thermostat batteries if it has them.\n2. Update the 
- schedule and confirm the heat starts.\n\nTime: 10 min · Who: DIY
+ schedule and check the system starts.\n\nTime: 10 min · Who: DIY
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Check the thermostat before heating season is coming up in 3 da
- ys.
+DESCRIPTION:Check the thermostat once a year is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1233,7 +1232,7 @@ DTEND;VALUE=DATE:20271031
 RRULE:FREQ=YEARLY
 SUMMARY:Check the driveway and walkways
 DESCRIPTION:1. Look for cracks\, heaved slabs and trip hazards.\n2. Fill sm
- all cracks before winter.\n\nTime: 20–60 min · Who: DIY
+ all cracks and fix trip hazards.\n\nTime: 20–60 min · Who: DIY
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -1297,9 +1296,8 @@ DTSTART;VALUE=DATE:20271120
 DTEND;VALUE=DATE:20271121
 RRULE:FREQ=YEARLY
 SUMMARY:Keep the heat pump's outdoor unit clear
-DESCRIPTION:1. Clear leaves and snow from around the outdoor unit.\n2. Let 
- defrost melt ice\; call a tech if it stays iced up.\n\nTime: 10–15 min 
- · Who: DIY
+DESCRIPTION:1. Clear leaves and debris from around the outdoor unit.\n2. Tr
+ im back plants so air can move freely.\n\nTime: 10–15 min · Who: DIY
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
