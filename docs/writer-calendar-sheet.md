@@ -30,7 +30,8 @@ Each rule is written so that the first date is always an occurrence of its own r
 | One time | A single event, with no repeat. |
 | Climate event | `FREQ=YEARLY`: the same month and day every year. |
 | Climate event, every N years | `FREQ=YEARLY;INTERVAL=N` |
-| Every N days | `FREQ=DAILY;INTERVAL=N`, exactly as the plan says. "Every 365 days" therefore slips a day after a leap day, the same as the Sheet's Last done + 365. |
+| Every 365 days, Every 730 days, Every 1095 days | `FREQ=YEARLY`, or `FREQ=YEARLY;INTERVAL=2` or `3`. The date stays on the same month and day, so it doesn't drift after a leap day (Dapo 2026-12-03). The Sheet still counts 365 days from Last done. |
+| Every N days (any other N) | `FREQ=DAILY;INTERVAL=N` |
 | Seasonal, every 30 days | `FREQ=MONTHLY;BYMONTH=…`: the same day each month, only in the months where that day falls inside a season window. |
 
 How the seasonal rule works, using Calgary's filter check:

@@ -2,7 +2,7 @@
   "meta": {
     "plan_version": "1.3.0",
     "engine_version": "0.6.0",
-    "data_version": "99c03596d0af",
+    "data_version": "1e4caf702906",
     "lookup_version": "step9",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
@@ -386,60 +386,6 @@
       "due_month_label": "Monthly"
     },
     {
-      "id": "radon-test",
-      "title": "Test your home for radon",
-      "category": "electrical_safety",
-      "category_label": "Electrical & safety",
-      "why": "Radon is an invisible, odourless radioactive gas that seeps in from the ground. Health Canada and EPA both recommend testing homes, and testing is the only way to know your level.",
-      "how": [
-        "Buy a long-term radon test kit (three months or longer gives the most reliable result).",
-        "Place it on the lowest floor you spend time on, away from doors, windows, drafts and the kitchen. Fall and winter are the best times.",
-        "Mail it to the lab when done. If the result is above the guideline in your country, contact a certified radon mitigation professional.",
-        "Retest after major renovations or changes to your foundation or heating."
-      ],
-      "how_short": [
-        "Set a long-term radon kit on your lowest lived-in floor in fall or winter.",
-        "Mail it to the lab; above the guideline, call a certified mitigation pro."
-      ],
-      "minutes": [
-        10,
-        15
-      ],
-      "who": "DIY",
-      "cost": {
-        "low": 40,
-        "high": 80,
-        "currency": "CAD",
-        "label": "for a test kit",
-        "estimate": true
-      },
-      "priority": 5,
-      "safety": true,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Health Canada",
-          "title": "Radon Reduction Guide for Canadians",
-          "url": "https://www.canada.ca/content/dam/hc-sc/migration/hc-sc/ewh-semt/alt_formats/pdf/pubs/radiation/radon_canadians-canadiens/radon_canadians-canadien-eng.pdf"
-        },
-        {
-          "publisher": "U.S. Environmental Protection Agency (EPA)",
-          "title": "A Citizen's Guide to Radon: The Guide to Protecting Yourself and Your Family from Radon",
-          "url": "https://www.epa.gov/sites/default/files/2016-12/documents/2016_a_citizens_guide_to_radon.pdf"
-        }
-      ],
-      "task_url": null,
-      "frequency": "once",
-      "every_years": null,
-      "repeat_rule": "One time",
-      "plan_dates": [
-        "2027-03-06"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "March"
-    },
-    {
       "id": "lead-paint-check",
       "title": "Test for lead paint before scraping or sanding",
       "category": "exterior",
@@ -493,42 +439,6 @@
       "due_month_label": "March"
     },
     {
-      "id": "attic-insulation-level",
-      "title": "Compare attic insulation to recommended levels",
-      "category": "foundation_structure",
-      "category_label": "Foundation & structure",
-      "why": "Many older homes have far less attic insulation than today's guidance. Topping it up is one of the most cost-effective energy upgrades and helps prevent ice dams.",
-      "how": [
-        "Measure the insulation depth in a few spots with a ruler.",
-        "Compare it with the recommended level for your climate zone (energy.gov publishes these, and Canadian provinces list local levels).",
-        "If it's well short, get quotes for air sealing plus added insulation, and check for local rebates."
-      ],
-      "how_short": [
-        "Measure attic insulation depth in a few spots.",
-        "Compare with your climate zone's recommendation and get quotes if short."
-      ],
-      "minutes": [
-        20,
-        30
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 3,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "once",
-      "every_years": null,
-      "repeat_rule": "One time",
-      "plan_dates": [
-        "2027-03-13"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "March"
-    },
-    {
       "id": "supply-pipe-material",
       "title": "Find out what your water pipes are made of",
       "category": "water_plumbing",
@@ -558,7 +468,7 @@
       "every_years": null,
       "repeat_rule": "One time",
       "plan_dates": [
-        "2027-03-20"
+        "2027-03-13"
       ],
       "catch_up_date": null,
       "season_windows": [],
@@ -672,6 +582,42 @@
       "frequency": "yearly",
       "every_years": null,
       "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-03-27"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "March"
+    },
+    {
+      "id": "attic-insulation-level",
+      "title": "Compare attic insulation to recommended levels",
+      "category": "foundation_structure",
+      "category_label": "Foundation & structure",
+      "why": "Many older homes have far less attic insulation than today's guidance. Topping it up is one of the most cost-effective energy upgrades and helps prevent ice dams.",
+      "how": [
+        "Measure the insulation depth in a few spots with a ruler.",
+        "Compare it with the recommended level for your climate zone (energy.gov publishes these, and Canadian provinces list local levels).",
+        "If it's well short, get quotes for air sealing plus added insulation, and check for local rebates."
+      ],
+      "how_short": [
+        "Measure attic insulation depth in a few spots.",
+        "Compare with your climate zone's recommendation and get quotes if short."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 3,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "once",
+      "every_years": null,
+      "repeat_rule": "One time",
       "plan_dates": [
         "2027-03-27"
       ],
@@ -2958,6 +2904,60 @@
       "due_month_label": "September"
     },
     {
+      "id": "radon-test",
+      "title": "Test your home for radon",
+      "category": "electrical_safety",
+      "category_label": "Electrical & safety",
+      "why": "Radon is an invisible, odourless radioactive gas that seeps in from the ground. Health Canada and EPA both recommend testing homes, and testing is the only way to know your level.",
+      "how": [
+        "Buy a long-term radon test kit (three months or longer gives the most reliable result).",
+        "Place it on the lowest floor you spend time on, away from doors, windows, drafts and the kitchen. Fall and winter are the best times.",
+        "Mail it to the lab when done. If the result is above the guideline in your country, contact a certified radon mitigation professional.",
+        "Retest after major renovations or changes to your foundation or heating."
+      ],
+      "how_short": [
+        "Set a long-term radon kit on your lowest lived-in floor in fall or winter.",
+        "Mail it to the lab; above the guideline, call a certified mitigation pro."
+      ],
+      "minutes": [
+        10,
+        15
+      ],
+      "who": "DIY",
+      "cost": {
+        "low": 40,
+        "high": 80,
+        "currency": "CAD",
+        "label": "for a test kit",
+        "estimate": true
+      },
+      "priority": 5,
+      "safety": true,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "Health Canada",
+          "title": "Radon Reduction Guide for Canadians",
+          "url": "https://www.canada.ca/content/dam/hc-sc/migration/hc-sc/ewh-semt/alt_formats/pdf/pubs/radiation/radon_canadians-canadiens/radon_canadians-canadien-eng.pdf"
+        },
+        {
+          "publisher": "U.S. Environmental Protection Agency (EPA)",
+          "title": "A Citizen's Guide to Radon: The Guide to Protecting Yourself and Your Family from Radon",
+          "url": "https://www.epa.gov/sites/default/files/2016-12/documents/2016_a_citizens_guide_to_radon.pdf"
+        }
+      ],
+      "task_url": null,
+      "frequency": "once",
+      "every_years": null,
+      "repeat_rule": "One time",
+      "plan_dates": [
+        "2027-09-25"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "September"
+    },
+    {
       "id": "fall-leaf-cleanup",
       "title": "Clear fallen leaves from the yard and drains",
       "category": "yard_grounds",
@@ -4426,7 +4426,7 @@
       {
         "id": "water",
         "label": "Main water shutoff",
-        "how": "Close the main valve all the way. If it's stuck or won't close fully, have it replaced.",
+        "how": "Close the main valve all the way.",
         "where_to_look": "Where the main water line comes into the house. It's not the street valve in the box at the curb, which needs a special tool.",
         "sources": [
           {
@@ -4703,7 +4703,7 @@
         "steps": [
           "Find the main valve where the main water line comes into the house. It's not the street valve in the box at the curb.",
           "Close it all the way, then open it again.",
-          "If it's stuck, won't close fully or drips afterwards, call a plumber."
+          "If it's stuck or won't close fully, have it replaced. If it drips afterwards, call a plumber."
         ],
         "who": "DIY",
         "blank": "Where it is",

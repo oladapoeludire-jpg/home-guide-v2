@@ -2,7 +2,7 @@
   "meta": {
     "plan_version": "1.3.0",
     "engine_version": "0.6.0",
-    "data_version": "99c03596d0af",
+    "data_version": "1e4caf702906",
     "lookup_version": "step9",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
@@ -341,54 +341,36 @@
       "due_month_label": "Monthly"
     },
     {
-      "id": "radon-test",
-      "title": "Test your home for radon",
-      "category": "electrical_safety",
-      "category_label": "Electrical & safety",
-      "why": "Radon is an invisible, odourless radioactive gas that seeps in from the ground. Health Canada and EPA both recommend testing homes, and testing is the only way to know your level.",
+      "id": "condo-reserve-fund-review",
+      "title": "Read your condo's reserve fund study",
+      "category": "exterior",
+      "category_label": "Exterior",
+      "why": "The reserve fund study lists when the roof, windows and other big building parts are due for replacement and whether there's money set aside, so you can see special assessments coming.",
       "how": [
-        "Buy a long-term radon test kit (three months or longer gives the most reliable result).",
-        "Place it on the lowest floor you spend time on, away from doors, windows, drafts and the kitchen. Fall and winter are the best times.",
-        "Mail it to the lab when done. If the result is above the guideline in your country, contact a certified radon mitigation professional.",
-        "Retest after major renovations or changes to your foundation or heating."
+        "Ask your property manager for the latest reserve fund study (or depreciation report) and recent board minutes.",
+        "Note the planned dates for roof, window, siding and parking repairs, and whether the fund looks underfunded.",
+        "Ask the board about anything you reported in your walk-around, and record the answers in your tracker."
       ],
       "how_short": [
-        "Set a long-term radon kit on your lowest lived-in floor in fall or winter.",
-        "Mail it to the lab; above the guideline, call a certified mitigation pro."
+        "Ask your property manager for the reserve fund study.",
+        "Note when big repairs are planned and whether money is set aside."
       ],
       "minutes": [
-        10,
-        15
+        45,
+        60
       ],
       "who": "DIY",
-      "cost": {
-        "low": 40,
-        "high": 80,
-        "currency": "CAD",
-        "label": "for a test kit",
-        "estimate": true
-      },
-      "priority": 5,
-      "safety": true,
+      "cost": null,
+      "priority": 2,
+      "safety": false,
       "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Health Canada",
-          "title": "Radon Reduction Guide for Canadians",
-          "url": "https://www.canada.ca/content/dam/hc-sc/migration/hc-sc/ewh-semt/alt_formats/pdf/pubs/radiation/radon_canadians-canadiens/radon_canadians-canadien-eng.pdf"
-        },
-        {
-          "publisher": "U.S. Environmental Protection Agency (EPA)",
-          "title": "A Citizen's Guide to Radon: The Guide to Protecting Yourself and Your Family from Radon",
-          "url": "https://www.epa.gov/sites/default/files/2016-12/documents/2016_a_citizens_guide_to_radon.pdf"
-        }
-      ],
+      "sources": [],
       "task_url": null,
       "frequency": "once",
       "every_years": null,
       "repeat_rule": "One time",
       "plan_dates": [
-        "2027-03-06"
+        "2027-03-20"
       ],
       "catch_up_date": null,
       "season_windows": [],
@@ -462,23 +444,22 @@
       "due_month_label": "March"
     },
     {
-      "id": "condo-reserve-fund-review",
-      "title": "Read your condo's reserve fund study",
-      "category": "exterior",
-      "category_label": "Exterior",
-      "why": "The reserve fund study lists when the roof, windows and other big building parts are due for replacement and whether there's money set aside, so you can see special assessments coming.",
+      "id": "leak-sensors-test",
+      "title": "Test water leak sensors",
+      "category": "water_plumbing",
+      "category_label": "Water & plumbing",
+      "why": "Leak sensors only help if their batteries and alerts still work.",
       "how": [
-        "Ask your property manager for the latest reserve fund study (or depreciation report) and recent board minutes.",
-        "Note the planned dates for roof, window, siding and parking repairs, and whether the fund looks underfunded.",
-        "Ask the board about anything you reported in your walk-around, and record the answers in your tracker."
+        "Touch each sensor's contacts with a damp cloth and confirm the alarm or phone alert goes off.",
+        "Replace batteries as needed and check sensors sit flat near the water heater, washer, sinks and sump."
       ],
       "how_short": [
-        "Ask your property manager for the reserve fund study.",
-        "Note when big repairs are planned and whether money is set aside."
+        "Touch each sensor with a damp cloth to trigger it.",
+        "Replace weak batteries and check placement."
       ],
       "minutes": [
-        45,
-        60
+        10,
+        15
       ],
       "who": "DIY",
       "cost": null,
@@ -487,9 +468,9 @@
       "condo_note": null,
       "sources": [],
       "task_url": null,
-      "frequency": "once",
+      "frequency": "yearly",
       "every_years": null,
-      "repeat_rule": "One time",
+      "repeat_rule": "Every 365 days",
       "plan_dates": [
         "2027-03-27"
       ],
@@ -1242,29 +1223,80 @@
       "due_month_label": "June and December"
     },
     {
-      "id": "leak-sensors-test",
-      "title": "Test water leak sensors",
-      "category": "water_plumbing",
-      "category_label": "Water & plumbing",
-      "why": "Leak sensors only help if their batteries and alerts still work.",
+      "id": "oven-range-check",
+      "title": "Clean the oven and check the stove",
+      "category": "appliances_garage",
+      "category_label": "Appliances & garage",
+      "why": "Built-up grease in the oven smokes and can catch fire, and a gas burner that burns yellow or smells of gas needs attention.",
       "how": [
-        "Touch each sensor's contacts with a damp cloth and confirm the alarm or phone alert goes off.",
-        "Replace batteries as needed and check sensors sit flat near the water heater, washer, sinks and sump."
+        "Clean the oven following the manual. If you use the self-clean cycle, run the range hood, open a window and keep pet birds out of the kitchen.",
+        "Never use the oven or stovetop to heat your home."
       ],
       "how_short": [
-        "Touch each sensor with a damp cloth to trigger it.",
-        "Replace weak batteries and check placement."
+        "Clean the oven, ventilating well during self-clean.",
+        "Yellow flames? Call a gas technician. Smell gas? Get out and call from outside."
       ],
       "minutes": [
-        10,
-        15
+        30,
+        60
       ],
       "who": "DIY",
       "cost": null,
       "priority": 2,
-      "safety": false,
+      "safety": true,
       "condo_note": null,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "Government of Ontario",
+          "title": "Carbon monoxide safety",
+          "url": "https://www.ontario.ca/page/carbon-monoxide-safety"
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "Carbon-Monoxide-Questions-and-Answers",
+          "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers"
+        },
+        {
+          "publisher": "U.S. Centers for Disease Control and Prevention (CDC)",
+          "title": "Carbon Monoxide (CO) Poisoning Basics",
+          "url": "https://www.cdc.gov/carbon-monoxide/about/index.html"
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "CPSC Issues Winter Weather Safety Tips to Prevent Fires and Carbon Monoxide Poisoning",
+          "url": "https://www.cpsc.gov/Newsroom/News-Releases/2026/CPSC-Issues-Winter-Weather-Safety-Tips-to-Prevent-Fires-and-Carbon-Monoxide-Poisoning"
+        },
+        {
+          "publisher": "FEMA / Ready.gov",
+          "title": "Safety Skills",
+          "url": "https://www.ready.gov/safety-skills"
+        },
+        {
+          "publisher": "Technical Safety BC (formerly BC Safety Authority)",
+          "title": "Information Bulletin: Annual Servicing for Gas Appliances",
+          "url": "https://www.technicalsafetybc.ca/regulatory-resources/regulatory-notices/information-bulletin-annual-servicing-gas-appliances"
+        },
+        {
+          "publisher": "Government of Alberta",
+          "title": "Safety Tips: Natural Gas and Propane Safety",
+          "url": "https://open.alberta.ca/dataset/8eb475db-c941-4c9d-8336-8f5afef1a80b/resource/ebf6f68a-5c01-4a6c-b716-8b06bcbd996d/download/safety-tips-natural-gas-and-propane-safety.pdf"
+        },
+        {
+          "publisher": "U.S. Environmental Protection Agency (EPA)",
+          "title": "Sources of Combustion Products",
+          "url": "https://www.epa.gov/indoor-air-quality-iaq/sources-combustion-products"
+        },
+        {
+          "publisher": "Manitoba Office of the Fire Commissioner",
+          "title": "Prevention Post",
+          "url": "https://firecomm.gov.mb.ca/docs/prevention_post_1.pdf"
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "Avoid Kitchen Fires: Keep Stovetops Clean and Clear",
+          "url": "https://www.cpsc.gov/s3fs-public/3001_Stove_SafetyAlert_v10.pdf?VersionId=xH8sKk5wnN.bucSj_0PgOQEbluaKpj2E"
+        }
+      ],
       "task_url": null,
       "frequency": "yearly",
       "every_years": null,
@@ -1340,80 +1372,30 @@
       "due_month_label": "July"
     },
     {
-      "id": "oven-range-check",
-      "title": "Clean the oven and check the stove",
-      "category": "appliances_garage",
-      "category_label": "Appliances & garage",
-      "why": "Built-up grease in the oven smokes and can catch fire, and a gas burner that burns yellow or smells of gas needs attention.",
+      "id": "water-meter-leak-test",
+      "title": "Do a water meter leak test",
+      "category": "water_plumbing",
+      "category_label": "Water & plumbing",
+      "why": "A hidden leak under a slab or inside a wall shows up on the meter before it shows up on your ceiling or your bill.",
       "how": [
-        "Clean the oven following the manual. If you use the self-clean cycle, run the range hood, open a window and keep pet birds out of the kitchen.",
-        "Never use the oven or stovetop to heat your home."
+        "Make sure no one is using water and nothing is running (dishwasher, washer, ice maker, irrigation).",
+        "Note the meter reading or watch its small leak indicator dial.",
+        "Wait an hour without using water. If the reading changed or the indicator moved, you have a leak somewhere."
       ],
       "how_short": [
-        "Clean the oven, ventilating well during self-clean.",
-        "Yellow flames? Call a gas technician. Smell gas? Get out and call from outside."
+        "Turn everything off and note the meter reading.",
+        "Check again in an hour: any change means a leak."
       ],
       "minutes": [
-        30,
-        60
+        10,
+        70
       ],
       "who": "DIY",
       "cost": null,
       "priority": 2,
-      "safety": true,
+      "safety": false,
       "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Government of Ontario",
-          "title": "Carbon monoxide safety",
-          "url": "https://www.ontario.ca/page/carbon-monoxide-safety"
-        },
-        {
-          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
-          "title": "Carbon-Monoxide-Questions-and-Answers",
-          "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers"
-        },
-        {
-          "publisher": "U.S. Centers for Disease Control and Prevention (CDC)",
-          "title": "Carbon Monoxide (CO) Poisoning Basics",
-          "url": "https://www.cdc.gov/carbon-monoxide/about/index.html"
-        },
-        {
-          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
-          "title": "CPSC Issues Winter Weather Safety Tips to Prevent Fires and Carbon Monoxide Poisoning",
-          "url": "https://www.cpsc.gov/Newsroom/News-Releases/2026/CPSC-Issues-Winter-Weather-Safety-Tips-to-Prevent-Fires-and-Carbon-Monoxide-Poisoning"
-        },
-        {
-          "publisher": "FEMA / Ready.gov",
-          "title": "Safety Skills",
-          "url": "https://www.ready.gov/safety-skills"
-        },
-        {
-          "publisher": "Technical Safety BC (formerly BC Safety Authority)",
-          "title": "Information Bulletin: Annual Servicing for Gas Appliances",
-          "url": "https://www.technicalsafetybc.ca/regulatory-resources/regulatory-notices/information-bulletin-annual-servicing-gas-appliances"
-        },
-        {
-          "publisher": "Government of Alberta",
-          "title": "Safety Tips: Natural Gas and Propane Safety",
-          "url": "https://open.alberta.ca/dataset/8eb475db-c941-4c9d-8336-8f5afef1a80b/resource/ebf6f68a-5c01-4a6c-b716-8b06bcbd996d/download/safety-tips-natural-gas-and-propane-safety.pdf"
-        },
-        {
-          "publisher": "U.S. Environmental Protection Agency (EPA)",
-          "title": "Sources of Combustion Products",
-          "url": "https://www.epa.gov/indoor-air-quality-iaq/sources-combustion-products"
-        },
-        {
-          "publisher": "Manitoba Office of the Fire Commissioner",
-          "title": "Prevention Post",
-          "url": "https://firecomm.gov.mb.ca/docs/prevention_post_1.pdf"
-        },
-        {
-          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
-          "title": "Avoid Kitchen Fires: Keep Stovetops Clean and Clear",
-          "url": "https://www.cpsc.gov/s3fs-public/3001_Stove_SafetyAlert_v10.pdf?VersionId=xH8sKk5wnN.bucSj_0PgOQEbluaKpj2E"
-        }
-      ],
+      "sources": [],
       "task_url": null,
       "frequency": "yearly",
       "every_years": null,
@@ -1578,27 +1560,27 @@
       "due_month_label": "August"
     },
     {
-      "id": "water-meter-leak-test",
-      "title": "Do a water meter leak test",
-      "category": "water_plumbing",
-      "category_label": "Water & plumbing",
-      "why": "A hidden leak under a slab or inside a wall shows up on the meter before it shows up on your ceiling or your bill.",
+      "id": "door-hardware",
+      "title": "Tune up exterior door locks and hinges",
+      "category": "exterior",
+      "category_label": "Exterior",
+      "why": "Sticking locks and sagging doors wear out seals and can leave the door unable to lock properly.",
       "how": [
-        "Make sure no one is using water and nothing is running (dishwasher, washer, ice maker, irrigation).",
-        "Note the meter reading or watch its small leak indicator dial.",
-        "Wait an hour without using water. If the reading changed or the indicator moved, you have a leak somewhere."
+        "Lubricate hinges and locks with a lock-safe lubricant (graphite or dry lube for keyholes).",
+        "Tighten loose hinge and strike-plate screws; longer screws into the frame make doors more secure.",
+        "Check deadbolts throw fully, and refinish wood doors where the finish is worn."
       ],
       "how_short": [
-        "Turn everything off and note the meter reading.",
-        "Check again in an hour: any change means a leak."
+        "Lubricate hinges and locks; tighten loose screws.",
+        "Check deadbolts lock fully."
       ],
       "minutes": [
-        10,
-        70
+        20,
+        30
       ],
       "who": "DIY",
       "cost": null,
-      "priority": 2,
+      "priority": 1,
       "safety": false,
       "condo_note": null,
       "sources": [],
@@ -2135,19 +2117,73 @@
       "due_month_label": "October"
     },
     {
-      "id": "door-hardware",
-      "title": "Tune up exterior door locks and hinges",
-      "category": "exterior",
-      "category_label": "Exterior",
-      "why": "Sticking locks and sagging doors wear out seals and can leave the door unable to lock properly.",
+      "id": "radon-test",
+      "title": "Test your home for radon",
+      "category": "electrical_safety",
+      "category_label": "Electrical & safety",
+      "why": "Radon is an invisible, odourless radioactive gas that seeps in from the ground. Health Canada and EPA both recommend testing homes, and testing is the only way to know your level.",
       "how": [
-        "Lubricate hinges and locks with a lock-safe lubricant (graphite or dry lube for keyholes).",
-        "Tighten loose hinge and strike-plate screws; longer screws into the frame make doors more secure.",
-        "Check deadbolts throw fully, and refinish wood doors where the finish is worn."
+        "Buy a long-term radon test kit (three months or longer gives the most reliable result).",
+        "Place it on the lowest floor you spend time on, away from doors, windows, drafts and the kitchen. Fall and winter are the best times.",
+        "Mail it to the lab when done. If the result is above the guideline in your country, contact a certified radon mitigation professional.",
+        "Retest after major renovations or changes to your foundation or heating."
       ],
       "how_short": [
-        "Lubricate hinges and locks; tighten loose screws.",
-        "Check deadbolts lock fully."
+        "Set a long-term radon kit on your lowest lived-in floor in fall or winter.",
+        "Mail it to the lab; above the guideline, call a certified mitigation pro."
+      ],
+      "minutes": [
+        10,
+        15
+      ],
+      "who": "DIY",
+      "cost": {
+        "low": 40,
+        "high": 80,
+        "currency": "CAD",
+        "label": "for a test kit",
+        "estimate": true
+      },
+      "priority": 5,
+      "safety": true,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "Health Canada",
+          "title": "Radon Reduction Guide for Canadians",
+          "url": "https://www.canada.ca/content/dam/hc-sc/migration/hc-sc/ewh-semt/alt_formats/pdf/pubs/radiation/radon_canadians-canadiens/radon_canadians-canadien-eng.pdf"
+        },
+        {
+          "publisher": "U.S. Environmental Protection Agency (EPA)",
+          "title": "A Citizen's Guide to Radon: The Guide to Protecting Yourself and Your Family from Radon",
+          "url": "https://www.epa.gov/sites/default/files/2016-12/documents/2016_a_citizens_guide_to_radon.pdf"
+        }
+      ],
+      "task_url": null,
+      "frequency": "once",
+      "every_years": null,
+      "repeat_rule": "One time",
+      "plan_dates": [
+        "2027-10-23"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "October"
+    },
+    {
+      "id": "registers-returns-clear",
+      "title": "Vacuum vents and keep return grilles clear",
+      "category": "heating_cooling",
+      "category_label": "Heating & cooling",
+      "why": "Blocked supply vents and return grilles starve the system of air, which makes rooms uneven and the blower work harder.",
+      "how": [
+        "Vacuum supply registers and return grilles.",
+        "Move rugs and furniture that cover them.",
+        "Keep most registers open; closing many can strain the system."
+      ],
+      "how_short": [
+        "Vacuum vents and return grilles.",
+        "Move rugs and furniture that cover them."
       ],
       "minutes": [
         20,
@@ -2211,42 +2247,6 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "November"
-    },
-    {
-      "id": "registers-returns-clear",
-      "title": "Vacuum vents and keep return grilles clear",
-      "category": "heating_cooling",
-      "category_label": "Heating & cooling",
-      "why": "Blocked supply vents and return grilles starve the system of air, which makes rooms uneven and the blower work harder.",
-      "how": [
-        "Vacuum supply registers and return grilles.",
-        "Move rugs and furniture that cover them.",
-        "Keep most registers open; closing many can strain the system."
-      ],
-      "how_short": [
-        "Vacuum vents and return grilles.",
-        "Move rugs and furniture that cover them."
-      ],
-      "minutes": [
-        20,
-        30
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 1,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Every 365 days",
-      "plan_dates": [
-        "2027-12-11"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "December"
     },
     {
       "id": "electrical-panel-check",
@@ -2982,7 +2982,7 @@
       {
         "id": "water",
         "label": "Main water shutoff",
-        "how": "Close the main valve all the way. If it's stuck or won't close fully, have it replaced.",
+        "how": "Close the main valve all the way.",
         "where_to_look": "Where the main water line comes into the house. It's not the street valve in the box at the curb, which needs a special tool. Ask your building manager.",
         "sources": [
           {

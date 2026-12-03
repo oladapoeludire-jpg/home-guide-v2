@@ -73,23 +73,6 @@ DESCRIPTION:Test the garage door's auto-reverse and sensors is coming up in
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:radon-test-1@4db1622a0bd21186.davesaysfixit
-DTSTAMP:20270301T000000Z
-DTSTART;VALUE=DATE:20270306
-DTEND;VALUE=DATE:20270307
-SUMMARY:Test your home for radon
-DESCRIPTION:1. Set a long-term radon kit on your lowest lived-in floor in f
- all or winter.\n2. Mail it to the lab\; above the guideline\, call a certi
- fied mitigation pro.\n\nTime: 10–15 min · Who: DIY\nSafety: a safety jo
- b. Do it first.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P2DT15H
-DESCRIPTION:Test your home for radon is coming up in 3 days.
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:lead-paint-check-1@4db1622a0bd21186.davesaysfixit
 DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20270306
@@ -107,27 +90,10 @@ DESCRIPTION:Test for lead paint before scraping or sanding is coming up in
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:attic-insulation-level-1@4db1622a0bd21186.davesaysfixit
+UID:supply-pipe-material-1@4db1622a0bd21186.davesaysfixit
 DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270314
-SUMMARY:Compare attic insulation to recommended levels
-DESCRIPTION:1. Measure attic insulation depth in a few spots.\n2. Compare w
- ith your climate zone's recommendation and get quotes if short.\n\nTime: 2
- 0–30 min · Who: DIY
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P2DT15H
-DESCRIPTION:Compare attic insulation to recommended levels is coming up in 
- 3 days.
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:supply-pipe-material-1@4db1622a0bd21186.davesaysfixit
-DTSTAMP:20270301T000000Z
-DTSTART;VALUE=DATE:20270320
-DTEND;VALUE=DATE:20270321
 SUMMARY:Find out what your water pipes are made of
 DESCRIPTION:1. Check exposed pipes near the water heater and under sinks.\n
  2. Unsure? Have a plumber identify the material.\n\nTime: 15–20 min · W
@@ -173,6 +139,23 @@ BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
 DESCRIPTION:Flood-proof the basement before the wet season is coming up in 
+ 3 days.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:attic-insulation-level-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:Compare attic insulation to recommended levels
+DESCRIPTION:1. Measure attic insulation depth in a few spots.\n2. Compare w
+ ith your climate zone's recommendation and get quotes if short.\n\nTime: 2
+ 0–30 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Compare attic insulation to recommended levels is coming up in 
  3 days.
 END:VALARM
 END:VEVENT
@@ -1176,6 +1159,23 @@ DESCRIPTION:Keep outside furnace and boiler vents clear is coming up in 3 d
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:radon-test-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270925
+DTEND;VALUE=DATE:20270926
+SUMMARY:Test your home for radon
+DESCRIPTION:1. Set a long-term radon kit on your lowest lived-in floor in f
+ all or winter.\n2. Mail it to the lab\; above the guideline\, call a certi
+ fied mitigation pro.\n\nTime: 10–15 min · Who: DIY\nSafety: a safety jo
+ b. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Test your home for radon is coming up in 3 days.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:fall-leaf-cleanup-1@4db1622a0bd21186.davesaysfixit
 DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20271023
@@ -1197,7 +1197,7 @@ UID:wh-anode-check-1@4db1622a0bd21186.davesaysfixit
 DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20271113
 DTEND;VALUE=DATE:20271114
-RRULE:FREQ=DAILY;INTERVAL=1095
+RRULE:FREQ=YEARLY;INTERVAL=3
 SUMMARY:Check the water heater's anode rod
 DESCRIPTION:1. With the heater off\, unscrew the anode from the top of the 
  tank.\n2. Replace it if it's down to the core wire.\n\nTime: 45–60 min 
@@ -1214,7 +1214,7 @@ UID:shutoffs-test-1@4db1622a0bd21186.davesaysfixit
 DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20271120
 DTEND;VALUE=DATE:20271121
-RRULE:FREQ=DAILY;INTERVAL=365
+RRULE:FREQ=YEARLY
 SUMMARY:Test the main and fixture water shut-offs
 DESCRIPTION:1. Turn the main shut-off and each fixture valve off and on.\n2
  . Get stiff or leaky valves replaced.\n\nTime: 15–30 min · Who: DIY
@@ -1247,7 +1247,7 @@ UID:water-meter-leak-test-1@4db1622a0bd21186.davesaysfixit
 DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20271120
 DTEND;VALUE=DATE:20271121
-RRULE:FREQ=DAILY;INTERVAL=365
+RRULE:FREQ=YEARLY
 SUMMARY:Do a water meter leak test
 DESCRIPTION:1. Turn everything off and note the meter reading.\n2. Check ag
  ain in an hour: any change means a leak.\n\nTime: 10–70 min · Who: DIY
@@ -1263,7 +1263,7 @@ UID:extinguisher-check-1@4db1622a0bd21186.davesaysfixit
 DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20271127
 DTEND;VALUE=DATE:20271128
-RRULE:FREQ=DAILY;INTERVAL=365
+RRULE:FREQ=YEARLY
 SUMMARY:Check your fire extinguishers
 DESCRIPTION:1. Check the gauge is in the green and the pin is in place.\n2.
   Keep one in the kitchen and on each level.\n\nTime: 10 min · Who: DIY\nS
@@ -1280,7 +1280,7 @@ UID:alarm-batteries-dates-1@4db1622a0bd21186.davesaysfixit
 DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20271211
 DTEND;VALUE=DATE:20271212
-RRULE:FREQ=DAILY;INTERVAL=365
+RRULE:FREQ=YEARLY
 SUMMARY:Replace alarm batteries and check expiry dates
 DESCRIPTION:1. Replace alarm batteries and test each alarm.\n2. Replace smo
  ke alarms 10+ years old and CO alarms past their end-of-life date.\n\nTime
@@ -1298,7 +1298,7 @@ UID:wh-tank-flush-1@4db1622a0bd21186.davesaysfixit
 DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20271211
 DTEND;VALUE=DATE:20271212
-RRULE:FREQ=DAILY;INTERVAL=365
+RRULE:FREQ=YEARLY
 SUMMARY:Flush the water heater tank
 DESCRIPTION:1. Turn the heater off\, then drain through a hose until the wa
  ter runs clear.\n2. Refill completely before turning it back on.\n\nTime: 
@@ -1315,7 +1315,7 @@ UID:appliance-supply-lines-1@4db1622a0bd21186.davesaysfixit
 DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20271218
 DTEND;VALUE=DATE:20271219
-RRULE:FREQ=DAILY;INTERVAL=365
+RRULE:FREQ=YEARLY
 SUMMARY:Check washer\, fridge and dishwasher water lines
 DESCRIPTION:1. Look for bulges\, cracks or drips on washer\, fridge and dis
  hwasher lines.\n2. Swap rubber washer hoses for braided ones.\n\nTime: 15
@@ -1333,7 +1333,7 @@ UID:door-hardware-1@4db1622a0bd21186.davesaysfixit
 DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20271218
 DTEND;VALUE=DATE:20271219
-RRULE:FREQ=DAILY;INTERVAL=365
+RRULE:FREQ=YEARLY
 SUMMARY:Tune up exterior door locks and hinges
 DESCRIPTION:1. Lubricate hinges and locks\; tighten loose screws.\n2. Check
   deadbolts lock fully.\n\nTime: 20–30 min · Who: DIY
@@ -1349,7 +1349,7 @@ UID:fixture-leak-check-1@4db1622a0bd21186.davesaysfixit
 DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20271225
 DTEND;VALUE=DATE:20271226
-RRULE:FREQ=DAILY;INTERVAL=365
+RRULE:FREQ=YEARLY
 SUMMARY:Check for leaks at sinks and toilets
 DESCRIPTION:1. Look under sinks for drips and stains.\n2. Dye-test each toi
  let tank for a leaky flapper.\n\nTime: 20–30 min · Who: DIY
@@ -1365,7 +1365,7 @@ UID:basement-egress-check-1@4db1622a0bd21186.davesaysfixit
 DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20280108
 DTEND;VALUE=DATE:20280109
-RRULE:FREQ=DAILY;INTERVAL=365
+RRULE:FREQ=YEARLY
 SUMMARY:Check basement bedroom windows open for escape
 DESCRIPTION:1. Open each basement bedroom window fully\, without tools.\n2.
   Keep the window well clear and add it to your escape plan.\n\nTime: 10–
@@ -1383,7 +1383,7 @@ UID:fridge-care-1@4db1622a0bd21186.davesaysfixit
 DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20280108
 DTEND;VALUE=DATE:20280109
-RRULE:FREQ=DAILY;INTERVAL=365
+RRULE:FREQ=YEARLY
 SUMMARY:Clean the fridge coils and check the door seals
 DESCRIPTION:1. Unplug and vacuum the coils behind the bottom grille.\n2. Cl
  ose the door on paper to test the seal\; replace the water filter if due.\
@@ -1401,7 +1401,7 @@ UID:dryer-vent-clean-1@4db1622a0bd21186.davesaysfixit
 DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20280115
 DTEND;VALUE=DATE:20280116
-RRULE:FREQ=DAILY;INTERVAL=365
+RRULE:FREQ=YEARLY
 SUMMARY:Clean the dryer vent
 DESCRIPTION:1. Unplug the dryer and brush out the duct and vent.\n2. Check 
  the outside flap opens and closes freely.\n\nTime: 30–45 min · Who: DIY
@@ -1418,7 +1418,7 @@ UID:registers-returns-clear-1@4db1622a0bd21186.davesaysfixit
 DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20280115
 DTEND;VALUE=DATE:20280116
-RRULE:FREQ=DAILY;INTERVAL=365
+RRULE:FREQ=YEARLY
 SUMMARY:Vacuum vents and keep return grilles clear
 DESCRIPTION:1. Vacuum vents and return grilles.\n2. Move rugs and furniture
   that cover them.\n\nTime: 20–30 min · Who: DIY
@@ -1435,7 +1435,7 @@ UID:range-hood-filter-1@4db1622a0bd21186.davesaysfixit
 DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20280122
 DTEND;VALUE=DATE:20280123
-RRULE:FREQ=DAILY;INTERVAL=365
+RRULE:FREQ=YEARLY
 SUMMARY:Clean the range hood filter
 DESCRIPTION:1. Pop out the metal grease filter.\n2. Soak in hot soapy water
   or run through the dishwasher.\n\nTime: 15–20 min · Who: DIY
@@ -1451,7 +1451,7 @@ UID:electrical-panel-check-1@4db1622a0bd21186.davesaysfixit
 DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20280212
 DTEND;VALUE=DATE:20280213
-RRULE:FREQ=DAILY;INTERVAL=365
+RRULE:FREQ=YEARLY
 SUMMARY:Check the electrical panel and warning signs
 DESCRIPTION:1. Look at the panel for rust\, scorch marks or burning smells.
  \n2. Warm outlets\, flickering or repeated trips? Call an electrician.\n\n
@@ -1469,7 +1469,7 @@ UID:oven-range-check-1@4db1622a0bd21186.davesaysfixit
 DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20280212
 DTEND;VALUE=DATE:20280213
-RRULE:FREQ=DAILY;INTERVAL=365
+RRULE:FREQ=YEARLY
 SUMMARY:Clean the oven and check the stove
 DESCRIPTION:1. Clean the oven\, ventilating well during self-clean.\n2. Yel
  low flames? Call a gas technician. Smell gas? Get out and call from outsid
@@ -1486,7 +1486,7 @@ UID:wh-relief-valve-test-1@4db1622a0bd21186.davesaysfixit
 DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20280219
 DTEND;VALUE=DATE:20280220
-RRULE:FREQ=DAILY;INTERVAL=365
+RRULE:FREQ=YEARLY
 SUMMARY:Test the water heater's relief valve
 DESCRIPTION:1. Put a bucket under the pipe and lift the relief valve lever 
  briefly.\n2. No flow\, or dripping after? Call a plumber.\n\nTime: 5–10 
@@ -1503,7 +1503,7 @@ UID:wet-area-caulking-1@4db1622a0bd21186.davesaysfixit
 DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20280226
 DTEND;VALUE=DATE:20280227
-RRULE:FREQ=DAILY;INTERVAL=365
+RRULE:FREQ=YEARLY
 SUMMARY:Check bathroom and kitchen caulking
 DESCRIPTION:1. Look for cracked or mouldy caulk at tubs\, showers and sinks
  .\n2. Cut out bad spots and re-caulk.\n\nTime: 20–60 min · Who: DIY

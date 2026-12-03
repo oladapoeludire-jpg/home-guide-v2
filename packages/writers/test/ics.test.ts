@@ -88,9 +88,16 @@ test('repeat rules match the plan: one time, yearly, every N years, every N days
       assert.deepEqual(occ.map((d) => Number(d.slice(0, 4)) - Number(start.slice(0, 4))), Array.from({ length: Math.floor(7 / n) + 1 }, (_, i) => i * n), t.id);
     } else if (/^Every (\d+) days$/.test(r)) {
       const n = Number(/^Every (\d+) days$/.exec(r)![1]);
-      for (let i = 1; i < occ.length; i++) assert.equal((Date.parse(occ[i]) - Date.parse(occ[i - 1])) / 864e5, n, t.id);
+      if (n % 365 === 0) {
+        // Whole years repeat on the same month and day, every n/365 years (Dapo 2026-12-03), even across leap days.
+        assert.ok(occ.every((d) => d.slice(5) === start.slice(5)), `${t.id}: same month and day`);
+        assert.deepEqual(occ.map((d) => Number(d.slice(0, 4)) - Number(start.slice(0, 4))), Array.from({ length: Math.floor(7 / (n / 365)) + 1 }, (_, i) => i * (n / 365)), t.id);
+      } else for (let i = 1; i < occ.length; i++) assert.equal((Date.parse(occ[i]) - Date.parse(occ[i - 1])) / 864e5, n, t.id);
     }
   }
+  const rr = (id: string) => events.find((e) => e.summary === p.tasks.find((t) => t.id === id)!.title)!.component.getFirstPropertyValue('rrule')!.toString();
+  assert.equal(rr('wh-anode-check'), 'FREQ=YEARLY;INTERVAL=3');
+  assert.equal(rr(p.tasks.find((t) => t.repeat_rule === 'Every 365 days')!.id), 'FREQ=YEARLY');
   // Twice-yearly tasks have one yearly series per plan date.
   const tw = p.tasks.find((t) => t.frequency === 'twice_yearly')!;
   assert.deepEqual(events.filter((e) => e.summary === tw.title).map((e) => e.startDate.toString().slice(0, 10)), tw.plan_dates);

@@ -2,7 +2,7 @@
   "meta": {
     "plan_version": "1.3.0",
     "engine_version": "0.6.0",
-    "data_version": "99c03596d0af",
+    "data_version": "1e4caf702906",
     "lookup_version": "step9",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
@@ -3904,7 +3904,7 @@
       {
         "id": "water",
         "label": "Main water shutoff",
-        "how": "Close the main valve all the way. If it's stuck or won't close fully, have it replaced.",
+        "how": "Close the main valve all the way.",
         "where_to_look": "Where the main water line comes into the house. It's not the street valve in the box at the curb, which needs a special tool.",
         "sources": [
           {
@@ -4110,7 +4110,7 @@
         "steps": [
           "Find the main valve where the main water line comes into the house. It's not the street valve in the box at the curb.",
           "Close it all the way, then open it again.",
-          "If it's stuck, won't close fully or drips afterwards, call a plumber."
+          "If it's stuck or won't close fully, have it replaced. If it drips afterwards, call a plumber."
         ],
         "who": "DIY",
         "blank": "Where it is",

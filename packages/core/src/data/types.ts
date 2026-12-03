@@ -12,6 +12,8 @@ export interface TaskTiming {
   if?: Condition;
   /** keep this task's dates inside a named season (§4.8) */
   window?: 'spring' | 'summer' | 'fall' | 'winter';
+  /** §4.2 a one-time task tied to a season under way needs this many months of the season left, else it waits for the next season */
+  min_months_left?: number;
 }
 
 export interface Task {

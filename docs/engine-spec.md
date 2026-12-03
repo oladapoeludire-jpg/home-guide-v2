@@ -100,7 +100,7 @@ All plan dates are **Saturdays on or after `asOf`** (old: tasks land on Saturday
 
 ### 4.2 One-time tasks
 
-- **Anchored:** the next anchor date, as above. `radon-test` (anchored to the heating season) gets the next Saturday when the heating season is already under way (old).
+- **Anchored:** the next anchor date, as above. `radon-test` (anchored to the heating season) gets the next Saturday when the heating season is already under way (old), but only if at least three months of the season are left from that Saturday: a long-term test needs three months. With less left, it goes to the start of the next heating season (decided by Dapo 2026-12-03; `min_months_left: 3` on the task's timing).
 - **Flexible, priority 4–5:** the next Saturdays after `asOf`, two per Saturday (decided 2026-12-01). That puts alarm coverage, lead and wiring checks first.
 - **Flexible, other:** the least busy of the first three months (proposed).
 

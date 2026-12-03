@@ -8,7 +8,7 @@
       "id": "water",
       "label": "Main water shutoff",
       "shows_when": [],
-      "how": "Close the main valve all the way. If it's stuck or won't close fully, have it replaced.",
+      "how": "Close the main valve all the way.",
       "where_to_look": "Where the main water line comes into the house. It's not the street valve in the box at the curb, which needs a special tool.",
       "where_to_look_condo": "Ask your building manager.",
       "where_to_look_condo_when": [

@@ -89,6 +89,21 @@ function anchorDay(anchor: string, ctx: Ctx): { md: string; note: string } | nul
   return null;
 }
 
+/** The date `n` calendar months after `d` (day clamped to the month's end). */
+function addMonths(d: string, n: number): string {
+  const y = Number(d.slice(0, 4)), m = Number(d.slice(5, 7)) - 1 + n, day = Number(d.slice(8, 10));
+  const last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  return new Date(Date.UTC(y, m, Math.min(day, last))).toISOString().slice(0, 10);
+}
+
+/** The end date of the season window (MMDD start/end, may cross New Year) that contains `d`. */
+function windowEnd(d: string, w: { start: string; end: string }): string {
+  const y = Number(d.slice(0, 4));
+  const md = d.slice(5, 7) + d.slice(8, 10);
+  const year = w.start <= w.end || md <= w.end ? y : y + 1;
+  return `${year}-${w.end.slice(0, 2)}-${w.end.slice(2)}`;
+}
+
 /** The most recent Saturday date before asOf for an anchor + offset (for catch-ups). */
 function lastDate(md: string, offset: number, asOf: string): string {
   const y = Number(asOf.slice(0, 4));
@@ -234,7 +249,12 @@ export function dateTasks(sel: Selected[], ctx: Ctx): { dated: Dated[]; notes: s
         // §4.2 one-time tasks tied to a season that is already under way: the next Saturday
         if (t.frequency === 'once' && e.rule === 'next_anchor' && e.anchor === 'heating_season_start') {
           const w = seasonWindow('heating', ctx);
-          if (w && inWindow(ctx.asOf.slice(5).replace('-', ''), w.start, w.end)) { d.dates.push(saturday(addDays(ctx.asOf, 1), 1)); d.offsets.push(0); continue; }
+          if (w && inWindow(ctx.asOf.slice(5).replace('-', ''), w.start, w.end)) {
+            const sat = saturday(addDays(ctx.asOf, 1), 1);
+            // Dapo 2026-12-03: a long-term radon test needs at least three months of heating season; with less left, wait for the next season.
+            if (!e.min_months_left || addMonths(sat, e.min_months_left) <= windowEnd(sat, w)) { d.dates.push(sat); d.offsets.push(0); continue; }
+            d.notes.push(`fewer than ${e.min_months_left} months of heating season left: start of the next one`);
+          }
         }
         const o = nextOcc(a.md, off, ctx.asOf, e.window as Season | undefined);
         if (e.window) d.notes.push(`kept in ${e.window}`);

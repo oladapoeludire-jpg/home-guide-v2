@@ -112,7 +112,7 @@ export function checkTasks(data: Data, sourceSchema: Schema): { errors: string[]
     if (!timing.length) errors.push(`${w}: no timing`);
     timing.forEach((e, i) => {
       const tw = `${w} timing[${i}]`;
-      for (const k of Object.keys(e)) if (!['anchor', 'offset_days', 'rule', 'fallback', 'season', 'after', 'if', 'window'].includes(k)) errors.push(`${tw}: unexpected field "${k}"`);
+      for (const k of Object.keys(e)) if (!['anchor', 'offset_days', 'rule', 'fallback', 'season', 'after', 'if', 'window', 'min_months_left'].includes(k)) errors.push(`${tw}: unexpected field "${k}"`);
       const kinds = ['anchor', 'season', 'after'].filter((k) => k in e);
       if (kinds.length !== 1) errors.push(`${tw}: needs exactly one of anchor, season or after`);
       if (e.anchor !== undefined && !anchors.has(e.anchor)) errors.push(`${tw}: unknown anchor "${e.anchor}"`);
@@ -123,6 +123,7 @@ export function checkTasks(data: Data, sourceSchema: Schema): { errors: string[]
       if (e.after !== undefined && !v.after_events.includes(e.after)) errors.push(`${tw}: unknown event "${e.after}"`);
       if (e.if !== undefined) errors.push(...checkConditions([e.if], keys, tw));
       if (e.window !== undefined && !['spring', 'summer', 'fall', 'winter'].includes(e.window)) errors.push(`${tw}: unknown window "${e.window}"`);
+      if (e.min_months_left !== undefined && !(Number.isInteger(e.min_months_left) && e.min_months_left > 0 && e.rule === 'next_anchor')) errors.push(`${tw}: min_months_left must be a whole number above 0, with rule next_anchor`);
     });
     if (t.section !== undefined && t.section !== 'after_storm') errors.push(`${w}: unknown section "${t.section}"`);
     if ((t.frequency === 'as_needed') !== (t.section === 'after_storm')) errors.push(`${w}: as-needed tasks (and only they) belong in section after_storm`);

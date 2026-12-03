@@ -57,7 +57,13 @@ export function rrule(t: PlanTask, date: string): string | null {
   const years = /^Climate event, every (\d+) years$/.exec(r);
   if (years) return `FREQ=YEARLY;INTERVAL=${years[1]}`;
   const days = /^Every (\d+) days$/.exec(r);
-  if (days) return `FREQ=DAILY;INTERVAL=${days[1]}`;
+  if (days) {
+    // Dapo 2026-12-03: whole years repeat yearly (every 365 days -> yearly, 1,095 days -> every 3 years), so dates don't drift after leap days.
+    // The Sheet still counts N days from Last done.
+    const n = Number(days[1]);
+    if (n % 365 === 0) return n === 365 ? 'FREQ=YEARLY' : `FREQ=YEARLY;INTERVAL=${n / 365}`;
+    return `FREQ=DAILY;INTERVAL=${n}`;
+  }
   if (/^Seasonal, every \d+ days$/.test(r)) {
     const months = seasonalMonths(t.season_windows, Number(date.slice(8, 10)));
     const startMonth = Number(date.slice(5, 7));

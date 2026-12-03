@@ -248,7 +248,7 @@
       "who": "DIY",
       "cost": {"USD": [15, 50], "CAD": [40, 80], "label": "for a test kit", "estimate": true},
       "frequency": "once",
-      "timing": {"rule": "next_anchor", "anchor": "heating_season_start"},
+      "timing": {"rule": "next_anchor", "anchor": "heating_season_start", "min_months_left": 3},
       "conditions": ["!has_radon_system"],
       "climate_requires": [],
       "climate_boost": ["radon_zone"],
