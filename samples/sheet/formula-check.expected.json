@@ -1,0 +1,263 @@
+{
+ "today": "2026-12-02",
+ "tasks": [
+  {
+   "name": "January task done late on Dec 20 comes back next January, not in three weeks",
+   "D": "Climate event",
+   "E": "2025-12-20",
+   "K": "2027-01-09",
+   "F": "2027-01-09",
+   "G": "Up to date"
+  },
+  {
+   "name": "Feb 29 plan date rolls to Mar 1 in other years",
+   "D": "Climate event",
+   "E": "2026-03-15",
+   "K": "2028-02-29",
+   "F": "2027-03-01",
+   "G": "Up to date"
+  },
+  {
+   "name": "Every 30 days, done 40 days ago: overdue",
+   "D": "Every 30 days",
+   "E": "2026-10-23",
+   "K": "2026-12-07",
+   "F": "2026-11-22",
+   "G": "Overdue"
+  },
+  {
+   "name": "Every 365 days, done 350 days ago: due soon",
+   "D": "Every 365 days",
+   "E": "2025-12-17",
+   "K": "2026-12-07",
+   "F": "2026-12-17",
+   "G": "Due soon"
+  },
+  {
+   "name": "Every 90 days, done today: up to date",
+   "D": "Every 90 days",
+   "E": "2026-12-02",
+   "K": "2026-12-07",
+   "F": "2027-03-02",
+   "G": "Up to date"
+  },
+  {
+   "name": "One time, done: blank next due, Done",
+   "D": "One time",
+   "E": "2026-11-29",
+   "K": "2026-11-29",
+   "F": "",
+   "G": "Done"
+  },
+  {
+   "name": "One time, not done, 60 days away: not due yet",
+   "D": "One time",
+   "K": "2027-01-31",
+   "F": "2027-01-31",
+   "G": "Not due yet"
+  },
+  {
+   "name": "One time, not done, 10 days away: due soon",
+   "D": "One time",
+   "K": "2026-12-12",
+   "F": "2026-12-12",
+   "G": "Due soon"
+  },
+  {
+   "name": "Twice a year: next date is the nearer of the two, 45 days or more after last done",
+   "D": "Climate event",
+   "E": "2026-04-10",
+   "K": "2027-04-03",
+   "L": "2027-09-04",
+   "F": "2026-09-04",
+   "G": "Overdue"
+  },
+  {
+   "name": "Every 3 years: done 2025-06-21, next is the plan date in 2028",
+   "D": "Climate event, every 3 years",
+   "E": "2025-06-21",
+   "K": "2027-06-19",
+   "F": "2028-06-19",
+   "G": "Up to date"
+  },
+  {
+   "name": "Seasonal, window across New Year (Oct 1 to Apr 30): count lands in May, jumps to Oct 1",
+   "D": "Seasonal, every 30 days",
+   "E": "2026-04-20",
+   "K": "2027-03-06",
+   "win": [
+    [
+     "1001",
+     "0430"
+    ]
+   ],
+   "F": "2026-10-01",
+   "G": "Overdue"
+  },
+  {
+   "name": "Seasonal, two windows (Calgary): count lands in the June gap, jumps to Jun 17",
+   "D": "Seasonal, every 30 days",
+   "E": "2026-05-10",
+   "K": "2027-03-06",
+   "win": [
+    [
+     "0922",
+     "0517"
+    ],
+    [
+     "0617",
+     "0904"
+    ]
+   ],
+   "F": "2026-06-17",
+   "G": "Overdue"
+  },
+  {
+   "name": "Seasonal, count stays inside the window",
+   "D": "Seasonal, every 30 days",
+   "E": "2026-11-22",
+   "K": "2027-03-06",
+   "win": [
+    [
+     "0101",
+     "1231"
+    ]
+   ],
+   "F": "2026-12-22",
+   "G": "Due soon"
+  },
+  {
+   "name": "Seasonal, today outside every window: Off season",
+   "D": "Seasonal, every 30 days",
+   "E": "2026-05-16",
+   "K": "2027-03-06",
+   "win": [
+    [
+     "0111",
+     "0220"
+    ]
+   ],
+   "F": "2027-01-11",
+   "G": "Off season"
+  },
+  {
+   "name": "Typed text in Last done",
+   "D": "Every 30 days",
+   "Eraw": "last week",
+   "K": "2026-12-07",
+   "F": "Check last done or repeat rule",
+   "G": ""
+  },
+  {
+   "name": "Seasonal rule on a row with no season window (spec says: Check last done or repeat rule)",
+   "D": "Seasonal, every 30 days",
+   "E": "2026-11-27",
+   "K": "2026-12-07",
+   "F": "Check last done or repeat rule",
+   "G": ""
+  },
+  {
+   "name": "Catch-up date, not done yet: next due is the catch-up date",
+   "D": "Climate event",
+   "K": "2027-02-05",
+   "Z": "2026-11-28",
+   "F": "2026-11-28",
+   "G": "Overdue"
+  },
+  {
+   "name": "Catch-up done: back to the usual Feb 5, half a year or more later",
+   "D": "Climate event",
+   "E": "2026-11-28",
+   "K": "2027-02-05",
+   "Z": "2026-11-28",
+   "F": "2028-02-05",
+   "G": "Up to date"
+  }
+ ],
+ "home": [
+  {
+   "name": "Age below the low end: OK",
+   "B": 2021,
+   "I": 2021,
+   "J": "You told us",
+   "K": 15,
+   "M": 30,
+   "L": "",
+   "C": "You told us",
+   "D": 5,
+   "F": "OK"
+  },
+  {
+   "name": "Age between low and high: Watch",
+   "B": 2006,
+   "I": 2006,
+   "J": "You told us",
+   "K": 15,
+   "M": 30,
+   "L": "",
+   "C": "You told us",
+   "D": 20,
+   "F": "Watch"
+  },
+  {
+   "name": "Age past the high end: Plan to replace",
+   "B": 1995,
+   "I": 1995,
+   "J": "You told us",
+   "K": 15,
+   "M": 30,
+   "L": "",
+   "C": "You told us",
+   "D": 31,
+   "F": "Plan to replace"
+  },
+  {
+   "name": "Open-ended life (about 10 years), age 25: Watch, never Plan to replace",
+   "B": 2001,
+   "I": 2001,
+   "J": "Estimated from year built",
+   "K": 10,
+   "M": null,
+   "L": "",
+   "C": "Estimated from year built",
+   "D": 25,
+   "F": "Watch"
+  },
+  {
+   "name": "Estimated as replaced once: at least Watch",
+   "B": 2022,
+   "I": 2022,
+   "J": "Estimated from year built",
+   "K": 15,
+   "M": 20,
+   "L": "Yes",
+   "C": "Estimated from year built",
+   "D": 4,
+   "F": "Watch"
+  },
+  {
+   "name": "Buyer types a different year: floor drops, Source says You told us",
+   "B": 2023,
+   "I": 2022,
+   "J": "Estimated from year built",
+   "K": 15,
+   "M": 20,
+   "L": "Yes",
+   "C": "You told us",
+   "D": 3,
+   "F": "OK"
+  },
+  {
+   "name": "No typical life on record",
+   "B": null,
+   "I": null,
+   "J": "",
+   "K": null,
+   "M": null,
+   "L": "",
+   "C": "",
+   "D": "",
+   "F": "No typical life on record. Ask a pro at your next service."
+  }
+ ]
+}

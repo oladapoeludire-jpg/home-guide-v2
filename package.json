@@ -14,7 +14,9 @@
     "validate": "node packages/core/scripts/validate.ts",
     "pack-data": "node packages/core/scripts/pack-data.ts",
     "golden": "node packages/core/scripts/update-golden.ts",
-    "pdf-samples": "node packages/writers/scripts/render-samples.ts"
+    "pdf-samples": "node packages/writers/scripts/render-samples.ts",
+    "calendar-sheet-samples": "node packages/writers/scripts/render-calendar-sheet.ts",
+    "formula-check": "node packages/writers/scripts/formula-check.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

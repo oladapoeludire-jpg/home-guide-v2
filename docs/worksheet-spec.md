@@ -143,6 +143,8 @@ Seasonal tasks count every N days inside the task's season window only. When the
 
 ### Formulas (row 2; copy down)
 
+**Proposed changes to F2 (2026-12-02, built this way, waiting for Dapo's OK):** see [writer-calendar-sheet.md §2](writer-calendar-sheet.md#one-proposed-change-to-the-spec-catch-up-dates). They add a hidden column Z (Catch-up date), used for Next due only while Last done is blank, and show "Check last done or repeat rule" for a Seasonal rule on a row with no season window (the formula below gives a date there, found in the Google check). The F2 below is the original.
+
 ```
 M2  =IF(LEFT(D2,21)="Climate event, every ",VALUE(MID(D2,22,FIND(" ",D2,22)-22)),1)
 N2  =IF(E2="","",E2+IF(L2="",365*M2-183,45))

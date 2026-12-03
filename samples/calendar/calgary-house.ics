@@ -1,0 +1,1521 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Dave Says Fix It//Home plan//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Dana's home plan
+BEGIN:VEVENT
+UID:hvac-filter-check-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+RRULE:FREQ=MONTHLY;BYMONTH=1,2,3,4,5,7,8,10,11,12
+SUMMARY:Check the furnace or air handler filter
+DESCRIPTION:1. Hold the filter up to a light.\n2. No light through it? Swap
+  in the same size\, arrow toward the blower.\n\nTime: 5 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Check the furnace or air handler filter is coming up on Saturda
+ y.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:alarm-coverage-check-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:Make sure you have enough smoke and CO alarms
+DESCRIPTION:1. Check for a smoke alarm on every level and in and outside be
+ drooms.\n2. Add CO alarms outside sleeping areas if you have gas or a gara
+ ge.\n\nTime: 20–30 min · Who: DIY\nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Make sure you have enough smoke and CO alarms is coming up on S
+ aturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:alarm-test-monthly-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+RRULE:FREQ=DAILY;INTERVAL=30
+SUMMARY:Test smoke and CO alarms
+DESCRIPTION:1. Press the test button on every smoke and CO alarm.\n2. Repla
+ ce batteries or the alarm if one doesn't sound.\n\nTime: 5–10 min · Who
+ : DIY\nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Test smoke and CO alarms is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:garage-door-safety-test-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+RRULE:FREQ=DAILY;INTERVAL=30
+SUMMARY:Test the garage door's auto-reverse and sensors
+DESCRIPTION:1. Close the door on a flat 2x4: it should reverse.\n2. Break t
+ he sensor beam while closing: it should stop and reverse.\n\nTime: 5–10 
+ min · Who: DIY\nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Test the garage door's auto-reverse and sensors is coming up on
+  Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:radon-test-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:Test your home for radon
+DESCRIPTION:1. Set a long-term radon kit on your lowest lived-in floor in f
+ all or winter.\n2. Mail it to the lab\; above the guideline\, call a certi
+ fied mitigation pro.\n\nTime: 10–15 min · Who: DIY\nSafety: a safety jo
+ b. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Test your home for radon is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:lead-paint-check-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:Test for lead paint before scraping or sanding
+DESCRIPTION:1. Test old paint for lead before scraping or sanding.\n2. If p
+ ositive\, use a lead-safe certified contractor.\n\nTime: 20–30 min · Wh
+ o: DIY or Pro\nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Test for lead paint before scraping or sanding is coming up on 
+ Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:attic-insulation-level-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:Compare attic insulation to recommended levels
+DESCRIPTION:1. Measure attic insulation depth in a few spots.\n2. Compare w
+ ith your climate zone's recommendation and get quotes if short.\n\nTime: 2
+ 0–30 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Compare attic insulation to recommended levels is coming up on 
+ Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:supply-pipe-material-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:Find out what your water pipes are made of
+DESCRIPTION:1. Check exposed pipes near the water heater and under sinks.\n
+ 2. Unsure? Have a plumber identify the material.\n\nTime: 15–20 min · W
+ ho: DIY or Pro
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Find out what your water pipes are made of is coming up on Satu
+ rday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:wildfire-defensible-space-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+RRULE:FREQ=YEARLY
+SUMMARY:Clear the area closest to your home before wildfire season
+DESCRIPTION:1. Clear leaves and debris from the roof\, gutters and around t
+ he house.\n2. Move firewood and combustibles away from the walls.\n\nTime:
+  60–240 min · Who: DIY\nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Clear the area closest to your home before wildfire season is c
+ oming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:flood-season-prep-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+RRULE:FREQ=YEARLY
+SUMMARY:Flood-proof the basement before the wet season
+DESCRIPTION:1. Move valuables off the basement floor.\n2. Know how to shut 
+ off power\; never touch the panel if there's water.\n\nTime: 30–60 min 
+ · Who: DIY\nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Flood-proof the basement before the wet season is coming up on 
+ Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sump-pump-test-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+RRULE:FREQ=YEARLY
+SUMMARY:Test the sump pump
+DESCRIPTION:1. Pour water into the pit and check the pump starts and emptie
+ s it.\n2. Check the outside discharge is clear and away from the house.\n\
+ nTime: 15–20 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Test the sump pump is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sump-pump-test-2@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270904
+DTEND;VALUE=DATE:20270905
+RRULE:FREQ=YEARLY
+SUMMARY:Test the sump pump
+DESCRIPTION:1. Pour water into the pit and check the pump starts and emptie
+ s it.\n2. Check the outside discharge is clear and away from the house.\n\
+ nTime: 15–20 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Test the sump pump is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:downspout-extensions-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+RRULE:FREQ=YEARLY
+SUMMARY:Make sure downspouts drain away from the foundation
+DESCRIPTION:1. Check every downspout has an extension pointing away from th
+ e house.\n2. Reattach loose ones\; aim water away from paths and neighbour
+ s.\n\nTime: 15–20 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Make sure downspouts drain away from the foundation is coming u
+ p on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:spring-melt-prep-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+RRULE:FREQ=YEARLY
+SUMMARY:Get ready for the spring melt
+DESCRIPTION:1. Shovel snow away from the foundation and window wells.\n2. C
+ lear downspout outlets and the street drain.\n\nTime: 30–60 min · Who: 
+ DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Get ready for the spring melt is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hail-season-prep-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+RRULE:FREQ=YEARLY
+SUMMARY:Get ready for hail season
+DESCRIPTION:1. Take dated photos of the roof\, siding\, windows and AC.\n2.
+  Check your deductible and who covers roof and siding.\n\nTime: 20–30 mi
+ n · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Get ready for hail season is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:basement-moisture-check-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+RRULE:FREQ=YEARLY
+SUMMARY:Check the basement for moisture and mould
+DESCRIPTION:1. Look for damp spots\, stains\, white deposits and musty smel
+ ls.\n2. Tape foil to the wall to find the source\, and store things off th
+ e floor.\n\nTime: 20–30 min · Who: DIY\nSafety: a safety job. Do it fir
+ st.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Check the basement for moisture and mould is coming up on Satur
+ day.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dishwasher-clean-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+RRULE:FREQ=YEARLY
+SUMMARY:Clean the dishwasher filter and spray arms
+DESCRIPTION:1. Rinse the filter at the bottom of the tub.\n2. Clear spray-a
+ rm holes and look for leaks underneath.\n\nTime: 15–20 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Clean the dishwasher filter and spray arms is coming up on Satu
+ rday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dishwasher-clean-2@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20271002
+DTEND;VALUE=DATE:20271003
+RRULE:FREQ=YEARLY
+SUMMARY:Clean the dishwasher filter and spray arms
+DESCRIPTION:1. Rinse the filter at the bottom of the tub.\n2. Clear spray-a
+ rm holes and look for leaks underneath.\n\nTime: 15–20 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Clean the dishwasher filter and spray arms is coming up on Satu
+ rday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:grading-check-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+RRULE:FREQ=YEARLY
+SUMMARY:Check the ground slopes away from the house
+DESCRIPTION:1. Look for puddles or soggy soil against the foundation.\n2. F
+ ill low spots so the ground slopes away from the walls.\n\nTime: 30–120 
+ min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Check the ground slopes away from the house is coming up on Sat
+ urday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:foundation-crack-check-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+RRULE:FREQ=YEARLY
+SUMMARY:Check the foundation for cracks and settling
+DESCRIPTION:1. Walk the foundation inside and out\; mark and photograph cra
+ cks.\n2. Growing\, leaking or offset cracks? Call a specialist.\n\nTime: 2
+ 0–30 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Check the foundation for cracks and settling is coming up on Sa
+ turday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tornado-shelter-plan-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+RRULE:FREQ=YEARLY
+SUMMARY:Pick and practise your tornado shelter spot
+DESCRIPTION:1. Pick the lowest\, most interior room with no windows.\n2. St
+ ock it with a flashlight and radio and practise getting there.\n\nTime: 20
+ –30 min · Who: DIY\nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Pick and practise your tornado shelter spot is coming up on Sat
+ urday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:yard-equipment-service-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+RRULE:FREQ=YEARLY
+SUMMARY:Service the mower and yard equipment
+DESCRIPTION:1. Spring: sharpen the blade\, change oil and clean the filter.
+ \n2. Fall: stabilize or run out the fuel before storing.\n\nTime: 30–60 
+ min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Service the mower and yard equipment is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:yard-equipment-service-2@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20271002
+DTEND;VALUE=DATE:20271003
+RRULE:FREQ=YEARLY
+SUMMARY:Service the mower and yard equipment
+DESCRIPTION:1. Spring: sharpen the blade\, change oil and clean the filter.
+ \n2. Fall: stabilize or run out the fuel before storing.\n\nTime: 30–60 
+ min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Service the mower and yard equipment is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:roof-ground-inspection-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270523
+RRULE:FREQ=YEARLY
+SUMMARY:Inspect the roof from the ground
+DESCRIPTION:1. Look over the roof from the ground.\n2. Look for missing pie
+ ces\, flashing gaps and debris in valleys.\n\nTime: 15–20 min · Who: DI
+ Y\nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Inspect the roof from the ground is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gfci-test-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270523
+RRULE:FREQ=YEARLY
+SUMMARY:Test GFCI outlets and breakers
+DESCRIPTION:1. Press TEST on each GFCI outlet: power should cut off.\n2. Pr
+ ess RESET\; call an electrician if one won't trip or reset.\n\nTime: 10–
+ 20 min · Who: DIY\nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Test GFCI outlets and breakers is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gfci-test-2@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270925
+DTEND;VALUE=DATE:20270926
+RRULE:FREQ=YEARLY
+SUMMARY:Test GFCI outlets and breakers
+DESCRIPTION:1. Press TEST on each GFCI outlet: power should cut off.\n2. Pr
+ ess RESET\; call an electrician if one won't trip or reset.\n\nTime: 10–
+ 20 min · Who: DIY\nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Test GFCI outlets and breakers is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:garage-floor-care-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270523
+RRULE:FREQ=YEARLY
+SUMMARY:Rinse salt off the garage floor and fill cracks
+DESCRIPTION:1. Rinse salt off the floor and let it dry.\n2. Fill cracks and
+  check the floor drain.\n\nTime: 30–60 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Rinse salt off the garage floor and fill cracks is coming up on
+  Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:lawn-spring-cleanup-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270523
+RRULE:FREQ=YEARLY
+SUMMARY:Do a spring yard cleanup
+DESCRIPTION:1. Rake leaves and debris off the lawn and beds.\n2. Note low s
+ pots and keep mulch back from the siding.\n\nTime: 60–180 min · Who: DI
+ Y
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Do a spring yard cleanup is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:extreme-heat-prep-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270529
+DTEND;VALUE=DATE:20270530
+RRULE:FREQ=YEARLY
+SUMMARY:Get ready for extreme heat
+DESCRIPTION:1. Check AC or fans and shade sun-facing windows.\n2. Know wher
+ e to cool off and plan to check on others.\n\nTime: 20–30 min · Who: DI
+ Y\nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Get ready for extreme heat is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ac-spring-startup-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270529
+DTEND;VALUE=DATE:20270530
+RRULE:FREQ=YEARLY
+SUMMARY:Get the central AC ready for summer
+DESCRIPTION:1. Power off\, clear debris and gently hose the outdoor fins.\n
+ 2. Turn power back on and test it on a warm day.\n\nTime: 30 min · Who: D
+ IY\nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Get the central AC ready for summer is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:condensate-line-flush-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270529
+DTEND;VALUE=DATE:20270530
+RRULE:FREQ=YEARLY
+SUMMARY:Flush the condensate drain line
+DESCRIPTION:1. Find the small drain line at the furnace or air handler.\n2.
+  Pour water through it and check it drains freely.\n\nTime: 10–15 min ·
+  Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Flush the condensate drain line is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:outdoor-tap-reopen-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270529
+DTEND;VALUE=DATE:20270530
+RRULE:FREQ=YEARLY
+SUMMARY:Turn outdoor taps back on and check for leaks
+DESCRIPTION:1. Open the indoor shut-off and run the outdoor tap.\n2. Check 
+ inside the wall area for drips.\n\nTime: 10 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Turn outdoor taps back on and check for leaks is coming up on S
+ aturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gutter-clean-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270605
+DTEND;VALUE=DATE:20270606
+RRULE:FREQ=YEARLY
+SUMMARY:Clean and check the gutters
+DESCRIPTION:1. Scoop out debris and flush gutters and downspouts with a hos
+ e.\n2. Fix sagging sections and leaky seams\; use a ladder safely or hire 
+ out.\n\nTime: 60–120 min · Who: DIY or Pro\nSafety: a safety job. Do it
+  first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Clean and check the gutters is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gutter-clean-2@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20271023
+DTEND;VALUE=DATE:20271024
+RRULE:FREQ=YEARLY
+SUMMARY:Clean and check the gutters
+DESCRIPTION:1. Scoop out debris and flush gutters and downspouts with a hos
+ e.\n2. Fix sagging sections and leaky seams\; use a ladder safely or hire 
+ out.\n\nTime: 60–120 min · Who: DIY or Pro\nSafety: a safety job. Do it
+  first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Clean and check the gutters is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:garage-door-tuneup-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270605
+DTEND;VALUE=DATE:20270606
+RRULE:FREQ=YEARLY
+SUMMARY:Tune up the garage door
+DESCRIPTION:1. Lubricate rollers\, hinges and springs\; tighten loose bolts
+ .\n2. Worn springs or cables? Call a technician\; never adjust them yourse
+ lf.\n3. Never run engines in the garage\, even with the door open.\n\nTime
+ : 20–30 min · Who: DIY\nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Tune up the garage door is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:garage-door-tuneup-2@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270904
+DTEND;VALUE=DATE:20270905
+RRULE:FREQ=YEARLY
+SUMMARY:Tune up the garage door
+DESCRIPTION:1. Lubricate rollers\, hinges and springs\; tighten loose bolts
+ .\n2. Worn springs or cables? Call a technician\; never adjust them yourse
+ lf.\n3. Never run engines in the garage\, even with the door open.\n\nTime
+ : 20–30 min · Who: DIY\nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Tune up the garage door is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:deck-structure-check-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270612
+DTEND;VALUE=DATE:20270613
+RRULE:FREQ=YEARLY
+SUMMARY:Check the deck's structure\, railings and stairs
+DESCRIPTION:1. Check the ledger\, posts and joists for rot and rusted faste
+ ners.\n2. Push on railings and walk the stairs: nothing should wobble.\n\n
+ Time: 30–45 min · Who: DIY\nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Check the deck's structure\, railings and stairs is coming up o
+ n Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fence-check-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270612
+DTEND;VALUE=DATE:20270613
+RRULE:FREQ=YEARLY
+SUMMARY:Check the fence and gates
+DESCRIPTION:1. Push on each post and look for rot\, leaning and loose board
+ s.\n2. Tighten gate hinges and check the latch catches.\n\nTime: 30–60 m
+ in · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Check the fence and gates is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fire-escape-drill-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270612
+DTEND;VALUE=DATE:20270613
+RRULE:FREQ=YEARLY
+SUMMARY:Practise your home fire escape plan
+DESCRIPTION:1. Find two ways out of every room and pick a meeting place.\n2
+ . Practise the drill with everyone in the home.\n\nTime: 20–30 min · Wh
+ o: DIY\nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Practise your home fire escape plan is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fire-escape-drill-2@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20271023
+DTEND;VALUE=DATE:20271024
+RRULE:FREQ=YEARLY
+SUMMARY:Practise your home fire escape plan
+DESCRIPTION:1. Find two ways out of every room and pick a meeting place.\n2
+ . Practise the drill with everyone in the home.\n\nTime: 20–30 min · Wh
+ o: DIY\nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Practise your home fire escape plan is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:window-tracks-weep-holes-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270612
+DTEND;VALUE=DATE:20270613
+RRULE:FREQ=YEARLY
+SUMMARY:Clean window and sliding-door tracks and weep holes
+DESCRIPTION:1. Vacuum window and sliding-door tracks.\n2. Clear the drain s
+ lots and check water drains outside.\n\nTime: 30–45 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Clean window and sliding-door tracks and weep holes is coming u
+ p on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:humid-season-humidity-check-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270620
+RRULE:FREQ=YEARLY
+SUMMARY:Keep indoor humidity in check during humid months
+DESCRIPTION:1. Check a hygrometer in the basement and a main room.\n2. Too 
+ high? Run the AC or a dehumidifier and look for musty spots.\n\nTime: 15
+ –20 min · Who: DIY\nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Keep indoor humidity in check during humid months is coming up 
+ on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:exterior-caulking-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270620
+RRULE:FREQ=YEARLY
+SUMMARY:Re-caulk gaps around windows\, doors and wall openings
+DESCRIPTION:1. Check caulk around windows\, doors\, vents and pipes.\n2. Re
+ place cracked caulk on a dry day\; leave drain holes open.\n\nTime: 45–9
+ 0 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Re-caulk gaps around windows\, doors and wall openings is comin
+ g up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:soffit-fascia-check-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270620
+RRULE:FREQ=YEARLY
+SUMMARY:Check soffits and fascia boards
+DESCRIPTION:1. Look along the roof edge for stains\, soft boards and missin
+ g soffits.\n2. Repair rot and seal holes that let animals into the attic.\
+ n\nTime: 15–20 min · Who: DIY\nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Check soffits and fascia boards is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:roof-pro-inspection-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270620
+RRULE:FREQ=YEARLY;INTERVAL=3
+SUMMARY:Have a roofer inspect the roof
+DESCRIPTION:1. Book an insured roofer for an inspection with photos.\n2. Ha
+ ve flashing and vent boots resealed as needed.\n\nTime: 15 min · Who: Pro
+ \nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Have a roofer inspect the roof is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:carpenter-ant-check-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270626
+DTEND;VALUE=DATE:20270627
+RRULE:FREQ=YEARLY
+SUMMARY:Check for carpenter ants
+DESCRIPTION:1. Watch for big black ants and fine sawdust piles indoors.\n2.
+  Trim branches touching the house and fix damp wood.\n\nTime: 15–20 min 
+ · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Check for carpenter ants is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:deck-seal-stain-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270703
+DTEND;VALUE=DATE:20270704
+RRULE:FREQ=YEARLY;INTERVAL=2
+SUMMARY:Seal or re-stain the wood deck
+DESCRIPTION:1. Sprinkle water: if it soaks in\, it's time to recoat.\n2. Cl
+ ean\, let dry fully\, then seal on a dry day.\n\nTime: 180–360 min · Wh
+ o: DIY or Pro
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Seal or re-stain the wood deck is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:trim-paint-touchup-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270703
+DTEND;VALUE=DATE:20270704
+RRULE:FREQ=YEARLY
+SUMMARY:Touch up paint on trim\, sills and door frames
+DESCRIPTION:1. Look for peeling paint on sills\, trim and frames.\n2. Scrap
+ e\, prime and repaint\; test for lead first in pre-1980 homes.\n\nTime: 60
+ –180 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Touch up paint on trim\, sills and door frames is coming up on 
+ Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:deck-clean-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270703
+DTEND;VALUE=DATE:20270704
+RRULE:FREQ=YEARLY
+SUMMARY:Clean the deck
+DESCRIPTION:1. Sweep and clear debris from between the boards.\n2. Scrub wi
+ th a cleaner made for your deck and rinse.\n\nTime: 60–120 min · Who: D
+ IY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Clean the deck is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:floor-drain-refill-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270703
+DTEND;VALUE=DATE:20270704
+RRULE:FREQ=YEARLY
+SUMMARY:Pour water into basement floor drains
+DESCRIPTION:1. Pour water into each floor drain.\n2. Lift the grate and cle
+ ar any debris.\n\nTime: 5–10 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Pour water into basement floor drains is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:floor-drain-refill-2@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20271002
+DTEND;VALUE=DATE:20271003
+RRULE:FREQ=YEARLY
+SUMMARY:Pour water into basement floor drains
+DESCRIPTION:1. Pour water into each floor drain.\n2. Lift the grate and cle
+ ar any debris.\n\nTime: 5–10 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Pour water into basement floor drains is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:drought-care-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270717
+DTEND;VALUE=DATE:20270718
+RRULE:FREQ=YEARLY
+SUMMARY:Care for the yard and foundation during drought
+DESCRIPTION:1. Follow watering rules\; water deeply\, early\, less often.\n
+ 2. Watch for soil pulling away from the foundation.\n\nTime: 15–20 min 
+ · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Care for the yard and foundation during drought is coming up on
+  Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:attic-inspect-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270807
+DTEND;VALUE=DATE:20270808
+RRULE:FREQ=YEARLY
+SUMMARY:Inspect the attic
+DESCRIPTION:1. Look for stains\, mould\, daylight and pests with a flashlig
+ ht.\n2. Check insulation is even and soffit vents aren't blocked.\n\nTime:
+  20–30 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Inspect the attic is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:driveway-walkway-check-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270814
+DTEND;VALUE=DATE:20270815
+RRULE:FREQ=YEARLY
+SUMMARY:Check the driveway and walkways
+DESCRIPTION:1. Look for cracks\, heaved slabs and trip hazards.\n2. Fill sm
+ all cracks before winter.\n\nTime: 20–60 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Check the driveway and walkways is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pipe-insulate-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270814
+DTEND;VALUE=DATE:20270815
+RRULE:FREQ=YEARLY
+SUMMARY:Insulate pipes in cold spots
+DESCRIPTION:1. Find exposed pipes in cold spots like the garage or crawl sp
+ ace.\n2. Fit foam pipe insulation and seal nearby drafts.\n\nTime: 30–90
+  min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Insulate pipes in cold spots is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rodent-proofing-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270814
+DTEND;VALUE=DATE:20270815
+RRULE:FREQ=YEARLY
+SUMMARY:Seal gaps to keep mice and rats out
+DESCRIPTION:1. Seal gaps around pipes\, vents and doors with steel wool and
+  caulk.\n2. Found droppings? Wet them with disinfectant before cleaning up
+ .\n\nTime: 30–60 min · Who: DIY\nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Seal gaps to keep mice and rats out is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:exterior-vent-hoods-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270814
+DTEND;VALUE=DATE:20270815
+RRULE:FREQ=YEARLY
+SUMMARY:Check outside vent hoods and wall openings
+DESCRIPTION:1. Check each outside vent flap opens with the fan and closes a
+ fter.\n2. Clear nests and seal gaps around the hood.\n\nTime: 15–20 min 
+ · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Check outside vent hoods and wall openings is coming up on Satu
+ rday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fuel-furnace-service-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270821
+DTEND;VALUE=DATE:20270822
+RRULE:FREQ=YEARLY
+SUMMARY:Book a yearly furnace service
+DESCRIPTION:1. Book a qualified heating tech before the fall rush.\n2. Ask 
+ for a combustion and safety check\, and log the visit.\n\nTime: 10 min · 
+ Who: Pro\nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Book a yearly furnace service is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:wh-gas-vent-check-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270821
+DTEND;VALUE=DATE:20270822
+RRULE:FREQ=YEARLY
+SUMMARY:Check the gas water heater's vent
+DESCRIPTION:1. Check the vent pipe is connected at every joint.\n2. Rust\, 
+ soot or scorch marks? Call a gas technician.\n\nTime: 10 min · Who: DIY\n
+ Safety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Check the gas water heater's vent is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:door-weatherstripping-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270821
+DTEND;VALUE=DATE:20270822
+RRULE:FREQ=YEARLY
+SUMMARY:Check door weatherstripping and sweeps
+DESCRIPTION:1. Close each door on a strip of paper: if it slides out\, repl
+ ace the seal.\n2. Replace worn door sweeps\; check the garage door to the 
+ house self-closes.\n\nTime: 20–45 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Check door weatherstripping and sweeps is coming up on Saturday
+ .
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:window-check-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270821
+DTEND;VALUE=DATE:20270822
+RRULE:FREQ=YEARLY
+SUMMARY:Check every window opens\, closes and seals
+DESCRIPTION:1. Open\, close and lock every window\; lubricate stiff ones.\n
+ 2. Look for fogged panes\, cracked glass and rotten sills.\n\nTime: 30–4
+ 5 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Check every window opens\, closes and seals is coming up on Sat
+ urday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:winter-supplies-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270828
+DTEND;VALUE=DATE:20270829
+RRULE:FREQ=YEARLY
+SUMMARY:Stock winter supplies
+DESCRIPTION:1. Get concrete-safe de-icer and check your shovels.\n2. Stock 
+ spare furnace filters and flashlight batteries.\n\nTime: 20–30 min · Wh
+ o: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Stock winter supplies is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:outdoor-furniture-store-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270828
+DTEND;VALUE=DATE:20270829
+RRULE:FREQ=YEARLY
+SUMMARY:Store outdoor furniture and cushions
+DESCRIPTION:1. Dry cushions fully and store them indoors.\n2. Stack furnitu
+ re under cover with breathable covers.\n\nTime: 30–60 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Store outdoor furniture and cushions is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:outdoor-tap-winterize-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270904
+DTEND;VALUE=DATE:20270905
+RRULE:FREQ=YEARLY
+SUMMARY:Shut off and drain outdoor taps
+DESCRIPTION:1. Disconnect hoses and close each tap's indoor shut-off.\n2. O
+ pen the outdoor tap so the line drains.\n\nTime: 15–20 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Shut off and drain outdoor taps is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:heating-clearance-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270904
+DTEND;VALUE=DATE:20270905
+RRULE:FREQ=YEARLY
+SUMMARY:Clear space around the furnace or boiler
+DESCRIPTION:1. Move anything that can burn away from the furnace.\n2. Keep 
+ paint\, fuel and solvents out of the furnace room.\n\nTime: 15–30 min ·
+  Who: DIY\nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Clear space around the furnace or boiler is coming up on Saturd
+ ay.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:thermostat-check-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270911
+DTEND;VALUE=DATE:20270912
+RRULE:FREQ=YEARLY
+SUMMARY:Check the thermostat before heating season
+DESCRIPTION:1. Replace thermostat batteries if it has them.\n2. Update the 
+ schedule and confirm the heat starts.\n\nTime: 10 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Check the thermostat before heating season is coming up on Satu
+ rday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ac-fall-shutdown-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270918
+DTEND;VALUE=DATE:20270919
+RRULE:FREQ=YEARLY
+SUMMARY:Put the central AC away for winter
+DESCRIPTION:1. Clear leaves from around the outdoor unit.\n2. Cover the top
+  only\, never the whole unit.\n\nTime: 15 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Put the central AC away for winter is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:heating-vents-clear-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270925
+DTEND;VALUE=DATE:20270926
+RRULE:FREQ=YEARLY
+SUMMARY:Keep outside furnace and boiler vents clear
+DESCRIPTION:1. Find the furnace vent pipes outside.\n2. Brush them clear of
+  snow\, ice and leaves.\n\nTime: 5–10 min · Who: DIY\nSafety: a safety 
+ job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Keep outside furnace and boiler vents clear is coming up on Sat
+ urday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fall-leaf-cleanup-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20271023
+DTEND;VALUE=DATE:20271024
+RRULE:FREQ=YEARLY
+SUMMARY:Clear fallen leaves from the yard and drains
+DESCRIPTION:1. Rake or mulch-mow the leaves.\n2. Clear them from street dra
+ ins\, window wells and the house walls.\n\nTime: 60–180 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Clear fallen leaves from the yard and drains is coming up on Sa
+ turday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:wh-anode-check-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20271113
+DTEND;VALUE=DATE:20271114
+RRULE:FREQ=DAILY;INTERVAL=1095
+SUMMARY:Check the water heater's anode rod
+DESCRIPTION:1. With the heater off\, unscrew the anode from the top of the 
+ tank.\n2. Replace it if it's down to the core wire.\n\nTime: 45–60 min 
+ · Who: DIY or Pro
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Check the water heater's anode rod is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:shutoffs-test-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20271120
+DTEND;VALUE=DATE:20271121
+RRULE:FREQ=DAILY;INTERVAL=365
+SUMMARY:Test the main and fixture water shut-offs
+DESCRIPTION:1. Turn the main shut-off and each fixture valve off and on.\n2
+ . Get stiff or leaky valves replaced.\n\nTime: 15–30 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Test the main and fixture water shut-offs is coming up on Satur
+ day.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:winter-humidity-check-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20271120
+DTEND;VALUE=DATE:20271121
+RRULE:FREQ=YEARLY
+SUMMARY:Check for window condensation in winter
+DESCRIPTION:1. Check window bottoms on a cold morning.\n2. Wet or frosty? R
+ un fans longer and lower the humidifier.\n\nTime: 5 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Check for window condensation in winter is coming up on Saturda
+ y.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:water-meter-leak-test-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20271120
+DTEND;VALUE=DATE:20271121
+RRULE:FREQ=DAILY;INTERVAL=365
+SUMMARY:Do a water meter leak test
+DESCRIPTION:1. Turn everything off and note the meter reading.\n2. Check ag
+ ain in an hour: any change means a leak.\n\nTime: 10–70 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Do a water meter leak test is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:extinguisher-check-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20271127
+DTEND;VALUE=DATE:20271128
+RRULE:FREQ=DAILY;INTERVAL=365
+SUMMARY:Check your fire extinguishers
+DESCRIPTION:1. Check the gauge is in the green and the pin is in place.\n2.
+  Keep one in the kitchen and on each level.\n\nTime: 10 min · Who: DIY\nS
+ afety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Check your fire extinguishers is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:alarm-batteries-dates-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20271211
+DTEND;VALUE=DATE:20271212
+RRULE:FREQ=DAILY;INTERVAL=365
+SUMMARY:Replace alarm batteries and check expiry dates
+DESCRIPTION:1. Replace alarm batteries and test each alarm.\n2. Replace smo
+ ke alarms 10+ years old and CO alarms past their end-of-life date.\n\nTime
+ : 20–30 min · Who: DIY\nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Replace alarm batteries and check expiry dates is coming up on 
+ Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:wh-tank-flush-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20271211
+DTEND;VALUE=DATE:20271212
+RRULE:FREQ=DAILY;INTERVAL=365
+SUMMARY:Flush the water heater tank
+DESCRIPTION:1. Turn the heater off\, then drain through a hose until the wa
+ ter runs clear.\n2. Refill completely before turning it back on.\n\nTime: 
+ 45–60 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Flush the water heater tank is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:appliance-supply-lines-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20271218
+DTEND;VALUE=DATE:20271219
+RRULE:FREQ=DAILY;INTERVAL=365
+SUMMARY:Check washer\, fridge and dishwasher water lines
+DESCRIPTION:1. Look for bulges\, cracks or drips on washer\, fridge and dis
+ hwasher lines.\n2. Swap rubber washer hoses for braided ones.\n\nTime: 15
+ –20 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Check washer\, fridge and dishwasher water lines is coming up o
+ n Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:door-hardware-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20271218
+DTEND;VALUE=DATE:20271219
+RRULE:FREQ=DAILY;INTERVAL=365
+SUMMARY:Tune up exterior door locks and hinges
+DESCRIPTION:1. Lubricate hinges and locks\; tighten loose screws.\n2. Check
+  deadbolts lock fully.\n\nTime: 20–30 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Tune up exterior door locks and hinges is coming up on Saturday
+ .
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-leak-check-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271226
+RRULE:FREQ=DAILY;INTERVAL=365
+SUMMARY:Check for leaks at sinks and toilets
+DESCRIPTION:1. Look under sinks for drips and stains.\n2. Dye-test each toi
+ let tank for a leaky flapper.\n\nTime: 20–30 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Check for leaks at sinks and toilets is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:basement-egress-check-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20280108
+DTEND;VALUE=DATE:20280109
+RRULE:FREQ=DAILY;INTERVAL=365
+SUMMARY:Check basement bedroom windows open for escape
+DESCRIPTION:1. Open each basement bedroom window fully\, without tools.\n2.
+  Keep the window well clear and add it to your escape plan.\n\nTime: 10–
+ 15 min · Who: DIY\nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Check basement bedroom windows open for escape is coming up on 
+ Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fridge-care-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20280108
+DTEND;VALUE=DATE:20280109
+RRULE:FREQ=DAILY;INTERVAL=365
+SUMMARY:Clean the fridge coils and check the door seals
+DESCRIPTION:1. Unplug and vacuum the coils behind the bottom grille.\n2. Cl
+ ose the door on paper to test the seal\; replace the water filter if due.\
+ n\nTime: 20–30 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Clean the fridge coils and check the door seals is coming up on
+  Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dryer-vent-clean-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20280115
+DTEND;VALUE=DATE:20280116
+RRULE:FREQ=DAILY;INTERVAL=365
+SUMMARY:Clean the dryer vent
+DESCRIPTION:1. Unplug the dryer and brush out the duct and vent.\n2. Check 
+ the outside flap opens and closes freely.\n\nTime: 30–45 min · Who: DIY
+  or Pro\nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Clean the dryer vent is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:registers-returns-clear-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20280115
+DTEND;VALUE=DATE:20280116
+RRULE:FREQ=DAILY;INTERVAL=365
+SUMMARY:Vacuum vents and keep return grilles clear
+DESCRIPTION:1. Vacuum vents and return grilles.\n2. Move rugs and furniture
+  that cover them.\n\nTime: 20–30 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Vacuum vents and keep return grilles clear is coming up on Satu
+ rday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:range-hood-filter-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20280122
+DTEND;VALUE=DATE:20280123
+RRULE:FREQ=DAILY;INTERVAL=365
+SUMMARY:Clean the range hood filter
+DESCRIPTION:1. Pop out the metal grease filter.\n2. Soak in hot soapy water
+  or run through the dishwasher.\n\nTime: 15–20 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Clean the range hood filter is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:electrical-panel-check-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20280212
+DTEND;VALUE=DATE:20280213
+RRULE:FREQ=DAILY;INTERVAL=365
+SUMMARY:Check the electrical panel and warning signs
+DESCRIPTION:1. Look at the panel for rust\, scorch marks or burning smells.
+ \n2. Warm outlets\, flickering or repeated trips? Call an electrician.\n\n
+ Time: 15–20 min · Who: DIY\nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Check the electrical panel and warning signs is coming up on Sa
+ turday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:oven-range-check-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20280212
+DTEND;VALUE=DATE:20280213
+RRULE:FREQ=DAILY;INTERVAL=365
+SUMMARY:Clean the oven and check the stove
+DESCRIPTION:1. Clean the oven\, ventilating well during self-clean.\n2. Yel
+ low flames? Call a gas technician. Smell gas? Get out and call from outsid
+ e.\n\nTime: 30–60 min · Who: DIY\nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Clean the oven and check the stove is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:wh-relief-valve-test-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20280219
+DTEND;VALUE=DATE:20280220
+RRULE:FREQ=DAILY;INTERVAL=365
+SUMMARY:Test the water heater's relief valve
+DESCRIPTION:1. Put a bucket under the pipe and lift the relief valve lever 
+ briefly.\n2. No flow\, or dripping after? Call a plumber.\n\nTime: 5–10 
+ min · Who: DIY\nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Test the water heater's relief valve is coming up on Saturday.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:wet-area-caulking-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20280226
+DTEND;VALUE=DATE:20280227
+RRULE:FREQ=DAILY;INTERVAL=365
+SUMMARY:Check bathroom and kitchen caulking
+DESCRIPTION:1. Look for cracked or mouldy caulk at tubs\, showers and sinks
+ .\n2. Cut out bad spots and re-caulk.\n\nTime: 20–60 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Check bathroom and kitchen caulking is coming up on Saturday.
+END:VALARM
+END:VEVENT
+END:VCALENDAR
