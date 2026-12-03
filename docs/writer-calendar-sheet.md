@@ -19,7 +19,7 @@ This is the plan for the calendar writer and the Sheet writer. It was written on
   - "Time: 30–60 min · Who: DIY";
   - "Safety: a safety job. Do it first." for safety tasks;
   - "Watch how: <link>" once `task_url` exists. Today it's null everywhere, so the line is left out.
-- **Reminder:** one alarm per event, at 9 am three days before (`TRIGGER:-P2DT15H` on an all-day event). The text is "<task> is coming up on Saturday."
+- **Reminder:** one alarm per event, at 9 am three days before (`TRIGGER:-P2DT15H` on an all-day event). The text is "<task> is coming up in 3 days." It doesn't name a weekday, because repeats drift off Saturday (see Saturdays below).
 
 ### Repeat rules
 
@@ -117,10 +117,14 @@ Buyers only ever get a "make a copy" link. Nothing is shared to their email.
 3. The file is set to "anyone with the link can view", and the buyer gets `https://docs.google.com/spreadsheets/d/<id>/copy`. Opening it shows Google's "Make a copy" page, and the copy belongs to the buyer.
 4. A daily job deletes our file after 30 days. The buyer's copy is theirs and stays.
 
-What option A depends on:
-- **Sign-in:** an OAuth client on Dapo's account, with only the `drive.file` scope (files the app made). Google classes it as a non-sensitive scope, so the app doesn't need Google's paid security review.
-- **Refresh tokens:** an OAuth app left in Google's "Testing" status has its refresh tokens expire after 7 days. The app has to be switched to "In production" before launch. With only non-sensitive scopes, that is a settings change, not a review.
-- **Service accounts:** a service account has no Drive storage of its own without a Shared Drive, and Shared Drives need paid Workspace. So we use Dapo's own account, not a service account.
+What option A depends on (checked against Google's pages on 2026-12-02; anything not settled there is marked "to confirm at setup"):
+- **Sign-in:** an OAuth client on Dapo's account, asking only for the `drive.file` scope, which covers files the app made.
+  - [Google's Drive scopes page](https://developers.google.com/workspace/drive/api/guides/api-specific-auth) lists `drive.file` as non-sensitive.
+  - [The OAuth verification help](https://support.google.com/cloud/answer/9110914?hl=en) says an app that uses only non-sensitive scopes doesn't have to complete app verification. Branding verification is lighter and only needed to show our name and logo on the consent screen.
+  - There is no paid security assessment.
+  - **To confirm at setup:** whether the Sheets API `batchUpdate` (the protection fix-up) works on these files under `drive.file` alone, without the sensitive `spreadsheets` scope. Google says `drive.file` covers files the app created, but I haven't tried it with our own client.
+- **Refresh tokens:** [Google's OAuth docs](https://developers.google.com/identity/protocols/oauth2) say an external app in "Testing" status gets refresh tokens that expire in 7 days. So the app must be switched to "In production" before launch. With only non-sensitive scopes, that's a settings change.
+- **Service accounts:** [Google's Drive API docs](https://developers.google.com/workspace/drive/api/guides/about-shareddrives) say service accounts have no storage quota and must upload into a shared drive. Shared drives come with Google Workspace (paid), and a personal Gmail account can't create them (**to confirm at setup**). So we use Dapo's own account through OAuth.
 - **Privacy:** while it exists, our file has the buyer's first name and city, readable by anyone who has the link. The link is long and random, and the file is deleted after 30 days.
 
 **Option B (fallback, no server work): the buyer imports the .xlsx.** The buyer gets the Excel file and opens it from their own Google Drive (Drive > New > File upload, then Open with Google Sheets). It costs nothing and our Drive is never involved. The cost is lost polish: whatever conversion drops (below) stays lost, and it's three steps for the buyer instead of one click.

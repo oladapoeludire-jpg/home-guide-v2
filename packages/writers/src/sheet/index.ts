@@ -105,7 +105,7 @@ const dv = (ws: ExcelJS.Worksheet) => (ws as unknown as { dataValidations: { add
 const unlock = (c: ExcelJS.Cell) => { c.protection = { locked: false }; };
 const box = (c: ExcelJS.Cell) => { c.border = { top: { style: 'thin' }, left: { style: 'thin' }, bottom: { style: 'thin' }, right: { style: 'thin' } }; unlock(c); };
 const fill = (hex: string) => ({ fill: { type: 'pattern' as const, pattern: 'solid' as const, bgColor: { argb: `FF${hex}` } }, font: { color: { argb: DARK } } });
-const rule = (expr: string, hex: string) => ({ type: 'expression' as const, formulae: [expr], style: fill(hex), priority: 1 });
+const rule = (expr: string, hex: string, priority: number) => ({ type: 'expression' as const, formulae: [expr], style: fill(hex), priority });
 
 // ---------- Start here ----------
 function startHere(ws: ExcelJS.Worksheet, plan: Plan) {
@@ -188,7 +188,7 @@ function myTasks(ws: ExcelJS.Worksheet, plan: Plan, today: string) {
   });
   ws.addConditionalFormatting({
     ref: `G2:G${last}`,
-    rules: [rule('$G2="Overdue"', FILLS.red), rule('$G2="Due soon"', FILLS.yellow), rule('OR($G2="Done",$G2="Up to date")', FILLS.green)],
+    rules: [rule('$G2="Overdue"', FILLS.red, 1), rule('$G2="Due soon"', FILLS.yellow, 2), rule('OR($G2="Done",$G2="Up to date")', FILLS.green, 3)],
   });
   ws.autoFilter = `A1:I${last}`;
   for (let c = col('J'); c <= col('AB'); c++) ws.getColumn(c).hidden = true;
@@ -217,7 +217,7 @@ function myHome(ws: ExcelJS.Worksheet, plan: Plan, today: string): number {
   const last = plan.systems.length + 1;
   ws.addConditionalFormatting({
     ref: `F2:F${last}`,
-    rules: [rule('$F2="Plan to replace"', FILLS.red), rule('$F2="Watch"', FILLS.yellow), rule('$F2="OK"', FILLS.green)],
+    rules: [rule('$F2="Plan to replace"', FILLS.red, 1), rule('$F2="Watch"', FILLS.yellow, 2), rule('$F2="OK"', FILLS.green, 3)],
   });
   ws.autoFilter = `A1:H${Math.max(last, 2)}`;
   for (let c = col('I'); c <= col('M'); c++) ws.getColumn(c).hidden = true;
@@ -262,7 +262,7 @@ function emergency(ws: ExcelJS.Worksheet, plan: Plan) {
     });
   }
   ws.views = [{ state: 'frozen', ySplit: 1, showGridLines: false }];
-  ws.pageSetup = { orientation: 'portrait', fitToPage: true, fitToWidth: 1, fitToHeight: 1, printArea: `A1:D${r}`, showGridLines: false };
+  ws.pageSetup = { orientation: 'portrait', fitToPage: true, fitToWidth: 1, fitToHeight: 1, printArea: `A$1:D$${r}`, showGridLines: false };
 }
 
 // ---------- Service log ----------

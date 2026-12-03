@@ -148,6 +148,8 @@ test('status colours: conditional formatting on the status text with the spec\'s
   const styles = part(buf, 'xl/styles.xml');
   const dxfs = [...(/<dxfs[^>]*>(.*)<\/dxfs>/s.exec(styles)![1]).matchAll(/<dxf>(.*?)<\/dxf>/gs)].map((m) => m[1]);
   const fillOf = (id: number) => /bgColor rgb="FF([0-9A-F]{6})"/.exec(dxfs[id])![1];
+  const prios = (xml: string) => [...xml.matchAll(/<cfRule [^>]*priority="(\d+)"/g)].map((m) => Number(m[1]));
+  assert.deepEqual(prios(part(buf, 'xl/worksheets/sheet2.xml')), [1, 2, 3]);
   const rules = (xml: string) => [...xml.matchAll(/<cfRule type="expression" dxfId="(\d+)"[^>]*><formula>(.*?)<\/formula>/g)].map((m) => [m[2].replaceAll('&quot;', '"'), fillOf(Number(m[1]))]);
   assert.deepEqual(rules(part(buf, 'xl/worksheets/sheet2.xml')), [['$G2="Overdue"', FILLS.red], ['$G2="Due soon"', FILLS.yellow], ['OR($G2="Done",$G2="Up to date")', FILLS.green]]);
   assert.deepEqual(rules(part(buf, 'xl/worksheets/sheet3.xml')), [['$F2="Plan to replace"', FILLS.red], ['$F2="Watch"', FILLS.yellow], ['$F2="OK"', FILLS.green]]);
@@ -174,7 +176,7 @@ test('My home, Emergency, Service log, Contractors and Start here are filled fro
     assert.match(xml, /<pageSetup[^>]*orientation="portrait"/);
     assert.match(xml, /fitToHeight="1"/);
     assert.match(xml, /showGridLines="0"/);
-    assert.match(part(buf, 'xl/workbook.xml'), /_xlnm\.Print_Area" localSheetId="3"/);
+    assert.match(part(buf, 'xl/workbook.xml'), /_xlnm\.Print_Area" localSheetId="3">&apos;Emergency&apos;!\$A\$1:\$D\$\d+</);
     const sl = wb.getWorksheet('Service log')!;
     assert.equal(sl.getCell('E1').value, p.units.currency_label);
     assert.equal(sl.getCell('E51').numFmt, '$#,##0.00');

@@ -44,6 +44,7 @@ test('parses cleanly for every test home, one event per plan date plus catch-ups
       const alarm = ev.component.getFirstSubcomponent('valarm');
       assert.ok(alarm, `${home} ${ev.summary}: reminder`);
       assert.equal(alarm.getFirstPropertyValue('trigger')!.toString(), '-P2DT15H');
+      assert.equal(alarm.getFirstPropertyValue('description'), `${ev.summary} is coming up in 3 days.`);
     }
     assert.equal(new Set(events.map((e) => e.uid)).size, events.length, `${home}: unique UIDs`);
   }

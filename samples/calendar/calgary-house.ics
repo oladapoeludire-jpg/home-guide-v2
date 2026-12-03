@@ -17,8 +17,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Check the furnace or air handler filter is coming up on Saturda
- y.
+DESCRIPTION:Check the furnace or air handler filter is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -34,8 +33,8 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Make sure you have enough smoke and CO alarms is coming up on S
- aturday.
+DESCRIPTION:Make sure you have enough smoke and CO alarms is coming up in 3
+  days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -52,7 +51,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Test smoke and CO alarms is coming up on Saturday.
+DESCRIPTION:Test smoke and CO alarms is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -69,8 +68,8 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Test the garage door's auto-reverse and sensors is coming up on
-  Saturday.
+DESCRIPTION:Test the garage door's auto-reverse and sensors is coming up in
+  3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -87,7 +86,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Test your home for radon is coming up on Saturday.
+DESCRIPTION:Test your home for radon is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -103,8 +102,8 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Test for lead paint before scraping or sanding is coming up on 
- Saturday.
+DESCRIPTION:Test for lead paint before scraping or sanding is coming up in 
+ 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -120,8 +119,8 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Compare attic insulation to recommended levels is coming up on 
- Saturday.
+DESCRIPTION:Compare attic insulation to recommended levels is coming up in 
+ 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -137,8 +136,8 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Find out what your water pipes are made of is coming up on Satu
- rday.
+DESCRIPTION:Find out what your water pipes are made of is coming up in 3 da
+ ys.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -156,7 +155,7 @@ BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
 DESCRIPTION:Clear the area closest to your home before wildfire season is c
- oming up on Saturday.
+ oming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -173,8 +172,8 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Flood-proof the basement before the wet season is coming up on 
- Saturday.
+DESCRIPTION:Flood-proof the basement before the wet season is coming up in 
+ 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -191,7 +190,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Test the sump pump is coming up on Saturday.
+DESCRIPTION:Test the sump pump is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -208,7 +207,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Test the sump pump is coming up on Saturday.
+DESCRIPTION:Test the sump pump is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -226,7 +225,7 @@ BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
 DESCRIPTION:Make sure downspouts drain away from the foundation is coming u
- p on Saturday.
+ p in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -243,7 +242,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Get ready for the spring melt is coming up on Saturday.
+DESCRIPTION:Get ready for the spring melt is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -260,7 +259,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Get ready for hail season is coming up on Saturday.
+DESCRIPTION:Get ready for hail season is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -278,8 +277,8 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Check the basement for moisture and mould is coming up on Satur
- day.
+DESCRIPTION:Check the basement for moisture and mould is coming up in 3 day
+ s.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -295,8 +294,8 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Clean the dishwasher filter and spray arms is coming up on Satu
- rday.
+DESCRIPTION:Clean the dishwasher filter and spray arms is coming up in 3 da
+ ys.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -312,8 +311,8 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Clean the dishwasher filter and spray arms is coming up on Satu
- rday.
+DESCRIPTION:Clean the dishwasher filter and spray arms is coming up in 3 da
+ ys.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -330,8 +329,8 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Check the ground slopes away from the house is coming up on Sat
- urday.
+DESCRIPTION:Check the ground slopes away from the house is coming up in 3 d
+ ays.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -348,8 +347,8 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Check the foundation for cracks and settling is coming up on Sa
- turday.
+DESCRIPTION:Check the foundation for cracks and settling is coming up in 3 
+ days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -366,8 +365,8 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Pick and practise your tornado shelter spot is coming up on Sat
- urday.
+DESCRIPTION:Pick and practise your tornado shelter spot is coming up in 3 d
+ ays.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -384,7 +383,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Service the mower and yard equipment is coming up on Saturday.
+DESCRIPTION:Service the mower and yard equipment is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -401,7 +400,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Service the mower and yard equipment is coming up on Saturday.
+DESCRIPTION:Service the mower and yard equipment is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -418,7 +417,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Inspect the roof from the ground is coming up on Saturday.
+DESCRIPTION:Inspect the roof from the ground is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -435,7 +434,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Test GFCI outlets and breakers is coming up on Saturday.
+DESCRIPTION:Test GFCI outlets and breakers is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -452,7 +451,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Test GFCI outlets and breakers is coming up on Saturday.
+DESCRIPTION:Test GFCI outlets and breakers is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -468,8 +467,8 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Rinse salt off the garage floor and fill cracks is coming up on
-  Saturday.
+DESCRIPTION:Rinse salt off the garage floor and fill cracks is coming up in
+  3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -486,7 +485,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Do a spring yard cleanup is coming up on Saturday.
+DESCRIPTION:Do a spring yard cleanup is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -503,7 +502,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Get ready for extreme heat is coming up on Saturday.
+DESCRIPTION:Get ready for extreme heat is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -520,7 +519,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Get the central AC ready for summer is coming up on Saturday.
+DESCRIPTION:Get the central AC ready for summer is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -537,7 +536,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Flush the condensate drain line is coming up on Saturday.
+DESCRIPTION:Flush the condensate drain line is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -553,8 +552,8 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Turn outdoor taps back on and check for leaks is coming up on S
- aturday.
+DESCRIPTION:Turn outdoor taps back on and check for leaks is coming up in 3
+  days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -572,7 +571,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Clean and check the gutters is coming up on Saturday.
+DESCRIPTION:Clean and check the gutters is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -590,7 +589,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Clean and check the gutters is coming up on Saturday.
+DESCRIPTION:Clean and check the gutters is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -608,7 +607,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Tune up the garage door is coming up on Saturday.
+DESCRIPTION:Tune up the garage door is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -626,7 +625,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Tune up the garage door is coming up on Saturday.
+DESCRIPTION:Tune up the garage door is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -643,8 +642,8 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Check the deck's structure\, railings and stairs is coming up o
- n Saturday.
+DESCRIPTION:Check the deck's structure\, railings and stairs is coming up i
+ n 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -661,7 +660,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Check the fence and gates is coming up on Saturday.
+DESCRIPTION:Check the fence and gates is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -678,7 +677,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Practise your home fire escape plan is coming up on Saturday.
+DESCRIPTION:Practise your home fire escape plan is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -695,7 +694,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Practise your home fire escape plan is coming up on Saturday.
+DESCRIPTION:Practise your home fire escape plan is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -712,7 +711,7 @@ BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
 DESCRIPTION:Clean window and sliding-door tracks and weep holes is coming u
- p on Saturday.
+ p in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -730,7 +729,7 @@ BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
 DESCRIPTION:Keep indoor humidity in check during humid months is coming up 
- on Saturday.
+ in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -748,7 +747,7 @@ BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
 DESCRIPTION:Re-caulk gaps around windows\, doors and wall openings is comin
- g up on Saturday.
+ g up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -765,7 +764,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Check soffits and fascia boards is coming up on Saturday.
+DESCRIPTION:Check soffits and fascia boards is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -782,7 +781,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Have a roofer inspect the roof is coming up on Saturday.
+DESCRIPTION:Have a roofer inspect the roof is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -799,7 +798,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Check for carpenter ants is coming up on Saturday.
+DESCRIPTION:Check for carpenter ants is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -816,7 +815,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Seal or re-stain the wood deck is coming up on Saturday.
+DESCRIPTION:Seal or re-stain the wood deck is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -833,8 +832,8 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Touch up paint on trim\, sills and door frames is coming up on 
- Saturday.
+DESCRIPTION:Touch up paint on trim\, sills and door frames is coming up in 
+ 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -851,7 +850,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Clean the deck is coming up on Saturday.
+DESCRIPTION:Clean the deck is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -867,7 +866,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Pour water into basement floor drains is coming up on Saturday.
+DESCRIPTION:Pour water into basement floor drains is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -883,7 +882,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Pour water into basement floor drains is coming up on Saturday.
+DESCRIPTION:Pour water into basement floor drains is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -900,8 +899,8 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Care for the yard and foundation during drought is coming up on
-  Saturday.
+DESCRIPTION:Care for the yard and foundation during drought is coming up in
+  3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -918,7 +917,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Inspect the attic is coming up on Saturday.
+DESCRIPTION:Inspect the attic is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -934,7 +933,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Check the driveway and walkways is coming up on Saturday.
+DESCRIPTION:Check the driveway and walkways is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -951,7 +950,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Insulate pipes in cold spots is coming up on Saturday.
+DESCRIPTION:Insulate pipes in cold spots is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -968,7 +967,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Seal gaps to keep mice and rats out is coming up on Saturday.
+DESCRIPTION:Seal gaps to keep mice and rats out is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -985,8 +984,8 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Check outside vent hoods and wall openings is coming up on Satu
- rday.
+DESCRIPTION:Check outside vent hoods and wall openings is coming up in 3 da
+ ys.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1003,7 +1002,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Book a yearly furnace service is coming up on Saturday.
+DESCRIPTION:Book a yearly furnace service is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1020,7 +1019,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Check the gas water heater's vent is coming up on Saturday.
+DESCRIPTION:Check the gas water heater's vent is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1037,8 +1036,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Check door weatherstripping and sweeps is coming up on Saturday
- .
+DESCRIPTION:Check door weatherstripping and sweeps is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1055,8 +1053,8 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Check every window opens\, closes and seals is coming up on Sat
- urday.
+DESCRIPTION:Check every window opens\, closes and seals is coming up in 3 d
+ ays.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1073,7 +1071,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Stock winter supplies is coming up on Saturday.
+DESCRIPTION:Stock winter supplies is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1089,7 +1087,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Store outdoor furniture and cushions is coming up on Saturday.
+DESCRIPTION:Store outdoor furniture and cushions is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1105,7 +1103,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Shut off and drain outdoor taps is coming up on Saturday.
+DESCRIPTION:Shut off and drain outdoor taps is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1122,8 +1120,8 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Clear space around the furnace or boiler is coming up on Saturd
- ay.
+DESCRIPTION:Clear space around the furnace or boiler is coming up in 3 days
+ .
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1139,8 +1137,8 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Check the thermostat before heating season is coming up on Satu
- rday.
+DESCRIPTION:Check the thermostat before heating season is coming up in 3 da
+ ys.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1156,7 +1154,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Put the central AC away for winter is coming up on Saturday.
+DESCRIPTION:Put the central AC away for winter is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1173,8 +1171,8 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Keep outside furnace and boiler vents clear is coming up on Sat
- urday.
+DESCRIPTION:Keep outside furnace and boiler vents clear is coming up in 3 d
+ ays.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1190,8 +1188,8 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Clear fallen leaves from the yard and drains is coming up on Sa
- turday.
+DESCRIPTION:Clear fallen leaves from the yard and drains is coming up in 3 
+ days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1208,7 +1206,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Check the water heater's anode rod is coming up on Saturday.
+DESCRIPTION:Check the water heater's anode rod is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1224,8 +1222,8 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Test the main and fixture water shut-offs is coming up on Satur
- day.
+DESCRIPTION:Test the main and fixture water shut-offs is coming up in 3 day
+ s.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1241,8 +1239,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Check for window condensation in winter is coming up on Saturda
- y.
+DESCRIPTION:Check for window condensation in winter is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1258,7 +1255,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Do a water meter leak test is coming up on Saturday.
+DESCRIPTION:Do a water meter leak test is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1275,7 +1272,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Check your fire extinguishers is coming up on Saturday.
+DESCRIPTION:Check your fire extinguishers is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1292,8 +1289,8 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Replace alarm batteries and check expiry dates is coming up on 
- Saturday.
+DESCRIPTION:Replace alarm batteries and check expiry dates is coming up in 
+ 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1310,7 +1307,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Flush the water heater tank is coming up on Saturday.
+DESCRIPTION:Flush the water heater tank is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1327,8 +1324,8 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Check washer\, fridge and dishwasher water lines is coming up o
- n Saturday.
+DESCRIPTION:Check washer\, fridge and dishwasher water lines is coming up i
+ n 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1344,8 +1341,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Tune up exterior door locks and hinges is coming up on Saturday
- .
+DESCRIPTION:Tune up exterior door locks and hinges is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1361,7 +1357,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Check for leaks at sinks and toilets is coming up on Saturday.
+DESCRIPTION:Check for leaks at sinks and toilets is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1378,8 +1374,8 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Check basement bedroom windows open for escape is coming up on 
- Saturday.
+DESCRIPTION:Check basement bedroom windows open for escape is coming up in 
+ 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1396,8 +1392,8 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Clean the fridge coils and check the door seals is coming up on
-  Saturday.
+DESCRIPTION:Clean the fridge coils and check the door seals is coming up in
+  3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1414,7 +1410,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Clean the dryer vent is coming up on Saturday.
+DESCRIPTION:Clean the dryer vent is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1430,8 +1426,8 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Vacuum vents and keep return grilles clear is coming up on Satu
- rday.
+DESCRIPTION:Vacuum vents and keep return grilles clear is coming up in 3 da
+ ys.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1447,7 +1443,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Clean the range hood filter is coming up on Saturday.
+DESCRIPTION:Clean the range hood filter is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1464,8 +1460,8 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Check the electrical panel and warning signs is coming up on Sa
- turday.
+DESCRIPTION:Check the electrical panel and warning signs is coming up in 3 
+ days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1482,7 +1478,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Clean the oven and check the stove is coming up on Saturday.
+DESCRIPTION:Clean the oven and check the stove is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1499,7 +1495,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Test the water heater's relief valve is coming up on Saturday.
+DESCRIPTION:Test the water heater's relief valve is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1515,7 +1511,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Check bathroom and kitchen caulking is coming up on Saturday.
+DESCRIPTION:Check bathroom and kitchen caulking is coming up in 3 days.
 END:VALARM
 END:VEVENT
 END:VCALENDAR

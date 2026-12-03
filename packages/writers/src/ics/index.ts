@@ -29,7 +29,7 @@ export function writeIcs(plan: Plan, opts: IcsOptions = {}): string {
     if (ev.rrule) lines.push(`RRULE:${ev.rrule}`);
     lines.push(`SUMMARY:${esc(ev.task.title)}`, `DESCRIPTION:${esc(description(ev.task, ev.catchUp))}`,
       'TRANSP:TRANSPARENT',
-      'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-P2DT15H', `DESCRIPTION:${esc(`${ev.task.title} is coming up on Saturday.`)}`, 'END:VALARM',
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-P2DT15H', `DESCRIPTION:${esc(`${ev.task.title} is coming up in 3 days.`)}`, 'END:VALARM',
       'END:VEVENT');
   }
   lines.push('END:VCALENDAR');
