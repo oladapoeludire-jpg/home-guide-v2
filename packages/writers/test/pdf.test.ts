@@ -8,6 +8,8 @@ import jsQRModule from 'jsqr';
 const jsQR = jsQRModule as unknown as (data: Uint8ClampedArray, width: number, height: number) => { data: string } | null;
 import type { Plan } from '@homeguide/plan';
 import { buildPdfModel, COLOURS, TEXT_PAIRS, localEvents, next30, qrMatrix, renderPdf, type Notes } from '../src/pdf/index.ts';
+import { inflateSync } from 'node:zlib';
+import { pdfText } from '../scripts/pdf-text.ts';
 
 const repo = join(import.meta.dirname, '..', '..', '..');
 const golden = join(repo, 'packages', 'core', 'test', 'golden');
@@ -205,4 +207,39 @@ test('renders the five golden plans: valid PDFs under 2 MB, within 10 seconds', 
     assert.ok(pdf.length < 2e6, `${home} ${pdf.length} bytes`);
     assert.ok(performance.now() - t0 < 10_000, `${home} too slow`);
   }
+});
+
+const goldenHomes = () => readdirSync(golden).filter((f) => f.endsWith('.plan.json')).map((f) => f.replace('.plan.json', ''));
+const squash = (x: string) => x.replace(/\s+/g, ' ');
+
+test('Start here: all five jobs fit on one page in the five golden plans (Dapo 2026-12-03)', async () => {
+  for (const home of goldenHomes()) {
+    const p = plan(home);
+    const pages = (await pdfText(new Uint8Array(await renderPdf(buildPdfModel(p, notes, links))))).map(squash);
+    const start = pages.findIndex((t) => t.includes('START HERE: YOUR NEXT 30 DAYS'));
+    assert.ok(start >= 0, home);
+    for (const l of next30(p)) assert.ok(pages[start].includes(squash(l.text)), `${home}: "${l.text}" is not on the Start here page`);
+    assert.ok(!pages[start + 1].includes('START HERE'), `${home}: Start here spills onto a second page`);
+  }
+});
+
+test('PDF text copies cleanly: no ligatures, so "first", "fire" and "davesaysfixit" come out whole (Dapo 2026-12-03)', async () => {
+  const pdf = await renderPdf(buildPdfModel(plan('calgary-house'), notes, links));
+  const text = (await pdfText(new Uint8Array(pdf))).join('\n');
+  for (const w of ['first', 'fire', 'davesaysfixit']) assert.ok(text.includes(w), w);
+  assert.ok(!/[\uFB00-\uFB06]/.test(text), 'no ligature characters');
+  // Every glyph in every font's ToUnicode map stands for exactly one character. A "fi" glyph maps to two (<0066 0069>),
+  // which some viewers copy as "f" alone.
+  const raw = pdf.toString('latin1');
+  let maps = 0;
+  for (const m of raw.matchAll(/stream\r?\n/g)) {
+    const start = m.index! + m[0].length, end = raw.indexOf('endstream', start);
+    let cmap = '';
+    try { cmap = inflateSync(pdf.subarray(start, end)).toString('latin1'); } catch { continue; }
+    if (!cmap.includes('begincmap')) continue;
+    maps++;
+    const body = cmap.slice(cmap.indexOf('endcodespacerange'));
+    for (const hex of body.matchAll(/<([0-9a-fA-F\s]+)>/g)) assert.ok(hex[1].replace(/\s/g, '').length <= 4, `a glyph maps to several characters: <${hex[1]}>`);
+  }
+  assert.ok(maps >= 2, 'found the fonts');
 });

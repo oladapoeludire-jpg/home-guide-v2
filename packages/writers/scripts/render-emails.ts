@@ -1,6 +1,6 @@
 // Renders sample emails from the golden plans as HTML (and plain text) files. Nothing is sent.
 // Run from the repo root: npm run email-samples [home ...] -> samples/email/<home>-welcome.html, <home>-monthly-<YYYY-MM>.html
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { welcomeEmail, monthlyEmail, monthJobs, SENDER_DEFAULTS, type EmailLinks } from '../src/email/index.ts';
 
@@ -26,7 +26,9 @@ for (const home of homes) {
   const y = Number(plan.meta.as_of.slice(0, 4)), m = Number(plan.meta.as_of.slice(5, 7));
   const months = Array.from({ length: 12 }, (_, k) => `${y + Math.floor((m + k) / 12)}-${String(((m + k) % 12) + 1).padStart(2, '0')}`);
   const busiest = months.reduce((a, b) => (monthJobs(plan, b).jobs.length > monthJobs(plan, a).jobs.length ? b : a));
-  for (const ym of [...new Set([months[0], busiest])]) {
+  // Months already in samples/email are re-rendered too, so no committed sample goes stale.
+  const existing = readdirSync(out).map((f) => new RegExp(`^${home}-monthly-(\\d{4}-\\d{2})\\.html$`).exec(f)?.[1]).filter((x): x is string => !!x);
+  for (const ym of [...new Set([months[0], busiest, ...existing])].sort()) {
     const e = monthlyEmail(plan, ym, notes, links, sender, { draft: true });
     writeFileSync(join(out, `${home}-monthly-${ym}.html`), e.html);
     writeFileSync(join(out, `${home}-monthly-${ym}.txt`), `Subject: ${e.subject}\n\n${e.text}`);

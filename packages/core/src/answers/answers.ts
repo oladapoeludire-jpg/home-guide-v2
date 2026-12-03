@@ -39,6 +39,14 @@ export function fillAnswers(answers: Answers, data: Data): FilledAnswers {
   }
   // "Not sure" home type counts as detached (old engine default, kept).
   if (out.home_type === 'not_sure') out.home_type = 'detached';
+  // "Not sure" (no answer) with a default rule: the first rule that holds, else the plain default (engine-spec §3.1a).
+  for (const q of data.vocab.intake) {
+    const v = answers[q.key];
+    if (q.default_rule && (v === undefined || v === null || v === '')) {
+      const hit = q.default_rule.find((r) => allHold([r.if], out));
+      if (hit) out[q.key] = hit.value;
+    }
+  }
   for (const k of data.vocab.never_asked) {
     if (k.default_rule) {
       const hit = k.default_rule.find((r) => allHold([r.if], out));

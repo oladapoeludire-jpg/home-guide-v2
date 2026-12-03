@@ -190,3 +190,33 @@ test('pipe-freeze-warning is kept by the climate rule, not the safety flag: Hous
   // A second Houston ZIP, for good measure.
   assert.equal(storm(at('77024')).get('pipe-freeze-warning'), 'freeze_warning');
 });
+
+test('"not sure" rules (Dapo 2026-12-03): roof check for every house whatever the roof; gutters, shed and skylights count as yes; cooling stays as is', () => {
+  const at = (extra: Record<string, string | boolean>) => buildPlan({ postal_code: 'T2E 1A1', home_type: 'detached', ...extra }, data(), '2027-03-01');
+  for (const roof of ['asphalt_shingle', 'metal', 'tile_slate', 'wood_shake', 'flat', 'not_sure']) {
+    for (const home_type of ['detached', 'townhouse', 'mobile']) assert.ok(ids(at({ roof_material: roof, home_type })).has('roof-ground-inspection'), `${home_type} ${roof}`);
+  }
+  assert.ok(ids(at({ roof_material: 'flat' })).has('flat-roof-inspect'));
+  assert.ok(!ids(at({ roof_material: 'not_sure' })).has('flat-roof-inspect'), 'material still picks the roof-specific tasks');
+  assert.ok(!ids(at({ home_type: 'condo' })).has('roof-ground-inspection'));
+  // Not sure (no answer) counts as yes for houses, townhouses and mobile homes; an explicit no is no; condos stay no.
+  const pairs: [string, string][] = [['has_gutters', 'gutter-clean'], ['has_shed', 'shed-check'], ['has_skylights', 'skylight-check']];
+  for (const [key, task] of pairs) {
+    for (const home_type of ['detached', 'townhouse', 'mobile']) assert.ok(ids(at({ home_type })).has(task), `${home_type} ${key} not sure`);
+    assert.ok(!ids(at({ [key]: false })).has(task), `${key} no`);
+    assert.ok(ids(at({ [key]: true })).has(task), `${key} yes`);
+  }
+  const condo = at({ home_type: 'condo' });
+  assert.equal(condo.home.answers.has_shed, false);
+  assert.equal(condo.home.answers.has_skylights, false);
+  assert.ok(!ids(at({ cooling_type: 'not_sure' })).has('ac-spring-startup'), 'cooling "not sure" still hides the AC startup');
+});
+
+test('flood-season-prep says nothing about a basement in a home without one (Miami is on a slab)', () => {
+  const t = (p: Plan) => task(p, 'flood-season-prep')!;
+  const miami = homes['miami-house'].plan, calgary = homes['calgary-house'].plan;
+  assert.equal(homes['miami-house'].answers.foundation, 'slab');
+  for (const s of [t(miami).title, ...t(miami).how, ...t(miami).how_short]) assert.ok(!/basement/i.test(s), s);
+  assert.equal(t(miami).title, 'Flood-proof your home before the wet season');
+  assert.ok(t(calgary).how.includes('Start with the basement, where water gets in first.'), 'basement homes get the basement step');
+});

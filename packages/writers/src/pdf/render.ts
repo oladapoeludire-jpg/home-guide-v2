@@ -48,7 +48,9 @@ function registerFonts(): void {
 
 const PAD_X = px(0.6 * 96), PAD_Y = px(0.55 * 96);
 const s = StyleSheet.create({
-  page: { backgroundColor: COLOURS.paper, color: COLOURS.ink, fontFamily: 'Nunito', fontWeight: 600, fontSize: px(13.5), paddingTop: PAD_Y, paddingBottom: px(0.45 * 96) + 30, paddingHorizontal: PAD_X },
+  // Ligatures off (Dapo 2026-12-03): with "fi" and "fl" drawn as one glyph, some viewers copy "first" as "frst".
+  // Every Text inherits this from the page.
+  page: { fontFeatureSettings: { liga: false, clig: false, dlig: false }, backgroundColor: COLOURS.paper, color: COLOURS.ink, fontFamily: 'Nunito', fontWeight: 600, fontSize: px(13.5), paddingTop: PAD_Y, paddingBottom: px(0.45 * 96) + 30, paddingHorizontal: PAD_X },
   top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', borderBottomWidth: px(4), borderBottomColor: COLOURS.ink, paddingBottom: px(10) },
   brand: { fontFamily: 'Anton', fontSize: px(15) },
   who: { fontSize: px(12), textAlign: 'right', maxWidth: 300 },
@@ -99,6 +101,20 @@ const s = StyleSheet.create({
   tile: { width: '31.5%', marginRight: '2.75%', marginBottom: px(10), backgroundColor: COLOURS.cream, borderWidth: px(3), borderColor: COLOURS.ink, borderRadius: px(12), paddingVertical: px(12), paddingHorizontal: px(6), alignItems: 'center' },
 });
 
+/**
+ * Tighter spacing on Start here, so five standard jobs fit on one page (Dapo 2026-12-03). Text sizes don't change.
+ * A job can still spill when its text is unusually long.
+ */
+const tight = StyleSheet.create({
+  h1: { marginTop: px(10), marginBottom: px(4) },
+  intro: { marginBottom: px(8) },
+  note: { paddingVertical: px(7), marginBottom: px(8) },
+  task: { paddingVertical: px(6), marginBottom: px(6) },
+  why: { marginTop: px(1), marginBottom: px(3) },
+  metaItem: { paddingTop: px(2) },
+  safety: { marginTop: px(3) },
+});
+
 /** Larger body text for the pages that aren't Start here or the month pages (Dapo 2026-12-02). */
 const big = StyleSheet.create({
   page: { fontSize: px(15) },
@@ -118,8 +134,8 @@ function topBar(header: string) {
     h(Text, { style: s.who }, header));
 }
 
-function metaItem(label: string, value: string, key: number) {
-  return h(Text, { key, style: s.metaItem }, h(Text, { style: { fontWeight: 900 } }, `${label}: `), value);
+function metaItem(label: string, value: string, key: number, compact = false) {
+  return h(Text, { key, style: [s.metaItem, compact ? tight.metaItem : {}] }, h(Text, { style: { fontWeight: 900 } }, `${label}: `), value);
 }
 
 function qrBlock(url: string | null, caption: string) {
@@ -178,12 +194,13 @@ function systemsTable(rows: SystemRow[], key: number) {
         r.cost === '—' ? null : h(Text, {}, `Replacement: ${r.cost}`)))));
 }
 
-function block(b: Block, i: number, bg = false): React.ReactElement | null {
+function block(b: Block, i: number, bg = false, compact = false): React.ReactElement | null {
   const B = bg ? big : ({} as Partial<typeof big>);
+  const T = compact ? tight : ({} as Partial<typeof tight>);
   switch (b.t) {
-    case 'text': return h(Text, { key: i, style: b.style === 'lead' ? [s.intro, B.intro ?? {}] : b.style === 'small' || b.style === 'note' ? [s.small, B.small ?? {}] : [s.text, B.text ?? {}] }, b.text);
+    case 'text': return h(Text, { key: i, style: b.style === 'lead' ? [s.intro, B.intro ?? {}, T.intro ?? {}] : b.style === 'small' || b.style === 'note' ? [s.small, B.small ?? {}] : [s.text, B.text ?? {}] }, b.text);
     case 'heading': return h(Text, { key: i, style: [s.heading, B.heading ?? {}], minPresenceAhead: 60 }, b.text);
-    case 'note': return h(Text, { key: i, style: s.note, wrap: false }, h(Text, { style: { fontWeight: 900 } }, `${b.lead} `), b.text);
+    case 'note': return h(Text, { key: i, style: [s.note, T.note ?? {}], wrap: false }, h(Text, { style: { fontWeight: 900 } }, `${b.lead} `), b.text);
     case 'list': return h(View, { key: i }, ...b.items.map((it, j) => h(View, { key: j, style: s.list, wrap: false },
       h(Text, { style: { width: 12, fontWeight: 900 } }, '•'),
       h(View, { style: { flexGrow: 1, flexShrink: 1 } },
@@ -192,19 +209,19 @@ function block(b: Block, i: number, bg = false): React.ReactElement | null {
     case 'task': {
       const overdue = b.marks.includes('overdue'), safety = b.marks.includes('safety');
       const meta: React.ReactElement[] = [];
-      if (b.doBy) meta.push(metaItem('Do by', b.doBy, 0));
-      meta.push(metaItem('Time', b.time, 1), metaItem('Who', b.who, 2));
-      if (b.cost) meta.push(metaItem('Cost', b.cost, 3));
-      if (b.watch) meta.push(metaItem('Watch', b.watch, 4));
-      return h(View, { key: i, style: [s.task, overdue ? { borderLeftColor: COLOURS.alert } : {}], wrap: false },
+      if (b.doBy) meta.push(metaItem('Do by', b.doBy, 0, compact));
+      meta.push(metaItem('Time', b.time, 1, compact), metaItem('Who', b.who, 2, compact));
+      if (b.cost) meta.push(metaItem('Cost', b.cost, 3, compact));
+      if (b.watch) meta.push(metaItem('Watch', b.watch, 4, compact));
+      return h(View, { key: i, style: [s.task, T.task ?? {}, overdue ? { borderLeftColor: COLOURS.alert } : {}], wrap: false },
         h(View, { style: s.row },
           h(Text, { style: s.name }, b.title),
           b.badge ? h(Text, { style: [s.badge, overdue ? { backgroundColor: COLOURS.alert } : {}] }, b.badge) : null),
-        h(Text, { style: [s.why, B.why ?? {}] }, b.why),
+        h(Text, { style: [s.why, B.why ?? {}, T.why ?? {}] }, b.why),
         ...b.steps.map((st, j) => h(View, { key: `st${j}`, style: [s.step, B.step ?? {}] }, h(Text, { style: { width: bg ? 16 : 14, fontWeight: 900 } }, `${j + 1}.`), h(Text, { style: bg ? { flex: 1 } : { flexShrink: 1 } }, st))),
         b.blank ? h(View, { style: [s.fill, { marginTop: px(4) }] }, h(Text, { style: { fontWeight: 900 } }, `${b.blank}:`), h(View, { style: s.fillLine })) : null,
         h(View, { style: [s.meta, B.meta ?? {}] }, ...meta),
-        safety ? h(Text, { style: s.safety }, h(Text, { style: { fontWeight: 900 } }, 'Safety: '), 'a safety job. Do it first.') : null);
+        safety ? h(Text, { style: [s.safety, T.safety ?? {}] }, h(Text, { style: { fontWeight: 900 } }, 'Safety: '), 'a safety job. Do it first.') : null);
     }
     case 'stepGrid': {
       const cards = b.items.map((x, j) => h(View, { key: j, style: [s.task, { width: '49%', paddingHorizontal: px(12), paddingVertical: px(8), marginBottom: px(8) }], wrap: false },
@@ -252,9 +269,9 @@ export function pdfDocument(model: PdfModel) {
   return h(Document, { title: model.title, author: 'Dave Says Fix It', creator: 'home-guide-v2', producer: 'home-guide-v2' },
     ...model.pages.map((p, pi) => h(Page, { key: pi, size: 'LETTER', style: [s.page, p.big ? big.page : {}], wrap: true },
       p.kind === 'cover' ? null : topBar(model.header),
-      p.kind === 'cover' ? null : h(Text, { style: s.h1 }, p.title),
+      p.kind === 'cover' ? null : h(Text, { style: [s.h1, p.kind === 'start' ? tight.h1 : {}] }, p.title),
       p.subtitle ? h(Text, { style: s.sub }, p.subtitle) : null,
-      ...p.blocks.map((b, i) => block(b, i, !!p.big)),
+      ...p.blocks.map((b, i) => block(b, i, !!p.big, p.kind === 'start')),
       // Footer with the page number (a fixed View; the page-number Text takes no style of its own).
       h(View, { style: s.foot, fixed: true },
         h(Text, {}, p.footer),

@@ -44,6 +44,14 @@ Each condition is **yes**, **no** or **not known**. A condition is "not known" w
 - **Year built "not sure" counts as an older home** for conditions that name pre-2000 ranges, so age-of-home checks (lead, wiring) are included (old).
 - **"Not this value" when the answer is "not sure" counts as yes.** For example, `!heating_type=wood_stove` passes. That's the old engine's reading.
 
+#### 3.1a "Not sure" answers that keep a task (decided 2026-12-03)
+
+- **The roof check from the ground** (`roof-ground-inspection`) shows for every house, townhouse and mobile home, whatever the roof material answer, including flat and "not sure". The material only picks the roof-specific tasks (`flat-roof-inspect` for a flat roof) and the material-specific steps.
+- **Gutters, shed and skylights:** "not sure" or no answer counts as **yes** for houses, townhouses and mobile homes, the same as the flood question. So `gutter-clean`, `shed-check` and `skylight-check` stay. An explicit no is no, and condos stay no. The rule is `default_rule` on the three questions in `data/vocab.json`.
+  - The intake form must send `false` for a box the buyer leaves unticked. Only "not sure" or a skipped question sends nothing.
+- **Cooling type "not sure"** is left as is: `ac-spring-startup` is hidden.
+- In the five golden homes, these rules add `skylight-check` to Calgary, Fairbanks, Miami and rural propane, and `shed-check` to Calgary, Fairbanks and Miami. Their sample answers don't give skylights or a shed. `docs/changes-2026-12-03-not-sure.md` lists every change.
+
 ### 3.2 How-to steps
 
 - A step with an `if` rule shows only when the rule is yes.

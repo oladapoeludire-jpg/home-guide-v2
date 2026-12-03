@@ -588,14 +588,18 @@
       "screen": "14",
       "type": "bool",
       "question": "Gutters",
-      "default": false
+      "default": false,
+      "default_rule": [{"if": "home_type=detached,townhouse,mobile", "value": true}],
+      "note": "Not sure or no answer counts as yes for houses, townhouses and mobile homes, the same as the flood question (Dapo 2026-12-03). An explicit no is no."
     },
     {
       "key": "has_skylights",
       "screen": "14",
       "type": "bool",
       "question": "Skylights",
-      "default": false
+      "default": false,
+      "default_rule": [{"if": "home_type=detached,townhouse,mobile", "value": true}],
+      "note": "Not sure or no answer counts as yes for houses, townhouses and mobile homes, the same as the flood question (Dapo 2026-12-03). An explicit no is no."
     },
     {
       "key": "has_garage",
@@ -724,7 +728,9 @@
       "screen": "16",
       "type": "bool",
       "question": "Shed",
-      "default": false
+      "default": false,
+      "default_rule": [{"if": "home_type=detached,townhouse,mobile", "value": true}],
+      "note": "Not sure or no answer counts as yes for houses, townhouses and mobile homes, the same as the flood question (Dapo 2026-12-03). An explicit no is no."
     },
     {
       "key": "has_retaining_wall",

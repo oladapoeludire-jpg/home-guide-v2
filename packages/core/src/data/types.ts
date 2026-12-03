@@ -63,6 +63,8 @@ export interface VocabIntake {
   question: string;
   values?: { value: string; label: string }[];
   default?: string | boolean;
+  /** used instead of `default` when the answer is "not sure" or missing: the first rule whose condition holds */
+  default_rule?: { if: Condition; value: boolean | string }[];
   required?: boolean;
   pattern?: string;
   shows_if?: Condition[];

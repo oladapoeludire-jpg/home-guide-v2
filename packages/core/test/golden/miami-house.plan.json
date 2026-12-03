@@ -2,7 +2,7 @@
   "meta": {
     "plan_version": "1.3.0",
     "engine_version": "0.6.0",
-    "data_version": "7b341f486fe7",
+    "data_version": "c00cd2e64f8e",
     "lookup_version": "step9",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
@@ -60,8 +60,8 @@
       "has_porch": false,
       "has_radon_system": false,
       "has_retaining_wall": false,
-      "has_shed": false,
-      "has_skylights": false,
+      "has_shed": true,
+      "has_skylights": true,
       "has_softener": false,
       "has_sprinklers": true,
       "has_sump_pump": false,
@@ -156,17 +156,17 @@
   "tasks": [
     {
       "id": "flood-season-prep",
-      "title": "Flood-proof the basement before the wet season",
+      "title": "Flood-proof your home before the wet season",
       "category": "climate_risks",
       "category_label": "Climate risks",
       "why": "In flood-prone areas, a little preparation before the wet season limits what floodwater can ruin and speeds up claims.",
       "how": [
-        "Move valuables, documents and electronics off the basement floor onto shelves or upstairs.",
+        "Move valuables, documents and electronics off the floor, onto shelves or upstairs.",
         "Check your insurance covers overland flooding and sewer backup; many policies don't by default.",
         "Know how to shut off the main power and water, and keep the area around the electrical panel clear. Never touch the panel if there's water; stay out and call your utility."
       ],
       "how_short": [
-        "Move valuables off the basement floor.",
+        "Move valuables off the floor, onto shelves or upstairs.",
         "Know how to shut off power; never touch the panel if there's water."
       ],
       "minutes": [
@@ -999,42 +999,6 @@
       "due_month_label": "March"
     },
     {
-      "id": "patio-check",
-      "title": "Check the patio for settling and trip hazards",
-      "category": "outdoor_living",
-      "category_label": "Outdoor living",
-      "why": "Heaved or sunken slabs and pavers are trip hazards, and a patio that slopes toward the house sends water at the foundation.",
-      "how": [
-        "Look for cracks, heaved or sunken sections, and edges that catch your foot.",
-        "After rain, check water runs away from the house, not toward it.",
-        "Pull weeds from joints and cracks before roots widen them."
-      ],
-      "how_short": [
-        "Look for heaved or sunken sections that could trip someone.",
-        "Check water runs away from the house."
-      ],
-      "minutes": [
-        15,
-        20
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 3,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-03-27"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "March"
-    },
-    {
       "id": "fire-escape-drill",
       "title": "Practise your home fire escape plan",
       "category": "electrical_safety",
@@ -1125,6 +1089,68 @@
       "due_month_label": "March"
     },
     {
+      "id": "shed-check",
+      "title": "Check the shed",
+      "category": "yard_grounds",
+      "category_label": "Yard & grounds",
+      "why": "Leaky roofs, rotting floors and gaps let in water and animals, and sheds often store fuel and chemicals that need safe storage.",
+      "how": [
+        "Look for roof leaks, rot at the base and floor, and doors that don't close.",
+        "Seal gaps where animals could get in, and clear leaves and debris from around the base.",
+        "Store fuel in approved, capped containers away from heat and flames. Keep chemicals closed in their original labelled containers, out of reach of children and pets."
+      ],
+      "how_short": [
+        "Check the shed roof, floor and door for leaks and rot.",
+        "Seal animal gaps and store fuel and chemicals safely."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 2,
+      "safety": false,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
+          "title": "Garages - Fuel Safety",
+          "url": "https://www.ccohs.ca/oshanswers/safety_haz/garages/fuel.html"
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "CPSC Promotes Fuel Container Safety During National Consumer Protection Week (March 5-11)",
+          "url": "https://www.cpsc.gov/Newsroom/News-Releases/2023/CPSC-Promotes-Fuel-Container-Safety-During-National-Consumer-Protection-Week-March-5-11"
+        },
+        {
+          "publisher": "U.S. Fire Administration (FEMA)",
+          "title": "Basement and Garage Fire Safety",
+          "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/basement-and-garage/"
+        },
+        {
+          "publisher": "Health Canada",
+          "title": "Use household chemicals safely",
+          "url": "https://www.canada.ca/en/health-canada/services/home-safety/household-chemical-safety.html"
+        },
+        {
+          "publisher": "U.S. Environmental Protection Agency (EPA)",
+          "title": "Storing Pesticides Safely",
+          "url": "https://www.epa.gov/safepestcontrol/storing-pesticides-safely"
+        }
+      ],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-03-27"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "March"
+    },
+    {
       "id": "termite-inspection",
       "title": "Book a termite inspection",
       "category": "foundation_structure",
@@ -1155,6 +1181,53 @@
       "safety": false,
       "condo_note": null,
       "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-04-03"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "April"
+    },
+    {
+      "id": "skylight-check",
+      "title": "Check skylights for leaks",
+      "category": "roof_gutters",
+      "category_label": "Roof & gutters",
+      "why": "Skylights are a common leak point. Failed seals and flashing let water in slowly, staining ceilings and rotting the frame.",
+      "how": [
+        "From inside, look for stains, peeling paint, drips or mould around the skylight well, and fog between glass panes.",
+        "From the ground or a window, check flashing and debris around the skylight. Never step or lean on a skylight; it may not hold your weight.",
+        "Clean the interior glass, and call a roofer or the skylight installer about any leak or failed seal."
+      ],
+      "how_short": [
+        "Look for stains or drips around each skylight inside.",
+        "Check the outside flashing and call a pro about leaks."
+      ],
+      "minutes": [
+        10,
+        15
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 4,
+      "safety": false,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "Ontario Ministry of Labour, Immigration, Training and Skills Development",
+          "title": "Workers falling through skylights",
+          "url": "https://www.ontario.ca/page/workers-falling-through-skylights"
+        },
+        {
+          "publisher": "U.S. Occupational Safety and Health Administration (OSHA)",
+          "title": "Winter Weather - Hazards/Precautions",
+          "url": "https://www.osha.gov/winter-weather/hazards"
+        }
+      ],
       "task_url": null,
       "frequency": "yearly",
       "every_years": null,
@@ -1261,42 +1334,6 @@
       "due_month_label": "April"
     },
     {
-      "id": "window-tracks-weep-holes",
-      "title": "Clean window and sliding-door tracks and weep holes",
-      "category": "exterior",
-      "category_label": "Exterior",
-      "why": "Weep holes are small drain slots at the bottom of window and patio-door frames. If they clog, water collects in the frame and can leak inside.",
-      "how": [
-        "Vacuum window and sliding-door tracks.",
-        "Clear the small slots on the outside bottom of the frames with a pipe cleaner, then pour a little water in the track to check it drains outside.",
-        "Check screens for tears while you're there."
-      ],
-      "how_short": [
-        "Vacuum window and sliding-door tracks.",
-        "Clear the drain slots and check water drains outside."
-      ],
-      "minutes": [
-        30,
-        45
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 3,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-04-03"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "April"
-    },
-    {
       "id": "soffit-fascia-check",
       "title": "Check soffits and fascia boards",
       "category": "roof_gutters",
@@ -1342,6 +1379,78 @@
           "url": "https://www.esfi.org/power-lines-safety-tips/"
         }
       ],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-04-10"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "April"
+    },
+    {
+      "id": "patio-check",
+      "title": "Check the patio for settling and trip hazards",
+      "category": "outdoor_living",
+      "category_label": "Outdoor living",
+      "why": "Heaved or sunken slabs and pavers are trip hazards, and a patio that slopes toward the house sends water at the foundation.",
+      "how": [
+        "Look for cracks, heaved or sunken sections, and edges that catch your foot.",
+        "After rain, check water runs away from the house, not toward it.",
+        "Pull weeds from joints and cracks before roots widen them."
+      ],
+      "how_short": [
+        "Look for heaved or sunken sections that could trip someone.",
+        "Check water runs away from the house."
+      ],
+      "minutes": [
+        15,
+        20
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 3,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-04-10"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "April"
+    },
+    {
+      "id": "window-tracks-weep-holes",
+      "title": "Clean window and sliding-door tracks and weep holes",
+      "category": "exterior",
+      "category_label": "Exterior",
+      "why": "Weep holes are small drain slots at the bottom of window and patio-door frames. If they clog, water collects in the frame and can leak inside.",
+      "how": [
+        "Vacuum window and sliding-door tracks.",
+        "Clear the small slots on the outside bottom of the frames with a pipe cleaner, then pour a little water in the track to check it drains outside.",
+        "Check screens for tears while you're there."
+      ],
+      "how_short": [
+        "Vacuum window and sliding-door tracks.",
+        "Clear the drain slots and check water drains outside."
+      ],
+      "minutes": [
+        30,
+        45
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 3,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
       "task_url": null,
       "frequency": "yearly",
       "every_years": null,

@@ -55,10 +55,7 @@
           }
         }
       ],
-      "conditions": [
-        "!home_type=condo",
-        "!roof_material=flat"
-      ],
+      "conditions": ["!home_type=condo"],
       "climate_requires": [],
       "climate_boost": [
         "hail_prone",

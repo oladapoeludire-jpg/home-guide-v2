@@ -2,7 +2,7 @@
   "meta": {
     "plan_version": "1.3.0",
     "engine_version": "0.6.0",
-    "data_version": "7b341f486fe7",
+    "data_version": "c00cd2e64f8e",
     "lookup_version": "step9",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
@@ -60,8 +60,8 @@
       "has_porch": false,
       "has_radon_system": false,
       "has_retaining_wall": false,
-      "has_shed": false,
-      "has_skylights": false,
+      "has_shed": true,
+      "has_skylights": true,
       "has_softener": false,
       "has_sprinklers": false,
       "has_sump_pump": false,
@@ -812,17 +812,17 @@
     },
     {
       "id": "flood-season-prep",
-      "title": "Flood-proof the basement before the wet season",
+      "title": "Flood-proof your home before the wet season",
       "category": "climate_risks",
       "category_label": "Climate risks",
       "why": "In flood-prone areas, a little preparation before the wet season limits what floodwater can ruin and speeds up claims.",
       "how": [
-        "Move valuables, documents and electronics off the basement floor onto shelves or upstairs.",
+        "Move valuables, documents and electronics off the floor, onto shelves or upstairs.",
         "Check your insurance covers overland flooding and sewer backup; many policies don't by default.",
         "Know how to shut off the main power and water, and keep the area around the electrical panel clear. Never touch the panel if there's water; stay out and call your utility."
       ],
       "how_short": [
-        "Move valuables off the basement floor.",
+        "Move valuables off the floor, onto shelves or upstairs.",
         "Know how to shut off power; never touch the panel if there's water."
       ],
       "minutes": [
@@ -1168,63 +1168,6 @@
       "due_month_label": "May and August"
     },
     {
-      "id": "soffit-fascia-check",
-      "title": "Check soffits and fascia boards",
-      "category": "roof_gutters",
-      "category_label": "Roof & gutters",
-      "why": "Overflowing gutters and roof leaks rot the boards along the roof edge, and gaps there let birds, bats and insects into the attic.",
-      "how": [
-        "Walk around the house and look along the roof edge for peeling paint, dark stains, soft or sagging fascia boards and missing soffit panels.",
-        "For a closer look, set a ladder on firm, level ground, keep three points of contact, and keep the ladder away from power lines. Press suspicious wood with a screwdriver; soft wood is rot.",
-        "Look for nests, droppings or holes, and have damaged sections repaired before the next rainy season."
-      ],
-      "how_short": [
-        "Look along the roof edge for stains, soft boards and missing soffits.",
-        "Repair rot and seal holes that let animals into the attic."
-      ],
-      "minutes": [
-        15,
-        20
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 3,
-      "safety": false,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
-          "title": "Ladders - Portable",
-          "url": "https://www.ccohs.ca/oshanswers/safety_haz/ladders/portable.html"
-        },
-        {
-          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
-          "title": "Ladders - Climbing Up and Down Safely",
-          "url": "https://www.ccohs.ca/oshanswers/safety_haz/ladders/climbing_safely.html"
-        },
-        {
-          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
-          "title": "HOME SAFE - OUTDOOR REPAIRS",
-          "url": "https://www.cpsc.gov/s3fs-public/Home_Safe_Outdoor-Repairs_checklist_COVID19_FINAL_0.pdf"
-        },
-        {
-          "publisher": "Electrical Safety Foundation International (ESFI)",
-          "title": "Power Lines Safety Tips",
-          "url": "https://www.esfi.org/power-lines-safety-tips/"
-        }
-      ],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-05-29"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "May"
-    },
-    {
       "id": "firewood-prepare",
       "title": "Stack firewood to dry for next winter",
       "category": "heating_cooling",
@@ -1246,6 +1189,42 @@
       "who": "DIY",
       "cost": null,
       "priority": 3,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-05-29"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "May"
+    },
+    {
+      "id": "window-tracks-weep-holes",
+      "title": "Clean window and sliding-door tracks and weep holes",
+      "category": "exterior",
+      "category_label": "Exterior",
+      "why": "Weep holes are small drain slots at the bottom of window and patio-door frames. If they clog, water collects in the frame and can leak inside.",
+      "how": [
+        "Vacuum window and sliding-door tracks.",
+        "Clear the small slots on the outside bottom of the frames with a pipe cleaner, then pour a little water in the track to check it drains outside.",
+        "Check screens for tears while you're there."
+      ],
+      "how_short": [
+        "Vacuum window and sliding-door tracks.",
+        "Clear the drain slots and check water drains outside."
+      ],
+      "minutes": [
+        30,
+        45
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 2,
       "safety": false,
       "condo_note": null,
       "sources": [],
@@ -1667,6 +1646,68 @@
       "due_month_label": "June"
     },
     {
+      "id": "shed-check",
+      "title": "Check the shed",
+      "category": "yard_grounds",
+      "category_label": "Yard & grounds",
+      "why": "Leaky roofs, rotting floors and gaps let in water and animals, and sheds often store fuel and chemicals that need safe storage.",
+      "how": [
+        "Look for roof leaks, rot at the base and floor, and doors that don't close.",
+        "Seal gaps where animals could get in, and clear leaves and debris from around the base.",
+        "Store fuel in approved, capped containers away from heat and flames. Keep chemicals closed in their original labelled containers, out of reach of children and pets."
+      ],
+      "how_short": [
+        "Check the shed roof, floor and door for leaks and rot.",
+        "Seal animal gaps and store fuel and chemicals safely."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 2,
+      "safety": false,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
+          "title": "Garages - Fuel Safety",
+          "url": "https://www.ccohs.ca/oshanswers/safety_haz/garages/fuel.html"
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "CPSC Promotes Fuel Container Safety During National Consumer Protection Week (March 5-11)",
+          "url": "https://www.cpsc.gov/Newsroom/News-Releases/2023/CPSC-Promotes-Fuel-Container-Safety-During-National-Consumer-Protection-Week-March-5-11"
+        },
+        {
+          "publisher": "U.S. Fire Administration (FEMA)",
+          "title": "Basement and Garage Fire Safety",
+          "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/basement-and-garage/"
+        },
+        {
+          "publisher": "Health Canada",
+          "title": "Use household chemicals safely",
+          "url": "https://www.canada.ca/en/health-canada/services/home-safety/household-chemical-safety.html"
+        },
+        {
+          "publisher": "U.S. Environmental Protection Agency (EPA)",
+          "title": "Storing Pesticides Safely",
+          "url": "https://www.epa.gov/safepestcontrol/storing-pesticides-safely"
+        }
+      ],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-06-19"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "June"
+    },
+    {
       "id": "deck-clean",
       "title": "Clean the deck",
       "category": "outdoor_living",
@@ -1693,42 +1734,6 @@
         "label": "for deck cleaner",
         "estimate": true
       },
-      "priority": 2,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-06-19"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "June"
-    },
-    {
-      "id": "window-tracks-weep-holes",
-      "title": "Clean window and sliding-door tracks and weep holes",
-      "category": "exterior",
-      "category_label": "Exterior",
-      "why": "Weep holes are small drain slots at the bottom of window and patio-door frames. If they clog, water collects in the frame and can leak inside.",
-      "how": [
-        "Vacuum window and sliding-door tracks.",
-        "Clear the small slots on the outside bottom of the frames with a pipe cleaner, then pour a little water in the track to check it drains outside.",
-        "Check screens for tears while you're there."
-      ],
-      "how_short": [
-        "Vacuum window and sliding-door tracks.",
-        "Clear the drain slots and check water drains outside."
-      ],
-      "minutes": [
-        30,
-        45
-      ],
-      "who": "DIY",
-      "cost": null,
       "priority": 2,
       "safety": false,
       "condo_note": null,
@@ -2116,59 +2121,6 @@
       "due_month_label": "July"
     },
     {
-      "id": "fire-escape-drill",
-      "title": "Practise your home fire escape plan",
-      "category": "electrical_safety",
-      "category_label": "Electrical & safety",
-      "why": "In a fire you may have very little time to get out. Practising means everyone knows two ways out of each room and where to meet.",
-      "how": [
-        "Walk through the home with everyone and find two ways out of every room.",
-        "Agree on a meeting place outside, and make sure windows and doors on escape routes open easily.",
-        "Practise the drill, including at night if you can, and teach children how to escape on their own."
-      ],
-      "how_short": [
-        "Find two ways out of every room and pick a meeting place.",
-        "Practise the drill with everyone in the home."
-      ],
-      "minutes": [
-        20,
-        30
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 4,
-      "safety": true,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Government of Ontario (Office of the Fire Marshal)",
-          "title": "Fire safety at home",
-          "url": "https://www.ontario.ca/page/fire-safety-home"
-        },
-        {
-          "publisher": "FEMA / Ready.gov",
-          "title": "Practice Your Home Fire Escape Plan",
-          "url": "https://www.ready.gov/home-fire-escape-plan"
-        },
-        {
-          "publisher": "U.S. Fire Administration (FEMA)",
-          "title": "Home Fire Escape Plans",
-          "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/"
-        }
-      ],
-      "task_url": null,
-      "frequency": "twice_yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-07-03",
-        "2027-10-02"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "July and October"
-    },
-    {
       "id": "exterior-caulking",
       "title": "Re-caulk gaps around windows, doors and wall openings",
       "category": "exterior",
@@ -2199,6 +2151,63 @@
       "safety": false,
       "condo_note": null,
       "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-07-03"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "July"
+    },
+    {
+      "id": "soffit-fascia-check",
+      "title": "Check soffits and fascia boards",
+      "category": "roof_gutters",
+      "category_label": "Roof & gutters",
+      "why": "Overflowing gutters and roof leaks rot the boards along the roof edge, and gaps there let birds, bats and insects into the attic.",
+      "how": [
+        "Walk around the house and look along the roof edge for peeling paint, dark stains, soft or sagging fascia boards and missing soffit panels.",
+        "For a closer look, set a ladder on firm, level ground, keep three points of contact, and keep the ladder away from power lines. Press suspicious wood with a screwdriver; soft wood is rot.",
+        "Look for nests, droppings or holes, and have damaged sections repaired before the next rainy season."
+      ],
+      "how_short": [
+        "Look along the roof edge for stains, soft boards and missing soffits.",
+        "Repair rot and seal holes that let animals into the attic."
+      ],
+      "minutes": [
+        15,
+        20
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 3,
+      "safety": false,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
+          "title": "Ladders - Portable",
+          "url": "https://www.ccohs.ca/oshanswers/safety_haz/ladders/portable.html"
+        },
+        {
+          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
+          "title": "Ladders - Climbing Up and Down Safely",
+          "url": "https://www.ccohs.ca/oshanswers/safety_haz/ladders/climbing_safely.html"
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "HOME SAFE - OUTDOOR REPAIRS",
+          "url": "https://www.cpsc.gov/s3fs-public/Home_Safe_Outdoor-Repairs_checklist_COVID19_FINAL_0.pdf"
+        },
+        {
+          "publisher": "Electrical Safety Foundation International (ESFI)",
+          "title": "Power Lines Safety Tips",
+          "url": "https://www.esfi.org/power-lines-safety-tips/"
+        }
+      ],
       "task_url": null,
       "frequency": "yearly",
       "every_years": null,
@@ -2284,6 +2293,59 @@
       "due_month_label": "July"
     },
     {
+      "id": "fire-escape-drill",
+      "title": "Practise your home fire escape plan",
+      "category": "electrical_safety",
+      "category_label": "Electrical & safety",
+      "why": "In a fire you may have very little time to get out. Practising means everyone knows two ways out of each room and where to meet.",
+      "how": [
+        "Walk through the home with everyone and find two ways out of every room.",
+        "Agree on a meeting place outside, and make sure windows and doors on escape routes open easily.",
+        "Practise the drill, including at night if you can, and teach children how to escape on their own."
+      ],
+      "how_short": [
+        "Find two ways out of every room and pick a meeting place.",
+        "Practise the drill with everyone in the home."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 4,
+      "safety": true,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "Government of Ontario (Office of the Fire Marshal)",
+          "title": "Fire safety at home",
+          "url": "https://www.ontario.ca/page/fire-safety-home"
+        },
+        {
+          "publisher": "FEMA / Ready.gov",
+          "title": "Practice Your Home Fire Escape Plan",
+          "url": "https://www.ready.gov/home-fire-escape-plan"
+        },
+        {
+          "publisher": "U.S. Fire Administration (FEMA)",
+          "title": "Home Fire Escape Plans",
+          "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/"
+        }
+      ],
+      "task_url": null,
+      "frequency": "twice_yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-07-10",
+        "2027-10-02"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "July and October"
+    },
+    {
       "id": "deck-seal-stain",
       "title": "Seal or re-stain the wood deck",
       "category": "outdoor_living",
@@ -2362,6 +2424,53 @@
       "repeat_rule": "Climate event",
       "plan_dates": [
         "2027-07-10"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "July"
+    },
+    {
+      "id": "skylight-check",
+      "title": "Check skylights for leaks",
+      "category": "roof_gutters",
+      "category_label": "Roof & gutters",
+      "why": "Skylights are a common leak point. Failed seals and flashing let water in slowly, staining ceilings and rotting the frame.",
+      "how": [
+        "From inside, look for stains, peeling paint, drips or mould around the skylight well, and fog between glass panes.",
+        "From the ground or a window, check flashing and debris around the skylight. Never step or lean on a skylight; it may not hold your weight.",
+        "Clean the interior glass, and call a roofer or the skylight installer about any leak or failed seal."
+      ],
+      "how_short": [
+        "Look for stains or drips around each skylight inside.",
+        "Check the outside flashing and call a pro about leaks."
+      ],
+      "minutes": [
+        10,
+        15
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 4,
+      "safety": false,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "Ontario Ministry of Labour, Immigration, Training and Skills Development",
+          "title": "Workers falling through skylights",
+          "url": "https://www.ontario.ca/page/workers-falling-through-skylights"
+        },
+        {
+          "publisher": "U.S. Occupational Safety and Health Administration (OSHA)",
+          "title": "Winter Weather - Hazards/Precautions",
+          "url": "https://www.osha.gov/winter-weather/hazards"
+        }
+      ],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-07-17"
       ],
       "catch_up_date": null,
       "season_windows": [],
@@ -4722,7 +4831,7 @@
         ],
         "who": "DIY",
         "blank": "Where it is",
-        "safety": true,
+        "safety": false,
         "sources": [
           {
             "publisher": "Enbridge Gas",

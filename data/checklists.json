@@ -295,7 +295,7 @@
       "conditions": [
         "heating_type=gas_furnace,oil_furnace,electric_furnace"
       ],
-      "safety": true,
+      "safety": false,
       "sources": [
         {
           "publisher": "Enbridge Gas",

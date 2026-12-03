@@ -1116,21 +1116,25 @@
     {
       "id": "flood-season-prep",
       "category": "climate_risks",
-      "title": "Flood-proof the basement before the wet season",
+      "title": "Flood-proof your home before the wet season",
       "why": "In flood-prone areas, a little preparation before the wet season limits what floodwater can ruin and speeds up claims.",
       "how": [
         {
-          "text": "Move valuables, documents and electronics off the basement floor onto shelves or upstairs."
+          "text": "Move valuables, documents and electronics off the floor, onto shelves or upstairs."
         },
         {
           "text": "Check your insurance covers overland flooding and sewer backup; many policies don't by default."
         },
         {
           "text": "Know how to shut off the main power and water, and keep the area around the electrical panel clear. Never touch the panel if there's water; stay out and call your utility."
-        }
+        },
+  {
+   "text": "Start with the basement, where water gets in first.",
+   "if": "foundation=finished_basement,unfinished_basement"
+  }
       ],
       "how_short": [
-        "Move valuables off the basement floor.",
+        "Move valuables off the floor, onto shelves or upstairs.",
         "Know how to shut off power; never touch the panel if there's water."
       ],
       "minutes": [

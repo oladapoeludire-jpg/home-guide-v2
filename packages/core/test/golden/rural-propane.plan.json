@@ -2,7 +2,7 @@
   "meta": {
     "plan_version": "1.3.0",
     "engine_version": "0.6.0",
-    "data_version": "7b341f486fe7",
+    "data_version": "c00cd2e64f8e",
     "lookup_version": "step9",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
@@ -61,7 +61,7 @@
       "has_radon_system": false,
       "has_retaining_wall": false,
       "has_shed": true,
-      "has_skylights": false,
+      "has_skylights": true,
       "has_softener": false,
       "has_sprinklers": false,
       "has_sump_pump": true,
@@ -700,17 +700,18 @@
     },
     {
       "id": "flood-season-prep",
-      "title": "Flood-proof the basement before the wet season",
+      "title": "Flood-proof your home before the wet season",
       "category": "climate_risks",
       "category_label": "Climate risks",
       "why": "In flood-prone areas, a little preparation before the wet season limits what floodwater can ruin and speeds up claims.",
       "how": [
-        "Move valuables, documents and electronics off the basement floor onto shelves or upstairs.",
+        "Move valuables, documents and electronics off the floor, onto shelves or upstairs.",
         "Check your insurance covers overland flooding and sewer backup; many policies don't by default.",
-        "Know how to shut off the main power and water, and keep the area around the electrical panel clear. Never touch the panel if there's water; stay out and call your utility."
+        "Know how to shut off the main power and water, and keep the area around the electrical panel clear. Never touch the panel if there's water; stay out and call your utility.",
+        "Start with the basement, where water gets in first."
       ],
       "how_short": [
-        "Move valuables off the basement floor.",
+        "Move valuables off the floor, onto shelves or upstairs.",
         "Know how to shut off power; never touch the panel if there's water."
       ],
       "minutes": [
@@ -1389,6 +1390,53 @@
           "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
           "title": "HOME SAFE - OUTDOOR REPAIRS",
           "url": "https://www.cpsc.gov/s3fs-public/Home_Safe_Outdoor-Repairs_checklist_COVID19_FINAL_0.pdf"
+        }
+      ],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-05-22"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "May"
+    },
+    {
+      "id": "skylight-check",
+      "title": "Check skylights for leaks",
+      "category": "roof_gutters",
+      "category_label": "Roof & gutters",
+      "why": "Skylights are a common leak point. Failed seals and flashing let water in slowly, staining ceilings and rotting the frame.",
+      "how": [
+        "From inside, look for stains, peeling paint, drips or mould around the skylight well, and fog between glass panes.",
+        "From the ground or a window, check flashing and debris around the skylight. Never step or lean on a skylight; it may not hold your weight.",
+        "Clean the interior glass, and call a roofer or the skylight installer about any leak or failed seal."
+      ],
+      "how_short": [
+        "Look for stains or drips around each skylight inside.",
+        "Check the outside flashing and call a pro about leaks."
+      ],
+      "minutes": [
+        10,
+        15
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 4,
+      "safety": false,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "Ontario Ministry of Labour, Immigration, Training and Skills Development",
+          "title": "Workers falling through skylights",
+          "url": "https://www.ontario.ca/page/workers-falling-through-skylights"
+        },
+        {
+          "publisher": "U.S. Occupational Safety and Health Administration (OSHA)",
+          "title": "Winter Weather - Hazards/Precautions",
+          "url": "https://www.osha.gov/winter-weather/hazards"
         }
       ],
       "task_url": null,
@@ -5144,7 +5192,7 @@
         ],
         "who": "DIY",
         "blank": "Where it is",
-        "safety": true,
+        "safety": false,
         "sources": [
           {
             "publisher": "Enbridge Gas",

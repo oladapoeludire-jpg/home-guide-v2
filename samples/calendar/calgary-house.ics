@@ -130,16 +130,16 @@ DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20270327
 DTEND;VALUE=DATE:20270328
 RRULE:FREQ=YEARLY
-SUMMARY:Flood-proof the basement before the wet season
-DESCRIPTION:1. Move valuables off the basement floor.\n2. Know how to shut 
- off power\; never touch the panel if there's water.\n\nTime: 30–60 min 
- · Who: DIY
+SUMMARY:Flood-proof your home before the wet season
+DESCRIPTION:1. Move valuables off the floor\, onto shelves or upstairs.\n2.
+  Know how to shut off power\; never touch the panel if there's water.\n\nT
+ ime: 30–60 min · Who: DIY
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Flood-proof the basement before the wet season is coming up in 
- 3 days.
+DESCRIPTION:Flood-proof your home before the wet season is coming up in 3 d
+ ays.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -404,6 +404,23 @@ DESCRIPTION:Inspect the roof from the ground is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:skylight-check-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270523
+RRULE:FREQ=YEARLY
+SUMMARY:Check skylights for leaks
+DESCRIPTION:1. Look for stains or drips around each skylight inside.\n2. Ch
+ eck the outside flashing and call a pro about leaks.\n\nTime: 10–15 min 
+ · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Check skylights for leaks is coming up in 3 days.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:gfci-test-1@4db1622a0bd21186.davesaysfixit
 DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20270522
@@ -435,23 +452,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
 DESCRIPTION:Test GFCI outlets and breakers is coming up in 3 days.
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:garage-floor-care-1@4db1622a0bd21186.davesaysfixit
-DTSTAMP:20270301T000000Z
-DTSTART;VALUE=DATE:20270522
-DTEND;VALUE=DATE:20270523
-RRULE:FREQ=YEARLY
-SUMMARY:Rinse salt off the garage floor and fill cracks
-DESCRIPTION:1. Rinse salt off the floor and let it dry.\n2. Fill cracks and
-  check the floor drain.\n\nTime: 30–60 min · Who: DIY
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P2DT15H
-DESCRIPTION:Rinse salt off the garage floor and fill cracks is coming up in
-  3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -610,6 +610,57 @@ DESCRIPTION:Tune up the garage door is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:fire-escape-drill-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270605
+DTEND;VALUE=DATE:20270606
+RRULE:FREQ=YEARLY
+SUMMARY:Practise your home fire escape plan
+DESCRIPTION:1. Find two ways out of every room and pick a meeting place.\n2
+ . Practise the drill with everyone in the home.\n\nTime: 20–30 min · Wh
+ o: DIY\nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Practise your home fire escape plan is coming up in 3 days.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fire-escape-drill-2@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20271023
+DTEND;VALUE=DATE:20271024
+RRULE:FREQ=YEARLY
+SUMMARY:Practise your home fire escape plan
+DESCRIPTION:1. Find two ways out of every room and pick a meeting place.\n2
+ . Practise the drill with everyone in the home.\n\nTime: 20–30 min · Wh
+ o: DIY\nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Practise your home fire escape plan is coming up in 3 days.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:garage-floor-care-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270605
+DTEND;VALUE=DATE:20270606
+RRULE:FREQ=YEARLY
+SUMMARY:Rinse salt off the garage floor and fill cracks
+DESCRIPTION:1. Rinse salt off the floor and let it dry.\n2. Fill cracks and
+  check the floor drain.\n\nTime: 30–60 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Rinse salt off the garage floor and fill cracks is coming up in
+  3 days.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:deck-structure-check-1@4db1622a0bd21186.davesaysfixit
 DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20270612
@@ -645,37 +696,20 @@ DESCRIPTION:Check the fence and gates is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:fire-escape-drill-1@4db1622a0bd21186.davesaysfixit
+UID:shed-check-1@4db1622a0bd21186.davesaysfixit
 DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20270612
 DTEND;VALUE=DATE:20270613
 RRULE:FREQ=YEARLY
-SUMMARY:Practise your home fire escape plan
-DESCRIPTION:1. Find two ways out of every room and pick a meeting place.\n2
- . Practise the drill with everyone in the home.\n\nTime: 20–30 min · Wh
- o: DIY\nSafety: a safety job. Do it first.
+SUMMARY:Check the shed
+DESCRIPTION:1. Check the shed roof\, floor and door for leaks and rot.\n2. 
+ Seal animal gaps and store fuel and chemicals safely.\n\nTime: 20–30 min
+  · Who: DIY
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Practise your home fire escape plan is coming up in 3 days.
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:fire-escape-drill-2@4db1622a0bd21186.davesaysfixit
-DTSTAMP:20270301T000000Z
-DTSTART;VALUE=DATE:20271023
-DTEND;VALUE=DATE:20271024
-RRULE:FREQ=YEARLY
-SUMMARY:Practise your home fire escape plan
-DESCRIPTION:1. Find two ways out of every room and pick a meeting place.\n2
- . Practise the drill with everyone in the home.\n\nTime: 20–30 min · Wh
- o: DIY\nSafety: a safety job. Do it first.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P2DT15H
-DESCRIPTION:Practise your home fire escape plan is coming up in 3 days.
+DESCRIPTION:Check the shed is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
