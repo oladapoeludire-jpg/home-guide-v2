@@ -473,8 +473,21 @@ function monthDay(md: string): string {
  * late October)", "Every 3 years", "Once". No label joins two date ranges. A climate date that doesn't exist here, where a
  * fixed date stood in, is never named.
  */
+/**
+ * Labels Dapo set for two jobs whose climate anchor is only a way to place them (approval of 0.7.1, 2026-12-04):
+ * window condensation is looked for on a cold winter morning, not "after the first frost"; the tornado plan is a spring
+ * job, not tied to the last frost (there's no tornado season date in our data, so "every spring"). Used only while the
+ * job's date falls in those months; otherwise the usual label.
+ */
+const SET_LABELS: Record<string, { text: string; months: number[] }> = {
+  'winter-humidity-check': { text: 'Yearly, on a cold winter morning', months: [11, 12, 1, 2, 3] },
+  'tornado-shelter-plan': { text: 'Every spring', months: [3, 4, 5, 6] },
+};
+
 function howOften(d: Dated, ctx: Ctx): string {
   const t = d.sel.task;
+  const set = SET_LABELS[t.id];
+  if (set && d.dates.length && set.months.includes(Number(d.dates[0].slice(5, 7)))) return set.text;
   if (t.frequency === 'once') return 'Once';
   if (d.kind === 'monthly') return 'Every month';
   if (d.kind === 'seasonal') {

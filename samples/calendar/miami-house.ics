@@ -803,8 +803,9 @@ DTSTART;VALUE=DATE:20270522
 DTEND;VALUE=DATE:20270523
 RRULE:FREQ=MONTHLY;BYMONTH=5,6,7,8,9
 SUMMARY:Check the furnace or air handler filter
-DESCRIPTION:1. Hold the filter up to a light.\n2. No light through it? Swap
-  in the same size\, arrow toward the blower.\n\nTime: 5 min · Who: DIY
+DESCRIPTION:1. Check it every month. Replace it at least every 3 months\, s
+ ooner if it's dirty.\n2. Thicker filter? Follow the replacement time on it
+ s label.\n\nTime: 5 min · Who: DIY
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY

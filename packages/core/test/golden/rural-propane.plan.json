@@ -1,8 +1,8 @@
 {
   "meta": {
     "plan_version": "1.4.0",
-    "engine_version": "0.7.1",
-    "data_version": "6d8e749943dc",
+    "engine_version": "0.7.2",
+    "data_version": "9e5fbb08d3f8",
     "lookup_version": "step9",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
@@ -176,13 +176,13 @@
       "why": "A clogged filter makes the system work harder, wastes energy and can shorten the life of the blower and heat exchanger. With central AC or a ducted heat pump, it also hurts cooling and can freeze the indoor coil.",
       "how": [
         "Turn the system off at the thermostat.",
-        "Slide the filter out and hold it up to a light.",
-        "If you can't see light through it, replace it with the same size and type. Follow the interval on the filter's packaging.",
-        "Make sure the airflow arrow on the new filter points toward the blower."
+        "Slide the filter out and hold it up to a light. If you can't see light through it, it's dirty.",
+        "Check it every month. Replace it at least every 3 months, sooner if it's dirty. If yours is a thicker filter, follow the replacement time on its label.",
+        "Use the same size and type, with the airflow arrow pointing toward the blower."
       ],
       "how_short": [
-        "Hold the filter up to a light.",
-        "No light through it? Swap in the same size, arrow toward the blower."
+        "Check it every month. Replace it at least every 3 months, sooner if it's dirty.",
+        "Thicker filter? Follow the replacement time on its label."
       ],
       "minutes": [
         5,
@@ -199,7 +199,18 @@
       "priority": 5,
       "safety": false,
       "condo_note": null,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "Natural Resources Canada",
+          "title": "Keeping the Heat In",
+          "url": "https://www.canada.ca/en/environment-climate-change/services/energy-efficiency/home-energy-efficiency/keeping-heat.html"
+        },
+        {
+          "publisher": "ENERGY STAR (U.S. EPA)",
+          "title": "Heating & Cooling",
+          "url": "https://www.energystar.gov/saveathome/heating-cooling"
+        }
+      ],
       "task_url": null,
       "frequency": "monthly",
       "every_years": null,
@@ -1337,7 +1348,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "May",
-      "how_often": "Yearly, before the last frost (late May)"
+      "how_often": "Every spring"
     },
     {
       "id": "window-ac-seasonal",
@@ -3606,7 +3617,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "November",
-      "how_often": "Yearly, after the first frost (mid-September)"
+      "how_often": "Yearly, on a cold winter morning"
     },
     {
       "id": "oven-range-check",

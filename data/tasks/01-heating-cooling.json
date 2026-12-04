@@ -11,18 +11,18 @@
           "text": "Turn the system off at the thermostat."
         },
         {
-          "text": "Slide the filter out and hold it up to a light."
+          "text": "Slide the filter out and hold it up to a light. If you can't see light through it, it's dirty."
         },
         {
-          "text": "If you can't see light through it, replace it with the same size and type. Follow the interval on the filter's packaging."
+          "text": "Check it every month. Replace it at least every 3 months, sooner if it's dirty. If yours is a thicker filter, follow the replacement time on its label."
         },
         {
-          "text": "Make sure the airflow arrow on the new filter points toward the blower."
+          "text": "Use the same size and type, with the airflow arrow pointing toward the blower."
         }
       ],
       "how_short": [
-        "Hold the filter up to a light.",
-        "No light through it? Swap in the same size, arrow toward the blower."
+        "Check it every month. Replace it at least every 3 months, sooner if it's dirty.",
+        "Thicker filter? Follow the replacement time on its label."
       ],
       "minutes": [
         5,
@@ -61,7 +61,57 @@
       ],
       "priority": 4,
       "safety": false,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "Natural Resources Canada",
+          "title": "Keeping the Heat In",
+          "url": "https://www.canada.ca/en/environment-climate-change/services/energy-efficiency/home-energy-efficiency/keeping-heat.html",
+          "country": [
+            "CA"
+          ],
+          "retrieved": "2026-12-04",
+          "supports": [
+            {
+              "claim": "Change or clean filters every three months, or sooner as they become loaded.",
+              "fields": [
+                "how[2]",
+                "how_short[0]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "Change or clean furnace filters every three months or as they become loaded.",
+          "last_checked": "2026-12-04",
+          "link_status": "ok"
+        },
+        {
+          "publisher": "ENERGY STAR (U.S. EPA)",
+          "title": "Heating & Cooling",
+          "url": "https://www.energystar.gov/saveathome/heating-cooling",
+          "country": [
+            "US"
+          ],
+          "retrieved": "2026-12-04",
+          "supports": [
+            {
+              "claim": "At a minimum, change the filter every 3 months.",
+              "fields": [
+                "how[2]",
+                "how_short[0]"
+              ]
+            }
+          ],
+          "tier": "government",
+          "level": "federal",
+          "audience": "consumer",
+          "paraphrase": "At a minimum, change the filter every 3 months.",
+          "last_checked": "2026-12-04",
+          "link_status": "ok",
+          "note": "No official source gives an interval for thicker (4 to 5 inch) filters, so that sentence points to the filter's own label."
+        }
+      ],
       "legacy_sources": [
         {
           "org": "energy.gov",
