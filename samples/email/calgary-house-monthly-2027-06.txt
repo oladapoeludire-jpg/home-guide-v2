@@ -48,4 +48,4 @@ Done one? Add it to your Service log.
 You're getting this because you asked for monthly emails about your home plan.
 Unsubscribe from all emails: https://davesaysfixit.test/u/sample?all=1
 Stop only these: https://davesaysfixit.test/u/sample?list=monthly
-Dave Says Fix It · [MAILING ADDRESS GOES HERE] · help@davesaysfixit.com
+Dave Says Fix It · 14239 1St NorthWest, Calgary · help@davesaysfixit.com

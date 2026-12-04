@@ -2,7 +2,7 @@
 // Run from the repo root: npm run email-samples [home ...] -> samples/email/<home>-welcome.html, <home>-monthly-<YYYY-MM>.html
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { welcomeEmail, monthlyEmail, monthJobs, SENDER_DEFAULTS, type EmailLinks } from '../src/email/index.ts';
+import { welcomeEmail, monthlyEmail, monthJobs, SENDER, type EmailLinks } from '../src/email/index.ts';
 
 const repo = new URL('../../../', import.meta.url).pathname;
 const notes = JSON.parse(readFileSync(join(repo, 'data', 'notes.json'), 'utf8'));
@@ -13,12 +13,13 @@ const links: EmailLinks = {
   sheetCopy: 'https://docs.google.com/spreadsheets/d/SAMPLE/copy', xlsx: `${site}/files/sample/home-maintenance-log.xlsx`,
   unsubscribeAll: `${site}/u/sample?all=1`, unsubscribeThis: `${site}/u/sample?list=monthly`,
 };
-const sender = { ...SENDER_DEFAULTS, mailingAddress: null };
+// The real sender and footer address from EMAIL_CONFIG (Dapo, 2026-12-04).
+const sender = SENDER;
 const out = join(repo, 'samples', 'email');
 mkdirSync(out, { recursive: true });
 for (const home of homes) {
   const plan = JSON.parse(readFileSync(join(repo, 'packages', 'core', 'test', 'golden', `${home}.plan.json`), 'utf8'));
-  const w = welcomeEmail(plan, notes, links, sender, { draft: true });
+  const w = welcomeEmail(plan, notes, links, sender);
   writeFileSync(join(out, `${home}-welcome.html`), w.html);
   writeFileSync(join(out, `${home}-welcome.txt`), `Subject: ${w.subject}\n\n${w.text}`);
   console.log(`${home}-welcome.html: ${w.subject}`);
@@ -29,7 +30,7 @@ for (const home of homes) {
   // Months already in samples/email are re-rendered too, so no committed sample goes stale.
   const existing = readdirSync(out).map((f) => new RegExp(`^${home}-monthly-(\\d{4}-\\d{2})\\.html$`).exec(f)?.[1]).filter((x): x is string => !!x);
   for (const ym of [...new Set([months[0], busiest, ...existing])].sort()) {
-    const e = monthlyEmail(plan, ym, notes, links, sender, { draft: true });
+    const e = monthlyEmail(plan, ym, notes, links, sender);
     writeFileSync(join(out, `${home}-monthly-${ym}.html`), e.html);
     writeFileSync(join(out, `${home}-monthly-${ym}.txt`), `Subject: ${e.subject}\n\n${e.text}`);
     console.log(`${home}-monthly-${ym}.html: ${e.subject}`);

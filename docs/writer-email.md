@@ -11,7 +11,8 @@ This is the plan for the email writer, written on 2026-12-02 after Dapo approved
 **Sender:**
 - From `Dave Says Fix It <hello@davesaysfixit.com>`, on the verified davesaysfixit.com domain.
 - Reply-to `help@davesaysfixit.com`.
-- The from address is **proposed**. Any address on the verified domain works.
+- Decided by Dapo on 2026-12-04. The sender name, both addresses and the footer address live in one place, `packages/writers/src/email/config.ts` (`EMAIL_CONFIG`), so the street address can be swapped for a mailbox address in one edit.
+- **To do (Dapo):** set up forwarding for hello@davesaysfixit.com, so stray replies and bounces reach an inbox.
 
 **Design:**
 - Plain and mobile-first, in a single column at most 600 px wide.
@@ -39,11 +40,11 @@ This is the plan for the email writer, written on 2026-12-02 after Dapo approved
   - Resend's send call also carries `List-Unsubscribe` and `List-Unsubscribe-Post: List-Unsubscribe=One-Click` headers, so Gmail and Apple Mail show their own unsubscribe button.
   - The welcome email offers "Unsubscribe from all emails". The monthly and alert emails offer that, plus "Stop only these".
 
-The writer refuses to make a sendable email without a mailing address. Samples show a marked placeholder instead.
+The writer refuses to make a sendable email without a mailing address. Since 2026-12-04 every email, samples included, uses the address in `EMAIL_CONFIG.mailingAddress`.
 
 Sources: [CRTC CASL FAQ](https://crtc.gc.ca/eng/com500/faq500.htm), [CRTC: what a commercial message must include](https://crtc.gc.ca/pubs/CASL_Infograph5_Eng.pdf), and the [FTC CAN-SPAM compliance guide](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business). This is my reading, not legal advice.
 
-**Consent.** The welcome email delivers what the buyer paid for, so it's always sent. CASL exempts it from needing consent (it still gets the footer), and CAN-SPAM treats it as transactional. Monthly emails and weather alerts are sent only when the buyer ticked the consent box. The website records the time, the wording they agreed to and the form version, as CASL asks. That check sits in the website, not the writer. The writer is told which email to make.
+**Consent.** The welcome email delivers what the buyer paid for, so it's always sent. CASL exempts it from needing consent (it still gets the footer), and CAN-SPAM treats it as transactional. Monthly emails and weather alerts are sent only when the buyer ticked the consent box: one box, unticked by default, reading "Email me my home jobs each month, and weather alerts for my area when they launch. I can unsubscribe anytime." (`CONSENT_TEXT`, version `CONSENT_VERSION`; Dapo 2026-12-04). Each email type keeps its own "Stop only these" link, so a buyer can stop monthly emails and keep alerts, or the other way round. The website records the time, the wording they agreed to and the form version, as CASL asks. That check sits in the website, not the writer. The writer is told which email to make.
 
 ## 2. Welcome email (always sent)
 
@@ -137,50 +138,20 @@ Sources: [CRTC CASL FAQ](https://crtc.gc.ca/eng/com500/faq500.htm), [CRTC: what 
 
 Building the alerts is a later step.
 
-## 5. What Dapo needs to provide
+## 5. Decided (Dapo, 2026-12-04)
 
-1. **A mailing address** for the footer. Both laws need one. A PO box or a mail-forwarding address is fine under CAN-SPAM if it's registered to us. CASL asks for a valid mailing address.
-2. **The from address:** confirm `hello@davesaysfixit.com`, or pick another on the verified domain. Also confirm that `help@davesaysfixit.com` gets replies to a real inbox.
-3. **The sender name:** "Dave Says Fix It"?
-4. **A Resend plan:**
-   - The free plan sends 100 emails a day and 3,000 a month. That covers welcome emails at launch.
-   - Monthly emails to more than about 100 buyers on the same day need a paid plan (Pro, about US$20 a month for 50,000 emails), or sending spread over the days. Paid, so it's your call.
-   - [Resend pricing](https://resend.com/pricing)
-5. **The consent box wording** on the intake or checkout, for monthly emails and alerts. Proposed: "Email me my monthly jobs and weather alerts for my area. I can unsubscribe anytime." One box or two (monthly and alerts separately)?
-6. **Wording approval** for the email lines in this doc. They follow the PDF's voice.
+1. **Footer address:** 14239 1St NorthWest, Calgary, in `EMAIL_CONFIG.mailingAddress`, to be swapped for a mailbox address later.
+2. **From** hello@davesaysfixit.com, **reply-to** help@davesaysfixit.com. Forwarding for hello@ is Dapo's to set up.
+3. **Sender name:** "Dave Says Fix It".
+4. **Resend:** the free plan (100 a day, 3,000 a month), with the send queue below.
+5. **Consent:** the one unticked box above; "Stop only these" stays per email type.
 
-## 6. What was built (2026-12-02)
+## 6. The send queue
 
-**Changes after Dapo's review of 6d3910c (2026-12-03):** buttons for every download in the welcome email, underlined links with arrows in every email, labels then addresses in the plain text (§1, §2). Checked at 375 px and 600 px in Chrome.
-
-**Changes after Dapo's review of 7161a83:**
-- The welcome email was rewritten in Dapo's order and wording (§2).
-- "Sheet" became "home maintenance log" everywhere buyers see it (§2).
-- Monthly emails (§3):
-  - the foil step now says how to read it;
-  - the order is pinned by a test;
-  - spring melt no longer repeats the downspout job;
-  - safety checks in "Also this month" keep their Safety mark;
-  - links say "See how to do it" unless a video exists.
-- The alert plan now covers frost advisories, flash freeze warnings and heat warnings (§4).
-- The safety flag proposal is in `docs/safety-flags-proposal.md`.
-
-**First build:**
-
-- **Code:** `src/email/index.ts` makes `welcomeEmail()` and `monthlyEmail()`, each returning the subject, preview line, HTML and plain text. `monthJobs()` picks the month's jobs.
-- **Samples** for the Calgary house, in `samples/email/` (each also as `.txt`, the plain-text version):
-  - `calgary-house-welcome.html`
-  - `calgary-house-monthly-2027-04.html`, the first monthly email
-  - `calgary-house-monthly-2027-05.html`, the busiest month (12 jobs), which shows the cap of five
-- **Placeholders:** the samples use `.test` links and the marked address placeholder.
-- **Tests** (`test/email.test.ts`), on all five test homes and every month:
-  - every link in the welcome email, plus the Google Calendar line and the help line;
-  - at most five jobs, safety first, each with its steps, time and link;
-  - the "And N more" line;
-  - no After a storm jobs;
-  - the footer: sender, address, help email and unsubscribe;
-  - no images, scripts or web fonts;
-  - escaping;
-  - refusing to make a sendable email without a mailing address.
-- **Layout check:** both emails were checked by eye at phone width (375 px) in Chrome.
-- **Not built:** weather alerts (plan only, §4) and sending.
+`packages/writers/src/email/queue.ts`. It only decides what goes out when; the website's daily job sends.
+- **Limits:** at most 100 emails a day (`EMAIL_CONFIG.dailyLimit`), and never more than 3,000 in a calendar month (`monthlyLimit`), Resend's free plan. A second run on the same day counts what already went out.
+- **Order:** welcome emails always first, then weather alerts (once built, because they're about now), then monthly emails. Within a kind, the oldest due date first, then the order they joined the queue.
+- **Over the limit:** the rest wait and go first in line the next day, behind any new welcome emails.
+- **Late monthly emails:** any monthly email sent, or still waiting, more than 2 days after its date (`lateAfterDays`) gets a line in the log, for example "2027-04-04: monthly email m000 sent 3 days late (due 2027-04-01)".
+- **Sending:** `resendPayload()` builds Resend's send call: from "Dave Says Fix It <hello@davesaysfixit.com>", reply-to help@, and the one-click `List-Unsubscribe` headers. Nothing in this repo calls Resend.
+- **What this means at scale:** with 100 a day, a month with 300 monthly emails takes three days, so some go out on the 3rd and get logged. More than about 3,000 emails a month would need a paid plan.

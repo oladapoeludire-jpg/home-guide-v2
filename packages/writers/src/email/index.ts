@@ -3,6 +3,9 @@
 import type { Plan, PlanTask } from '@homeguide/plan';
 import { monthNote, next30, taskMeta, type Notes } from '../pdf/model.ts';
 import { COLOURS } from '../pdf/render.ts';
+import { EMAIL_CONFIG } from './config.ts';
+export { EMAIL_CONFIG, CONSENT_TEXT, CONSENT_VERSION, fromHeader } from './config.ts';
+export * from './queue.ts';
 
 export interface EmailLinks {
   /** e.g. https://davesaysfixit.com */
@@ -33,7 +36,9 @@ export interface Sender {
 
 export interface Email { subject: string; preview: string; html: string; text: string }
 
-export const SENDER_DEFAULTS: Omit<Sender, 'mailingAddress'> = { name: 'Dave Says Fix It', helpEmail: 'help@davesaysfixit.com' };
+export const SENDER_DEFAULTS: Omit<Sender, 'mailingAddress'> = { name: EMAIL_CONFIG.senderName, helpEmail: EMAIL_CONFIG.replyTo };
+/** The sender every real email uses: name, reply-to and footer address all from EMAIL_CONFIG (Dapo, 2026-12-04). */
+export const SENDER: Sender = { ...SENDER_DEFAULTS, mailingAddress: EMAIL_CONFIG.mailingAddress };
 export const MONTHLY_MAX = 5;
 const ADDRESS_PLACEHOLDER = '[MAILING ADDRESS GOES HERE]';
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
