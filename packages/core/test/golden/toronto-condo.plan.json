@@ -1,8 +1,8 @@
 {
   "meta": {
     "plan_version": "1.4.0",
-    "engine_version": "0.7.0",
-    "data_version": "95dea9963a0e",
+    "engine_version": "0.7.1",
+    "data_version": "ca93757a170b",
     "lookup_version": "step9",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
@@ -215,7 +215,7 @@
         }
       ],
       "due_month_label": "Monthly, in season",
-      "how_often": "Every month, October to May and June to September"
+      "how_often": "Every month while the heat or AC is in use"
     },
     {
       "id": "alarm-coverage-check",
@@ -446,7 +446,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "March",
-      "how_often": "Yearly, around the last frost (late March)"
+      "how_often": "Yearly, before the last frost (mid-April)"
     },
     {
       "id": "leak-sensors-test",
@@ -530,7 +530,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "April",
-      "how_often": "Yearly, around snowmelt (early April)"
+      "how_often": "Yearly, around snowmelt (late March)"
     },
     {
       "id": "spring-melt-condo-check",
@@ -568,7 +568,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "April",
-      "how_often": "Yearly, around snowmelt (early April)"
+      "how_often": "Yearly, around snowmelt (late March)"
     },
     {
       "id": "gfci-test",
@@ -739,7 +739,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "April",
-      "how_often": "Yearly, after the last frost (late April)"
+      "how_often": "Yearly, after the last frost (mid-April)"
     },
     {
       "id": "balcony-check-report",
@@ -793,7 +793,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "May",
-      "how_often": "Yearly, around the last frost (early May)"
+      "how_often": "Yearly, after the last frost (mid-April)"
     },
     {
       "id": "hurricane-season-prep",
@@ -857,7 +857,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "May",
-      "how_often": "Yearly, before the start of hurricane season (early May)"
+      "how_often": "Yearly, before hurricane season (starts June 1)"
     },
     {
       "id": "crawlspace-inspect",
@@ -916,7 +916,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "May",
-      "how_often": "Yearly, after snowmelt (early May)"
+      "how_often": "Yearly, after snowmelt (late March)"
     },
     {
       "id": "extreme-heat-prep",
@@ -965,7 +965,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "May",
-      "how_often": "Yearly, around the start of the cooling season (mid-May)"
+      "how_often": "Yearly, before the cooling season (starts June 2)"
     },
     {
       "id": "ac-spring-startup",
@@ -1019,7 +1019,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "May",
-      "how_often": "Yearly, around the start of the cooling season (mid-May)"
+      "how_often": "Yearly, before the cooling season (starts June 2)"
     },
     {
       "id": "condo-building-walkaround",
@@ -1058,7 +1058,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "May",
-      "how_often": "Yearly, after the last frost (mid-May)"
+      "how_often": "Yearly, after the last frost (mid-April)"
     },
     {
       "id": "condensate-line-flush",
@@ -1095,7 +1095,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "May",
-      "how_often": "Yearly, around the start of the cooling season (mid-May)"
+      "how_often": "Yearly, before the cooling season (starts June 2)"
     },
     {
       "id": "carpenter-ant-check",
@@ -1133,7 +1133,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "June",
-      "how_often": "Yearly, around the last frost (early June)"
+      "how_often": "Yearly, after the last frost (mid-April)"
     },
     {
       "id": "humid-season-humidity-check",
@@ -1188,7 +1188,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "June",
-      "how_often": "Yearly, around the start of the humid season (early June)"
+      "how_often": "Yearly, as the humid season starts (June 2)"
     },
     {
       "id": "fire-escape-drill",
@@ -1766,7 +1766,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "September",
-      "how_often": "Yearly, before the start of the heating season (mid-September)"
+      "how_often": "Yearly, before the heating season (starts October 17)"
     },
     {
       "id": "baseboard-heater-clean",
@@ -1814,7 +1814,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "September",
-      "how_often": "Yearly, around the start of the heating season (mid-September)"
+      "how_often": "Yearly, before the heating season (starts October 17)"
     },
     {
       "id": "ac-fall-shutdown",
@@ -1856,7 +1856,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "September",
-      "how_often": "Yearly, around the end of the cooling season (late September)"
+      "how_often": "Yearly, as the cooling season ends (September 18)"
     },
     {
       "id": "winter-supplies",
@@ -1899,7 +1899,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "September",
-      "how_often": "Yearly, before the first frost (late September)"
+      "how_often": "Yearly, before the first frost (early November)"
     },
     {
       "id": "outdoor-furniture-store",
@@ -1942,7 +1942,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "September",
-      "how_often": "Yearly, before the first frost (late September)"
+      "how_often": "Yearly, before the first frost (early November)"
     },
     {
       "id": "thermostat-check",
@@ -1979,7 +1979,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "September",
-      "how_often": "Yearly, around the start of the heating season (late September)"
+      "how_often": "Yearly, before the heating season (starts October 17)"
     },
     {
       "id": "window-check",
@@ -2016,7 +2016,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "October",
-      "how_often": "Yearly, before the first frost (early October)"
+      "how_often": "Yearly, before the first frost (early November)"
     },
     {
       "id": "driveway-walkway-check",
@@ -2058,7 +2058,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "October",
-      "how_often": "Yearly, before the first frost (early October)"
+      "how_often": "Yearly, before the first frost (early November)"
     },
     {
       "id": "pipe-insulate",
@@ -2101,7 +2101,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "October",
-      "how_often": "Yearly, before the first frost (early October)"
+      "how_often": "Yearly, before the first frost (early November)"
     },
     {
       "id": "rodent-proofing",
@@ -2155,7 +2155,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "October",
-      "how_often": "Yearly, before the first frost (early October)"
+      "how_often": "Yearly, before the first frost (early November)"
     },
     {
       "id": "radon-test",
@@ -2423,7 +2423,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "January",
-      "how_often": "Yearly, after the first frost (early January)"
+      "how_often": "Yearly, after the first frost (early November)"
     },
     {
       "id": "wet-area-caulking",
@@ -3052,7 +3052,7 @@
       {
         "id": "electrical",
         "label": "Electrical panel",
-        "how": "To cut all power, switch off each breaker first, then the main one. Never touch the panel with wet hands, on a damp floor, or if there's any water nearby.",
+        "how": "For your safety, always shut off all the individual circuits before shutting off the main circuit. Don't touch your circuit breaker or fuse panel with wet hands or while standing on a damp floor. Don't try to shut off electricity if any water is present.",
         "where_to_look": "Usually in the basement, garage, utility room or a utility closet. Write down where yours is. In a condo or apartment it may be in a hallway closet or a kitchen pantry.",
         "sources": [
           {

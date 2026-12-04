@@ -334,7 +334,8 @@
    "G": "OK until 2010 · Watch 2010–2025 · Replace after 2025"
   },
   {
-   "name": "Open-ended life (about 10 years), age 25: Watch, never Plan to replace",
+   "name": "Single figure (about 10 years), age 25: Watch, never Plan to replace; When to plan says around",
+   "E": "about 10 years",
    "B": 2001,
    "J": 2001,
    "K": "Estimated from year built",
@@ -343,7 +344,20 @@
    "C": "Estimated from year built",
    "D": 25,
    "F": "Watch",
-   "G": "OK until 2011 · Watch from 2011"
+   "G": "OK until 2011 · Plan to replace around 2011"
+  },
+  {
+   "name": "Open figure (20+ years), age 5: OK; When to plan says after",
+   "E": "20+ years",
+   "B": 2021,
+   "J": 2021,
+   "K": "From your answers",
+   "L": 20,
+   "M": null,
+   "C": "From your answers",
+   "D": 5,
+   "F": "OK",
+   "G": "OK until 2041 · Plan to replace after 2041"
   },
   {
    "name": "Estimated age below the low end: OK (an estimate never sets Watch by itself)",

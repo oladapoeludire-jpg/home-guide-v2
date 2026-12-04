@@ -217,6 +217,8 @@ export interface Dated {
   anchorNames: (string | null)[];
   /** How often, in plain words (plan 1.4.0) */
   howOften: string;
+  /** a seasonal monthly task: the season of each window, for How often */
+  seasonNames?: string[];
   wins: { start: string; end: string }[];
 }
 
@@ -241,8 +243,10 @@ export function dateTasks(sel: Selected[], ctx: Ctx): { dated: Dated[]; notes: s
     const d: Dated = { sel: s, dates: [], windows: [], repeat: '', monthLabel: '', kind: 'anchored', offsets: [], notes: [], catchUp: null, anchorDates: [], wins: [], anchorNames: [], howOften: '' };
     if (t.frequency === 'monthly') {
       // §4.5 seasonal monthly tasks: every 30 days inside the season windows
-      const wins = timing.filter((e) => !e.if || conditionTri(e.if, ctx.answers) === true)
-        .map((e) => (e.season === 'year' ? null : seasonWindow(e.season!, ctx))).filter((w): w is { start: string; end: string } => !!w);
+      const live = timing.filter((e) => !e.if || conditionTri(e.if, ctx.answers) === true)
+        .map((e) => ({ season: e.season!, w: e.season === 'year' ? null : seasonWindow(e.season!, ctx) })).filter((x) => !!x.w);
+      const wins = live.map((x) => x.w!);
+      d.seasonNames = live.map((x) => x.season);
       const condOk = timing.filter((e) => e.season && e.season !== 'year');
       if (condOk.length && !wins.length) {
         // §4.5 no local season: dropped unless it's a safety task, which gets one fixed yearly date (decided).
@@ -305,7 +309,7 @@ export function dateTasks(sel: Selected[], ctx: Ctx): { dated: Dated[]; notes: s
   spread(dated, ctx, notes);
   catchUps(dated, ctx, notes);
   for (const d of dated) {
-    d.howOften = howOften(d);
+    d.howOften = howOften(d, ctx);
     d.dates = [...new Set(d.dates)].sort();
     d.monthLabel = monthLabel(d);
   }
@@ -433,32 +437,54 @@ function catchUps(dated: Dated[], ctx: Ctx, notes: string[]): void {
 }
 
 // ------------------------------------------------------------------ labels and plan entries
-/** The climate date each anchor names, for How often. */
-const ANCHOR_WORDS: Record<string, string> = {
-  last_frost: 'the last frost', first_frost: 'the first frost', first_frost_prep: 'the first frost', snowmelt: 'snowmelt', leaf_drop: 'leaf fall',
-  heating_season_start: 'the start of the heating season', heating_season_end: 'the end of the heating season',
-  cooling_season_start: 'the start of the cooling season', cooling_season_end: 'the end of the cooling season',
-  humid_season_start: 'the start of the humid season', hail_season_start: 'the start of hail season',
-  hurricane_season_start: 'the start of hurricane season', wildfire_season_start: 'the start of wildfire season',
+/**
+ * The climate event each anchor names, for How often (Dapo 2026-12-03, second round): the event and its own date, never the
+ * task's date. A season start or end shows its exact day ("starts May 1"); a frost, snowmelt or leaf fall shows the part
+ * of the month ("mid-April"). first_frost_prep names the first frost itself.
+ */
+const POINT_EVENTS: Record<string, { words: string; date: string }> = {
+  last_frost: { words: 'the last frost', date: 'last_frost' },
+  first_frost: { words: 'the first frost', date: 'first_frost' },
+  first_frost_prep: { words: 'the first frost', date: 'first_frost' },
+  snowmelt: { words: 'snowmelt', date: 'snowmelt' },
+  leaf_drop: { words: 'leaf fall', date: 'leaf_drop' },
 };
-/** "2027-04-17" -> "mid-April" (1st to 10th early, 11th to 20th mid, then late). */
+const SEASON_EVENTS: Record<string, { season: string; edge: 'start' | 'end' }> = {
+  heating_season_start: { season: 'the heating season', edge: 'start' }, heating_season_end: { season: 'the heating season', edge: 'end' },
+  cooling_season_start: { season: 'the cooling season', edge: 'start' }, cooling_season_end: { season: 'the cooling season', edge: 'end' },
+  humid_season_start: { season: 'the humid season', edge: 'start' }, hail_season_start: { season: 'hail season', edge: 'start' },
+  hurricane_season_start: { season: 'hurricane season', edge: 'start' }, wildfire_season_start: { season: 'wildfire season', edge: 'start' },
+};
+/** A monthly task's seasons in plain words, for a job with more than one season. */
+const SEASON_USE: Record<string, string> = { heating: 'the heat', cooling: 'the AC' };
+/** "2027-04-17" or "04-17" -> "mid-April" (1st to 10th early, 11th to 20th mid, then late). */
 function partOfMonth(x: string): string {
-  const day = Number(x.slice(8, 10)), m = MONTHS[Number(x.slice(5, 7)) - 1];
+  const md = x.slice(-5), day = Number(md.slice(3, 5)), m = MONTHS[Number(md.slice(0, 2)) - 1];
   return day <= 10 ? `early ${m}` : day <= 20 ? `mid-${m}` : `late ${m}`;
+}
+/** "05-01" -> "May 1". */
+function monthDay(md: string): string {
+  return `${MONTHS[Number(md.slice(0, 2)) - 1]} ${Number(md.slice(3, 5))}`;
 }
 
 /**
- * How often, in plain words (Dapo 2026-12-03, plan 1.4.0): "Every month, April to October", "Yearly, around snowmelt (mid-April)",
- * "Twice a year (mid-May and late October)", "Every 3 years", "Once". A climate date that doesn't exist here, where a fixed
- * date stood in, is never named.
+ * How often, in plain words (Dapo 2026-12-03, plan 1.4.0): "Every month, April to October", "Every month while the heat or AC
+ * is in use", "Yearly, after snowmelt (mid-April)", "Yearly, before hail season (starts May 1)", "Twice a year (mid-May and
+ * late October)", "Every 3 years", "Once". No label joins two date ranges. A climate date that doesn't exist here, where a
+ * fixed date stood in, is never named.
  */
-function howOften(d: Dated): string {
+function howOften(d: Dated, ctx: Ctx): string {
   const t = d.sel.task;
   if (t.frequency === 'once') return 'Once';
   if (d.kind === 'monthly') return 'Every month';
   if (d.kind === 'seasonal') {
-    const span = (w: { start: string; end: string }) => `${MONTHS[Number(w.start.slice(0, 2)) - 1]} to ${MONTHS[Number(w.end.slice(0, 2)) - 1]}`;
-    return `Every month, ${d.windows.map(span).join(' and ')}`;
+    if (d.windows.length === 1) {
+      const w = d.windows[0];
+      return `Every month, ${MONTHS[Number(w.start.slice(0, 2)) - 1]} to ${MONTHS[Number(w.end.slice(0, 2)) - 1]}`;
+    }
+    const names = [...new Set(d.seasonNames ?? [])];
+    if (names.every((n) => SEASON_USE[n])) return `Every month while ${names.map((n, i) => (i ? SEASON_USE[n].replace(/^the /, '') : SEASON_USE[n])).join(' or ')} is in use`;
+    return `Every month in the ${names.join(' and ')} seasons`;
   }
   if (t.frequency === 'every_n_years') return `Every ${t.every_years} years`;
   if (d.kind === 'flexible' || !d.dates.length) return 'Yearly';
@@ -466,12 +492,21 @@ function howOften(d: Dated): string {
     const parts = [...d.dates].sort((a, b) => (a.slice(5) < b.slice(5) ? -1 : 1)).map(partOfMonth);
     return `Twice a year (${parts.join(' and ')})`;
   }
-  const name = d.anchorNames[0], off = d.offsets[0] ?? 0;
-  const when = partOfMonth(d.dates[0]);
-  // Within two weeks of the climate date: "around"; further before or after it: "before" or "after".
-  // first_frost_prep is itself a date ahead of the first frost, so anything not well after it is "before the first frost".
-  const rel = off < -14 || (name === 'first_frost_prep' && off <= 14) ? 'before' : off > 14 ? 'after' : 'around';
-  return name && ANCHOR_WORDS[name] ? `Yearly, ${rel} ${ANCHOR_WORDS[name]} (${when})` : `Yearly (${when})`;
+  const name = d.anchorNames[0];
+  const point = name ? POINT_EVENTS[name] : undefined, season = name ? SEASON_EVENTS[name] : undefined;
+  const eventMd = point ? ctx.climate.dates[point.date] : season ? ctx.climate.dates[name!] : undefined;
+  if (!eventMd || eventMd === 'none' || !d.anchorDates[0]) return `Yearly (${partOfMonth(d.dates[0])})`;
+  // Where the job falls next to the event: within a week either side is "around", otherwise "before" or "after".
+  // first_frost_prep's anchor is itself ahead of the first frost, so measure from the first frost.
+  const year = Number(d.anchorDates[0].slice(0, 4));
+  let ev = `${year}-${eventMd}`;
+  if (name === 'first_frost_prep' && ev < d.anchorDates[0]) ev = `${year + 1}-${eventMd}`;
+  const diff = daysBetween(ev, d.dates[0]);
+  const rel = diff < -7 ? 'before' : diff > 7 ? 'after' : 'around';
+  if (point) return `Yearly, ${rel} ${point.words} (${partOfMonth(eventMd)})`;
+  const { season: sn, edge } = season!, day = monthDay(eventMd);
+  if (edge === 'start') return rel === 'around' ? `Yearly, as ${sn} starts (${day})` : `Yearly, ${rel} ${sn} ${rel === 'after' ? 'starts ' : ''}(${rel === 'after' ? day : `starts ${day}`})`;
+  return rel === 'around' ? `Yearly, as ${sn} ends (${day})` : rel === 'before' ? `Yearly, before ${sn} ends (${day})` : `Yearly, after ${sn} (ends ${day})`;
 }
 
 function monthLabel(d: Dated): string {

@@ -1,8 +1,8 @@
 {
   "meta": {
     "plan_version": "1.4.0",
-    "engine_version": "0.7.0",
-    "data_version": "95dea9963a0e",
+    "engine_version": "0.7.1",
+    "data_version": "ca93757a170b",
     "lookup_version": "step9",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
@@ -1674,7 +1674,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "April",
-      "how_often": "Yearly, around the start of the cooling season (late April)"
+      "how_often": "Yearly, before the cooling season (starts May 20)"
     },
     {
       "id": "pool-open",
@@ -1718,7 +1718,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "April",
-      "how_often": "Yearly, around the start of the cooling season (late April)"
+      "how_often": "Yearly, before the cooling season (starts May 20)"
     },
     {
       "id": "pool-safety-check",
@@ -1771,7 +1771,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "May",
-      "how_often": "Yearly, around the start of the cooling season (early May)"
+      "how_often": "Yearly, before the cooling season (starts May 20)"
     },
     {
       "id": "hurricane-season-prep",
@@ -1835,7 +1835,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "May",
-      "how_often": "Yearly, before the start of hurricane season (early May)"
+      "how_often": "Yearly, before hurricane season (starts June 1)"
     },
     {
       "id": "extreme-heat-prep",
@@ -1884,7 +1884,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "May",
-      "how_often": "Yearly, around the start of the cooling season (early May)"
+      "how_often": "Yearly, before the cooling season (starts May 20)"
     },
     {
       "id": "ac-spring-startup",
@@ -1938,7 +1938,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "May",
-      "how_often": "Yearly, around the start of the cooling season (early May)"
+      "how_often": "Yearly, before the cooling season (starts May 20)"
     },
     {
       "id": "supply-pipe-material",
@@ -2116,7 +2116,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "May",
-      "how_often": "Yearly, around the start of the humid season (late May)"
+      "how_often": "Yearly, as the humid season starts (May 20)"
     },
     {
       "id": "pool-water-check",
@@ -2341,7 +2341,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "June",
-      "how_often": "Yearly, after the start of the cooling season (mid-June)"
+      "how_often": "Yearly, after the cooling season starts (May 20)"
     },
     {
       "id": "registers-returns-clear",
@@ -3998,7 +3998,7 @@
       {
         "id": "electrical",
         "label": "Electrical panel",
-        "how": "To cut all power, switch off each breaker first, then the main one. Never touch the panel with wet hands, on a damp floor, or if there's any water nearby.",
+        "how": "For your safety, always shut off all the individual circuits before shutting off the main circuit. Don't touch your circuit breaker or fuse panel with wet hands or while standing on a damp floor. Don't try to shut off electricity if any water is present.",
         "where_to_look": "Usually in the basement, garage, utility room or a utility closet. Write down where yours is.",
         "sources": [
           {

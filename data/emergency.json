@@ -110,7 +110,7 @@
       "id": "electrical",
       "label": "Electrical panel",
       "shows_when": [],
-      "how": "To cut all power, switch off each breaker first, then the main one. Never touch the panel with wet hands, on a damp floor, or if there's any water nearby.",
+      "how": "For your safety, always shut off all the individual circuits before shutting off the main circuit. Don't touch your circuit breaker or fuse panel with wet hands or while standing on a damp floor. Don't try to shut off electricity if any water is present.",
       "where_to_look": "Usually in the basement, garage, utility room or a utility closet. Write down where yours is.",
       "sources": [
         {
@@ -163,7 +163,7 @@
         "heating_type=gas_furnace,oil_furnace,electric_furnace"
       ],
       "how": "Turn this switch off before opening the furnace, and close the access panel before turning it back on.",
-      "where_to_look": "Ask your heating technician to show you at the next service.",
+      "where_to_look": "On or next to the furnace, often a switch like a light switch on the wall or on the furnace side. Not sure? Ask your heating technician at the next service.",
       "sources": [
         {
           "id": "S7",
@@ -172,7 +172,7 @@
           ]
         }
       ],
-      "where_to_look_note": "No source gives a location; the line points the buyer to someone who can show them."
+      "where_to_look_note": "Wording from Dapo (2026-12-03, second round). No source gives a location; the line still points the buyer to someone who can show them."
     }
   ],
   "who_to_call": [

@@ -172,6 +172,15 @@ Column letters in §4 and earlier are as they were then; since this change every
 - **Google date test** (test copy, 2026-12-03): "2027-04-03" typed, "April 3 2027" typed, and a date picked from the calendar all show "Apr 3, 2027" and update Last done, Last done by, Next due and Status. Google keeps the date check as a strict date rule, so it rejects text and offers the picker. The error text is shown by Google as help text, so it reads "Enter a date, for example Apr 3, 2027 or 2027-04-03."
 - **Not checked here:** Excel desktop (no Excel on this Mac). Excel normally accepts both typed forms as dates; that is for Dapo's check.
 
+## 4c. Last log fixes (Dapo, 2026-12-03, second round)
+
+- **Service log:** Job and Done by are now stops: only what's on the list goes in ("Pick a job from the list, or choose 'Other repair or replacement'."). Google turns these into strict list rules.
+- **Contractors:** Last used is a locked formula, the latest Service log date whose Pro's name is that contractor (`CONTRACTOR_FORMULAS.E`).
+- **Emergency:** Trades fill themselves in from Contractors and are locked; the neighbour is one row (phone under Number, name beside it); the furnace switch "Where to look" is Dapo's wording; the panel line is now in its sources' own words (Ready.gov, Canada.ca power outages and floods).
+- **How often** (engine 0.7.1): a climate event shows its own date, not the job's ("Yearly, before hail season (starts May 1)", "Yearly, after snowmelt (mid-April)"); within a week of the event is "around", otherwise "before" or "after". A job with two seasons reads "Every month while the heat or AC is in use", so no label joins two date ranges.
+- **My home:** a single figure (sump pump, "about 10 years") shows "OK until 2032 · Plan to replace around 2032"; an open figure ("20+ years") says "after". An estimated row with a tip says "Estimated age." and the tip, so "check the label" appears once.
+- **Google test copy** (2026-12-04): Contractors Last used, the Emergency trade row and My tasks Last done and Last done by all updated from one Service log row; My home shows the new When to plan and AC note.
+
 ## 5. What was built and checked (2026-12-02)
 
 **Calendar.** `samples/calendar/calgary-house.ics` has 88 events for Calgary's 81 tasks. Twice-yearly tasks have two series each, and nothing comes from After a storm.

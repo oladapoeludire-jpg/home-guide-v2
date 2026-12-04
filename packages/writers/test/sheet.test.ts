@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { inflateRawSync } from 'node:zlib';
 import ExcelJS from 'exceljs';
 import type { Plan } from '@homeguide/plan';
-import { writeXlsx, buildWorkbook, TASK_FORMULAS, HOME_FORMULAS, LOG_FORMULAS, TABS, TAB_LINES, FILLS, sortTasks, atRow, LOG_TITLE, FIRST, LOG_ROWS, OTHER_JOB, HOME_NOTE, DONE_BY, LOG_EXAMPLE } from '../src/sheet/index.ts';
+import { writeXlsx, buildWorkbook, TASK_FORMULAS, HOME_FORMULAS, LOG_FORMULAS, TABS, TAB_LINES, FILLS, sortTasks, atRow, LOG_TITLE, FIRST, LOG_ROWS, OTHER_JOB, HOME_NOTE, DONE_BY, LOG_EXAMPLE, CONTRACTOR_FORMULAS, NEIGHBOUR_HINT } from '../src/sheet/index.ts';
 import { guardsFromWorkbook, guardRequests } from '../src/sheet/google.ts';
 
 const repo = join(import.meta.dirname, '..', '..', '..');
@@ -153,7 +153,9 @@ test('Service log: 2,000 rows; dates only; Job, Done by and Pro\'s name drop-dow
   // Dates only: Excel rejects anything that isn't a real date (stop is the default error style, so no errorStyle attribute).
   assert.match(at('A').attrs, /type="date"/);
   assert.ok(!/errorStyle="(warning|information)"/.test(at('A').attrs), 'date check is a stop');
-  assert.match(at('B').attrs, /errorStyle="warning"/);
+  // Job and Done by accept only what's on their lists (Dapo 2026-12-03, second round).
+  for (const c of ['B', 'D']) assert.ok(!/errorStyle="(warning|information)"/.test(at(c).attrs), `${c} is a stop`);
+  assert.ok(at('B').attrs.includes("error=\"Pick a job from the list, or choose &apos;Other repair or replacement&apos;.\""));
   assert.equal(at('D').f.replaceAll('&quot;', '"'), `"${DONE_BY.join(',')}"`);
   assert.equal(at('E').f, `Contractors!$B$${FIRST}:$B$${FIRST + 11}`);
   assert.match(at('E').attrs, /showErrorMessage="0"|^(?!.*showErrorMessage)/, "Pro's name allows typing");
@@ -218,7 +220,7 @@ test('My home, Emergency, Service log, Contractors and Start here are filled fro
       assert.equal(mh.getCell(`K${r}`).value, s.plan_source ?? '');
       assert.notEqual(s.plan_source, 'You told us' as never);
       for (const c of ['B', 'H', 'I']) assert.equal(mh.getCell(`${c}${r}`).protection?.locked, false);
-      if (s.plan_source === 'Estimated from year built' && s.life_low != null) assert.match(String(mh.getCell(`I${r}`).value), /^Estimated age\. Check the label to be sure\./);
+      if (s.plan_source === 'Estimated from year built' && s.life_low != null) assert.equal(String(mh.getCell(`I${r}`).value), s.tip ? `Estimated age. ${s.tip}` : 'Estimated age. Check the label to be sure.');
     });
     for (const c of ['J', 'K', 'L', 'M']) assert.ok(mh.getColumn(c).hidden, `My home ${c} hidden`);
     assert.equal(mh.getCell(p.systems.length + FIRST + 1, 1).value, HOME_NOTE);
@@ -261,6 +263,29 @@ test('My home, Emergency, Service log, Contractors and Start here are filled fro
     assert.deepEqual(links, p.credits.flatMap((c) => c.links.map((l) => `HYPERLINK("${l.url}","${l.label}")`)));
     assert.ok(links.includes('HYPERLINK("https://www.geonames.org","GeoNames")'));
   }
+});
+
+test('Contractors Last used fills itself in and is locked; Emergency trades are locked; the neighbour is one row (Dapo 2026-12-03, second round)', async () => {
+  const p = plan('calgary-house');
+  const { wb } = await reread(p);
+  const ct = wb.getWorksheet('Contractors')!;
+  assert.ok(spec.includes(`E2  =${CONTRACTOR_FORMULAS.E}`), 'Last used formula is in the spec');
+  for (const r of [FIRST, FIRST + 11]) {
+    assert.equal((ct.getCell(`E${r}`).value as { formula: string }).formula, atRow(CONTRACTOR_FORMULAS.E, r));
+    assert.notEqual(ct.getCell(`E${r}`).protection?.locked, false, 'Last used is locked');
+    for (const c of ['A', 'B', 'C', 'D', 'F']) assert.equal(ct.getCell(`${c}${r}`).protection?.locked, false, `${c} is the buyer's`);
+  }
+  const em = wb.getWorksheet('Emergency')!;
+  const rows: number[] = [];
+  em.eachRow((row, n) => { rows.push(n); });
+  const label = (n: number) => String(em.getCell(`A${n}`).value ?? '');
+  const nb = rows.filter((n) => label(n).startsWith('Neighbour'));
+  assert.equal(nb.length, 1, 'one neighbour row');
+  assert.equal(em.getCell(`C${nb[0]}`).value, NEIGHBOUR_HINT);
+  assert.ok(!rows.some((n) => /^\s+(Name|Phone)$/.test(label(n))), 'no separate Name and Phone rows');
+  const tradeRows = rows.filter((n) => /^Contractors!A\d+&""$/.test((em.getCell(`A${n}`).value as { formula?: string } | null)?.formula ?? ''));
+  assert.equal(tradeRows.length, 8);
+  for (const n of tradeRows) for (const c of ['A', 'B', 'C']) assert.notEqual(em.getCell(`${c}${n}`).protection?.locked, false, 'trades are locked');
 });
 
 test('Google fix-up: one warning-only protection per tab, leaving out exactly the cells the .xlsx unlocks', async () => {

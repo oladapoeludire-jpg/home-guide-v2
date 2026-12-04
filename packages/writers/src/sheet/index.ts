@@ -37,7 +37,12 @@ export const HOME_FORMULAS: Record<string, string> = {
   C: 'IF(B2=J2,K2,"From your answers")',
   D: 'IF(B2="","",YEAR(TODAY())-B2)',
   F: 'IF(L2="","No typical life on record. Ask a pro at your next service.",IF(D2="","",IF(AND(M2<>"",D2>M2),"Plan to replace",IF(D2>=L2,"Watch","OK"))))',
-  G: 'IF(OR(B2="",L2=""),"",IF(M2="","OK until "&(B2+L2)&" · Watch from "&(B2+L2),"OK until "&(B2+L2)&" · Watch "&(B2+L2)&"–"&(B2+M2)&" · Replace after "&(B2+M2)))',
+  // A single figure ("about 10 years") plans to replace around it; an open one ("20+ years") after it (Dapo 2026-12-03, second round).
+  G: 'IF(OR(B2="",L2=""),"",IF(M2="","OK until "&(B2+L2)&" · Plan to replace "&IF(ISNUMBER(SEARCH("+",E2)),"after ","around ")&(B2+L2),"OK until "&(B2+L2)&" · Watch "&(B2+L2)&"–"&(B2+M2)&" · Replace after "&(B2+M2)))',
+};
+/** Contractors row 2: Last used is the latest Service log date with this contractor as Pro's name, blank if none. */
+export const CONTRACTOR_FORMULAS: Record<string, string> = {
+  E: `IF(B2="","",IF(SUMPRODUCT(MAX(('Service log'!$E$3:$E$2002=B2)*'Service log'!$J$3:$J$2002))=0,"",SUMPRODUCT(MAX(('Service log'!$E$3:$E$2002=B2)*'Service log'!$J$3:$J$2002))))`,
 };
 /** Service log helpers: J, the date as a number (0 when blank or text, so Last done never breaks); L, who did the job. */
 export const LOG_FORMULAS: Record<string, string> = {
@@ -51,6 +56,9 @@ export const LOG_ROWS = 2000;
 export const OTHER_JOB = 'Other repair or replacement';
 /** Done by choices on the Service log. */
 export const DONE_BY = ['Me (DIY)', 'A pro'] as const;
+/** Job and Done by accept only what's on their lists (Dapo 2026-12-03, second round): a typed job never updates Last done. */
+export const JOB_ERROR = "Pick a job from the list, or choose 'Other repair or replacement'.";
+export const DONE_BY_ERROR = "Pick 'Me (DIY)' or 'A pro' from the list.";
 /** The grey example in the first Service log row. */
 export const LOG_EXAMPLE = 'Filter was dirty, replaced it, 16x25x1';
 
@@ -244,6 +252,8 @@ function myTasks(ws: ExcelJS.Worksheet, plan: Plan, today: string) {
 
 // ---------- My home ----------
 const ESTIMATED_NOTE = 'Estimated age. Check the label to be sure.';
+/** The grey hint in the neighbour's name cell on the Emergency tab. */
+export const NEIGHBOUR_HINT = "Neighbour's name";
 export const HOME_NOTE = 'Replaced something? Change the year installed, and the status resets.';
 
 function myHome(ws: ExcelJS.Worksheet, plan: Plan, today: string): number {
@@ -256,14 +266,15 @@ function myHome(ws: ExcelJS.Worksheet, plan: Plan, today: string): number {
     const set = (c: string, v: ExcelJS.CellValue) => { ws.getCell(`${c}${r}`).value = v; };
     const estimated = s.plan_source === 'Estimated from year built';
     set('A', s.label); set('B', s.plan_year); set('E', s.life_text ?? '');
-    set('I', [estimated && s.life_low != null ? ESTIMATED_NOTE : '', s.tip ?? ''].filter(Boolean).join(' '));
+    // A tip already says where the label is, so it replaces the general "Check the label" (Dapo 2026-12-03, second round).
+    set('I', estimated && s.life_low != null ? (s.tip ? `Estimated age. ${s.tip}` : ESTIMATED_NOTE) : s.tip ?? '');
     set('J', s.plan_year); set('K', s.plan_source ?? ''); set('L', s.life_low); set('M', s.life_high);
     const age = s.plan_year == null ? '' : year - s.plan_year;
     // Age only (Dapo 2026-12-03): an estimated age never sets Watch by itself.
     const status = s.life_low == null ? 'No typical life on record. Ask a pro at your next service.' : age === ''
       ? '' : s.life_high != null && age > s.life_high ? 'Plan to replace' : age >= s.life_low ? 'Watch' : 'OK';
     const b = s.plan_year, lo = s.life_low, hi = s.life_high;
-    const when = b == null || lo == null ? '' : hi == null ? `OK until ${b + lo} · Watch from ${b + lo}` : `OK until ${b + lo} · Watch ${b + lo}–${b + hi} · Replace after ${b + hi}`;
+    const when = b == null || lo == null ? '' : hi == null ? `OK until ${b + lo} · Plan to replace ${(s.life_text ?? '').includes('+') ? 'after' : 'around'} ${b + lo}` : `OK until ${b + lo} · Watch ${b + lo}–${b + hi} · Replace after ${b + hi}`;
     const results: Record<string, ExcelJS.CellValue> = { C: s.plan_source ?? '', D: age, F: status, G: when };
     for (const [c, f] of Object.entries(HOME_FORMULAS)) set(c, { formula: atRow(f, r), result: results[c] as never });
     for (const c of ['B', 'H', 'I']) unlock(ws.getCell(`${c}${r}`));
@@ -301,6 +312,14 @@ function emergency(ws: ExcelJS.Worksheet, plan: Plan) {
   ws.getRow(r).font = { bold: true };
   for (const c of plan.emergency.who_to_call) {
     r++;
+    if (c.id === 'neighbour') {
+      // One row (Dapo 2026-12-03, second round): the phone in Number, the name beside it, typed over the grey hint.
+      ws.getCell(r, 1).value = c.label;
+      box(ws.getCell(r, 2)); ws.getCell(r, 2).numFmt = '@';
+      box(ws.getCell(r, 3)); ws.getCell(r, 3).value = NEIGHBOUR_HINT;
+      ws.getCell(r, 3).font = { italic: true, color: { argb: 'FF9AA0A6' } };
+      continue;
+    }
     ws.getCell(r, 1).value = c.label.replace(/ \(with (the|a) .*\)$/, '');
     ws.getCell(r, 2).value = c.number ?? null; ws.getCell(r, 2).numFmt = '@'; box(ws.getCell(r, 2));
     ws.getCell(r, 3).value = c.where_to_find ?? '';
@@ -353,11 +372,11 @@ function serviceLog(ws: ExcelJS.Worksheet, plan: Plan) {
     error: 'Enter a date, for example Apr 3, 2027 or 2027-04-03.', formulae: [new Date(Date.UTC(2000, 0, 1))],
   });
   dv(ws).add(`B${FIRST}:B${LAST_LOG}`, {
-    type: 'list', allowBlank: true, showErrorMessage: true, errorStyle: 'warning', error: 'Pick the job from the list, or Other repair or replacement.',
+    type: 'list', allowBlank: true, showErrorMessage: true, errorStyle: 'stop', error: JOB_ERROR,
     formulae: [`$K$${FIRST}:$K$${FIRST + jobs.length - 1}`],
   });
   dv(ws).add(`D${FIRST}:D${LAST_LOG}`, {
-    type: 'list', allowBlank: true, showErrorMessage: true, errorStyle: 'warning', error: 'Pick Me (DIY) or A pro.',
+    type: 'list', allowBlank: true, showErrorMessage: true, errorStyle: 'stop', error: DONE_BY_ERROR,
     formulae: [`"${DONE_BY.join(',')}"`],
   });
   // Pro's name: the names on Contractors, and the buyer can still type another.
@@ -375,8 +394,9 @@ function contractors(ws: ExcelJS.Worksheet, plan: Plan) {
   header(ws, ['Trade', 'Name', 'Phone', 'Email', 'Last used', 'Notes'], [24, 24, 18, 28, 14, 36]);
   for (let r = FIRST; r < FIRST + 12; r++) {
     ws.getCell(r, 1).value = plan.emergency.trades[r - FIRST] ?? null;
-    for (let c = 1; c <= 6; c++) unlock(ws.getCell(r, c));
+    for (const c of [1, 2, 3, 4, 6]) unlock(ws.getCell(r, c));   // Last used (E) fills itself in and is locked
     ws.getCell(r, 3).numFmt = '@';
+    ws.getCell(r, 5).value = { formula: atRow(CONTRACTOR_FORMULAS.E, r), result: '' };
     ws.getCell(r, 5).numFmt = DATE;
   }
   ws.autoFilter = `A2:F${FIRST + 11}`;

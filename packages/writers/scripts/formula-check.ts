@@ -45,16 +45,18 @@ const rows: Row[] = [
 ];
 
 // My home: B (year installed), J (plan year), K (plan source), L/M life low/high. Status by age only (Dapo 2026-12-03).
-interface HomeRow { name: string; B: number | null; J: number | null; K: string; L: number | null; M: number | null; C: string; D: number | ''; F: string; G: string }
+interface HomeRow { name: string; E?: string; B: number | null; J: number | null; K: string; L: number | null; M: number | null; C: string; D: number | ''; F: string; G: string }
 const y = Number(today.slice(0, 4));
-const span = (b: number, lo: number, hi: number | null) => hi === null ? `OK until ${b + lo} · Watch from ${b + lo}` : `OK until ${b + lo} · Watch ${b + lo}–${b + hi} · Replace after ${b + hi}`;
+// A single figure plans to replace around it, an open one ("20+") after it (Dapo 2026-12-03, second round).
+const span = (b: number, lo: number, hi: number | null, open = false) => hi === null ? `OK until ${b + lo} · Plan to replace ${open ? 'after' : 'around'} ${b + lo}` : `OK until ${b + lo} · Watch ${b + lo}–${b + hi} · Replace after ${b + hi}`;
 const home: HomeRow[] = [
   { name: 'Age below the low end: OK', B: y - 5, J: y - 5, K: 'From your answers', L: 15, M: 30, C: 'From your answers', D: 5, F: 'OK', G: span(y - 5, 15, 30) },
   { name: 'Age one year below the low end: OK', B: y - 14, J: y - 14, K: 'From your answers', L: 15, M: 30, C: 'From your answers', D: 14, F: 'OK', G: span(y - 14, 15, 30) },
   { name: 'Age at the low end: Watch', B: y - 15, J: y - 15, K: 'From your answers', L: 15, M: 30, C: 'From your answers', D: 15, F: 'Watch', G: span(y - 15, 15, 30) },
   { name: 'Age at the high end: still Watch', B: y - 30, J: y - 30, K: 'From your answers', L: 15, M: 30, C: 'From your answers', D: 30, F: 'Watch', G: span(y - 30, 15, 30) },
   { name: 'Age one year past the high end: Plan to replace', B: y - 31, J: y - 31, K: 'From your answers', L: 15, M: 30, C: 'From your answers', D: 31, F: 'Plan to replace', G: span(y - 31, 15, 30) },
-  { name: 'Open-ended life (about 10 years), age 25: Watch, never Plan to replace', B: y - 25, J: y - 25, K: 'Estimated from year built', L: 10, M: null, C: 'Estimated from year built', D: 25, F: 'Watch', G: span(y - 25, 10, null) },
+  { name: 'Single figure (about 10 years), age 25: Watch, never Plan to replace; When to plan says around', E: 'about 10 years', B: y - 25, J: y - 25, K: 'Estimated from year built', L: 10, M: null, C: 'Estimated from year built', D: 25, F: 'Watch', G: span(y - 25, 10, null) },
+  { name: 'Open figure (20+ years), age 5: OK; When to plan says after', E: '20+ years', B: y - 5, J: y - 5, K: 'From your answers', L: 20, M: null, C: 'From your answers', D: 5, F: 'OK', G: span(y - 5, 20, null, true) },
   { name: 'Estimated age below the low end: OK (an estimate never sets Watch by itself)', B: y - 4, J: y - 4, K: 'Estimated from year built', L: 15, M: 20, C: 'Estimated from year built', D: 4, F: 'OK', G: span(y - 4, 15, 20) },
   { name: 'Buyer types a different year: Source says From your answers, When to plan moves', B: y - 16, J: y - 4, K: 'Estimated from year built', L: 15, M: 20, C: 'From your answers', D: 16, F: 'Watch', G: span(y - 16, 15, 20) },
   { name: 'No typical life on record', B: null, J: null, K: '', L: null, M: null, C: '', D: '', F: 'No typical life on record. Ask a pro at your next service.', G: '' },
@@ -92,7 +94,7 @@ const hs = wb.getWorksheet('My home')!;
 home.forEach((h, i) => {
   const r = i + FIRST;
   const set = (c: string, v: ExcelJS.CellValue) => { hs.getCell(`${c}${r}`).value = v; };
-  set('A', h.name); set('B', h.B); set('J', h.J); set('K', h.K); set('L', h.L); set('M', h.M); set('E', '');
+  set('A', h.name); set('B', h.B); set('J', h.J); set('K', h.K); set('L', h.L); set('M', h.M); set('E', h.E ?? '');
 });
 // The job list must hold the scenario names, so the Job drop-down matches what Last done looks up.
 rows.forEach((s, i) => { svc.getCell(`K${FIRST + i}`).value = s.name; });

@@ -78,7 +78,8 @@ test('heating-season tasks use their no-heating-season wording where there is no
 
 test('How often: plain words, and never names a climate date the home does not have', () => {
   const all = (p: Plan) => p.tasks.map((t) => (t as { how_often: string }).how_often);
-  const PATTERN = /^(Once|Every month|Every month, [A-Z][a-z]+ to [A-Z][a-z]+( and [A-Z][a-z]+ to [A-Z][a-z]+)?|Every \d+ years|Yearly|Yearly \((early|mid-|late) ?[A-Z][a-z]+\)|Yearly, (around|before|after) [a-z ,-]+ \((early|mid-|late) ?[A-Z][a-z]+\)|Twice a year \((early|mid-|late) ?[A-Z][a-z]+ and (early|mid-|late) ?[A-Z][a-z]+\))$/;
+  // Dapo 2026-12-03 (second round): no label joins two date ranges, and a climate event shows its own date, not the job's.
+  const PATTERN = /^(Once|Every month|Every month, [A-Z][a-z]+ to [A-Z][a-z]+|Every month while the heat or AC is in use|Every \d+ years|Yearly|Yearly \((early|mid-|late) ?[A-Z][a-z]+\)|Yearly, (around|before|after) (the last frost|the first frost|snowmelt|leaf fall) \((early|mid-|late) ?[A-Z][a-z]+\)|Yearly, before [a-z ]+ season \((starts|ends) [A-Z][a-z]+ \d+\)|Yearly, before [a-z ]+ season ends \([A-Z][a-z]+ \d+\)|Yearly, as [a-z ]+ season (starts|ends) \([A-Z][a-z]+ \d+\)|Yearly, after [a-z ]+ season (starts \([A-Z][a-z]+ \d+\)|\(ends [A-Z][a-z]+ \d+\))|Twice a year \((early|mid-|late) ?[A-Z][a-z]+ and (early|mid-|late) ?[A-Z][a-z]+\))$/;
   for (const p of [miami({ heating_type: 'heat_pump' }), buildPlan({ postal_code: 'T2E 1A1', heating_type: 'gas_furnace', has_lawn: true }, data(), '2027-03-01') as Plan]) {
     for (const w of all(p)) assert.match(w, PATTERN);
   }
@@ -88,6 +89,10 @@ test('How often: plain words, and never names a climate date the home does not h
   const ac = c.tasks.find((t) => t.id === 'once-alarm-inventory' || t.repeat_rule === 'One time');
   if (ac) assert.equal((ac as { how_often: string }).how_often, 'Once');
   assert.ok(c.tasks.some((t) => /^Yearly, (around|before|after) /.test((t as { how_often: string }).how_often)), 'Calgary names its climate dates');
+  // Dapo's two examples: hail season starts May 1 in Calgary, and snowmelt is mid-April.
+  const how = (p: Plan, id: string) => (p.tasks.find((t) => t.id === id) as { how_often: string } | undefined)?.how_often;
+  assert.equal(how(c, 'hail-season-prep'), 'Yearly, before hail season (starts May 1)');
+  assert.equal(how(c, 'grading-check'), 'Yearly, after snowmelt (mid-April)');
 });
 
 test('Miami month introductions for April, September and November fit a place with no frost and no heating season', () => {

@@ -108,9 +108,9 @@ The one place buyers record work, and the only tab they use regularly (Dapo, 202
 | Col | Heading | Format |
 |---|---|---|
 | A | Date | dates only. Date validation (after Jan 1, 2000) gives Google Sheets its date picker; in Excel it's a stop, so anything that isn't a real date is rejected. Every date shows as `mmm d, yyyy` ("Mar 6, 2027") however it was typed, so day and month can't be mixed up. |
-| B | Job | drop-down, warning only: every job on My tasks with exactly the same names, in the same order, then "Other repair or replacement". The exact match feeds Last done (tested for all five golden plans). The list is a hidden range (column K), because Excel caps a typed-in list at 255 characters. Task titles are unique within a plan (tested). |
+| B | Job | drop-down that accepts only the list (a stop, with the message "Pick a job from the list, or choose 'Other repair or replacement'."), because a typed name that doesn't match never updates Last done: every job on My tasks with exactly the same names, in the same order, then "Other repair or replacement". The exact match feeds Last done (tested for all five golden plans). The list is a hidden range (column K), because Excel caps a typed-in list at 255 characters. Task titles are unique within a plan (tested). |
 | C | What you found or did (optional) | text; the first row holds a grey example, "Filter was dirty, replaced it, 16x25x1", which the buyer types over |
-| D | Done by | drop-down, warning only: "Me (DIY)" or "A pro" |
+| D | Done by | drop-down that accepts only "Me (DIY)" or "A pro" (a stop) |
 | E | Pro's name | optional; a drop-down from the names on Contractors (B3:B14), with typing allowed |
 | F | Cost (CAD) / Cost (USD) | `$#,##0.00`; heading from `country` **[new]** |
 | G | Receipt | a picture in the cell, or a link |
@@ -266,9 +266,9 @@ A heat pump or mini-split used for both heating and cooling gets one row (Heatin
 | D | Age (years) | no | formula | `=IF(B2="","",YEAR(TODAY())-B2)` |
 | E | Typical life | no | text, e.g. "15–30 years", "20+ years", "about 10 years" | `life_text` **[new]** (`data/systems.json`); see lifespans below |
 | F | Status | no | formula | below |
-| G | When to plan | no | formula, e.g. "OK until 2033 · Watch 2033–2038 · Replace after 2038"; "OK until 2032 · Watch from 2032" with no high figure; blank with no figure | below |
+| G | When to plan | no | formula, e.g. "OK until 2033 · Watch 2033–2038 · Replace after 2038"; with a single figure, "OK until 2032 · Plan to replace around 2032" ("after" for an open figure such as "20+ years"); blank with no figure | below |
 | H | Make, model, serial | **yes** | blank | — |
-| I | Notes | **yes** | blank, or "Estimated age. Check the label to be sure." and the "find the real age" tip for estimated rows | `tip` **[old]** |
+| I | Notes | **yes** | blank, or for estimated rows "Estimated age." followed by the "find the real age" tip where there is one (e.g. "Estimated age. Check the label on the side of the outdoor unit for the manufacture date or serial number."), otherwise "Estimated age. Check the label to be sure." (one "check the label", Dapo 2026-12-03) | `tip` **[old]** |
 | J | (hidden) Plan year | no | number | year from the rule below |
 | K | (hidden) Plan source | no | "From your answers" or "Estimated from year built" | `plan_source` |
 | L | (hidden) Life low | no | number | `life_low` **[new]** |
@@ -278,10 +278,10 @@ Under the table: "Replaced something? Change the year installed, and the status 
 
 ```
 F2  =IF(L2="","No typical life on record. Ask a pro at your next service.",IF(D2="","",IF(AND(M2<>"",D2>M2),"Plan to replace",IF(D2>=L2,"Watch","OK"))))
-G2  =IF(OR(B2="",L2=""),"",IF(M2="","OK until "&(B2+L2)&" · Watch from "&(B2+L2),"OK until "&(B2+L2)&" · Watch "&(B2+L2)&"–"&(B2+M2)&" · Replace after "&(B2+M2)))
+G2  =IF(OR(B2="",L2=""),"",IF(M2="","OK until "&(B2+L2)&" · Plan to replace "&IF(ISNUMBER(SEARCH("+",E2)),"after ","around ")&(B2+L2),"OK until "&(B2+L2)&" · Watch "&(B2+L2)&"–"&(B2+M2)&" · Replace after "&(B2+M2)))
 ```
 
-Status rule (Dapo's review of e0a31e9, 2026-12-03; replaces the 2026-11-30 rule): status depends on age only. Age below the low end of the typical life is "OK", from the low end to the high end is "Watch", and past the high end is "Plan to replace". An estimated age never sets Watch by itself: the old "Watch at least" floor for a system assumed to be replaced once is gone, and estimated rows keep "Estimated age. Check the label to be sure." in Notes. When the source gives no upper figure (tankless "20+ years", sump pump "about 10 years"), Watch starts at the stated number and the row never reaches Plan to replace. Source reads "From your answers" once the buyer types a different year (never "You told us"). When to plan works from Year installed, so it moves when the buyer changes the year. The same rule sets the status on the PDF's What's coming page and the plan. A system with no figure on record (Life low blank) shows "No typical life on record. Ask a pro at your next service." in Status, on My home and What's coming (decided 2026-12-01); Typical life and When to plan stay blank and the cell has no fill colour.
+Status rule (Dapo's review of e0a31e9, 2026-12-03; replaces the 2026-11-30 rule): status depends on age only. Age below the low end of the typical life is "OK", from the low end to the high end is "Watch", and past the high end is "Plan to replace". An estimated age never sets Watch by itself: the old "Watch at least" floor for a system assumed to be replaced once is gone, and estimated rows keep "Estimated age. Check the label to be sure." in Notes. When the source gives no upper figure (tankless "20+ years", sump pump "about 10 years"), Watch starts at the stated number and the row never reaches Plan to replace; When to plan still gives a replace point: "Plan to replace around" the stated year for a single figure, "after" it for an open one (Dapo 2026-12-03, second round). Source reads "From your answers" once the buyer types a different year (never "You told us"). When to plan works from Year installed, so it moves when the buyer changes the year. The same rule sets the status on the PDF's What's coming page and the plan. A system with no figure on record (Life low blank) shows "No typical life on record. Ask a pro at your next service." in Status, on My home and What's coming (decided 2026-12-01); Typical life and When to plan stay blank and the cell has no fill colour.
 
 **Colours (decided):** OK green, Watch yellow, Plan to replace red, using the same fills as My tasks.
 
@@ -333,8 +333,8 @@ Every "What to do in an emergency" and "Where to look" line below comes from a p
 | Gas | `has_gas` **[new]** (any gas appliance: worked out from `heating_type`, `boiler_fuel`, `water_heater_type`, `has_gas_fireplace`, `has_gas_range` **[v2]**) and `gas_fuel` **[v2]** is natural gas or not sure | blank | "If you smell gas or hear hissing, leave right away, leaving the door open behind you if you can do it without delay. Don't use phones, switches or lights. Once you're safely away, call your gas company's emergency line or 911." (S5) | "Your main gas valve is usually near the gas meter. If the gas is ever shut off, only a qualified professional should turn it back on." (S6, S4) |
 | Propane, Canada | `has_gas` and `gas_fuel` is propane or not sure, Canadian buyers | blank | "If you smell propane: put out flames and don't use electronic devices. Get everyone out, and don't go back in until experts say it's safe. If it's safe to do so, shut off the main supply valve on your propane tank. Call your propane retailer; if you can't reach them, call fire services." (S8) | "On your propane tank. Ask your propane supplier how and where to shut off the outdoor supply and your indoor appliances." (S8) |
 | Propane, US | same, US buyers | blank | "If you smell propane: no flames or sparks. Put out all smoking materials and open flames, and don't operate lights, appliances or phones. Leave the area immediately and get everyone out. Turn off the main supply valve on your propane tank if it is safe to do so. From a neighbour's home, call your propane retailer; if you can't reach them, call 911 or the fire department. Don't go back until your propane retailer says it's safe." (S10; S9 agrees) | "On your propane tank. If you don't know how to shut it off, ask your propane supplier." (S9) |
-| Electrical panel | always | blank | "To cut all power, switch off each breaker first, then the main one. Never touch the panel with wet hands, on a damp floor, or if there's any water nearby." (S4, S2, S3) | "Usually in the basement, garage, utility room or a utility closet. Write down where yours is." (S11, S12, S1) In a condo, add: "In a condo or apartment it may be in a hallway closet or a kitchen pantry." (S12) |
-| Furnace switch | `heating_type` = gas, oil or electric furnace **[v2]**. Boilers are left out: no source covers a boiler switch. | blank | "Turn this switch off before opening the furnace, and close the access panel before turning it back on." (S7) | "Ask your heating technician to show you at the next service." (no source gives a location) |
+| Electrical panel | always | blank | "For your safety, always shut off all the individual circuits before shutting off the main circuit. Don't touch your circuit breaker or fuse panel with wet hands or while standing on a damp floor. Don't try to shut off electricity if any water is present." (S4, S2, S3, each in the source's own words since 2026-12-03) | "Usually in the basement, garage, utility room or a utility closet. Write down where yours is." (S11, S12, S1) In a condo, add: "In a condo or apartment it may be in a hallway closet or a kitchen pantry." (S12) |
+| Furnace switch | `heating_type` = gas, oil or electric furnace **[v2]**. Boilers are left out: no source covers a boiler switch. | blank | "Turn this switch off before opening the furnace, and close the access panel before turning it back on." (S7) | "On or next to the furnace, often a switch like a light switch on the wall or on the furnace side. Not sure? Ask your heating technician at the next service." (Dapo's wording; no source gives a location) |
 
 **The gas line on purpose leaves out turning the valve.** Enbridge Gas (S5) says to leave and call once you're safely away, and not to try to deal with the leak yourself. Ready.gov (S4) and PG&E (S6) do tell people to turn the gas off at the outside valve if they can. Following Dapo's rule, the line follows the leave-and-call advice and never tells people to turn the valve. Enbridge serves Ontario, Quebec and several US states, so the same line works in both countries.
 
@@ -376,13 +376,13 @@ S1–S10 retrieved 2026-11-30, S11 and S12 on 2026-12-03. They're in `data/emerg
 | Propane supplier (with a Propane row) | blank | "Write down your propane supplier's name and number." (S9) |
 | Power company | blank | "On your electricity bill." |
 | Home insurer | blank, plus a blank for the policy number | "On your policy documents or your insurer's app." |
-| Neighbour with a key | blank for the name, blank for the phone | — |
+| Neighbour with a key | one row: the phone under Number, the name beside it (a grey "Neighbour's name" hint the buyer types over) | — |
 
 Utility numbers are never filled in for the buyer.
 
 ### Trades (pulled from Contractors)
 
-Eight rows that mirror Contractors rows 3–10 (the first eight trades): trade, name and phone.
+Eight rows that mirror Contractors rows 3–10 (the first eight trades): trade, name and phone. They fill themselves in, so nobody types them twice, and they are locked.
 
 ```
 A  =Contractors!A3&""
@@ -397,7 +397,7 @@ All three are formula cells under the soft guard. Changes are made on the Contra
 
 ## Tab 6: Contractors
 
-Header line: "The people you call. Add them once, and their names and numbers show up on your Emergency tab." Every column is buyer-edited. Rows 3 to 14. Trades are filled in at build, in this order. The first eight rows feed the Emergency tab, so the most urgent trades come first.
+Header line: "The people you call. Add them once, and their names and numbers show up on your Emergency tab." Every column is buyer-edited except Last used, which fills itself in and is locked. Rows 3 to 14. Trades are filled in at build, in this order. The first eight rows feed the Emergency tab, so the most urgent trades come first.
 
 | Trade | Shows when |
 |---|---|
@@ -413,7 +413,7 @@ Header line: "The people you call. Add them once, and their names and numbers sh
 | Garage door | `has_garage` **[v2]** |
 | (blank rows) | to make up 12 rows |
 
-Columns: **Trade**, **Name**, **Phone** (stored as text, so leading characters stay), **Email**, **Last used** (date), **Notes**.
+Columns: **Trade**, **Name**, **Phone** (stored as text, so leading characters stay), **Email**, **Last used** (date; formula, locked: the latest Service log date whose Pro's name is this contractor, blank if none: `E2  =IF(B2="","",IF(SUMPRODUCT(MAX(('Service log'!$E$3:$E$2002=B2)*'Service log'!$J$3:$J$2002))=0,"",SUMPRODUCT(MAX(('Service log'!$E$3:$E$2002=B2)*'Service log'!$J$3:$J$2002))))`), **Notes**.
 
 ---
 
