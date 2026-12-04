@@ -1,7 +1,7 @@
 // Email setup and send queue (Dapo, 2026-12-04). Nothing is sent.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { planDay, resendPayload, EMAIL_CONFIG, CONSENT_TEXT, SENDER, fromHeader, PLAN_EMAILS_ON_BY_DEFAULT, PRO_PLAN_WARN_AT, type QueuedEmail } from '../src/email/index.ts';
+import { planDay, resendPayload, EMAIL_CONFIG, CONSENT_TEXT, CONSENT_VERSION, SENDER, fromHeader, PLAN_EMAILS_ON_BY_DEFAULT, PRO_PLAN_WARN_AT, type QueuedEmail } from '../src/email/index.ts';
 
 const q = (id: string, kind: QueuedEmail['kind'], due: string, queuedAt = `${due}T08:00:00Z`): QueuedEmail => ({ id, kind, to: `${id}@example.com`, due, queuedAt });
 
@@ -11,10 +11,12 @@ test('setup: sender, reply-to and footer address come from one config', () => {
   assert.equal(SENDER.name, 'Dave Says Fix It');
   assert.equal(SENDER.helpEmail, EMAIL_CONFIG.replyTo);
   assert.equal(SENDER.mailingAddress, EMAIL_CONFIG.mailingAddress);
-  assert.equal(EMAIL_CONFIG.mailingAddress, '14239 1 street, NorthWest, Calgary, Alberta T3P 1Y4');
-  // Monthly emails and alerts are part of the plan, on by default; the box is only for news and offers (Dapo 2026-12-04).
-  assert.deepEqual(PLAN_EMAILS_ON_BY_DEFAULT, { monthly: true, alerts: true });
-  assert.match(CONSENT_TEXT, /^Email me news and offers/);
+  assert.equal(EMAIL_CONFIG.mailingAddress, '14239 1 St NW, Calgary AB T3P 1Y4');
+  // Monthly reminders are part of the plan and on; alerts are off until they launch; the box is only for news and
+  // offers, never ticked by default (Dapo 2026-12-04).
+  assert.deepEqual(PLAN_EMAILS_ON_BY_DEFAULT, { monthly: true, alerts: false });
+  assert.equal(CONSENT_TEXT, 'Email me first looks at new tools and deals from Dave Says Fix It. I can unsubscribe anytime.');
+  assert.equal(CONSENT_VERSION, '2026-12-04c');
   assert.ok(!/month|alert/i.test(CONSENT_TEXT), 'the box is not about plan emails');
   assert.equal(EMAIL_CONFIG.dailyLimit, 100);
 });

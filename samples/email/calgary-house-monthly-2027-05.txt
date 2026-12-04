@@ -1,4 +1,4 @@
-Subject: May: 3 jobs, 3 for safety
+Subject: May: your top 3 jobs (3 for safety)
 
 May 2027
 
@@ -10,8 +10,6 @@ Pick and practise your tornado shelter spot (Safety)
 Time: 20–30 min · Who: DIY
 See how to do it →
 https://davesaysfixit.test/g/sample/2027-05#tornado-shelter-plan
-Add it to your Service log →
-https://davesaysfixit.test/g/sample#tracker
 
 Test GFCI outlets and breakers (Safety)
 1. Press TEST on each GFCI outlet: power should cut off.
@@ -19,8 +17,6 @@ Test GFCI outlets and breakers (Safety)
 Time: 10–20 min · Who: DIY
 See how to do it →
 https://davesaysfixit.test/g/sample/2027-05#gfci-test
-Add it to your Service log →
-https://davesaysfixit.test/g/sample#tracker
 
 Get ready for extreme heat (Safety)
 1. Check AC or fans and shade sun-facing windows.
@@ -28,14 +24,17 @@ Get ready for extreme heat (Safety)
 Time: 20–30 min · Who: DIY
 See how to do it →
 https://davesaysfixit.test/g/sample/2027-05#extreme-heat-prep
-Add it to your Service log →
+
+Done one? Add it to your Service log →
 https://davesaysfixit.test/g/sample#tracker
 Also this month: Check the furnace or air handler filter; Test smoke and CO alarms (Safety); Test the garage door's auto-reverse and sensors (Safety).
+
 See your full May plan →
 https://davesaysfixit.test/g/sample/2027-05
 
 --
 You're getting this because monthly reminders are part of your home plan.
+Email preferences: https://davesaysfixit.test/g/sample/email-preferences
 Unsubscribe from all emails: https://davesaysfixit.test/u/sample?all=1
 Stop only these: https://davesaysfixit.test/u/sample?list=monthly
-Dave Says Fix It · 14239 1 street, NorthWest, Calgary, Alberta T3P 1Y4 · help@davesaysfixit.com
+Dave Says Fix It · 14239 1 St NW, Calgary AB T3P 1Y4 · help@davesaysfixit.com

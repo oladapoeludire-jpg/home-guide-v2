@@ -1,5 +1,5 @@
 // Renders sample calendar files and workbooks from the golden plans.
-// Run from the repo root: npm run calendar-sheet-samples [home ...] -> samples/calendar/<home>.ics, samples/log/<home>-home-maintenance-log.xlsx
+// Run from the repo root: npm run calendar-sheet-samples [home ...] -> samples/calendar/<home>.ics, samples/log/<home>-home-maintenance-tracker.xlsx
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { writeIcs } from '../src/ics/index.ts';
@@ -14,7 +14,7 @@ for (const home of homes) {
   const ics = writeIcs(plan);
   const icsOut = join(repo, 'samples', 'calendar', `${home}.ics`);
   writeFileSync(icsOut, ics);
-  const xlsxOut = join(repo, 'samples', 'log', `${home}-home-maintenance-log.xlsx`);
+  const xlsxOut = join(repo, 'samples', 'log', `${home}-home-maintenance-tracker.xlsx`);
   writeFileSync(xlsxOut, await writeXlsx(plan));
   console.log(`${icsOut}: ${(ics.match(/BEGIN:VEVENT/g) ?? []).length} events\n${xlsxOut}`);
 }

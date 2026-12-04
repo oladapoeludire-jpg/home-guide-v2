@@ -35,6 +35,7 @@ This is the plan for the email writer, written on 2026-12-02 after Dapo approved
 - **Who it's from:** "Dave Says Fix It" plus the mailing address. Both laws ask for a postal address.
 - **Another way to reach us:** help@davesaysfixit.com. CASL asks for a second contact method that stays valid for 60 days.
 - **Why they're getting it:** "You're getting this because you bought a home plan" (welcome), "You're getting this because monthly reminders are part of your home plan." (monthly), or "because weather alerts for your area are part of your home plan" (alerts).
+- **Email preferences:** a link to the preferences page (§8), in every footer.
 - **Unsubscribe:** a working link that takes one click and asks nothing more than the email address, as both laws require. Requests are processed right away. CASL allows up to 10 business days, and CAN-SPAM the same.
   - The link must keep working for 60 days (CASL; CAN-SPAM asks for 30).
   - Resend's send call also carries `List-Unsubscribe` and `List-Unsubscribe-Post: List-Unsubscribe=One-Click` headers, so Gmail and Apple Mail show their own unsubscribe button.
@@ -44,46 +45,51 @@ The writer refuses to make a sendable email without a mailing address. Since 202
 
 Sources: [CRTC CASL FAQ](https://crtc.gc.ca/eng/com500/faq500.htm), [CRTC: what a commercial message must include](https://crtc.gc.ca/pubs/CASL_Infograph5_Eng.pdf), and the [FTC CAN-SPAM compliance guide](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business). This is my reading, not legal advice.
 
-**Consent** (Dapo's review of 4d8ecf2, 2026-12-04). The welcome email, monthly emails and weather alerts are all part of what the buyer bought (CASL s.6(6), delivering a product; CAN-SPAM treats them as transactional), so monthly emails and alerts are on for every buyer by default (`PLAN_EMAILS_ON_BY_DEFAULT`). Each still has its own "Stop only these" link and the full sender details. The one unticked box on the intake is only for news and offers (future products, picks we recommend): proposed wording "Email me news and offers from Dave Says Fix It, like new products and tools we recommend. I can unsubscribe anytime." (`CONSENT_TEXT`). The website records the time, the wording and the form version with each yes, as CASL asks.
+**Consent** (Dapo's review of 8b8fa29, 2026-12-04; `config.ts`):
+- **Monthly reminder emails** are part of the plan (CASL s.6(6), delivering what was bought; CAN-SPAM treats them as transactional). They're on by default (`PLAN_EMAILS_ON_BY_DEFAULT.monthly`), with a "Stop only these" link in every one. They stay purely reminders: never offers, promotions or product mentions. A test fails if a monthly email links anywhere except the buyer's plan pages, task pages and Dave's videos (plus the footer's unsubscribe, preferences and help links).
+- **Weather alerts** are off for everyone until alerts launch (`PLAN_EMAILS_ON_BY_DEFAULT.alerts` is false). The launch email in §9 turns them on.
+- **News and offers:** a separate box on the form after checkout, never ticked by default: "Email me first looks at new tools and deals from Dave Says Fix It. I can unsubscribe anytime." (`CONSENT_TEXT`). When it's ticked, the website stores the time, that exact wording and the form version (`CONSENT_VERSION`, now 2026-12-04c), as CASL asks.
+- **Email preferences:** a link in every email footer and on the plan page (§8).
+- The sales page and terms must say monthly reminder emails are included in the plan (`docs/launch-checklist.md`).
 
 ## 2. Welcome email (always sent)
 
-**Subject:** "Dana, your home plan is ready". **Preview:** "Your guide, home maintenance log and calendar for your home near Calgary, AB."
+**Subject:** "Dana, your home plan is ready". **Preview:** "Your guide, tracker and calendar for your home near Calgary, AB."
 
 **In order** (rewritten from Dapo's review of 7161a83):
 1. A greeting and the PDF's welcome line from `notes.json`.
 2. **Your plan page:** a big button to their private plan page (`/g/<token>`), with the line "Bookmark it. It's the same page the QR codes in your guide open."
 3. **Your guide**, two parts that work together:
    - **Your home guide (PDF):** "Every job for your home, month by month, with the steps, rough costs and what to do in an emergency. Print it or keep it on your phone." Button: "Download your guide (PDF)".
-   - **Your home maintenance log:** "Add each job to your Service log as you go, and it shows what's due and what's overdue. Over time it builds a dated record of the care your home gets. That's handy for insurance claims, and it shows buyers the home was looked after when you sell." Two buttons: "Copy your log to Google Sheets" (the `/copy` link) and "Download your log for Excel" (the .xlsx), side by side on wide screens and stacked on phones. No claim about resale value or price.
+   - **Your home maintenance tracker:** "Add each job to the Service log tab as you go, and your tracker shows what's due and what's overdue. Over time it builds a dated record of the care your home gets. That's handy for insurance claims, and it shows buyers the home was looked after when you sell." Two buttons: "Open in Google Sheets" (the `/copy` link) and "Download for Excel" (the .xlsx), short enough to sit on one line at 600 px, side by side on wide screens and stacked on phones. No claim about resale value or price.
 4. **Never miss a job:** "Add your plan to your calendar, and each job reminds you a couple of days before it's due, even if you never open another email from us." Button: "Add all jobs to your calendar" (the .ics). Then "On an iPhone or Mac, open the file to add every job to Apple Calendar. In Google Calendar, choose Settings > Import and pick the file." Then the Google Calendar notifications line: "Google Calendar doesn't keep the reminders in the file. To get reminders, set a default notification for the calendar (Settings > your calendar > Event notifications)." (The calendar file's reminder fires about two and a half days before each job.)
-5. **Start with:** the next 30 days list from the PDF's Start here page (the same `next30()`), as titles only, so the email agrees with the guide.
+5. **Start with:** "This week: fill in your Emergency tab and print it.", then the next 30 days list from the PDF's Start here page (the same `next30()`), as titles only, so the email agrees with the guide.
 6. **Help:** "Questions? Reply to this email or write to help@davesaysfixit.com."
 7. The footer.
 
-**The name buyers see:** "home maintenance log", or "your log" for short, everywhere: emails, PDF, the workbook's title and Start here tab, and the file name `home-maintenance-log.xlsx`. "Google Sheets" stays only as the product name. The Excel menu item "Review > Unprotect Sheet" also stays, because that's what Excel calls it.
+**The name buyers see** (Dapo's review of 8b8fa29): "home maintenance tracker", or "your tracker" for short, everywhere: emails, PDF, the workbook's title and Start here tab, and the file name `home-maintenance-tracker.xlsx`. The tab stays "Service log". "Google Sheets" stays only as the product name. The Excel menu item "Review > Unprotect Sheet" also stays, because that's what Excel calls it.
 
-## 3. Monthly email (only with consent)
+## 3. Monthly email (part of the plan, on by default)
 
 **When:** proposed for the 1st of each month at 8 am in the buyer's time zone (from the province or state; a scheduled job on the website).
 - It covers that calendar month.
 - It isn't sent for the month the plan starts in, because the welcome email already covers the first 30 days.
 
-**Subject:** "April: 4 jobs for your home". When there's a safety job, it's "April: 4 jobs for your home, 1 for safety". **Preview:** the month's line from `notes.json`.
+**Subject** (Dapo's review of 8b8fa29): "April: your top 3 jobs (1 for safety)". With no safety job: "April: your top 3 jobs". It counts only the jobs in the email. One job: "April: your top job". None: "April: your monthly checks". **Preview:** the month's line from `notes.json`. **Opening line:** "April's focus: …" from the same note.
 
 **Which jobs:**
 - **Dated jobs:** the jobs with a plan date or catch-up date in that month, the same list as the PDF's month page.
-- **Order:** safety jobs first, then catch-ups, then priority. Within the same priority, the earliest date first. A job's plan date is its do-by date: jobs tied to an event (snowmelt, first frost) are dated ahead of it by their offset.
-- **How many:** at most 5. When there are more, the email shows 5 and says "And 7 more this month on your plan page", with a link to the month page.
+- **Order:** safety jobs first, then by due date, then priority. A job's plan date is its do-by date: jobs tied to an event (snowmelt, first frost) are dated ahead of it by their offset.
+- **How many:** at most 3 (`MONTHLY_MAX`). The rest of the month sits behind one "See your full April plan →" link.
 - **Each job:** the title, a Safety mark when it's a safety job, the short steps, then "Time: 30–60 min · Who: DIY". Then its link:
   - The link goes to the task page once `task_url` exists, and to the task on the month page until then.
   - **"Watch Dave do it →"** only where the task has a video. Otherwise **"See how to do it →"** (Dapo's review of 7161a83).
   - The plan has no video flag (architecture.md: the video can change without re-making plans). So the website passes in the list of tasks that have a video when it makes the email (`links.videos`). Today none do, so every link says "See how to do it".
-- **Monthly checks** (smoke alarms, the filter in season and so on) go on one line, "Also this month: …", with the Safety mark on the safety checks. They don't count toward the 5.
-- **Last line:** "Done one? Add it to your Service log." (Dapo's review of e0a31e9; it said "Type the date in Last done in your log." before) 
+- **Monthly checks** (smoke alarms, the filter in season and so on) go on one line, "Also this month: …", with the Safety mark on the safety checks. They don't count toward the 3.
+- **After the jobs:** one line, "Done one? Add it to your Service log →", linking to the tracker section of the plan page (`<plan page>#tracker`, or `links.tracker`). Jobs don't carry their own tracker link (Dapo's review of 8b8fa29).
 - **A month with no dated jobs:** "No dated jobs this month. Keep up with the monthly checks."
 
-## 4. Weather alert email (only with consent): plan only, not built
+## 4. Weather alert email (off until launch): plan only, not built
 
 **What it does:** when an official alert covers the buyer's area, send that event's After a storm jobs from their plan (`after_storm`, grouped by `event`, the same as the PDF page).
 
@@ -140,11 +146,11 @@ Building the alerts is a later step.
 
 ## 5. Decided (Dapo, 2026-12-04)
 
-1. **Footer address:** 14239 1 street, NorthWest, Calgary, Alberta T3P 1Y4, in `EMAIL_CONFIG.mailingAddress`, to be swapped for a mailbox address later.
+1. **Footer address:** 14239 1 St NW, Calgary AB T3P 1Y4 (Canada Post format, review of 8b8fa29), in `EMAIL_CONFIG.mailingAddress`, to be swapped for a mailbox address later.
 2. **From** hello@davesaysfixit.com, **reply-to** help@davesaysfixit.com. Forwarding for hello@ is Dapo's to set up.
 3. **Sender name:** "Dave Says Fix It".
 4. **Resend:** the free plan (100 a day, 3,000 a month), with the send queue below.
-5. **Consent:** monthly emails and alerts on by default as part of the plan; the one unticked box is for news and offers only; "Stop only these" stays per email type (review of 4d8ecf2).
+5. **Consent:** monthly reminders on by default as part of the plan; alerts off until launch; the one unticked box is for news and offers only; "Stop only these" stays per email type (reviews of 4d8ecf2 and 8b8fa29).
 
 ## 6. The send queue
 
@@ -162,5 +168,40 @@ Building the alerts is a later step.
 - **Monthly email:** at most 3 jobs (`MONTHLY_MAX`), safety first, then by due date. The subject counts only the jobs in the email ("April: 3 jobs, 1 for safety"). The opening line is "April's focus: …" from the month's note. Each job has "Watch Dave do it →" where the website's video table has a video for it (passed in as `links.videos`), otherwise "See how to do it →", and "Add it to your Service log →". The rest of the month sits behind one "See your full April plan →" link.
 - **Their own tracker:** we only know the address of a buyer's own copy if they save it on their plan page (`links.tracker`). Until then "Add it to your Service log →" goes to the plan page, where both tracker links are.
 - **Welcome email:** Start with is the PDF's first page list (`next30`), counted from the day the email goes out (`sendDate`), with "This week: fill in your Emergency tab and print it." above it. The file is the "tracker" and the tab the "Service log" in both emails.
-- Sections 2 and 3 above describe the earlier version where they differ from this list.
+- Sections 1 to 3 now include these changes and those from the review of 8b8fa29 (§10).
+
+## 8. Email preferences page: plan only, built with the website
+
+**Where:** `<plan page>/email-preferences` (`links.preferences`), linked in every email footer and from the plan page. It opens from the buyer's private plan link, so no sign-in.
+
+**What it shows**, one switch each, saved as soon as it's changed:
+
+| Switch | Default | Notes |
+|---|---|---|
+| Monthly reminders | on | "Your top jobs on the 1st of each month. Part of your plan." |
+| Weather alerts | off, and hidden until alerts launch | Once live: "An email when an official warning covers your area, with the jobs to do before and after." |
+| News and offers | off unless they ticked the box | The same wording as the box (`CONSENT_TEXT`). Turning it on here stores the time, the wording and the page version, the same as the box. |
+
+- A line under the switches: "You'll still get emails about your order, like a new link to your plan."
+- "Unsubscribe from all emails" at the bottom, the same as the footer link.
+- Each change is stored with its time, so we can show what a buyer chose and when (CASL).
+- The "Stop only these" links in emails turn off one switch here.
+
+## 9. Alerts launch email: plan only, not built
+
+When alerts launch, every buyer with a plan gets one email that turns them on. Alerts stay off for a buyer until it's sent to them.
+- **Subject:** "New in your home plan: weather alerts".
+- **Body:** what alerts are ("When an official weather warning covers your area, we'll email you the jobs to do before it hits and after it passes."), how often (at most one per event type in 3 days), and that they're part of the plan at no extra cost.
+- **A clear Stop link** near the top, not only in the footer: "Don't want these? Turn off weather alerts" (one click, no sign-in). Plus Email preferences and the full footer.
+- **Who gets it:** buyers whose monthly reminders are on. Buyers who unsubscribed from all emails don't get it and stay off.
+- It's a plan email, so the same rule as monthly emails: no offers or product mentions.
+- Before sending: Dapo approves the wording, and the sales page and terms are updated to mention alerts.
+
+## 10. Review of 8b8fa29 (Dapo, 2026-12-04)
+
+- **Name:** "tracker" everywhere buyers see it; the tab stays "Service log".
+- **Consent:** as in §1, with the preferences page (§8) and alerts launch email (§9) planned.
+- **Monthly email:** one "Done one? Add it to your Service log →" line after the jobs, and the new subject.
+- **Welcome email:** buttons "Open in Google Sheets" and "Download for Excel".
+- **Footer address:** "14239 1 St NW, Calgary AB T3P 1Y4".
 

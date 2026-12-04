@@ -10,7 +10,7 @@ export const EMAIL_CONFIG = {
   /** Replies go here. Also the "another way to reach us" address in every footer (CASL). */
   replyTo: 'help@davesaysfixit.com',
   /** The postal address in every footer (CASL and CAN-SPAM). Swap for a mailbox address here when there is one. */
-  mailingAddress: '14239 1 street, NorthWest, Calgary, Alberta T3P 1Y4',
+  mailingAddress: '14239 1 St NW, Calgary AB T3P 1Y4',
   /** Resend free plan: 100 emails a day and 3,000 a month (resend.com/pricing). The queue never goes over either. */
   dailyLimit: 100,
   monthlyLimit: 3000,
@@ -19,14 +19,18 @@ export const EMAIL_CONFIG = {
 } as const;
 
 /**
- * Consent (Dapo 2026-12-04, review of 4d8ecf2). Monthly emails and weather alerts are part of what the buyer bought
- * (CASL s.6(6), delivering a product), so they're on for every buyer. Each still carries its own "Stop only these" link
- * and the full sender details. The one unticked box on the intake is only for news and offers (future products, picks
- * we recommend). The website stores the time, this wording and CONSENT_VERSION with each yes, as CASL asks.
+ * Consent (Dapo 2026-12-04, review of 8b8fa29).
+ * - Monthly reminder emails are part of the plan (CASL s.6(6), delivering what was bought): on for every buyer, with a
+ *   Stop link in each. They stay purely reminders: no offers, promotions or product mentions.
+ * - Weather alerts are off for everyone until alerts launch. The launch email (docs/writer-email.md §9) turns them on,
+ *   with a clear Stop link.
+ * - News and offers: a separate box on the form after checkout, never ticked by default. When it's ticked, the website
+ *   stores the time, CONSENT_TEXT exactly as shown and CONSENT_VERSION (the form version), as CASL asks.
  */
-export const PLAN_EMAILS_ON_BY_DEFAULT = { monthly: true, alerts: true } as const;
-export const CONSENT_TEXT = 'Email me news and offers from Dave Says Fix It, like new products and tools we recommend. I can unsubscribe anytime.';
-export const CONSENT_VERSION = '2026-12-04b';
+export const PLAN_EMAILS_ON_BY_DEFAULT = { monthly: true, alerts: false } as const;
+export const CONSENT_TEXT = 'Email me first looks at new tools and deals from Dave Says Fix It. I can unsubscribe anytime.';
+/** The form version stored with each yes. Change it whenever the box wording or the form around it changes. */
+export const CONSENT_VERSION = '2026-12-04c';
 /** Over this many active buyers, the queue logs that it's time to move Resend to the Pro plan. */
 export const PRO_PLAN_WARN_AT = 80;
 

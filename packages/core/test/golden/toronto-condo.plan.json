@@ -2,7 +2,7 @@
   "meta": {
     "plan_version": "1.4.0",
     "engine_version": "0.7.1",
-    "data_version": "51a1ad73a681",
+    "data_version": "6d8e749943dc",
     "lookup_version": "step9",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
@@ -3293,7 +3293,7 @@
         "note": "You'll need it to cut power before any work on the water heater.",
         "steps": [
           "Find the breaker for the water heater in your panel.",
-          "Write the breaker number on the My home tab of your log."
+          "Write the breaker number on the My home tab of your tracker."
         ],
         "who": "DIY",
         "blank": "Breaker number",
@@ -3307,7 +3307,7 @@
         "note": "It makes buying parts and booking service much faster.",
         "steps": [
           "Find the labels on your furnace, water heater, air conditioner and big appliances.",
-          "Write the model numbers and your furnace filter size on the My home tab of your log."
+          "Write the model numbers and your furnace filter size on the My home tab of your tracker."
         ],
         "who": "DIY",
         "blank": null,

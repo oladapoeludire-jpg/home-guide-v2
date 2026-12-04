@@ -1,11 +1,11 @@
 # Writers 2 and 3: the calendar file and the Sheet
 
-Buyers see the Sheet as their **home maintenance log** (Dapo 2026-12-02). The workbook's title is "Home maintenance log", the Start here heading is "How to use your home maintenance log", and the file is `home-maintenance-log.xlsx`. "Sheet" stays below as this writer's working name.
+Buyers see the Sheet as their **home maintenance tracker** (Dapo's review of 8b8fa29, 2026-12-04; it was "home maintenance log" before). The workbook's title is "Home maintenance tracker", the Start here heading is "How to use your home maintenance tracker", and the file is `home-maintenance-tracker.xlsx`. The tab stays "Service log". "Sheet" stays below as this writer's working name.
 
 This is the plan for the calendar writer and the Sheet writer. It was written on 2026-12-02, after Dapo approved the PDF and asked for these two writers. Both writers read only the plan (`@homeguide/plan`, 1.4.0 since 2026-12-03), as the PDF writer does. They never import the core package and never read `data/`.
 
 - **Code:** `packages/writers/src/ics/` (calendar) and `packages/writers/src/sheet/` (Excel).
-- **Samples:** `npm run calendar-sheet-samples` writes `samples/calendar/<home>.ics` and `samples/log/<home>-home-maintenance-log.xlsx`.
+- **Samples:** `npm run calendar-sheet-samples` writes `samples/calendar/<home>.ics` and `samples/log/<home>-home-maintenance-tracker.xlsx`.
 - **Tests:** `packages/writers/test/ics.test.ts` and `sheet.test.ts`.
 
 ## 1. Calendar file (.ics)
@@ -191,7 +191,7 @@ Column letters in §4 and earlier are as they were then; since this change every
 - **File:** the same plan gives the same file, and lines are folded within 75 bytes.
 - **Not done yet:** a real import into Google Calendar and Apple Calendar. It needs throwaway calendars in Dapo's accounts (steps in §1), so it's left for Dapo.
 
-**Excel file.** `samples/log/calgary-house-home-maintenance-log.xlsx`. The tests read the file back and check:
+**Excel file.** `samples/log/calgary-house-home-maintenance-tracker.xlsx`. The tests read the file back and check:
 - the six tabs in order;
 - the formulas, compared word for word with this repo's copy of the spec;
 - frozen headers and filters on every tab;

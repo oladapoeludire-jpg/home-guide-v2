@@ -243,21 +243,21 @@ test('My home, Emergency, Service log, Contractors and Start here are filled fro
     assert.deepEqual([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map((r) => ct.getCell(`A${r}`).value ?? null).filter(Boolean), p.emergency.trades);
     assert.equal(ct.getCell('C3').numFmt, '@');
     const sh = wb.getWorksheet('Start here')!.getSheetValues().flat();
-    // Buyers see it as their home maintenance log (Dapo 2026-12-02), never as a "sheet".
+    // Buyers see it as their home maintenance tracker (Dapo 2026-12-04), never as a "sheet".
     // Order (Dapo's review of e0a31e9): Your home, then How to use, then the credits at the bottom.
     const col = wb.getWorksheet('Start here')!.getColumn(1).values as unknown[];
     const at = (v: string) => col.findIndex((x) => x === v);
-    assert.ok(at('Your home') > 1 && at('Your home') < at('How to use your home maintenance log') && at('How to use your home maintenance log') < at('Good to know'));
+    assert.ok(at('Your home') > 1 && at('Your home') < at('How to use your home maintenance tracker') && at('How to use your home maintenance tracker') < at('Good to know'));
     const credit = col.findIndex((x) => typeof x === 'string' && x.startsWith('Place names from GeoNames'));
     assert.ok(credit > at('Good to know'), 'credit at the bottom');
     // The four steps follow the flow: check Your home, do a job, add a Service log row, see what's next.
-    const steps = [1, 2, 3, 4].map((k) => String(wb.getWorksheet('Start here')!.getCell(at('How to use your home maintenance log') + k, 2).value));
+    const steps = [1, 2, 3, 4].map((k) => String(wb.getWorksheet('Start here')!.getCell(at('How to use your home maintenance tracker') + k, 2).value));
     assert.match(steps[0], /Your home/); assert.match(steps[1], /^Do a job/); assert.match(steps[2], /^Add a row to the Service log/); assert.match(steps[3], /what's next on My tasks/);
-    assert.equal(wb.getWorksheet('Start here')!.getCell(at('How to use your home maintenance log') + 5, 1).value ?? null, null, 'four steps');
+    assert.equal(wb.getWorksheet('Start here')!.getCell(at('How to use your home maintenance tracker') + 5, 1).value ?? null, null, 'four steps');
     assert.equal(wb.getWorksheet('Start here')!.getCell(credit, 1).font?.size, 9);
     assert.ok(!sh.some((v) => typeof v === 'string' && /type the date in Last done|Repeat rule/i.test(v)), 'no old Last done wording');
     assert.equal(wb.title, LOG_TITLE);
-    assert.match(part(buf, 'docProps/core.xml'), /<dc:title>Home maintenance log<\/dc:title>/);
+    assert.match(part(buf, 'docProps/core.xml'), /<dc:title>Home maintenance tracker<\/dc:title>/);
     assert.ok(sh.includes(p.home.place_name.text) && sh.includes('Home type') && sh.includes('Year built'));
     const links = sh.filter((v) => v && typeof v === 'object' && 'formula' in (v as object)).map((v) => (v as { formula: string }).formula);
     assert.deepEqual(links, p.credits.flatMap((c) => c.links.map((l) => `HYPERLINK("${l.url}","${l.label}")`)));

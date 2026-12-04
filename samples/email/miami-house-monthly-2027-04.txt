@@ -1,4 +1,4 @@
-Subject: April: 3 jobs
+Subject: April: your top 3 jobs
 
 April 2027
 
@@ -10,8 +10,6 @@ Book a termite inspection
 Time: 10 min · Who: Pro
 See how to do it →
 https://davesaysfixit.test/g/sample/2027-04#termite-inspection
-Add it to your Service log →
-https://davesaysfixit.test/g/sample#tracker
 
 Check skylights for leaks
 1. Look for stains or drips around each skylight inside.
@@ -19,8 +17,6 @@ Check skylights for leaks
 Time: 10–15 min · Who: DIY
 See how to do it →
 https://davesaysfixit.test/g/sample/2027-04#skylight-check
-Add it to your Service log →
-https://davesaysfixit.test/g/sample#tracker
 
 Inspect the roof from the ground
 1. Look over the roof from the ground.
@@ -28,14 +24,17 @@ Inspect the roof from the ground
 Time: 15–20 min · Who: DIY
 See how to do it →
 https://davesaysfixit.test/g/sample/2027-04#roof-ground-inspection
-Add it to your Service log →
+
+Done one? Add it to your Service log →
 https://davesaysfixit.test/g/sample#tracker
 Also this month: Test smoke and CO alarms (Safety).
+
 See your full April plan →
 https://davesaysfixit.test/g/sample/2027-04
 
 --
 You're getting this because monthly reminders are part of your home plan.
+Email preferences: https://davesaysfixit.test/g/sample/email-preferences
 Unsubscribe from all emails: https://davesaysfixit.test/u/sample?all=1
 Stop only these: https://davesaysfixit.test/u/sample?list=monthly
-Dave Says Fix It · 14239 1 street, NorthWest, Calgary, Alberta T3P 1Y4 · help@davesaysfixit.com
+Dave Says Fix It · 14239 1 St NW, Calgary AB T3P 1Y4 · help@davesaysfixit.com

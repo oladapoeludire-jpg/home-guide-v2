@@ -65,7 +65,7 @@ Each column says which field fills it, with a status tag:
 
 | Tab | Header line (row 1) |
 |---|---|
-| Start here | Start here. Check your home details, then see how this log works. This tab fills itself in. |
+| Start here | Start here. Check your home details, then see how this tracker works. This tab fills itself in. |
 | Service log | Write down every job you do here, one row each. This is your home's record. Your next due dates update from it. Add a picture straight into the cell: in Google Sheets, Insert > Image > Image in cell; in Excel 365, Insert > Pictures > Place in Cell. One picture per cell. For more than one, put them in a folder for that job in Google Drive or OneDrive and paste the folder's link. |
 | My tasks | Filled in for you from your plan. You don't need to type anything here except Notes. Last done, Next due and Status update by themselves when you add a row to the Service log. Please don't type over them. |
 | My home | Filled in for you from your answers. When you replace something, change the year installed, and add the make, model and serial if you like. The rest updates by itself. |
@@ -78,9 +78,9 @@ Each column says which field fills it, with a status tag:
 
 ## Tab 1: Start here
 
-**Order (Dapo's review of e0a31e9):** the header line, then **Your home**, then **How to use your home maintenance log**, then the credits at the bottom in small grey text.
+**Order (Dapo's review of e0a31e9):** the header line, then **Your home**, then **How to use your home maintenance tracker**, then the credits at the bottom in small grey text.
 
-**How to use your home maintenance log** (four steps that follow the flow, Dapo 2026-12-03):
+**How to use your home maintenance tracker** (four steps that follow the flow, Dapo 2026-12-03):
 1. Check the details under Your home, above.
 2. Do a job. My tasks lists every job in your plan, with when it's due.
 3. Add a row to the Service log: the date, the job (pick it from the list) and who did it.

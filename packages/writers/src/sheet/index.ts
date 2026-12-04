@@ -63,12 +63,12 @@ export const DONE_BY_ERROR = "Pick 'Me (DIY)' or 'A pro' from the list.";
 export const LOG_EXAMPLE = 'Filter was dirty, replaced it, 16x25x1';
 
 /** The buyer-facing name of the workbook (Dapo 2026-12-02), used as its title and file name. */
-export const LOG_TITLE = 'Home maintenance log';
-export const LOG_FILE = 'home-maintenance-log.xlsx';
+export const LOG_TITLE = 'Home maintenance tracker';
+export const LOG_FILE = 'home-maintenance-tracker.xlsx';
 
 /** One line at the top of every tab: what it's for and when to use it (Dapo's review of e0a31e9). */
 export const TAB_LINES: Record<typeof TABS[number], string> = {
-  'Start here': 'Start here. Check your home details, then see how this log works. This tab fills itself in.',
+  'Start here': 'Start here. Check your home details, then see how this tracker works. This tab fills itself in.',
   'Service log': "Write down every job you do here, one row each. This is your home's record. Your next due dates update from it. Add a picture straight into the cell: in Google Sheets, Insert > Image > Image in cell; in Excel 365, Insert > Pictures > Place in Cell. One picture per cell. For more than one, put them in a folder for that job in Google Drive or OneDrive and paste the folder's link.",
   'My tasks': "Filled in for you from your plan. You don't need to type anything here except Notes. Last done, Next due and Status update by themselves when you add a row to the Service log. Please don't type over them.",
   'My home': 'Filled in for you from your answers. When you replace something, change the year installed, and add the make, model and serial if you like. The rest updates by itself.',
@@ -168,7 +168,7 @@ const fill = (hex: string) => ({ fill: { type: 'pattern' as const, pattern: 'sol
 const rule = (expr: string, hex: string, priority: number) => ({ type: 'expression' as const, formulae: [expr], style: fill(hex), priority });
 
 // ---------- Start here ----------
-// Order (Dapo's review of e0a31e9): Your home, then How to use your home maintenance log, then the credits in small grey text.
+// Order (Dapo's review of e0a31e9): Your home, then How to use your home maintenance tracker, then the credits in small grey text.
 function startHere(ws: ExcelJS.Worksheet, plan: Plan) {
   tabLine(ws, 'Start here', 2, 22);
   ws.getColumn(1).width = 22; ws.getColumn(2).width = 110;
@@ -183,7 +183,7 @@ function startHere(ws: ExcelJS.Worksheet, plan: Plan) {
   rows.forEach(([k, v]) => { r++; ws.getCell(r, 1).value = k; ws.getCell(r, 2).value = v; });
   ws.autoFilter = { from: { row: top, column: 1 }, to: { row: r, column: 2 } };
   r += 2;
-  ws.getRow(r).values = ['How to use your home maintenance log', ''];
+  ws.getRow(r).values = ['How to use your home maintenance tracker', ''];
   ws.getRow(r).font = { bold: true };
   HOW_TO.forEach((line, i) => { r++; ws.getCell(r, 1).value = i + 1; ws.getCell(r, 1).alignment = { horizontal: 'left', vertical: 'top' }; ws.getCell(r, 2).value = line; ws.getCell(r, 2).alignment = { wrapText: true, vertical: 'top' }; });
   r += 2;

@@ -64,7 +64,7 @@ const EVENT: Record<string, string> = {
 };
 const MERGED_ALARMS = 'Check you have enough smoke and CO alarms, and test them';
 
-const TRACK = 'Done one? Add it to the Service log in your home maintenance log.';
+const TRACK = 'Done one? Add it to the Service log in your home maintenance tracker.';
 const GUIDE = 'Dave Says Fix It · Home maintenance guide';
 
 export function taskMeta(t: { minutes: number[]; who: string; cost: PlanTask['cost'] }): { time: string; who: string; cost: string | null } {
@@ -168,7 +168,7 @@ function cover(plan: Plan, notes: Notes, links: Links | null): Page {
         'Start with the next 30 days on the next page.',
         'Do the Know your home jobs once, now, so you know where everything is.',
         'Each month page lists that month\'s jobs. Any day that week is fine.',
-        'When you do a job, add it to the Service log in your home maintenance log. It works out the next date for you.',
+        'When you do a job, add it to the Service log in your home maintenance tracker. It works out the next date for you.',
         'Keep the If something goes wrong page by your main water shutoff.',
       ] },
       { t: 'text', text: notes.welcome },
@@ -182,7 +182,7 @@ function startHere(plan: Plan, _notes: Notes): Page {
   const lines = next30(plan);
   const blocks: Block[] = [
     { t: 'text', text: 'The five jobs that matter most for your home right now. Do these first.', style: 'lead' },
-    { t: 'note', lead: 'Already done one of these?', text: 'Skip it, and add it to the Service log in your log. That sets the next due date for you.' },
+    { t: 'note', lead: 'Already done one of these?', text: 'Skip it, and add it to the Service log in your tracker. That sets the next due date for you.' },
   ];
   for (const l of lines) {
     const t = plan.tasks.find((x) => x.id === l.ids[0])!;

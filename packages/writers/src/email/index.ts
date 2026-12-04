@@ -18,13 +18,16 @@ export interface EmailLinks {
   sheetCopy: string;
   xlsx: string;
   /**
-   * The buyer's own tracker, for "Add it to your Service log" (Dapo 2026-12-04). We only know it if the buyer saved it on
-   * their plan page; without it the link goes to the plan page, where both tracker links are.
+   * Where "Done one? Add it to your Service log" goes (Dapo 2026-12-04). Defaults to the tracker section of the plan page.
    */
   tracker?: string;
   /** one-click unsubscribe pages */
   unsubscribeAll: string;
   unsubscribeThis?: string;
+  /**
+   * The Email preferences page (docs/writer-email.md §8), linked in every footer. Defaults to <plan page>/email-preferences.
+   */
+  preferences?: string;
   /**
    * Task ids whose task page has a Dave video (from the website's Supabase video table). Only these get "Watch Dave do it";
    * the rest get "See how to do it". Passed in rather than read from the plan, so a video can be added without re-making plans.
@@ -80,7 +83,7 @@ export function welcomeEmail(plan: Plan, notes: Notes, links: EmailLinks, sender
     { k: 'button', text: 'Download your guide (PDF)', href: links.pdf },
     { k: 'h3', text: 'Your home maintenance tracker' },
     { k: 'p', text: "Add each job to the Service log tab as you go, and your tracker shows what's due and what's overdue. Over time it builds a dated record of the care your home gets. That's handy for insurance claims, and it shows buyers the home was looked after when you sell." },
-    { k: 'buttons', items: [{ text: 'Copy your tracker to Google Sheets', href: links.sheetCopy }, { text: 'Download your tracker for Excel', href: links.xlsx }] },
+    { k: 'buttons', items: [{ text: 'Open in Google Sheets', href: links.sheetCopy }, { text: 'Download for Excel', href: links.xlsx }] },
     { k: 'h2', text: 'Never miss a job' },
     { k: 'p', text: "Add your plan to your calendar, and each job reminds you a couple of days before it's due, even if you never open another email from us." },
     { k: 'button', text: 'Add all jobs to your calendar', href: links.ics },
@@ -122,14 +125,14 @@ export function monthlyEmail(plan: Plan, ym: string, notes: Notes, links: EmailL
   const month = MONTHS[Number(ym.slice(5, 7)) - 1];
   const { jobs, monthly } = monthJobs(plan, ym);
   const shown = jobs.slice(0, MONTHLY_MAX);
-  // The subject counts only the jobs in the email (Dapo 2026-12-04): "April: 3 jobs, 1 for safety".
-  const safety = shown.filter((j) => j.t.safety).length;
+  const subject = monthlySubject(month, shown);
   const n = shown.length;
-  const subject = n === 0 ? `${month}: your monthly checks` : `${month}: ${n} ${n === 1 ? 'job' : 'jobs'}${safety ? `, ${safety} for safety` : ''}`;
   const lead = monthNote(notes, plan, Number(ym.slice(5, 7)));
   const focus = lead ? `${month}'s focus: ${lead.charAt(0).toLowerCase()}${lead.slice(1)}` : '';
   const monthPage = `${pageUrl(links)}/${ym}`;
   const tracker = links.tracker ?? `${pageUrl(links)}#tracker`;
+  // Monthly emails are reminders only (Dapo 2026-12-04): every link goes to the plan pages, task pages or Dave's videos.
+  // No offers, promotions or product mentions. email.test.ts fails if a link goes anywhere else.
   const body: Part[] = [{ k: 'h1', text: `${month} ${ym.slice(0, 4)}` }];
   if (focus) body.push({ k: 'p', text: focus });
   if (!n) body.push({ k: 'note', text: 'No dated jobs this month. Keep up with the monthly checks.' });
@@ -140,13 +143,25 @@ export function monthlyEmail(plan: Plan, ym: string, notes: Notes, links: EmailL
       links: [
         // "Watch Dave do it" only where a video exists; otherwise "See how to do it" (Dapo's review of 7161a83).
         { text: links.videos?.has(j.t.id) ? 'Watch Dave do it →' : 'See how to do it →', href: j.t.task_url ?? `${monthPage}#${j.t.id}` },
-        { text: 'Add it to your Service log →', href: tracker },
       ],
     });
   }
+  // One tracker line after the jobs, not one per job (Dapo 2026-12-04).
+  if (n) body.push({ k: 'link', text: 'Done one? Add it to your Service log →', href: tracker });
   if (monthly.length) body.push({ k: 'also', lead: 'Also this month:', items: monthly.map((t) => ({ text: t.title, safety: t.safety })) });
   body.push({ k: 'link', text: `See your full ${month} plan →`, href: monthPage });
   return render(subject, lead, body, sender, footerWhy('monthly'), links, true);
+}
+
+/**
+ * "April: your top 3 jobs (1 for safety)", or "April: your top 3 jobs" with no safety job (Dapo 2026-12-04).
+ * Counts only the jobs in the email. One job: "April: your top job". None: "April: your monthly checks".
+ */
+export function monthlySubject(month: string, shown: readonly MonthJob[]): string {
+  const n = shown.length;
+  if (!n) return `${month}: your monthly checks`;
+  const safety = shown.filter((j) => j.t.safety).length;
+  return `${month}: your top ${n === 1 ? 'job' : `${n} jobs`}${safety ? ` (${safety} for safety)` : ''}`;
 }
 
 // ------------------------------------------------------------------ rendering
@@ -176,6 +191,7 @@ function footerWhy(kind: 'welcome' | 'monthly' | 'alert'): string {
 
 function render(subject: string, preview: string, body: Part[], sender: Sender, why: string, links: EmailLinks, canStopThis: boolean): Email {
   const address = sender.mailingAddress ?? ADDRESS_PLACEHOLDER;
+  const prefs = links.preferences ?? `${pageUrl(links)}/email-preferences`;
   const html = `<!DOCTYPE html>
 <html lang="en-CA">
 <head>
@@ -197,7 +213,7 @@ ${body.map(part).join('\n')}
 </td></tr>
 <tr><td style="padding:16px 20px 20px 20px;border-top:1px solid ${C.line};font-family:${FONT};font-size:13px;line-height:1.5;color:${C.ink};">
 <p style="margin:0 0 6px 0;">${esc(why)}</p>
-<p style="margin:0 0 6px 0;"><a href="${attr(links.unsubscribeAll)}" style="${LINK}">Unsubscribe from all emails</a>${canStopThis && links.unsubscribeThis ? ` · <a href="${attr(links.unsubscribeThis)}" style="${LINK}">Stop only these</a>` : ''}</p>
+<p style="margin:0 0 6px 0;"><a href="${attr(prefs)}" style="${LINK}">Email preferences</a> · <a href="${attr(links.unsubscribeAll)}" style="${LINK}">Unsubscribe from all emails</a>${canStopThis && links.unsubscribeThis ? ` · <a href="${attr(links.unsubscribeThis)}" style="${LINK}">Stop only these</a>` : ''}</p>
 <p style="margin:0;">${esc(sender.name)} · ${esc(address)} · <a href="mailto:${attr(sender.helpEmail)}" style="${LINK}">${esc(sender.helpEmail)}</a></p>
 </td></tr>
 </table>
@@ -207,7 +223,7 @@ ${body.map(part).join('\n')}
 </html>
 `;
   const text = [...body.map(partText).filter(Boolean), '', '--', why,
-    `Unsubscribe from all emails: ${links.unsubscribeAll}`, ...(canStopThis && links.unsubscribeThis ? [`Stop only these: ${links.unsubscribeThis}`] : []),
+    `Email preferences: ${prefs}`, `Unsubscribe from all emails: ${links.unsubscribeAll}`, ...(canStopThis && links.unsubscribeThis ? [`Stop only these: ${links.unsubscribeThis}`] : []),
     `${sender.name} · ${address} · ${sender.helpEmail}`].join('\n') + '\n';
   return { subject, preview, html, text };
 }
@@ -269,7 +285,8 @@ function partText(p: Part): string {
     case 'h3': return `\n${p.text}`;
     case 'p': case 'small': case 'note': return p.text;
     // Plain text: the label, then the address on its own line.
-    case 'button': case 'link': return `${p.text}\n${p.href}`;
+    case 'button': return `${p.text}\n${p.href}`;
+    case 'link': return `\n${p.text}\n${p.href}`;
     case 'buttons': return p.items.map((l) => `${l.text}\n${l.href}`).join('\n\n');
     case 'help': return `Questions? Reply to this email or write to ${p.email}.`;
     case 'also': return `${p.lead} ${p.items.map((i) => `${i.text}${i.safety ? ' (Safety)' : ''}`).join('; ')}.`;

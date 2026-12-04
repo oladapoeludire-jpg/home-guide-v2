@@ -1,4 +1,4 @@
-Subject: April: 3 jobs, 1 for safety
+Subject: April: your top 3 jobs (1 for safety)
 
 April 2027
 
@@ -10,8 +10,6 @@ Check the basement for moisture and mould (Safety)
 Time: 20–30 min · Who: DIY
 See how to do it →
 https://davesaysfixit.test/g/sample/2027-04#basement-moisture-check
-Add it to your Service log →
-https://davesaysfixit.test/g/sample#tracker
 
 Get ready for the spring melt
 1. Shovel snow away from the foundation and window wells.
@@ -19,8 +17,6 @@ Get ready for the spring melt
 Time: 30–60 min · Who: DIY
 See how to do it →
 https://davesaysfixit.test/g/sample/2027-04#spring-melt-prep
-Add it to your Service log →
-https://davesaysfixit.test/g/sample#tracker
 
 Test the sump pump
 1. Pour water into the pit and check the pump starts and empties it.
@@ -28,14 +24,17 @@ Test the sump pump
 Time: 15–20 min · Who: DIY
 See how to do it →
 https://davesaysfixit.test/g/sample/2027-04#sump-pump-test
-Add it to your Service log →
+
+Done one? Add it to your Service log →
 https://davesaysfixit.test/g/sample#tracker
 Also this month: Check the furnace or air handler filter; Test smoke and CO alarms (Safety); Test the garage door's auto-reverse and sensors (Safety).
+
 See your full April plan →
 https://davesaysfixit.test/g/sample/2027-04
 
 --
 You're getting this because monthly reminders are part of your home plan.
+Email preferences: https://davesaysfixit.test/g/sample/email-preferences
 Unsubscribe from all emails: https://davesaysfixit.test/u/sample?all=1
 Stop only these: https://davesaysfixit.test/u/sample?list=monthly
-Dave Says Fix It · 14239 1 street, NorthWest, Calgary, Alberta T3P 1Y4 · help@davesaysfixit.com
+Dave Says Fix It · 14239 1 St NW, Calgary AB T3P 1Y4 · help@davesaysfixit.com

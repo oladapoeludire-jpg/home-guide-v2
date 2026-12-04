@@ -10,8 +10,8 @@ const homes = process.argv.slice(2).length ? process.argv.slice(2) : ['calgary-h
 const site = 'https://davesaysfixit.test';
 const links: EmailLinks = {
   site, token: 'sample', pdf: `${site}/files/sample/guide.pdf`, ics: `${site}/files/sample/calendar.ics`,
-  sheetCopy: 'https://docs.google.com/spreadsheets/d/SAMPLE/copy', xlsx: `${site}/files/sample/home-maintenance-log.xlsx`,
-  unsubscribeAll: `${site}/u/sample?all=1`, unsubscribeThis: `${site}/u/sample?list=monthly`,
+  sheetCopy: 'https://docs.google.com/spreadsheets/d/SAMPLE/copy', xlsx: `${site}/files/sample/home-maintenance-tracker.xlsx`,
+  unsubscribeAll: `${site}/u/sample?all=1`, unsubscribeThis: `${site}/u/sample?list=monthly`, preferences: `${site}/g/sample/email-preferences`,
 };
 // The real sender and footer address from EMAIL_CONFIG (Dapo, 2026-12-04).
 const sender = SENDER;
