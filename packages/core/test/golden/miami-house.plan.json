@@ -2,7 +2,7 @@
   "meta": {
     "plan_version": "1.4.0",
     "engine_version": "0.7.2",
-    "data_version": "9e5fbb08d3f8",
+    "data_version": "110799675021",
     "lookup_version": "step9",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
@@ -1775,7 +1775,7 @@
     },
     {
       "id": "hurricane-season-prep",
-      "title": "Get the house ready for hurricane season",
+      "title": "Get your home ready for hurricane season",
       "category": "climate_risks",
       "category_label": "Climate risks",
       "why": "Wind and flying debris break windows and doors. Preparing before the season starts avoids the last-minute rush.",

@@ -47,8 +47,12 @@
         "after": "heavy_snow"
       },
       "conditions": [
+        "!home_type=condo",
         "has_attic|roof_material=flat"
       ],
+      "condo_note": {
+        "reason": "The condo corporation looks after the roof. None of this job's sources covers what a condo owner should do."
+      },
       "climate_requires": [
         "heavy_snow"
       ],
@@ -430,7 +434,7 @@
     {
       "id": "hurricane-season-prep",
       "category": "climate_risks",
-      "title": "Get the house ready for hurricane season",
+      "title": "Get your home ready for hurricane season",
       "why": "Wind and flying debris break windows and doors. Preparing before the season starts avoids the last-minute rush.",
       "how": [
         {

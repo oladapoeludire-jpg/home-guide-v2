@@ -311,9 +311,18 @@
         {
           "value": "not_sure",
           "label": "Not sure"
+        },
+        {
+          "value": "none",
+          "label": "None of my own (condo)"
         }
       ],
-      "default": "not_sure"
+      "default": "not_sure",
+      "shows_if": [
+        "!home_type=condo"
+      ],
+      "hidden_value": "none",
+      "note": "Not asked for condos (Dapo, review of 3be2592): a condo counts as having no basement or crawl space of its own, so no basement or crawl space jobs. The intake never offers \"none\"; the engine sets it."
     },
     {
       "key": "has_sump_pump",
@@ -874,7 +883,13 @@
         "not_sure"
       ],
       "default": "not_sure",
-      "note": "Not asked: \"not sure\" (decision 4)."
+      "default_rule": [
+        {
+          "if": "home_type=condo",
+          "value": "none"
+        }
+      ],
+      "note": "Not asked: \"not sure\" (decision 4). Condos count as having no driveway of their own (Dapo, review of 3be2592)."
     },
     {
       "key": "ventilation",

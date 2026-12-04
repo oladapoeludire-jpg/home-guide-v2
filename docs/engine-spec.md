@@ -50,6 +50,7 @@ Each condition is **yes**, **no** or **not known**. A condition is "not known" w
 - **Gutters, shed and skylights:** "not sure" or no answer counts as **yes** for houses, townhouses and mobile homes, the same as the flood question. So `gutter-clean`, `shed-check` and `skylight-check` stay. An explicit no is no, and condos stay no. The rule is `default_rule` on the three questions in `data/vocab.json`.
   - The intake form must send `false` for a box the buyer leaves unticked. Only "not sure" or a skipped question sends nothing.
 - **Cooling type "not sure"** is left as is: `ac-spring-startup` is hidden.
+- **Condos** (Dapo, review of 3be2592): the foundation question isn't asked (`shows_if: !home_type=condo`), and the engine sets `foundation` to `none` (`hidden_value`), so condos get no basement, crawl space or basement escape window jobs. `driveway_material` is `none` for condos (`default_rule`), so no driveway job. The ice dam and heavy snow roof job (`after-heavy-snow-roof`) is left out for condos: none of its sources covers a condo version.
 - In the five golden homes, these rules add `skylight-check` to Calgary, Fairbanks, Miami and rural propane, and `shed-check` to Calgary, Fairbanks and Miami. Their sample answers don't give skylights or a shed. `docs/changes-2026-12-03-not-sure.md` lists every change.
 
 ### 3.2 How-to steps

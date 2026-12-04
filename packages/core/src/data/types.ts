@@ -81,6 +81,8 @@ export interface VocabIntake {
   required?: boolean;
   pattern?: string;
   shows_if?: Condition[];
+  /** The answer the engine uses when shows_if doesn't hold (the question isn't asked), whatever was sent. */
+  hidden_value?: string | boolean;
   feeds?: string;
   note?: string;
 }

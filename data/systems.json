@@ -384,14 +384,21 @@
       "conditions": [
         "heating_type=electric_baseboard"
       ],
-      "life_low": null,
+      "life_low": 20,
       "life_high": null,
-      "life_text": null,
+      "life_text": "20+ years",
       "cost_system": null,
-      "status_text": "No typical life on record. Ask a pro at your next service.",
-      "sources": [],
+      "sources": [
+        {
+          "id": "doe-electric-heating",
+          "publisher": "US Department of Energy (Energy Saver)",
+          "url": "https://www.energy.gov/sites/prod/files/2014/01/f6/homeHeating.pdf",
+          "quote": "ELECTRIC HEATING ... Sometimes called electric resistance heating ... FUEL Electricity ... LIFE EXPECTANCY 20+ years",
+          "retrieved": "2026-12-04"
+        }
+      ],
       "tip": null,
-      "note": "No sourced figure. DOE heating infographic gives 'Electric heating ... 20+ years' (resistance heating in general)."
+      "note": "Dapo, review of 3be2592: DOE's Electric heating figure (electric resistance heating, which is what baseboards are). Open-ended, so no Plan to replace status, like tankless water heaters. No cost rows."
     },
     {
       "id": "radiant_floor",

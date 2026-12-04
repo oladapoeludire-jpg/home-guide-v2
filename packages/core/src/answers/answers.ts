@@ -47,11 +47,15 @@ export function fillAnswers(answers: Answers, data: Data): FilledAnswers {
       if (hit) out[q.key] = hit.value;
     }
   }
+  // A question that isn't asked for this home takes its hidden value (Dapo, review of 3be2592: condos aren't asked about
+  // the foundation and have no basement or crawl space of their own).
+  for (const q of data.vocab.intake) {
+    if (q.hidden_value !== undefined && q.shows_if && !allHold(q.shows_if, out)) out[q.key] = q.hidden_value;
+  }
   for (const k of data.vocab.never_asked) {
-    if (k.default_rule) {
-      const hit = k.default_rule.find((r) => allHold([r.if], out));
-      if (hit) out[k.key] = hit.value;
-    } else if (k.default !== undefined) out[k.key] = k.default;
+    const hit = k.default_rule?.find((r) => allHold([r.if], out));
+    if (hit) out[k.key] = hit.value;
+    else if (k.default !== undefined) out[k.key] = k.default;
   }
   const pc = normalisePostal(String(out.postal_code ?? ''));
   if (pc) {

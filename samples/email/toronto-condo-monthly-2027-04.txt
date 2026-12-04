@@ -1,15 +1,8 @@
-Subject: April: your top 3 jobs (2 for safety)
+Subject: April: your top 3 jobs (1 for safety)
 
 April 2027
 
 April's focus: see where rain and meltwater go around your home, and fix any low spots.
-
-Check the basement for moisture and mould (Safety)
-1. Look for damp spots, stains, white deposits and musty smells.
-2. Tape foil to the wall for 2 days. Moisture on the room side of the foil means humid air. Moisture under the foil means water is coming through the wall.
-Time: 20–30 min · Who: DIY
-See how to do it →
-https://davesaysfixit.test/g/sample/2027-04#basement-moisture-check
 
 Test GFCI outlets and breakers (Safety)
 1. Press TEST on each GFCI outlet: power should cut off.
@@ -24,6 +17,13 @@ Check around your unit for meltwater and report problems
 Time: 15–20 min · Who: DIY
 See how to do it →
 https://davesaysfixit.test/g/sample/2027-04#spring-melt-condo-check
+
+Clean the dishwasher filter and spray arms
+1. Rinse the filter at the bottom of the tub.
+2. Clear spray-arm holes and look for leaks underneath.
+Time: 15–20 min · Who: DIY
+See how to do it →
+https://davesaysfixit.test/g/sample/2027-04#dishwasher-clean
 
 Done one? Add it to your Service log →
 https://davesaysfixit.test/g/sample#tracker

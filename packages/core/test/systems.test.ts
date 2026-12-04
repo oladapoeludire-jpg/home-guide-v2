@@ -49,8 +49,11 @@ test('past the high end is Plan to replace; open-ended figures never are', () =>
 });
 
 test('no figure on record: status text instead of a status', () => {
+  const wood = sys(buildPlan({ postal_code: 'T2E 1A1', heating_type: 'wood_stove' }, data(), '2027-03-01'), 'heating')!;
+  assert.deepEqual([wood.label, wood.status, wood.status_text, wood.plan_year], ['Heating: wood stove', null, 'No typical life on record. Ask a pro at your next service.', null]);
+  // Electric baseboards: DOE's electric heating figure, 20+ years, open-ended (Dapo, review of 3be2592).
   const bb = sys(H['toronto-condo'], 'heating')!;
-  assert.deepEqual([bb.label, bb.status, bb.status_text, bb.plan_year], ['Heating: electric baseboard', null, 'No typical life on record. Ask a pro at your next service.', null]);
+  assert.deepEqual([bb.label, bb.life_text, bb.status, bb.status_text], ['Heating: electric baseboard', '20+ years', 'OK', null]);
 });
 
 test("What's coming costs come from the PDF fields, in the buyer's currency", () => {

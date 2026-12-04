@@ -716,7 +716,7 @@ DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
 RRULE:FREQ=YEARLY
-SUMMARY:Get the house ready for hurricane season
+SUMMARY:Get your home ready for hurricane season
 DESCRIPTION:1. Test shutters or ready pre-cut plywood for windows.\n2. Revi
  ew insurance and know your evacuation route.\n\nTime: 60–180 min · Who:
   DIY\nSafety: a safety job. Do it first.
@@ -724,7 +724,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Get the house ready for hurricane season is coming up in 3 days
+DESCRIPTION:Get your home ready for hurricane season is coming up in 3 days
  .
 END:VALARM
 END:VEVENT

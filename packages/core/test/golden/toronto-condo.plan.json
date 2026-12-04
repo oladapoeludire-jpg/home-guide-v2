@@ -2,7 +2,7 @@
   "meta": {
     "plan_version": "1.4.0",
     "engine_version": "0.7.2",
-    "data_version": "9e5fbb08d3f8",
+    "data_version": "110799675021",
     "lookup_version": "step9",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
@@ -24,9 +24,9 @@
       "cooling_type": "central_ac",
       "country": "CA",
       "deck_material": "not_sure",
-      "driveway_material": "not_sure",
+      "driveway_material": "none",
       "flood": "no",
-      "foundation": "not_sure",
+      "foundation": "none",
       "fuel_burning_heat": false,
       "gas_fuel": "not_sure",
       "has_attic": false,
@@ -460,22 +460,23 @@
       "how_often": "Every spring"
     },
     {
-      "id": "leak-sensors-test",
-      "title": "Test water leak sensors",
+      "id": "water-meter-leak-test",
+      "title": "Do a water meter leak test",
       "category": "water_plumbing",
       "category_label": "Water & plumbing",
-      "why": "Leak sensors only help if their batteries and alerts still work.",
+      "why": "A hidden leak under a slab or inside a wall shows up on the meter before it shows up on your ceiling or your bill.",
       "how": [
-        "Touch each sensor's contacts with a damp cloth and confirm the alarm or phone alert goes off.",
-        "Replace batteries as needed and check sensors sit flat near the water heater, washer, sinks and sump."
+        "Make sure no one is using water and nothing is running (dishwasher, washer, ice maker, irrigation).",
+        "Note the meter reading or watch its small leak indicator dial.",
+        "Wait an hour without using water. If the reading changed or the indicator moved, you have a leak somewhere."
       ],
       "how_short": [
-        "Touch each sensor with a damp cloth to trigger it.",
-        "Replace weak batteries and check placement."
+        "Turn everything off and note the meter reading.",
+        "Check again in an hour: any change means a leak."
       ],
       "minutes": [
         10,
-        15
+        70
       ],
       "who": "DIY",
       "cost": null,
@@ -494,54 +495,6 @@
       "season_windows": [],
       "due_month_label": "March",
       "how_often": "Yearly"
-    },
-    {
-      "id": "basement-moisture-check",
-      "title": "Check the basement for moisture and mould",
-      "category": "foundation_structure",
-      "category_label": "Foundation & structure",
-      "why": "Damp basements grow mould, rot framing and ruin stored belongings. Finding the source early is far cheaper than drying out a finished room.",
-      "how": [
-        "Look for damp spots, water stains, white powdery deposits (efflorescence) on walls, rust on nails, and musty smells.",
-        "To find where moisture comes from, tape a square of foil to the wall and leave it for 2 days. Moisture on the room side of the foil means humid air. Moisture under the foil means water is coming through the wall.",
-        "Keep stored items on shelves off the floor, and fix grading, gutters or leaks that feed the moisture."
-      ],
-      "how_short": [
-        "Look for damp spots, stains, white deposits and musty smells.",
-        "Tape foil to the wall for 2 days. Moisture on the room side of the foil means humid air. Moisture under the foil means water is coming through the wall."
-      ],
-      "minutes": [
-        20,
-        30
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 5,
-      "safety": true,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Health Canada",
-          "title": "Guide to addressing moisture and mould indoors",
-          "url": "https://www.canada.ca/en/health-canada/services/publications/healthy-living/addressing-moisture-mould-your-home.html"
-        },
-        {
-          "publisher": "U.S. Environmental Protection Agency (EPA)",
-          "title": "A Brief Guide to Mold, Moisture and Your Home",
-          "url": "https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home"
-        }
-      ],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-04-03"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "April",
-      "how_often": "Yearly, around snowmelt (late March)"
     },
     {
       "id": "spring-melt-condo-check",
@@ -716,6 +669,44 @@
       "how_often": "Every 2 years"
     },
     {
+      "id": "carpenter-ant-check",
+      "title": "Check for carpenter ants",
+      "category": "foundation_structure",
+      "category_label": "Foundation & structure",
+      "why": "Carpenter ants tunnel into damp or rotting wood. Large black ants indoors in spring often mean a nest in the house.",
+      "how": [
+        "Watch for large black ants indoors, especially in spring, and small piles of fine sawdust near baseboards, window frames or the attic.",
+        "Trim tree branches that touch the roof or walls, and fix leaks that keep wood damp.",
+        "If you find signs of a nest, call a pest control company; the nest is often hidden in a wall.",
+        "In a condo, tell your property manager too; the nest may be in a shared wall."
+      ],
+      "how_short": [
+        "Watch for big black ants and fine sawdust piles indoors.",
+        "Trim branches touching the house and fix damp wood."
+      ],
+      "minutes": [
+        15,
+        20
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 3,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-04-24"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "April",
+      "how_often": "Yearly, after the last frost (mid-April)"
+    },
+    {
       "id": "window-tracks-weep-holes",
       "title": "Clean window and sliding-door tracks and weep holes",
       "category": "exterior",
@@ -808,7 +799,7 @@
     },
     {
       "id": "hurricane-season-prep",
-      "title": "Get the house ready for hurricane season",
+      "title": "Get your home ready for hurricane season",
       "category": "climate_risks",
       "category_label": "Climate risks",
       "why": "Wind and flying debris break windows and doors. Preparing before the season starts avoids the last-minute rush.",
@@ -869,65 +860,6 @@
       "season_windows": [],
       "due_month_label": "May",
       "how_often": "Yearly, before hurricane season (starts June 1)"
-    },
-    {
-      "id": "crawlspace-inspect",
-      "title": "Inspect the crawl space",
-      "category": "foundation_structure",
-      "category_label": "Foundation & structure",
-      "why": "Crawl spaces hide standing water, mould, pests and fallen insulation, and their damp air rises into the rest of the house.",
-      "how": [
-        "With a good flashlight, check the vapour barrier on the ground is intact and covers the soil.",
-        "Look for standing water, mould, wet or sagging insulation, plumbing drips and droppings.",
-        "Check vents and access doors are screened and closed tight against animals.",
-        "Wear a mask and gloves; call a pro for mould or animal droppings over a small area."
-      ],
-      "how_short": [
-        "Check the vapour barrier, insulation and pipes with a flashlight.",
-        "Water, mould or droppings? Call a pro for anything beyond a small spot."
-      ],
-      "minutes": [
-        20,
-        30
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 5,
-      "safety": true,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Health Canada",
-          "title": "Mould",
-          "url": "https://www.canada.ca/en/health-canada/services/air-quality/indoor-air-contaminants/reduce-humidity-moisture-mould.html"
-        },
-        {
-          "publisher": "Health Canada",
-          "title": "Guide to addressing moisture and mould indoors",
-          "url": "https://www.canada.ca/en/health-canada/services/publications/healthy-living/addressing-moisture-mould-your-home.html"
-        },
-        {
-          "publisher": "U.S. Environmental Protection Agency (EPA)",
-          "title": "A Brief Guide to Mold, Moisture and Your Home",
-          "url": "https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home"
-        },
-        {
-          "publisher": "Government of Alberta",
-          "title": "Reducing the risk of hantavirus",
-          "url": "https://www.alberta.ca/reducing-the-risk-of-hantavirus"
-        }
-      ],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-05-01"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "May",
-      "how_often": "Yearly, after snowmelt (late March)"
     },
     {
       "id": "extreme-heat-prep",
@@ -1109,44 +1041,6 @@
       "how_often": "Yearly, before the cooling season (starts June 2)"
     },
     {
-      "id": "carpenter-ant-check",
-      "title": "Check for carpenter ants",
-      "category": "foundation_structure",
-      "category_label": "Foundation & structure",
-      "why": "Carpenter ants tunnel into damp or rotting wood. Large black ants indoors in spring often mean a nest in the house.",
-      "how": [
-        "Watch for large black ants indoors, especially in spring, and small piles of fine sawdust near baseboards, window frames or the attic.",
-        "Trim tree branches that touch the roof or walls, and fix leaks that keep wood damp.",
-        "If you find signs of a nest, call a pest control company; the nest is often hidden in a wall.",
-        "In a condo, tell your property manager too; the nest may be in a shared wall."
-      ],
-      "how_short": [
-        "Watch for big black ants and fine sawdust piles indoors.",
-        "Trim branches touching the house and fix damp wood."
-      ],
-      "minutes": [
-        15,
-        20
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 3,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-06-05"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "June",
-      "how_often": "Yearly, after the last frost (mid-April)"
-    },
-    {
       "id": "humid-season-humidity-check",
       "title": "Keep indoor humidity in check during humid months",
       "category": "heating_cooling",
@@ -1256,86 +1150,73 @@
       "how_often": "Twice a year (early June and early December)"
     },
     {
-      "id": "oven-range-check",
-      "title": "Clean the oven and check the stove",
-      "category": "appliances_garage",
-      "category_label": "Appliances & garage",
-      "why": "Built-up grease in the oven smokes and can catch fire, and a gas burner that burns yellow or smells of gas needs attention.",
+      "id": "door-hardware",
+      "title": "Tune up exterior door locks and hinges",
+      "category": "exterior",
+      "category_label": "Exterior",
+      "why": "Sticking locks and sagging doors wear out seals and can leave the door unable to lock properly.",
       "how": [
-        "Clean the oven following the manual. If you use the self-clean cycle, run the range hood, open a window and keep pet birds out of the kitchen.",
-        "Never use the oven or stovetop to heat your home."
+        "Lubricate hinges and locks with a lock-safe lubricant (graphite or dry lube for keyholes).",
+        "Tighten loose hinge and strike-plate screws; longer screws into the frame make doors more secure.",
+        "Check deadbolts throw fully, and refinish wood doors where the finish is worn."
       ],
       "how_short": [
-        "Clean the oven, ventilating well during self-clean.",
-        "Yellow flames? Call a gas technician. Smell gas? Get out and call from outside."
+        "Lubricate hinges and locks; tighten loose screws.",
+        "Check deadbolts lock fully."
       ],
       "minutes": [
-        30,
-        60
+        20,
+        30
       ],
       "who": "DIY",
       "cost": null,
-      "priority": 2,
-      "safety": true,
+      "priority": 1,
+      "safety": false,
       "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Government of Ontario",
-          "title": "Carbon monoxide safety",
-          "url": "https://www.ontario.ca/page/carbon-monoxide-safety"
-        },
-        {
-          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
-          "title": "Carbon-Monoxide-Questions-and-Answers",
-          "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers"
-        },
-        {
-          "publisher": "U.S. Centers for Disease Control and Prevention (CDC)",
-          "title": "Carbon Monoxide (CO) Poisoning Basics",
-          "url": "https://www.cdc.gov/carbon-monoxide/about/index.html"
-        },
-        {
-          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
-          "title": "CPSC Issues Winter Weather Safety Tips to Prevent Fires and Carbon Monoxide Poisoning",
-          "url": "https://www.cpsc.gov/Newsroom/News-Releases/2026/CPSC-Issues-Winter-Weather-Safety-Tips-to-Prevent-Fires-and-Carbon-Monoxide-Poisoning"
-        },
-        {
-          "publisher": "FEMA / Ready.gov",
-          "title": "Safety Skills",
-          "url": "https://www.ready.gov/safety-skills"
-        },
-        {
-          "publisher": "Technical Safety BC (formerly BC Safety Authority)",
-          "title": "Information Bulletin: Annual Servicing for Gas Appliances",
-          "url": "https://www.technicalsafetybc.ca/regulatory-resources/regulatory-notices/information-bulletin-annual-servicing-gas-appliances"
-        },
-        {
-          "publisher": "Government of Alberta",
-          "title": "Safety Tips: Natural Gas and Propane Safety",
-          "url": "https://open.alberta.ca/dataset/8eb475db-c941-4c9d-8336-8f5afef1a80b/resource/ebf6f68a-5c01-4a6c-b716-8b06bcbd996d/download/safety-tips-natural-gas-and-propane-safety.pdf"
-        },
-        {
-          "publisher": "U.S. Environmental Protection Agency (EPA)",
-          "title": "Sources of Combustion Products",
-          "url": "https://www.epa.gov/indoor-air-quality-iaq/sources-combustion-products"
-        },
-        {
-          "publisher": "Manitoba Office of the Fire Commissioner",
-          "title": "Prevention Post",
-          "url": "https://firecomm.gov.mb.ca/docs/prevention_post_1.pdf"
-        },
-        {
-          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
-          "title": "Avoid Kitchen Fires: Keep Stovetops Clean and Clear",
-          "url": "https://www.cpsc.gov/s3fs-public/3001_Stove_SafetyAlert_v10.pdf?VersionId=xH8sKk5wnN.bucSj_0PgOQEbluaKpj2E"
-        }
-      ],
+      "sources": [],
       "task_url": null,
       "frequency": "yearly",
       "every_years": null,
       "repeat_rule": "Every 365 days",
       "plan_dates": [
         "2027-06-12"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "June",
+      "how_often": "Yearly"
+    },
+    {
+      "id": "fixture-leak-check",
+      "title": "Check for leaks at sinks and toilets",
+      "category": "water_plumbing",
+      "category_label": "Water & plumbing",
+      "why": "Small drips and running toilets waste water and can rot cabinets and subfloors without you noticing.",
+      "how": [
+        "Look under every sink for drips, stains or warped cabinet floors.",
+        "Put a few drops of food colouring in each toilet tank and wait without flushing. If colour shows up in the bowl, the flapper leaks and should be replaced.",
+        "Rock each toilet gently; if it moves or the base is stained, have the wax seal replaced."
+      ],
+      "how_short": [
+        "Look under sinks for drips and stains.",
+        "Dye-test each toilet tank for a leaky flapper."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 3,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Every 365 days",
+      "plan_dates": [
+        "2027-06-26"
       ],
       "catch_up_date": null,
       "season_windows": [],
@@ -1407,211 +1288,19 @@
       "how_often": "Yearly"
     },
     {
-      "id": "water-meter-leak-test",
-      "title": "Do a water meter leak test",
-      "category": "water_plumbing",
-      "category_label": "Water & plumbing",
-      "why": "A hidden leak under a slab or inside a wall shows up on the meter before it shows up on your ceiling or your bill.",
+      "id": "registers-returns-clear",
+      "title": "Vacuum vents and keep return grilles clear",
+      "category": "heating_cooling",
+      "category_label": "Heating & cooling",
+      "why": "Blocked supply vents and return grilles starve the system of air, which makes rooms uneven and the blower work harder.",
       "how": [
-        "Make sure no one is using water and nothing is running (dishwasher, washer, ice maker, irrigation).",
-        "Note the meter reading or watch its small leak indicator dial.",
-        "Wait an hour without using water. If the reading changed or the indicator moved, you have a leak somewhere."
+        "Vacuum supply registers and return grilles.",
+        "Move rugs and furniture that cover them.",
+        "Keep most registers open; closing many can strain the system."
       ],
       "how_short": [
-        "Turn everything off and note the meter reading.",
-        "Check again in an hour: any change means a leak."
-      ],
-      "minutes": [
-        10,
-        70
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 2,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Every 365 days",
-      "plan_dates": [
-        "2027-07-10"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "July",
-      "how_often": "Yearly"
-    },
-    {
-      "id": "appliance-supply-lines",
-      "title": "Check washer, fridge and dishwasher water lines",
-      "category": "water_plumbing",
-      "category_label": "Water & plumbing",
-      "why": "A burst supply hose can release a lot of water quickly, often while no one is home.",
-      "how": [
-        "Pull the washer out and look for bulges, cracks, rust or drips on both hoses.",
-        "Check the fridge water line and the dishwasher supply under the sink, if you have them.",
-        "Replace rubber washer hoses with braided stainless ones, and replace any line that's damaged."
-      ],
-      "how_short": [
-        "Look for bulges, cracks or drips on washer, fridge and dishwasher lines.",
-        "Swap rubber washer hoses for braided ones."
-      ],
-      "minutes": [
-        15,
-        20
-      ],
-      "who": "DIY",
-      "cost": {
-        "low": 20,
-        "high": 50,
-        "currency": "CAD",
-        "label": "per braided hose",
-        "estimate": true
-      },
-      "priority": 4,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Every 365 days",
-      "plan_dates": [
-        "2027-07-17"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "July",
-      "how_often": "Yearly"
-    },
-    {
-      "id": "extinguisher-check",
-      "title": "Check your fire extinguishers",
-      "category": "electrical_safety",
-      "category_label": "Electrical & safety",
-      "why": "An extinguisher that has lost pressure or is hard to reach won't help in the first seconds of a small fire.",
-      "how": [
-        "Check the gauge needle is in the green, the pin and seal are in place, and there's no damage or rust.",
-        "Keep one where it's easy to grab in the kitchen (not right beside the stove) and one on each level and in the garage.",
-        "Replace extinguishers that are discharged, damaged or past the manufacturer's service life."
-      ],
-      "how_short": [
-        "Check the gauge is in the green and the pin is in place.",
-        "Keep one in the kitchen and on each level."
-      ],
-      "minutes": [
-        10,
-        10
-      ],
-      "who": "DIY",
-      "cost": {
-        "low": 30,
-        "high": 75,
-        "currency": "CAD",
-        "label": "per extinguisher, if needed",
-        "estimate": true
-      },
-      "priority": 3,
-      "safety": true,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Government of British Columbia (Office of the Fire Commissioner)",
-          "title": "Get to Know Fire - Get to Know Portable Fire Extinguishers package",
-          "url": "https://www2.gov.bc.ca/assets/gov/public-safety-and-emergency-services/public-safety/fire-safety/fire-prevention-and-education/gtkf/gtkf-package-portable_fire_extinguishers.pdf"
-        },
-        {
-          "publisher": "U.S. Fire Administration (FEMA)",
-          "title": "Choosing and Using Fire Extinguishers",
-          "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/fire-extinguishers/"
-        },
-        {
-          "publisher": "FEMA / Ready.gov",
-          "title": "Home Fires",
-          "url": "https://www.ready.gov/home-fires"
-        }
-      ],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Every 365 days",
-      "plan_dates": [
-        "2027-07-24"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "July",
-      "how_often": "Yearly"
-    },
-    {
-      "id": "basement-egress-check",
-      "title": "Check basement bedroom windows open for escape",
-      "category": "foundation_structure",
-      "category_label": "Foundation & structure",
-      "why": "A basement bedroom needs a second way out in a fire. Painted-shut windows, bars or blocked window wells can trap people.",
-      "how": [
-        "Open each basement bedroom window fully and check it's easy to open without tools or a key.",
-        "Make sure the window well or ground outside is clear so someone can climb out, and that any bars have a quick-release.",
-        "Include the route in your home fire escape plan."
-      ],
-      "how_short": [
-        "Open each basement bedroom window fully, without tools.",
-        "Keep the window well clear and add it to your escape plan."
-      ],
-      "minutes": [
-        10,
-        15
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 5,
-      "safety": true,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Government of Ontario (Office of the Fire Marshal)",
-          "title": "Fire safety at home",
-          "url": "https://www.ontario.ca/page/fire-safety-home"
-        },
-        {
-          "publisher": "FEMA / Ready.gov",
-          "title": "Home Fires",
-          "url": "https://www.ready.gov/home-fires"
-        },
-        {
-          "publisher": "U.S. Fire Administration (FEMA)",
-          "title": "Home Fire Escape Plans",
-          "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/"
-        }
-      ],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Every 365 days",
-      "plan_dates": [
-        "2027-08-14"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "August",
-      "how_often": "Yearly"
-    },
-    {
-      "id": "door-hardware",
-      "title": "Tune up exterior door locks and hinges",
-      "category": "exterior",
-      "category_label": "Exterior",
-      "why": "Sticking locks and sagging doors wear out seals and can leave the door unable to lock properly.",
-      "how": [
-        "Lubricate hinges and locks with a lock-safe lubricant (graphite or dry lube for keyholes).",
-        "Tighten loose hinge and strike-plate screws; longer screws into the frame make doors more secure.",
-        "Check deadbolts throw fully, and refinish wood doors where the finish is worn."
-      ],
-      "how_short": [
-        "Lubricate hinges and locks; tighten loose screws.",
-        "Check deadbolts lock fully."
+        "Vacuum vents and return grilles.",
+        "Move rugs and furniture that cover them."
       ],
       "minutes": [
         20,
@@ -1628,11 +1317,11 @@
       "every_years": null,
       "repeat_rule": "Every 365 days",
       "plan_dates": [
-        "2027-08-14"
+        "2027-07-10"
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "August",
+      "due_month_label": "July",
       "how_often": "Yearly"
     },
     {
@@ -1693,35 +1382,78 @@
       "every_years": null,
       "repeat_rule": "Every 365 days",
       "plan_dates": [
-        "2027-08-21"
+        "2027-07-17"
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "August",
+      "due_month_label": "July",
       "how_often": "Yearly"
     },
     {
-      "id": "fixture-leak-check",
-      "title": "Check for leaks at sinks and toilets",
-      "category": "water_plumbing",
-      "category_label": "Water & plumbing",
-      "why": "Small drips and running toilets waste water and can rot cabinets and subfloors without you noticing.",
+      "id": "range-hood-filter",
+      "title": "Clean the range hood filter",
+      "category": "appliances_garage",
+      "category_label": "Appliances & garage",
+      "why": "Grease builds up in the filter right above the stove, which weakens ventilation and adds fuel for a kitchen fire.",
       "how": [
-        "Look under every sink for drips, stains or warped cabinet floors.",
-        "Put a few drops of food colouring in each toilet tank and wait without flushing. If colour shows up in the bowl, the flapper leaks and should be replaced.",
-        "Rock each toilet gently; if it moves or the base is stained, have the wax seal replaced."
+        "Pop out the metal grease filter.",
+        "Soak it in hot water with dish soap or degreaser, or run it through the dishwasher if the manual allows.",
+        "Replace charcoal filters on recirculating hoods at the interval in the manual."
       ],
       "how_short": [
-        "Look under sinks for drips and stains.",
-        "Dye-test each toilet tank for a leaky flapper."
+        "Pop out the metal grease filter.",
+        "Soak in hot soapy water or run through the dishwasher."
       ],
       "minutes": [
-        20,
-        30
+        15,
+        20
       ],
       "who": "DIY",
       "cost": null,
       "priority": 3,
+      "safety": false,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "Avoid Kitchen Fires: Keep Stovetops Clean and Clear",
+          "url": "https://www.cpsc.gov/s3fs-public/3001_Stove_SafetyAlert_v10.pdf?VersionId=xH8sKk5wnN.bucSj_0PgOQEbluaKpj2E"
+        }
+      ],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Every 365 days",
+      "plan_dates": [
+        "2027-07-24"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "July",
+      "how_often": "Yearly"
+    },
+    {
+      "id": "shutoffs-test",
+      "title": "Test the main and fixture water shut-offs",
+      "category": "water_plumbing",
+      "category_label": "Water & plumbing",
+      "why": "In a burst pipe, every minute counts. Valves that haven't been turned in years can seize or leak when you need them most.",
+      "how": [
+        "Turn the main water shut-off off and back on. Make sure everyone in the home knows where it is.",
+        "Turn each valve under sinks and behind toilets off and on.",
+        "Note any valve that's stiff, won't close fully or drips afterwards, and have a plumber replace it."
+      ],
+      "how_short": [
+        "Turn the main shut-off and each fixture valve off and on.",
+        "Get stiff or leaky valves replaced."
+      ],
+      "minutes": [
+        15,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 5,
       "safety": false,
       "condo_note": null,
       "sources": [],
@@ -1730,12 +1462,109 @@
       "every_years": null,
       "repeat_rule": "Every 365 days",
       "plan_dates": [
-        "2027-08-28"
+        "2027-08-14"
       ],
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "August",
       "how_often": "Yearly"
+    },
+    {
+      "id": "electrical-panel-check",
+      "title": "Check the electrical panel and warning signs",
+      "category": "electrical_safety",
+      "category_label": "Electrical & safety",
+      "why": "Scorch marks, buzzing and warm breakers are early signs of an electrical fault that can start a fire.",
+      "how": [
+        "Without removing the cover, look at the panel for rust, water stains, scorch marks or a burning smell.",
+        "Make sure every breaker is labelled and the area in front of the panel is clear.",
+        "Around the house, note outlets or switches that are warm, buzz or spark, lights that flicker, and breakers that trip repeatedly.",
+        "Call a licensed electrician about any of these."
+      ],
+      "how_short": [
+        "Look at the panel for rust, scorch marks or burning smells.",
+        "Warm outlets, flickering or repeated trips? Call an electrician."
+      ],
+      "minutes": [
+        15,
+        20
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 4,
+      "safety": true,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "Electrical Safety Authority (Ontario)",
+          "title": "Homeowner Electrical Safety Handbook: Inside Your Home",
+          "url": "https://esasafe.com/assets/files/esasafe/pdf/Homeowner/ESA_Homeowner-Handbook-INSIDE.pdf"
+        },
+        {
+          "publisher": "Electrical Safety Foundation International (ESFI)",
+          "title": "Home Wiring Safety Tips",
+          "url": "https://www.esfi.org/home-wiring-safety-tips/"
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "HOME ELECTRICAL Safety Checklist",
+          "url": "https://www.cpsc.gov/s3fs-public/pdfs/513.pdf"
+        }
+      ],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Every 365 days",
+      "plan_dates": [
+        "2027-08-21"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "August",
+      "how_often": "Yearly"
+    },
+    {
+      "id": "wh-anode-check",
+      "title": "Check the water heater's anode rod",
+      "category": "water_plumbing",
+      "category_label": "Water & plumbing",
+      "why": "The anode rod corrodes in place of the steel tank. Replacing a worn rod is the cheapest way to make a tank last longer.",
+      "how": [
+        "With the heater off and some water drained, unscrew the anode from the top of the tank with a socket wrench.",
+        "Replace it if it's worn down to the core wire or heavily pitted.",
+        "Hire a plumber if the rod is seized or there isn't enough headroom to pull it out."
+      ],
+      "how_short": [
+        "With the heater off, unscrew the anode from the top of the tank.",
+        "Replace it if it's down to the core wire."
+      ],
+      "minutes": [
+        45,
+        60
+      ],
+      "who": "DIY or Pro",
+      "cost": {
+        "low": 40,
+        "high": 100,
+        "currency": "CAD",
+        "label": "for the part (more if hired)",
+        "estimate": true
+      },
+      "priority": 3,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "every_n_years",
+      "every_years": 3,
+      "repeat_rule": "Every 1095 days",
+      "plan_dates": [
+        "2027-08-28"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "August",
+      "how_often": "Every 3 years"
     },
     {
       "id": "door-weatherstripping",
@@ -1773,54 +1602,6 @@
       "repeat_rule": "Climate event",
       "plan_dates": [
         "2027-09-11"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "September",
-      "how_often": "Yearly, before the heating season (starts October 17)"
-    },
-    {
-      "id": "baseboard-heater-clean",
-      "title": "Vacuum and clear electric baseboard heaters",
-      "category": "heating_cooling",
-      "category_label": "Heating & cooling",
-      "why": "Dust burns off with a smell, and curtains or furniture touching a heater are a fire risk.",
-      "how": [
-        "Turn the heaters off at the thermostat and let them cool.",
-        "Vacuum the fins with a brush attachment.",
-        "Move curtains, furniture and bedding away from each heater. Follow the clearances in the manual."
-      ],
-      "how_short": [
-        "Turn heaters off and vacuum the fins.",
-        "Keep curtains and furniture away from them."
-      ],
-      "minutes": [
-        20,
-        40
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 3,
-      "safety": true,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Government of Ontario (Office of the Fire Marshal)",
-          "title": "Fire safety at home",
-          "url": "https://www.ontario.ca/page/fire-safety-home"
-        },
-        {
-          "publisher": "U.S. Fire Administration (FEMA)",
-          "title": "Heating Fire Safety",
-          "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/heating/"
-        }
-      ],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-09-18"
       ],
       "catch_up_date": null,
       "season_windows": [],
@@ -2030,48 +1811,6 @@
       "how_often": "Yearly, before the first frost (early November)"
     },
     {
-      "id": "driveway-walkway-check",
-      "title": "Check the driveway and walkways",
-      "category": "yard_grounds",
-      "category_label": "Yard & grounds",
-      "why": "Cracks let water under the surface where freezing heaves it, and lifted slabs and loose stones are trip hazards.",
-      "how": [
-        "Look for cracks, heaved or sunken slabs, potholes and loose pavers or stones on the driveway, walkways and steps.",
-        "Fill small cracks before winter, and mark or fix trip hazards."
-      ],
-      "how_short": [
-        "Look for cracks, heaved slabs and trip hazards.",
-        "Fill small cracks before winter."
-      ],
-      "minutes": [
-        20,
-        60
-      ],
-      "who": "DIY",
-      "cost": {
-        "low": 25,
-        "high": 75,
-        "currency": "CAD",
-        "label": "for crack filler",
-        "estimate": true
-      },
-      "priority": 3,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-10-02"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "October",
-      "how_often": "Yearly, before the first frost (early November)"
-    },
-    {
       "id": "pipe-insulate",
       "title": "Insulate pipes in cold spots",
       "category": "water_plumbing",
@@ -2169,6 +1908,54 @@
       "how_often": "Yearly, before the first frost (early November)"
     },
     {
+      "id": "baseboard-heater-clean",
+      "title": "Vacuum and clear electric baseboard heaters",
+      "category": "heating_cooling",
+      "category_label": "Heating & cooling",
+      "why": "Dust burns off with a smell, and curtains or furniture touching a heater are a fire risk.",
+      "how": [
+        "Turn the heaters off at the thermostat and let them cool.",
+        "Vacuum the fins with a brush attachment.",
+        "Move curtains, furniture and bedding away from each heater. Follow the clearances in the manual."
+      ],
+      "how_short": [
+        "Turn heaters off and vacuum the fins.",
+        "Keep curtains and furniture away from them."
+      ],
+      "minutes": [
+        20,
+        40
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 3,
+      "safety": true,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "Government of Ontario (Office of the Fire Marshal)",
+          "title": "Fire safety at home",
+          "url": "https://www.ontario.ca/page/fire-safety-home"
+        },
+        {
+          "publisher": "U.S. Fire Administration (FEMA)",
+          "title": "Heating Fire Safety",
+          "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/heating/"
+        }
+      ],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-10-02"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "October",
+      "how_often": "Yearly, before the heating season (starts October 17)"
+    },
+    {
       "id": "radon-test",
       "title": "Test your home for radon",
       "category": "electrical_safety",
@@ -2224,73 +2011,31 @@
       "how_often": "Once"
     },
     {
-      "id": "registers-returns-clear",
-      "title": "Vacuum vents and keep return grilles clear",
-      "category": "heating_cooling",
-      "category_label": "Heating & cooling",
-      "why": "Blocked supply vents and return grilles starve the system of air, which makes rooms uneven and the blower work harder.",
+      "id": "wh-tank-flush",
+      "title": "Flush the water heater tank",
+      "category": "water_plumbing",
+      "category_label": "Water & plumbing",
+      "why": "Sediment settles at the bottom of the tank, which wastes energy, makes rumbling noises and shortens the tank's life.",
       "how": [
-        "Vacuum supply registers and return grilles.",
-        "Move rugs and furniture that cover them.",
-        "Keep most registers open; closing many can strain the system."
+        "Switch the water heater off at the breaker first. Heating elements burn out if they run dry.",
+        "Close the cold-water inlet valve, attach a garden hose to the drain valve and run it to a floor drain or outside.",
+        "Open a hot tap upstairs, then open the drain valve and let it run until the water comes out clear.",
+        "Close the drain, open the cold inlet and let the tank fill completely (until the hot tap runs steadily) before turning the heater back on."
       ],
       "how_short": [
-        "Vacuum vents and return grilles.",
-        "Move rugs and furniture that cover them."
+        "Turn the heater off, then drain through a hose until the water runs clear.",
+        "Refill completely before turning it back on."
       ],
       "minutes": [
-        20,
-        30
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 1,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Every 365 days",
-      "plan_dates": [
-        "2027-11-13"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "November",
-      "how_often": "Yearly"
-    },
-    {
-      "id": "range-hood-filter",
-      "title": "Clean the range hood filter",
-      "category": "appliances_garage",
-      "category_label": "Appliances & garage",
-      "why": "Grease builds up in the filter right above the stove, which weakens ventilation and adds fuel for a kitchen fire.",
-      "how": [
-        "Pop out the metal grease filter.",
-        "Soak it in hot water with dish soap or degreaser, or run it through the dishwasher if the manual allows.",
-        "Replace charcoal filters on recirculating hoods at the interval in the manual."
-      ],
-      "how_short": [
-        "Pop out the metal grease filter.",
-        "Soak in hot soapy water or run through the dishwasher."
-      ],
-      "minutes": [
-        15,
-        20
+        45,
+        60
       ],
       "who": "DIY",
       "cost": null,
       "priority": 3,
       "safety": false,
       "condo_note": null,
-      "sources": [
-        {
-          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
-          "title": "Avoid Kitchen Fires: Keep Stovetops Clean and Clear",
-          "url": "https://www.cpsc.gov/s3fs-public/3001_Stove_SafetyAlert_v10.pdf?VersionId=xH8sKk5wnN.bucSj_0PgOQEbluaKpj2E"
-        }
-      ],
+      "sources": [],
       "task_url": null,
       "frequency": "yearly",
       "every_years": null,
@@ -2302,139 +2047,6 @@
       "season_windows": [],
       "due_month_label": "November",
       "how_often": "Yearly"
-    },
-    {
-      "id": "electrical-panel-check",
-      "title": "Check the electrical panel and warning signs",
-      "category": "electrical_safety",
-      "category_label": "Electrical & safety",
-      "why": "Scorch marks, buzzing and warm breakers are early signs of an electrical fault that can start a fire.",
-      "how": [
-        "Without removing the cover, look at the panel for rust, water stains, scorch marks or a burning smell.",
-        "Make sure every breaker is labelled and the area in front of the panel is clear.",
-        "Around the house, note outlets or switches that are warm, buzz or spark, lights that flicker, and breakers that trip repeatedly.",
-        "Call a licensed electrician about any of these."
-      ],
-      "how_short": [
-        "Look at the panel for rust, scorch marks or burning smells.",
-        "Warm outlets, flickering or repeated trips? Call an electrician."
-      ],
-      "minutes": [
-        15,
-        20
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 4,
-      "safety": true,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Electrical Safety Authority (Ontario)",
-          "title": "Homeowner Electrical Safety Handbook: Inside Your Home",
-          "url": "https://esasafe.com/assets/files/esasafe/pdf/Homeowner/ESA_Homeowner-Handbook-INSIDE.pdf"
-        },
-        {
-          "publisher": "Electrical Safety Foundation International (ESFI)",
-          "title": "Home Wiring Safety Tips",
-          "url": "https://www.esfi.org/home-wiring-safety-tips/"
-        },
-        {
-          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
-          "title": "HOME ELECTRICAL Safety Checklist",
-          "url": "https://www.cpsc.gov/s3fs-public/pdfs/513.pdf"
-        }
-      ],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Every 365 days",
-      "plan_dates": [
-        "2027-12-18"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "December",
-      "how_often": "Yearly"
-    },
-    {
-      "id": "wh-anode-check",
-      "title": "Check the water heater's anode rod",
-      "category": "water_plumbing",
-      "category_label": "Water & plumbing",
-      "why": "The anode rod corrodes in place of the steel tank. Replacing a worn rod is the cheapest way to make a tank last longer.",
-      "how": [
-        "With the heater off and some water drained, unscrew the anode from the top of the tank with a socket wrench.",
-        "Replace it if it's worn down to the core wire or heavily pitted.",
-        "Hire a plumber if the rod is seized or there isn't enough headroom to pull it out."
-      ],
-      "how_short": [
-        "With the heater off, unscrew the anode from the top of the tank.",
-        "Replace it if it's down to the core wire."
-      ],
-      "minutes": [
-        45,
-        60
-      ],
-      "who": "DIY or Pro",
-      "cost": {
-        "low": 40,
-        "high": 100,
-        "currency": "CAD",
-        "label": "for the part (more if hired)",
-        "estimate": true
-      },
-      "priority": 3,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "every_n_years",
-      "every_years": 3,
-      "repeat_rule": "Every 1095 days",
-      "plan_dates": [
-        "2027-12-25"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "December",
-      "how_often": "Every 3 years"
-    },
-    {
-      "id": "winter-humidity-check",
-      "title": "Check for window condensation in winter",
-      "category": "heating_cooling",
-      "category_label": "Heating & cooling",
-      "why": "On very cold days, too much indoor humidity shows up as water or frost on the inside of windows, which damages frames and grows mould.",
-      "how": [
-        "Look at window bottoms on a cold morning.",
-        "If they're wet or frosty, run bathroom and kitchen fans longer and lower any humidifier setting."
-      ],
-      "how_short": [
-        "Check window bottoms on a cold morning.",
-        "Wet or frosty? Run fans longer and lower the humidifier."
-      ],
-      "minutes": [
-        5,
-        5
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 2,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2028-01-08"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "January",
-      "how_often": "Yearly, on a cold winter morning"
     },
     {
       "id": "wet-area-caulking",
@@ -2471,73 +2083,41 @@
       "every_years": null,
       "repeat_rule": "Every 365 days",
       "plan_dates": [
-        "2028-01-15"
+        "2027-12-18"
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "January",
+      "due_month_label": "December",
       "how_often": "Yearly"
     },
     {
-      "id": "wh-tank-flush",
-      "title": "Flush the water heater tank",
-      "category": "water_plumbing",
-      "category_label": "Water & plumbing",
-      "why": "Sediment settles at the bottom of the tank, which wastes energy, makes rumbling noises and shortens the tank's life.",
+      "id": "fridge-care",
+      "title": "Clean the fridge coils and check the door seals",
+      "category": "appliances_garage",
+      "category_label": "Appliances & garage",
+      "why": "Dusty coils and leaky door seals make the fridge run longer, use more electricity and wear out sooner.",
       "how": [
-        "Switch the water heater off at the breaker first. Heating elements burn out if they run dry.",
-        "Close the cold-water inlet valve, attach a garden hose to the drain valve and run it to a floor drain or outside.",
-        "Open a hot tap upstairs, then open the drain valve and let it run until the water comes out clear.",
-        "Close the drain, open the cold inlet and let the tank fill completely (until the hot tap runs steadily) before turning the heater back on."
+        "Unplug the fridge, pull off the bottom grille (or pull it out from the wall) and vacuum the coils with a brush attachment.",
+        "Close the door on a piece of paper at several spots; if it slides out easily, the gasket needs cleaning or replacing.",
+        "If your fridge has a water filter, replace it at the interval in the manual."
       ],
       "how_short": [
-        "Turn the heater off, then drain through a hose until the water runs clear.",
-        "Refill completely before turning it back on."
+        "Unplug and vacuum the coils behind the bottom grille.",
+        "Close the door on paper to test the seal; replace the water filter if due."
       ],
       "minutes": [
-        45,
-        60
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 3,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Every 365 days",
-      "plan_dates": [
-        "2028-01-22"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "January",
-      "how_often": "Yearly"
-    },
-    {
-      "id": "shutoffs-test",
-      "title": "Test the main and fixture water shut-offs",
-      "category": "water_plumbing",
-      "category_label": "Water & plumbing",
-      "why": "In a burst pipe, every minute counts. Valves that haven't been turned in years can seize or leak when you need them most.",
-      "how": [
-        "Turn the main water shut-off off and back on. Make sure everyone in the home knows where it is.",
-        "Turn each valve under sinks and behind toilets off and on.",
-        "Note any valve that's stiff, won't close fully or drips afterwards, and have a plumber replace it."
-      ],
-      "how_short": [
-        "Turn the main shut-off and each fixture valve off and on.",
-        "Get stiff or leaky valves replaced."
-      ],
-      "minutes": [
-        15,
+        20,
         30
       ],
       "who": "DIY",
-      "cost": null,
-      "priority": 5,
+      "cost": {
+        "low": 35,
+        "high": 75,
+        "currency": "CAD",
+        "label": "for a water filter, if your fridge has one",
+        "estimate": true
+      },
+      "priority": 2,
       "safety": false,
       "condo_note": null,
       "sources": [],
@@ -2546,12 +2126,48 @@
       "every_years": null,
       "repeat_rule": "Every 365 days",
       "plan_dates": [
-        "2028-02-12"
+        "2027-12-25"
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "February",
+      "due_month_label": "December",
       "how_often": "Yearly"
+    },
+    {
+      "id": "winter-humidity-check",
+      "title": "Check for window condensation in winter",
+      "category": "heating_cooling",
+      "category_label": "Heating & cooling",
+      "why": "On very cold days, too much indoor humidity shows up as water or frost on the inside of windows, which damages frames and grows mould.",
+      "how": [
+        "Look at window bottoms on a cold morning.",
+        "If they're wet or frosty, run bathroom and kitchen fans longer and lower any humidifier setting."
+      ],
+      "how_short": [
+        "Check window bottoms on a cold morning.",
+        "Wet or frosty? Run fans longer and lower the humidifier."
+      ],
+      "minutes": [
+        5,
+        5
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 2,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2028-01-08"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "January",
+      "how_often": "Yearly, on a cold winter morning"
     },
     {
       "id": "wh-relief-valve-test",
@@ -2594,6 +2210,144 @@
       "every_years": null,
       "repeat_rule": "Every 365 days",
       "plan_dates": [
+        "2028-01-15"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "January",
+      "how_often": "Yearly"
+    },
+    {
+      "id": "leak-sensors-test",
+      "title": "Test water leak sensors",
+      "category": "water_plumbing",
+      "category_label": "Water & plumbing",
+      "why": "Leak sensors only help if their batteries and alerts still work.",
+      "how": [
+        "Touch each sensor's contacts with a damp cloth and confirm the alarm or phone alert goes off.",
+        "Replace batteries as needed and check sensors sit flat near the water heater, washer, sinks and sump."
+      ],
+      "how_short": [
+        "Touch each sensor with a damp cloth to trigger it.",
+        "Replace weak batteries and check placement."
+      ],
+      "minutes": [
+        10,
+        15
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 2,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Every 365 days",
+      "plan_dates": [
+        "2028-01-22"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "January",
+      "how_often": "Yearly"
+    },
+    {
+      "id": "appliance-supply-lines",
+      "title": "Check washer, fridge and dishwasher water lines",
+      "category": "water_plumbing",
+      "category_label": "Water & plumbing",
+      "why": "A burst supply hose can release a lot of water quickly, often while no one is home.",
+      "how": [
+        "Pull the washer out and look for bulges, cracks, rust or drips on both hoses.",
+        "Check the fridge water line and the dishwasher supply under the sink, if you have them.",
+        "Replace rubber washer hoses with braided stainless ones, and replace any line that's damaged."
+      ],
+      "how_short": [
+        "Look for bulges, cracks or drips on washer, fridge and dishwasher lines.",
+        "Swap rubber washer hoses for braided ones."
+      ],
+      "minutes": [
+        15,
+        20
+      ],
+      "who": "DIY",
+      "cost": {
+        "low": 20,
+        "high": 50,
+        "currency": "CAD",
+        "label": "per braided hose",
+        "estimate": true
+      },
+      "priority": 4,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Every 365 days",
+      "plan_dates": [
+        "2028-02-12"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "February",
+      "how_often": "Yearly"
+    },
+    {
+      "id": "extinguisher-check",
+      "title": "Check your fire extinguishers",
+      "category": "electrical_safety",
+      "category_label": "Electrical & safety",
+      "why": "An extinguisher that has lost pressure or is hard to reach won't help in the first seconds of a small fire.",
+      "how": [
+        "Check the gauge needle is in the green, the pin and seal are in place, and there's no damage or rust.",
+        "Keep one where it's easy to grab in the kitchen (not right beside the stove) and one on each level and in the garage.",
+        "Replace extinguishers that are discharged, damaged or past the manufacturer's service life."
+      ],
+      "how_short": [
+        "Check the gauge is in the green and the pin is in place.",
+        "Keep one in the kitchen and on each level."
+      ],
+      "minutes": [
+        10,
+        10
+      ],
+      "who": "DIY",
+      "cost": {
+        "low": 30,
+        "high": 75,
+        "currency": "CAD",
+        "label": "per extinguisher, if needed",
+        "estimate": true
+      },
+      "priority": 3,
+      "safety": true,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "Government of British Columbia (Office of the Fire Commissioner)",
+          "title": "Get to Know Fire - Get to Know Portable Fire Extinguishers package",
+          "url": "https://www2.gov.bc.ca/assets/gov/public-safety-and-emergency-services/public-safety/fire-safety/fire-prevention-and-education/gtkf/gtkf-package-portable_fire_extinguishers.pdf"
+        },
+        {
+          "publisher": "U.S. Fire Administration (FEMA)",
+          "title": "Choosing and Using Fire Extinguishers",
+          "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/fire-extinguishers/"
+        },
+        {
+          "publisher": "FEMA / Ready.gov",
+          "title": "Home Fires",
+          "url": "https://www.ready.gov/home-fires"
+        }
+      ],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Every 365 days",
+      "plan_dates": [
         "2028-02-19"
       ],
       "catch_up_date": null,
@@ -2602,36 +2356,80 @@
       "how_often": "Yearly"
     },
     {
-      "id": "fridge-care",
-      "title": "Clean the fridge coils and check the door seals",
+      "id": "oven-range-check",
+      "title": "Clean the oven and check the stove",
       "category": "appliances_garage",
       "category_label": "Appliances & garage",
-      "why": "Dusty coils and leaky door seals make the fridge run longer, use more electricity and wear out sooner.",
+      "why": "Built-up grease in the oven smokes and can catch fire, and a gas burner that burns yellow or smells of gas needs attention.",
       "how": [
-        "Unplug the fridge, pull off the bottom grille (or pull it out from the wall) and vacuum the coils with a brush attachment.",
-        "Close the door on a piece of paper at several spots; if it slides out easily, the gasket needs cleaning or replacing.",
-        "If your fridge has a water filter, replace it at the interval in the manual."
+        "Clean the oven following the manual. If you use the self-clean cycle, run the range hood, open a window and keep pet birds out of the kitchen.",
+        "Never use the oven or stovetop to heat your home."
       ],
       "how_short": [
-        "Unplug and vacuum the coils behind the bottom grille.",
-        "Close the door on paper to test the seal; replace the water filter if due."
+        "Clean the oven, ventilating well during self-clean.",
+        "Yellow flames? Call a gas technician. Smell gas? Get out and call from outside."
       ],
       "minutes": [
-        20,
-        30
+        30,
+        60
       ],
       "who": "DIY",
-      "cost": {
-        "low": 35,
-        "high": 75,
-        "currency": "CAD",
-        "label": "for a water filter, if your fridge has one",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 2,
-      "safety": false,
+      "safety": true,
       "condo_note": null,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "Government of Ontario",
+          "title": "Carbon monoxide safety",
+          "url": "https://www.ontario.ca/page/carbon-monoxide-safety"
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "Carbon-Monoxide-Questions-and-Answers",
+          "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers"
+        },
+        {
+          "publisher": "U.S. Centers for Disease Control and Prevention (CDC)",
+          "title": "Carbon Monoxide (CO) Poisoning Basics",
+          "url": "https://www.cdc.gov/carbon-monoxide/about/index.html"
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "CPSC Issues Winter Weather Safety Tips to Prevent Fires and Carbon Monoxide Poisoning",
+          "url": "https://www.cpsc.gov/Newsroom/News-Releases/2026/CPSC-Issues-Winter-Weather-Safety-Tips-to-Prevent-Fires-and-Carbon-Monoxide-Poisoning"
+        },
+        {
+          "publisher": "FEMA / Ready.gov",
+          "title": "Safety Skills",
+          "url": "https://www.ready.gov/safety-skills"
+        },
+        {
+          "publisher": "Technical Safety BC (formerly BC Safety Authority)",
+          "title": "Information Bulletin: Annual Servicing for Gas Appliances",
+          "url": "https://www.technicalsafetybc.ca/regulatory-resources/regulatory-notices/information-bulletin-annual-servicing-gas-appliances"
+        },
+        {
+          "publisher": "Government of Alberta",
+          "title": "Safety Tips: Natural Gas and Propane Safety",
+          "url": "https://open.alberta.ca/dataset/8eb475db-c941-4c9d-8336-8f5afef1a80b/resource/ebf6f68a-5c01-4a6c-b716-8b06bcbd996d/download/safety-tips-natural-gas-and-propane-safety.pdf"
+        },
+        {
+          "publisher": "U.S. Environmental Protection Agency (EPA)",
+          "title": "Sources of Combustion Products",
+          "url": "https://www.epa.gov/indoor-air-quality-iaq/sources-combustion-products"
+        },
+        {
+          "publisher": "Manitoba Office of the Fire Commissioner",
+          "title": "Prevention Post",
+          "url": "https://firecomm.gov.mb.ca/docs/prevention_post_1.pdf"
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "Avoid Kitchen Fires: Keep Stovetops Clean and Clear",
+          "url": "https://www.cpsc.gov/s3fs-public/3001_Stove_SafetyAlert_v10.pdf?VersionId=xH8sKk5wnN.bucSj_0PgOQEbluaKpj2E"
+        }
+      ],
       "task_url": null,
       "frequency": "yearly",
       "every_years": null,
@@ -2710,62 +2508,6 @@
       ],
       "task_url": null,
       "event": "flood"
-    },
-    {
-      "id": "after-heavy-snow-roof",
-      "title": "Check the roof for ice dams and heavy snow",
-      "category": "climate_risks",
-      "category_label": "Climate risks",
-      "why": "Ice dams at the eaves back meltwater under shingles and into walls and ceilings, and very heavy snow can overload roofs, decks and carports.",
-      "how": [
-        "From the ground, look for thick ice ridges along the eaves and large icicles; inside, check top-floor ceilings and the attic for drips or stains.",
-        "Pull snow off the lower edge of the roof with a roof rake from the ground. Don't climb on a snowy roof.",
-        "Watch for warning signs of overload: sagging ceilings, new cracks, creaking, or interior doors that suddenly stick. If you see them, leave the building and have it inspected.",
-        "Have a roofer steam ice dams that are leaking, and note them; they usually point to attic air leaks or low insulation."
-      ],
-      "how_short": [
-        "Look for ice ridges at the eaves and drips inside.",
-        "Rake snow off the roof edge from the ground; never climb up."
-      ],
-      "minutes": [
-        20,
-        45
-      ],
-      "who": "DIY",
-      "cost": {
-        "low": 50,
-        "high": 120,
-        "currency": "CAD",
-        "label": "for a roof rake",
-        "estimate": true
-      },
-      "priority": 5,
-      "safety": true,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Régie du bâtiment du Québec (RBQ)",
-          "title": "Accumulations of snow and ice: how to avoid problems",
-          "url": "https://www.rbq.gouv.qc.ca/en/you-are/owner-or-operator/your-duty-with-regard-to-public-safety/accumulations-of-snow-and-ice-how-to-avoid-problems/"
-        },
-        {
-          "publisher": "Maine Emergency Management Agency",
-          "title": "Removing Snow from Roofs",
-          "url": "https://www1.maine.gov/mema/hazards/natural-hazards/severe-winter-storms/roof-snow-removal"
-        },
-        {
-          "publisher": "NOAA National Weather Service (Grand Rapids, MI office)",
-          "title": "Preventing Roof Ice Dams",
-          "url": "https://www.weather.gov/grr/roofIceDams"
-        },
-        {
-          "publisher": "U.S. Occupational Safety and Health Administration (OSHA)",
-          "title": "Winter Weather - Hazards/Precautions",
-          "url": "https://www.osha.gov/winter-weather/hazards"
-        }
-      ],
-      "task_url": null,
-      "event": "heavy_snow"
     },
     {
       "id": "outage-generator-safety",
@@ -2986,14 +2728,14 @@
       "row": "heating",
       "system_id": "electric_baseboard",
       "label": "Heating: electric baseboard",
-      "plan_year": null,
-      "plan_source": null,
-      "life_low": null,
+      "plan_year": 2017,
+      "plan_source": "Estimated from year built",
+      "life_low": 20,
       "life_high": null,
-      "life_text": null,
-      "watch_at_least": false,
-      "status": null,
-      "status_text": "No typical life on record. Ask a pro at your next service.",
+      "life_text": "20+ years",
+      "watch_at_least": true,
+      "status": "OK",
+      "status_text": null,
       "tip": null,
       "cost": null
     },
