@@ -105,7 +105,8 @@ export function checkTasks(data: Data, sourceSchema: Schema): { errors: string[]
       else t.variants.forEach((v: any, i) => {
         const vw = `${w} variants[${i}]`;
         if (!['no_frost', 'no_heating_season', 'condo', 'lacks'].includes(v?.when)) errors.push(`${vw}: when must be no_frost, no_heating_season, condo or lacks`);
-        for (const k of Object.keys(v ?? {})) if (!['when', 'title', 'why', 'how', 'how_short', 'lacks'].includes(k)) errors.push(`${vw}: unexpected field "${k}"`);
+        for (const k of Object.keys(v ?? {})) if (!['when', 'title', 'why', 'how', 'how_short', 'lacks', 'cost'].includes(k)) errors.push(`${vw}: unexpected field "${k}"`);
+        if ('cost' in (v ?? {}) && v.cost !== null) errors.push(`${vw}: cost can only be null (no cost shown)`);
         if ((v?.when === 'lacks') !== (v?.lacks !== undefined)) errors.push(`${vw}: lacks goes with when "lacks", and only there`);
         if (v?.lacks !== undefined) errors.push(...checkConditions([v.lacks], keys, `${vw} lacks`));
         for (const k of ['title', 'why']) if (k in v && (typeof v[k] !== 'string' || !v[k])) errors.push(`${vw}: ${k} must be text`);

@@ -45,6 +45,10 @@ test('§3.8 lacks: winter supplies drops the furnace filter line for a home with
   assert.equal(ws('gas_furnace').how_short.length, 2);
   // A condo without forced air has no step left, so no job.
   assert.ok(!plan({ postal_code: 'T2E 1A1', home_type: 'condo', heating_type: 'electric_baseboard' }).tasks.some((t) => t.id === 'winter-supplies'));
+  // A condo with forced air keeps the filter line, without the de-icer cost.
+  const condo = plan({ postal_code: 'T2E 1A1', home_type: 'condo', heating_type: 'gas_furnace' }).tasks.find((t) => t.id === 'winter-supplies')!;
+  assert.deepEqual(condo.how_short, ['Stock spare furnace filters and flashlight batteries.']);
+  assert.equal(condo.cost, null);
 });
 
 test('sweep data fixes: no downspout job without gutters, no sewer camera job for a condo, no leaf raking on a lawn you lack', () => {

@@ -254,7 +254,8 @@
           ],
           "how_short": [
             "Stock spare furnace filters and flashlight batteries."
-          ]
+          ],
+          "cost": null
         },
         {
           "when": "lacks",

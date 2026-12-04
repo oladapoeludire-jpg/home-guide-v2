@@ -2,7 +2,7 @@
   "meta": {
     "plan_version": "1.4.0",
     "engine_version": "0.7.3",
-    "data_version": "9243d3f41825",
+    "data_version": "e50bc25bb4d3",
     "lookup_version": "step10",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
@@ -1822,13 +1822,7 @@
         30
       ],
       "who": "DIY",
-      "cost": {
-        "low": 25,
-        "high": 75,
-        "currency": "CAD",
-        "label": "for de-icer and supplies",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 2,
       "safety": false,
       "condo_note": null,

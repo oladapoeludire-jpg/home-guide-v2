@@ -83,7 +83,7 @@ const hasRisk = (p: Plan, f: string) => flagSet(p).has(f) || unknownSet(p).has(f
 const none = (v: string | null | undefined) => !v || v === 'none';
 
 /** The words a task puts in front of the buyer: title, steps and short steps (not the "why", which explains in general terms). */
-const taskWords = (t: { title: string; how: string[]; how_short: string[] }) => [t.title, ...t.how, ...t.how_short].join('\n');
+const taskWords = (t: { title: string; how: string[]; how_short: string[]; cost?: { label: string } | null }) => [t.title, ...t.how, ...t.how_short, ...(t.cost ? [`Cost: ${t.cost.label}`] : [])].join('\n');
 
 /** Text a home's outputs show, by output, for the wording checks. */
 function outputTexts(o: Outputs): { where: string; text: string }[] {
@@ -221,6 +221,8 @@ export const CONDO_WORDS: { name: string; re: RegExp; has: (a: Record<string, st
   { name: 'roof', re: /\broof\b/i, has: () => false },
   { name: 'yard', re: /\b(yard|grading|landscap\w*)\b/i, has: (a) => b(a, 'has_lawn') },
   { name: 'exterior', re: /\b(siding|soffits?|fascia)\b/i, has: () => false },
+  // Dapo, review of c7cdd66: condos drop the de-icer and shovel steps from winter supplies.
+  { name: 'de-icer or shovels', re: /\b(de-?icer|shovels?)\b/i, has: () => false },
 ];
 
 /** The words sit in a list of three or more things ("gutters, downspouts, siding and the AC fins"). */

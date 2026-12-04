@@ -68,7 +68,7 @@ export function withVariant(t: Task, climate: Climate, a: Answers = {}): Task {
   const v = t.variants?.find((x) => (x.when === 'lacks' ? !!x.lacks && conditionTri(x.lacks, a) !== true
     : kinds.has(x.when) || (x.when === 'no_frost' && kinds.has('no_snow') && snowOnly(t, x))));
   if (!v) return t;
-  return { ...t, title: v.title ?? t.title, why: v.why ?? t.why, how: v.how ?? t.how, how_short: v.how_short ?? t.how_short };
+  return { ...t, title: v.title ?? t.title, why: v.why ?? t.why, how: v.how ?? t.how, how_short: v.how_short ?? t.how_short, cost: v.cost === null ? null : t.cost };
 }
 
 // ------------------------------------------------------------------ §3 selection

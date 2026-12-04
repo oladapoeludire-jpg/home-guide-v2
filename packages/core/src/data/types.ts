@@ -58,6 +58,8 @@ export interface TaskVariant {
   why?: string;
   how?: { text: string; if?: Condition }[];
   how_short?: string[];
+  /** null: no cost shown, when the task's figure covers steps the variant leaves out (condo winter supplies: "for de-icer and supplies"). */
+  cost?: null;
 }
 
 export interface TaskFile { file: string; category: string; tasks: Task[] }
