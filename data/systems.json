@@ -455,14 +455,28 @@
       "conditions": [
         "roof_material=tile_slate"
       ],
-      "life_low": null,
+      "life_low": 60,
       "life_high": null,
-      "life_text": null,
+      "life_text": "60+ years",
       "cost_system": null,
-      "status_text": "No typical life on record. Ask a pro at your next service.",
-      "sources": [],
-      "tip": null,
-      "note": "No sourced figure. Not sourced in this step. InterNACHI lists 'Clay/Concrete 100+' and 'Slate 60 to 150'."
+      "sources": [
+        {
+          "id": "nachi-roof-clay-concrete",
+          "publisher": "InterNACHI (International Association of Certified Home Inspectors)",
+          "url": "https://www.nachi.org/life-expectancy.htm",
+          "quote": "Clay/Concrete\t100+",
+          "retrieved": "2026-12-04"
+        },
+        {
+          "id": "nachi-roof-slate",
+          "publisher": "InterNACHI (International Association of Certified Home Inspectors)",
+          "url": "https://www.nachi.org/life-expectancy.htm",
+          "quote": "Slate\t60 to 150",
+          "retrieved": "2026-12-04"
+        }
+      ],
+      "tip": "Check your home inspection report or closing documents, look up re-roofing permits with your city, or ask a roofer to estimate during a routine inspection.",
+      "note": "Dapo, review of c7cdd66: the lower end both share in InterNACHI's table (Clay/Concrete 100+, Slate 60 to 150). Open-ended, so no Plan to replace status. No form question added."
     }
   ]
 }

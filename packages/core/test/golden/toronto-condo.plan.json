@@ -2,8 +2,8 @@
   "meta": {
     "plan_version": "1.4.0",
     "engine_version": "0.7.2",
-    "data_version": "110799675021",
-    "lookup_version": "step9",
+    "data_version": "0292d62009c9",
+    "lookup_version": "step10",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
   },
@@ -123,10 +123,6 @@
       {
         "name": "high_humidity",
         "label": "High humidity"
-      },
-      {
-        "name": "hurricane_prone",
-        "label": "Hurricanes"
       },
       {
         "name": "ice_dam_risk",
@@ -460,27 +456,27 @@
       "how_often": "Every spring"
     },
     {
-      "id": "water-meter-leak-test",
-      "title": "Do a water meter leak test",
-      "category": "water_plumbing",
-      "category_label": "Water & plumbing",
-      "why": "A hidden leak under a slab or inside a wall shows up on the meter before it shows up on your ceiling or your bill.",
+      "id": "door-hardware",
+      "title": "Tune up exterior door locks and hinges",
+      "category": "exterior",
+      "category_label": "Exterior",
+      "why": "Sticking locks and sagging doors wear out seals and can leave the door unable to lock properly.",
       "how": [
-        "Make sure no one is using water and nothing is running (dishwasher, washer, ice maker, irrigation).",
-        "Note the meter reading or watch its small leak indicator dial.",
-        "Wait an hour without using water. If the reading changed or the indicator moved, you have a leak somewhere."
+        "Lubricate hinges and locks with a lock-safe lubricant (graphite or dry lube for keyholes).",
+        "Tighten loose hinge and strike-plate screws; longer screws into the frame make doors more secure.",
+        "Check deadbolts throw fully, and refinish wood doors where the finish is worn."
       ],
       "how_short": [
-        "Turn everything off and note the meter reading.",
-        "Check again in an hour: any change means a leak."
+        "Lubricate hinges and locks; tighten loose screws.",
+        "Check deadbolts lock fully."
       ],
       "minutes": [
-        10,
-        70
+        20,
+        30
       ],
       "who": "DIY",
       "cost": null,
-      "priority": 2,
+      "priority": 1,
       "safety": false,
       "condo_note": null,
       "sources": [],
@@ -798,68 +794,41 @@
       "how_often": "Yearly, after the last frost (mid-April)"
     },
     {
-      "id": "hurricane-season-prep",
-      "title": "Get your home ready for hurricane season",
-      "category": "climate_risks",
-      "category_label": "Climate risks",
-      "why": "Wind and flying debris break windows and doors. Preparing before the season starts avoids the last-minute rush.",
+      "id": "condensate-line-flush",
+      "title": "Flush the condensate drain line",
+      "category": "heating_cooling",
+      "category_label": "Heating & cooling",
+      "why": "AC coils and high-efficiency furnaces make water that drains through a small line. If it clogs, water can overflow, damage floors or shut the system off.",
       "how": [
-        "Check storm shutters work, or have pre-cut, labelled plywood and hardware ready for windows and glass doors.",
-        "Have trees near the house trimmed, and plan where you'll bring in outdoor furniture, grills and planters.",
-        "Review your insurance, including flood coverage, and photograph your home and belongings.",
-        "Know your evacuation zone and route, and keep an emergency kit ready."
+        "Find the plastic drain line coming out of the furnace or air handler.",
+        "Check the trap and line for algae or blockage.",
+        "Pour a cup of plain water or diluted vinegar through the access cap, and check it drains freely."
       ],
       "how_short": [
-        "Test shutters or ready pre-cut plywood for windows.",
-        "Review insurance and know your evacuation route."
+        "Find the small drain line at the furnace or air handler.",
+        "Pour water through it and check it drains freely."
       ],
       "minutes": [
-        60,
-        180
+        10,
+        15
       ],
       "who": "DIY",
       "cost": null,
-      "priority": 5,
-      "safety": true,
+      "priority": 3,
+      "safety": false,
       "condo_note": null,
-      "sources": [
-        {
-          "publisher": "NOAA National Weather Service",
-          "title": "Actions to Take When a Tropical Storm or Hurricane Threatens",
-          "url": "https://www.weather.gov/safety/hurricane-action"
-        },
-        {
-          "publisher": "NOAA National Weather Service",
-          "title": "What to Do Before the Tropical Storm or Hurricane",
-          "url": "https://www.weather.gov/safety/hurricane-plan"
-        },
-        {
-          "publisher": "FEMA / Ready.gov",
-          "title": "Hurricanes",
-          "url": "https://www.ready.gov/hurricanes"
-        },
-        {
-          "publisher": "FEMA",
-          "title": "Six Ways to Prepare Your Home for a Hurricane",
-          "url": "https://www.fema.gov/blog/six-ways-prepare-your-home-hurricane"
-        },
-        {
-          "publisher": "Public Safety Canada (Get Prepared)",
-          "title": "Hurricanes – Get prepared",
-          "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/hurricanes/how-prepare.html"
-        }
-      ],
+      "sources": [],
       "task_url": null,
       "frequency": "yearly",
       "every_years": null,
       "repeat_rule": "Climate event",
       "plan_dates": [
-        "2027-05-01"
+        "2027-05-08"
       ],
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "May",
-      "how_often": "Yearly, before hurricane season (starts June 1)"
+      "how_often": "Yearly, before the cooling season (starts June 2)"
     },
     {
       "id": "extreme-heat-prep",
@@ -1004,41 +973,58 @@
       "how_often": "Yearly, after the last frost (mid-April)"
     },
     {
-      "id": "condensate-line-flush",
-      "title": "Flush the condensate drain line",
-      "category": "heating_cooling",
-      "category_label": "Heating & cooling",
-      "why": "AC coils and high-efficiency furnaces make water that drains through a small line. If it clogs, water can overflow, damage floors or shut the system off.",
+      "id": "fire-escape-drill",
+      "title": "Practise your home fire escape plan",
+      "category": "electrical_safety",
+      "category_label": "Electrical & safety",
+      "why": "In a fire you may have very little time to get out. Practising means everyone knows two ways out of each room and where to meet.",
       "how": [
-        "Find the plastic drain line coming out of the furnace or air handler.",
-        "Check the trap and line for algae or blockage.",
-        "Pour a cup of plain water or diluted vinegar through the access cap, and check it drains freely."
+        "Walk through the home with everyone and find two ways out of every room.",
+        "Agree on a meeting place outside, and make sure windows and doors on escape routes open easily.",
+        "Practise the drill, including at night if you can, and teach children how to escape on their own."
       ],
       "how_short": [
-        "Find the small drain line at the furnace or air handler.",
-        "Pour water through it and check it drains freely."
+        "Find two ways out of every room and pick a meeting place.",
+        "Practise the drill with everyone in the home."
       ],
       "minutes": [
-        10,
-        15
+        20,
+        30
       ],
       "who": "DIY",
       "cost": null,
       "priority": 3,
-      "safety": false,
+      "safety": true,
       "condo_note": null,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "Government of Ontario (Office of the Fire Marshal)",
+          "title": "Fire safety at home",
+          "url": "https://www.ontario.ca/page/fire-safety-home"
+        },
+        {
+          "publisher": "FEMA / Ready.gov",
+          "title": "Practice Your Home Fire Escape Plan",
+          "url": "https://www.ready.gov/home-fire-escape-plan"
+        },
+        {
+          "publisher": "U.S. Fire Administration (FEMA)",
+          "title": "Home Fire Escape Plans",
+          "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/"
+        }
+      ],
       "task_url": null,
-      "frequency": "yearly",
+      "frequency": "twice_yearly",
       "every_years": null,
       "repeat_rule": "Climate event",
       "plan_dates": [
-        "2027-05-15"
+        "2027-05-15",
+        "2027-12-04"
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "May",
-      "how_often": "Yearly, before the cooling season (starts June 2)"
+      "due_month_label": "May and December",
+      "how_often": "Twice a year (mid-May and early December)"
     },
     {
       "id": "humid-season-humidity-check",
@@ -1096,73 +1082,19 @@
       "how_often": "Yearly, as the humid season starts (June 2)"
     },
     {
-      "id": "fire-escape-drill",
-      "title": "Practise your home fire escape plan",
-      "category": "electrical_safety",
-      "category_label": "Electrical & safety",
-      "why": "In a fire you may have very little time to get out. Practising means everyone knows two ways out of each room and where to meet.",
+      "id": "registers-returns-clear",
+      "title": "Vacuum vents and keep return grilles clear",
+      "category": "heating_cooling",
+      "category_label": "Heating & cooling",
+      "why": "Blocked supply vents and return grilles starve the system of air, which makes rooms uneven and the blower work harder.",
       "how": [
-        "Walk through the home with everyone and find two ways out of every room.",
-        "Agree on a meeting place outside, and make sure windows and doors on escape routes open easily.",
-        "Practise the drill, including at night if you can, and teach children how to escape on their own."
+        "Vacuum supply registers and return grilles.",
+        "Move rugs and furniture that cover them.",
+        "Keep most registers open; closing many can strain the system."
       ],
       "how_short": [
-        "Find two ways out of every room and pick a meeting place.",
-        "Practise the drill with everyone in the home."
-      ],
-      "minutes": [
-        20,
-        30
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 3,
-      "safety": true,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Government of Ontario (Office of the Fire Marshal)",
-          "title": "Fire safety at home",
-          "url": "https://www.ontario.ca/page/fire-safety-home"
-        },
-        {
-          "publisher": "FEMA / Ready.gov",
-          "title": "Practice Your Home Fire Escape Plan",
-          "url": "https://www.ready.gov/home-fire-escape-plan"
-        },
-        {
-          "publisher": "U.S. Fire Administration (FEMA)",
-          "title": "Home Fire Escape Plans",
-          "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/"
-        }
-      ],
-      "task_url": null,
-      "frequency": "twice_yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-06-05",
-        "2027-12-04"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "June and December",
-      "how_often": "Twice a year (early June and early December)"
-    },
-    {
-      "id": "door-hardware",
-      "title": "Tune up exterior door locks and hinges",
-      "category": "exterior",
-      "category_label": "Exterior",
-      "why": "Sticking locks and sagging doors wear out seals and can leave the door unable to lock properly.",
-      "how": [
-        "Lubricate hinges and locks with a lock-safe lubricant (graphite or dry lube for keyholes).",
-        "Tighten loose hinge and strike-plate screws; longer screws into the frame make doors more secure.",
-        "Check deadbolts throw fully, and refinish wood doors where the finish is worn."
-      ],
-      "how_short": [
-        "Lubricate hinges and locks; tighten loose screws.",
-        "Check deadbolts lock fully."
+        "Vacuum vents and return grilles.",
+        "Move rugs and furniture that cover them."
       ],
       "minutes": [
         20,
@@ -1187,30 +1119,101 @@
       "how_often": "Yearly"
     },
     {
-      "id": "fixture-leak-check",
-      "title": "Check for leaks at sinks and toilets",
-      "category": "water_plumbing",
-      "category_label": "Water & plumbing",
-      "why": "Small drips and running toilets waste water and can rot cabinets and subfloors without you noticing.",
+      "id": "dryer-vent-clean",
+      "title": "Clean the dryer vent",
+      "category": "appliances_garage",
+      "category_label": "Appliances & garage",
+      "why": "Lint that builds up past the lint screen is a common cause of home dryer fires, and it makes every load take longer to dry.",
       "how": [
-        "Look under every sink for drips, stains or warped cabinet floors.",
-        "Put a few drops of food colouring in each toilet tank and wait without flushing. If colour shows up in the bowl, the flapper leaks and should be replaced.",
-        "Rock each toilet gently; if it moves or the base is stained, have the wax seal replaced."
+        "Unplug the dryer (and turn off its gas valve for a gas dryer), then disconnect the duct.",
+        "Clean the duct and the vent opening with a dryer-vent brush kit and vacuum.",
+        "Outside, check the vent flap opens when the dryer runs and closes after, and isn't blocked by lint or a nest.",
+        "Replace flimsy plastic or foil ducts with rigid or semi-rigid metal duct. Hire a pro for long or hard-to-reach runs."
       ],
       "how_short": [
-        "Look under sinks for drips and stains.",
-        "Dye-test each toilet tank for a leaky flapper."
+        "Unplug the dryer and brush out the duct and vent.",
+        "Check the outside flap opens and closes freely."
       ],
       "minutes": [
-        20,
-        30
+        30,
+        45
+      ],
+      "who": "DIY or Pro",
+      "cost": {
+        "low": 120,
+        "high": 225,
+        "currency": "CAD",
+        "label": "if hired",
+        "estimate": true
+      },
+      "priority": 4,
+      "safety": true,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "Health Canada",
+          "title": "Electrical product safety",
+          "url": "https://www.canada.ca/en/health-canada/services/home-safety/electrical-products.html"
+        },
+        {
+          "publisher": "U.S. Fire Administration (FEMA)",
+          "title": "Clothes Dryer Fire Safety",
+          "url": "https://www.usfa.fema.gov/downloads/pdf/publications/clothes_dryer_fire_safety_flyer.pdf"
+        },
+        {
+          "publisher": "U.S. Fire Administration (FEMA)",
+          "title": "Basement and Garage Fire Safety",
+          "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/basement-and-garage/"
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "Overheated Clothes Dryers Can Cause Fires",
+          "url": "https://www.cpsc.gov/s3fs-public/5022.pdf"
+        }
+      ],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Every 365 days",
+      "plan_dates": [
+        "2027-06-19"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "June",
+      "how_often": "Yearly"
+    },
+    {
+      "id": "range-hood-filter",
+      "title": "Clean the range hood filter",
+      "category": "appliances_garage",
+      "category_label": "Appliances & garage",
+      "why": "Grease builds up in the filter right above the stove, which weakens ventilation and adds fuel for a kitchen fire.",
+      "how": [
+        "Pop out the metal grease filter.",
+        "Soak it in hot water with dish soap or degreaser, or run it through the dishwasher if the manual allows.",
+        "Replace charcoal filters on recirculating hoods at the interval in the manual."
+      ],
+      "how_short": [
+        "Pop out the metal grease filter.",
+        "Soak in hot soapy water or run through the dishwasher."
+      ],
+      "minutes": [
+        15,
+        20
       ],
       "who": "DIY",
       "cost": null,
       "priority": 3,
       "safety": false,
       "condo_note": null,
-      "sources": [],
+      "sources": [
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "Avoid Kitchen Fires: Keep Stovetops Clean and Clear",
+          "url": "https://www.cpsc.gov/s3fs-public/3001_Stove_SafetyAlert_v10.pdf?VersionId=xH8sKk5wnN.bucSj_0PgOQEbluaKpj2E"
+        }
+      ],
       "task_url": null,
       "frequency": "yearly",
       "every_years": null,
@@ -1288,188 +1291,6 @@
       "how_often": "Yearly"
     },
     {
-      "id": "registers-returns-clear",
-      "title": "Vacuum vents and keep return grilles clear",
-      "category": "heating_cooling",
-      "category_label": "Heating & cooling",
-      "why": "Blocked supply vents and return grilles starve the system of air, which makes rooms uneven and the blower work harder.",
-      "how": [
-        "Vacuum supply registers and return grilles.",
-        "Move rugs and furniture that cover them.",
-        "Keep most registers open; closing many can strain the system."
-      ],
-      "how_short": [
-        "Vacuum vents and return grilles.",
-        "Move rugs and furniture that cover them."
-      ],
-      "minutes": [
-        20,
-        30
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 1,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Every 365 days",
-      "plan_dates": [
-        "2027-07-10"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "July",
-      "how_often": "Yearly"
-    },
-    {
-      "id": "dryer-vent-clean",
-      "title": "Clean the dryer vent",
-      "category": "appliances_garage",
-      "category_label": "Appliances & garage",
-      "why": "Lint that builds up past the lint screen is a common cause of home dryer fires, and it makes every load take longer to dry.",
-      "how": [
-        "Unplug the dryer (and turn off its gas valve for a gas dryer), then disconnect the duct.",
-        "Clean the duct and the vent opening with a dryer-vent brush kit and vacuum.",
-        "Outside, check the vent flap opens when the dryer runs and closes after, and isn't blocked by lint or a nest.",
-        "Replace flimsy plastic or foil ducts with rigid or semi-rigid metal duct. Hire a pro for long or hard-to-reach runs."
-      ],
-      "how_short": [
-        "Unplug the dryer and brush out the duct and vent.",
-        "Check the outside flap opens and closes freely."
-      ],
-      "minutes": [
-        30,
-        45
-      ],
-      "who": "DIY or Pro",
-      "cost": {
-        "low": 120,
-        "high": 225,
-        "currency": "CAD",
-        "label": "if hired",
-        "estimate": true
-      },
-      "priority": 4,
-      "safety": true,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Health Canada",
-          "title": "Electrical product safety",
-          "url": "https://www.canada.ca/en/health-canada/services/home-safety/electrical-products.html"
-        },
-        {
-          "publisher": "U.S. Fire Administration (FEMA)",
-          "title": "Clothes Dryer Fire Safety",
-          "url": "https://www.usfa.fema.gov/downloads/pdf/publications/clothes_dryer_fire_safety_flyer.pdf"
-        },
-        {
-          "publisher": "U.S. Fire Administration (FEMA)",
-          "title": "Basement and Garage Fire Safety",
-          "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/basement-and-garage/"
-        },
-        {
-          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
-          "title": "Overheated Clothes Dryers Can Cause Fires",
-          "url": "https://www.cpsc.gov/s3fs-public/5022.pdf"
-        }
-      ],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Every 365 days",
-      "plan_dates": [
-        "2027-07-17"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "July",
-      "how_often": "Yearly"
-    },
-    {
-      "id": "range-hood-filter",
-      "title": "Clean the range hood filter",
-      "category": "appliances_garage",
-      "category_label": "Appliances & garage",
-      "why": "Grease builds up in the filter right above the stove, which weakens ventilation and adds fuel for a kitchen fire.",
-      "how": [
-        "Pop out the metal grease filter.",
-        "Soak it in hot water with dish soap or degreaser, or run it through the dishwasher if the manual allows.",
-        "Replace charcoal filters on recirculating hoods at the interval in the manual."
-      ],
-      "how_short": [
-        "Pop out the metal grease filter.",
-        "Soak in hot soapy water or run through the dishwasher."
-      ],
-      "minutes": [
-        15,
-        20
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 3,
-      "safety": false,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
-          "title": "Avoid Kitchen Fires: Keep Stovetops Clean and Clear",
-          "url": "https://www.cpsc.gov/s3fs-public/3001_Stove_SafetyAlert_v10.pdf?VersionId=xH8sKk5wnN.bucSj_0PgOQEbluaKpj2E"
-        }
-      ],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Every 365 days",
-      "plan_dates": [
-        "2027-07-24"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "July",
-      "how_often": "Yearly"
-    },
-    {
-      "id": "shutoffs-test",
-      "title": "Test the main and fixture water shut-offs",
-      "category": "water_plumbing",
-      "category_label": "Water & plumbing",
-      "why": "In a burst pipe, every minute counts. Valves that haven't been turned in years can seize or leak when you need them most.",
-      "how": [
-        "Turn the main water shut-off off and back on. Make sure everyone in the home knows where it is.",
-        "Turn each valve under sinks and behind toilets off and on.",
-        "Note any valve that's stiff, won't close fully or drips afterwards, and have a plumber replace it."
-      ],
-      "how_short": [
-        "Turn the main shut-off and each fixture valve off and on.",
-        "Get stiff or leaky valves replaced."
-      ],
-      "minutes": [
-        15,
-        30
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 5,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Every 365 days",
-      "plan_dates": [
-        "2027-08-14"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "August",
-      "how_often": "Yearly"
-    },
-    {
       "id": "electrical-panel-check",
       "title": "Check the electrical panel and warning signs",
       "category": "electrical_safety",
@@ -1516,11 +1337,11 @@
       "every_years": null,
       "repeat_rule": "Every 365 days",
       "plan_dates": [
-        "2027-08-21"
+        "2027-07-17"
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "August",
+      "due_month_label": "July",
       "how_often": "Yearly"
     },
     {
@@ -1559,12 +1380,129 @@
       "every_years": 3,
       "repeat_rule": "Every 1095 days",
       "plan_dates": [
+        "2027-07-24"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "July",
+      "how_often": "Every 3 years"
+    },
+    {
+      "id": "shutoffs-test",
+      "title": "Test the main and fixture water shut-offs",
+      "category": "water_plumbing",
+      "category_label": "Water & plumbing",
+      "why": "In a burst pipe, every minute counts. Valves that haven't been turned in years can seize or leak when you need them most.",
+      "how": [
+        "Turn the main water shut-off off and back on. Make sure everyone in the home knows where it is.",
+        "Turn each valve under sinks and behind toilets off and on.",
+        "Note any valve that's stiff, won't close fully or drips afterwards, and have a plumber replace it."
+      ],
+      "how_short": [
+        "Turn the main shut-off and each fixture valve off and on.",
+        "Get stiff or leaky valves replaced."
+      ],
+      "minutes": [
+        15,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 5,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Every 365 days",
+      "plan_dates": [
+        "2027-08-14"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "August",
+      "how_often": "Yearly"
+    },
+    {
+      "id": "wet-area-caulking",
+      "title": "Check bathroom and kitchen caulking",
+      "category": "water_plumbing",
+      "category_label": "Water & plumbing",
+      "why": "Gaps around tubs, showers and sinks let water seep behind tile and into the floor, where it causes damage and mould you can't see.",
+      "how": [
+        "Look for cracked, peeling or mouldy caulk and loose grout.",
+        "Cut out bad sections, clean and dry the joint, and re-caulk with kitchen and bath silicone."
+      ],
+      "how_short": [
+        "Look for cracked or mouldy caulk at tubs, showers and sinks.",
+        "Cut out bad spots and re-caulk."
+      ],
+      "minutes": [
+        20,
+        60
+      ],
+      "who": "DIY",
+      "cost": {
+        "low": 12,
+        "high": 30,
+        "currency": "CAD",
+        "label": "for caulk and a tool",
+        "estimate": true
+      },
+      "priority": 4,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Every 365 days",
+      "plan_dates": [
+        "2027-08-21"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "August",
+      "how_often": "Yearly"
+    },
+    {
+      "id": "wh-tank-flush",
+      "title": "Flush the water heater tank",
+      "category": "water_plumbing",
+      "category_label": "Water & plumbing",
+      "why": "Sediment settles at the bottom of the tank, which wastes energy, makes rumbling noises and shortens the tank's life.",
+      "how": [
+        "Switch the water heater off at the breaker first. Heating elements burn out if they run dry.",
+        "Close the cold-water inlet valve, attach a garden hose to the drain valve and run it to a floor drain or outside.",
+        "Open a hot tap upstairs, then open the drain valve and let it run until the water comes out clear.",
+        "Close the drain, open the cold inlet and let the tank fill completely (until the hot tap runs steadily) before turning the heater back on."
+      ],
+      "how_short": [
+        "Turn the heater off, then drain through a hose until the water runs clear.",
+        "Refill completely before turning it back on."
+      ],
+      "minutes": [
+        45,
+        60
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 3,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Every 365 days",
+      "plan_dates": [
         "2027-08-28"
       ],
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "August",
-      "how_often": "Every 3 years"
+      "how_often": "Yearly"
     },
     {
       "id": "door-weatherstripping",
@@ -1607,91 +1545,6 @@
       "season_windows": [],
       "due_month_label": "September",
       "how_often": "Yearly, before the heating season (starts October 17)"
-    },
-    {
-      "id": "ac-fall-shutdown",
-      "title": "Put the central AC away for winter",
-      "category": "heating_cooling",
-      "category_label": "Heating & cooling",
-      "why": "Keeping leaves and ice off the outdoor unit protects the fins and fan through winter.",
-      "how": [
-        "Clear leaves from around the outdoor unit.",
-        "If you use a cover, cover the top only with a breathable cover. Don't wrap the whole unit, because that traps moisture."
-      ],
-      "how_short": [
-        "Clear leaves from around the outdoor unit.",
-        "Cover the top only, never the whole unit."
-      ],
-      "minutes": [
-        15,
-        15
-      ],
-      "who": "DIY",
-      "cost": {
-        "low": 25,
-        "high": 75,
-        "currency": "CAD",
-        "label": "for an optional top cover",
-        "estimate": true
-      },
-      "priority": 3,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-09-25"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "September",
-      "how_often": "Yearly, as the cooling season ends (September 18)"
-    },
-    {
-      "id": "winter-supplies",
-      "title": "Stock winter supplies",
-      "category": "climate_risks",
-      "category_label": "Climate risks",
-      "why": "Being ready before the first big snow is easier than hunting for supplies during it.",
-      "how": [
-        "Get a de-icer that's safe for concrete, and sand for traction.",
-        "Check shovels, the snow blower (oil and fuel) and the roof rake.",
-        "Buy spare furnace filters in your size and batteries for flashlights."
-      ],
-      "how_short": [
-        "Get concrete-safe de-icer and check your shovels.",
-        "Stock spare furnace filters and flashlight batteries."
-      ],
-      "minutes": [
-        20,
-        30
-      ],
-      "who": "DIY",
-      "cost": {
-        "low": 25,
-        "high": 75,
-        "currency": "CAD",
-        "label": "for de-icer and supplies",
-        "estimate": true
-      },
-      "priority": 2,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-09-25"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "September",
-      "how_often": "Yearly, before the first frost (early November)"
     },
     {
       "id": "outdoor-furniture-store",
@@ -1811,30 +1664,29 @@
       "how_often": "Yearly, before the first frost (early November)"
     },
     {
-      "id": "pipe-insulate",
-      "title": "Insulate pipes in cold spots",
-      "category": "water_plumbing",
-      "category_label": "Water & plumbing",
-      "why": "Pipes in garages, crawl spaces, unheated rooms and outside walls are the first to freeze and burst.",
+      "id": "ac-fall-shutdown",
+      "title": "Put the central AC away for winter",
+      "category": "heating_cooling",
+      "category_label": "Heating & cooling",
+      "why": "Keeping leaves and ice off the outdoor unit protects the fins and fan through winter.",
       "how": [
-        "Look for exposed water pipes in the garage, crawl space, attic, under sinks on outside walls and near vents to the outdoors.",
-        "Fit foam pipe insulation and seal drafts near the pipes.",
-        "For pipes that froze before, ask a plumber about heat cable or rerouting."
+        "Clear leaves from around the outdoor unit.",
+        "If you use a cover, cover the top only with a breathable cover. Don't wrap the whole unit, because that traps moisture."
       ],
       "how_short": [
-        "Find exposed pipes in cold spots like the garage or crawl space.",
-        "Fit foam pipe insulation and seal nearby drafts."
+        "Clear leaves from around the outdoor unit.",
+        "Cover the top only, never the whole unit."
       ],
       "minutes": [
-        30,
-        90
+        15,
+        15
       ],
       "who": "DIY",
       "cost": {
-        "low": 15,
-        "high": 60,
+        "low": 25,
+        "high": 75,
         "currency": "CAD",
-        "label": "for foam insulation",
+        "label": "for an optional top cover",
         "estimate": true
       },
       "priority": 3,
@@ -1851,7 +1703,7 @@
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "October",
-      "how_often": "Yearly, before the first frost (early November)"
+      "how_often": "Yearly, after the cooling season (ends September 18)"
     },
     {
       "id": "rodent-proofing",
@@ -1956,6 +1808,46 @@
       "how_often": "Yearly, before the heating season (starts October 17)"
     },
     {
+      "id": "winter-supplies",
+      "title": "Stock winter supplies",
+      "category": "climate_risks",
+      "category_label": "Climate risks",
+      "why": "Being ready before the first big snow is easier than hunting for supplies during it.",
+      "how": [
+        "Buy spare furnace filters in your size and batteries for flashlights."
+      ],
+      "how_short": [
+        "Stock spare furnace filters and flashlight batteries."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": {
+        "low": 25,
+        "high": 75,
+        "currency": "CAD",
+        "label": "for de-icer and supplies",
+        "estimate": true
+      },
+      "priority": 2,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-10-16"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "October",
+      "how_often": "Yearly, before the first frost (early November)"
+    },
+    {
       "id": "radon-test",
       "title": "Test your home for radon",
       "category": "electrical_safety",
@@ -2011,86 +1903,6 @@
       "how_often": "Once"
     },
     {
-      "id": "wh-tank-flush",
-      "title": "Flush the water heater tank",
-      "category": "water_plumbing",
-      "category_label": "Water & plumbing",
-      "why": "Sediment settles at the bottom of the tank, which wastes energy, makes rumbling noises and shortens the tank's life.",
-      "how": [
-        "Switch the water heater off at the breaker first. Heating elements burn out if they run dry.",
-        "Close the cold-water inlet valve, attach a garden hose to the drain valve and run it to a floor drain or outside.",
-        "Open a hot tap upstairs, then open the drain valve and let it run until the water comes out clear.",
-        "Close the drain, open the cold inlet and let the tank fill completely (until the hot tap runs steadily) before turning the heater back on."
-      ],
-      "how_short": [
-        "Turn the heater off, then drain through a hose until the water runs clear.",
-        "Refill completely before turning it back on."
-      ],
-      "minutes": [
-        45,
-        60
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 3,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Every 365 days",
-      "plan_dates": [
-        "2027-11-27"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "November",
-      "how_often": "Yearly"
-    },
-    {
-      "id": "wet-area-caulking",
-      "title": "Check bathroom and kitchen caulking",
-      "category": "water_plumbing",
-      "category_label": "Water & plumbing",
-      "why": "Gaps around tubs, showers and sinks let water seep behind tile and into the floor, where it causes damage and mould you can't see.",
-      "how": [
-        "Look for cracked, peeling or mouldy caulk and loose grout.",
-        "Cut out bad sections, clean and dry the joint, and re-caulk with kitchen and bath silicone."
-      ],
-      "how_short": [
-        "Look for cracked or mouldy caulk at tubs, showers and sinks.",
-        "Cut out bad spots and re-caulk."
-      ],
-      "minutes": [
-        20,
-        60
-      ],
-      "who": "DIY",
-      "cost": {
-        "low": 12,
-        "high": 30,
-        "currency": "CAD",
-        "label": "for caulk and a tool",
-        "estimate": true
-      },
-      "priority": 4,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Every 365 days",
-      "plan_dates": [
-        "2027-12-18"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "December",
-      "how_often": "Yearly"
-    },
-    {
       "id": "fridge-care",
       "title": "Clean the fridge coils and check the door seals",
       "category": "appliances_garage",
@@ -2117,6 +1929,90 @@
         "label": "for a water filter, if your fridge has one",
         "estimate": true
       },
+      "priority": 2,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Every 365 days",
+      "plan_dates": [
+        "2027-11-27"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "November",
+      "how_often": "Yearly"
+    },
+    {
+      "id": "wh-relief-valve-test",
+      "title": "Test the water heater's relief valve",
+      "category": "water_plumbing",
+      "category_label": "Water & plumbing",
+      "why": "The temperature and pressure relief valve stops pressure from building up to a dangerous level. A stuck valve is a serious safety hazard.",
+      "how": [
+        "Have a plumber show you the first time. Put a bucket under the discharge pipe and stand clear; the water is scalding.",
+        "Lift the valve's lever briefly. Water should rush out, then stop when you let go.",
+        "If nothing comes out, or it keeps dripping afterwards, call a plumber to replace the valve."
+      ],
+      "how_short": [
+        "Put a bucket under the pipe and lift the relief valve lever briefly.",
+        "No flow, or dripping after? Call a plumber."
+      ],
+      "minutes": [
+        5,
+        10
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 4,
+      "safety": true,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "U.S. Department of Energy (Oak Ridge National Laboratory)",
+          "title": "No Regrets Remodeling, 2nd Edition",
+          "url": "https://www1.eere.energy.gov/buildings/publications/pdfs/building_america/no_regrets_remodeling_ornl.pdf"
+        },
+        {
+          "publisher": "Technical Safety BC (formerly BC Safety Authority)",
+          "title": "Information Bulletin: Annual Servicing for Gas Appliances",
+          "url": "https://www.technicalsafetybc.ca/regulatory-resources/regulatory-notices/information-bulletin-annual-servicing-gas-appliances"
+        }
+      ],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Every 365 days",
+      "plan_dates": [
+        "2027-12-18"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "December",
+      "how_often": "Yearly"
+    },
+    {
+      "id": "leak-sensors-test",
+      "title": "Test water leak sensors",
+      "category": "water_plumbing",
+      "category_label": "Water & plumbing",
+      "why": "Leak sensors only help if their batteries and alerts still work.",
+      "how": [
+        "Touch each sensor's contacts with a damp cloth and confirm the alarm or phone alert goes off.",
+        "Replace batteries as needed and check sensors sit flat near the water heater, washer, sinks and sump."
+      ],
+      "how_short": [
+        "Touch each sensor with a damp cloth to trigger it.",
+        "Replace weak batteries and check placement."
+      ],
+      "minutes": [
+        10,
+        15
+      ],
+      "who": "DIY",
+      "cost": null,
       "priority": 2,
       "safety": false,
       "condo_note": null,
@@ -2170,133 +2066,6 @@
       "how_often": "Yearly, on a cold winter morning"
     },
     {
-      "id": "wh-relief-valve-test",
-      "title": "Test the water heater's relief valve",
-      "category": "water_plumbing",
-      "category_label": "Water & plumbing",
-      "why": "The temperature and pressure relief valve stops pressure from building up to a dangerous level. A stuck valve is a serious safety hazard.",
-      "how": [
-        "Have a plumber show you the first time. Put a bucket under the discharge pipe and stand clear; the water is scalding.",
-        "Lift the valve's lever briefly. Water should rush out, then stop when you let go.",
-        "If nothing comes out, or it keeps dripping afterwards, call a plumber to replace the valve."
-      ],
-      "how_short": [
-        "Put a bucket under the pipe and lift the relief valve lever briefly.",
-        "No flow, or dripping after? Call a plumber."
-      ],
-      "minutes": [
-        5,
-        10
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 4,
-      "safety": true,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "U.S. Department of Energy (Oak Ridge National Laboratory)",
-          "title": "No Regrets Remodeling, 2nd Edition",
-          "url": "https://www1.eere.energy.gov/buildings/publications/pdfs/building_america/no_regrets_remodeling_ornl.pdf"
-        },
-        {
-          "publisher": "Technical Safety BC (formerly BC Safety Authority)",
-          "title": "Information Bulletin: Annual Servicing for Gas Appliances",
-          "url": "https://www.technicalsafetybc.ca/regulatory-resources/regulatory-notices/information-bulletin-annual-servicing-gas-appliances"
-        }
-      ],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Every 365 days",
-      "plan_dates": [
-        "2028-01-15"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "January",
-      "how_often": "Yearly"
-    },
-    {
-      "id": "leak-sensors-test",
-      "title": "Test water leak sensors",
-      "category": "water_plumbing",
-      "category_label": "Water & plumbing",
-      "why": "Leak sensors only help if their batteries and alerts still work.",
-      "how": [
-        "Touch each sensor's contacts with a damp cloth and confirm the alarm or phone alert goes off.",
-        "Replace batteries as needed and check sensors sit flat near the water heater, washer, sinks and sump."
-      ],
-      "how_short": [
-        "Touch each sensor with a damp cloth to trigger it.",
-        "Replace weak batteries and check placement."
-      ],
-      "minutes": [
-        10,
-        15
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 2,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Every 365 days",
-      "plan_dates": [
-        "2028-01-22"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "January",
-      "how_often": "Yearly"
-    },
-    {
-      "id": "appliance-supply-lines",
-      "title": "Check washer, fridge and dishwasher water lines",
-      "category": "water_plumbing",
-      "category_label": "Water & plumbing",
-      "why": "A burst supply hose can release a lot of water quickly, often while no one is home.",
-      "how": [
-        "Pull the washer out and look for bulges, cracks, rust or drips on both hoses.",
-        "Check the fridge water line and the dishwasher supply under the sink, if you have them.",
-        "Replace rubber washer hoses with braided stainless ones, and replace any line that's damaged."
-      ],
-      "how_short": [
-        "Look for bulges, cracks or drips on washer, fridge and dishwasher lines.",
-        "Swap rubber washer hoses for braided ones."
-      ],
-      "minutes": [
-        15,
-        20
-      ],
-      "who": "DIY",
-      "cost": {
-        "low": 20,
-        "high": 50,
-        "currency": "CAD",
-        "label": "per braided hose",
-        "estimate": true
-      },
-      "priority": 4,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Every 365 days",
-      "plan_dates": [
-        "2028-02-12"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "February",
-      "how_often": "Yearly"
-    },
-    {
       "id": "extinguisher-check",
       "title": "Check your fire extinguishers",
       "category": "electrical_safety",
@@ -2348,11 +2117,11 @@
       "every_years": null,
       "repeat_rule": "Every 365 days",
       "plan_dates": [
-        "2028-02-19"
+        "2028-01-15"
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "February",
+      "due_month_label": "January",
       "how_often": "Yearly"
     },
     {
@@ -2430,6 +2199,123 @@
           "url": "https://www.cpsc.gov/s3fs-public/3001_Stove_SafetyAlert_v10.pdf?VersionId=xH8sKk5wnN.bucSj_0PgOQEbluaKpj2E"
         }
       ],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Every 365 days",
+      "plan_dates": [
+        "2028-01-22"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "January",
+      "how_often": "Yearly"
+    },
+    {
+      "id": "appliance-supply-lines",
+      "title": "Check washer, fridge and dishwasher water lines",
+      "category": "water_plumbing",
+      "category_label": "Water & plumbing",
+      "why": "A burst supply hose can release a lot of water quickly, often while no one is home.",
+      "how": [
+        "Pull the washer out and look for bulges, cracks, rust or drips on both hoses.",
+        "Check the fridge water line and the dishwasher supply under the sink, if you have them.",
+        "Replace rubber washer hoses with braided stainless ones, and replace any line that's damaged."
+      ],
+      "how_short": [
+        "Look for bulges, cracks or drips on washer, fridge and dishwasher lines.",
+        "Swap rubber washer hoses for braided ones."
+      ],
+      "minutes": [
+        15,
+        20
+      ],
+      "who": "DIY",
+      "cost": {
+        "low": 20,
+        "high": 50,
+        "currency": "CAD",
+        "label": "per braided hose",
+        "estimate": true
+      },
+      "priority": 4,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Every 365 days",
+      "plan_dates": [
+        "2028-02-12"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "February",
+      "how_often": "Yearly"
+    },
+    {
+      "id": "fixture-leak-check",
+      "title": "Check for leaks at sinks and toilets",
+      "category": "water_plumbing",
+      "category_label": "Water & plumbing",
+      "why": "Small drips and running toilets waste water and can rot cabinets and subfloors without you noticing.",
+      "how": [
+        "Look under every sink for drips, stains or warped cabinet floors.",
+        "Put a few drops of food colouring in each toilet tank and wait without flushing. If colour shows up in the bowl, the flapper leaks and should be replaced.",
+        "Rock each toilet gently; if it moves or the base is stained, have the wax seal replaced."
+      ],
+      "how_short": [
+        "Look under sinks for drips and stains.",
+        "Dye-test each toilet tank for a leaky flapper."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 3,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Every 365 days",
+      "plan_dates": [
+        "2028-02-19"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "February",
+      "how_often": "Yearly"
+    },
+    {
+      "id": "water-meter-leak-test",
+      "title": "Do a water meter leak test",
+      "category": "water_plumbing",
+      "category_label": "Water & plumbing",
+      "why": "A hidden leak under a slab or inside a wall shows up on the meter before it shows up on your ceiling or your bill.",
+      "how": [
+        "Make sure no one is using water and nothing is running (dishwasher, washer, ice maker, irrigation).",
+        "Note the meter reading or watch its small leak indicator dial.",
+        "Wait an hour without using water. If the reading changed or the indicator moved, you have a leak somewhere."
+      ],
+      "how_short": [
+        "Turn everything off and note the meter reading.",
+        "Check again in an hour: any change means a leak."
+      ],
+      "minutes": [
+        10,
+        70
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 2,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
       "task_url": null,
       "frequency": "yearly",
       "every_years": null,
@@ -2569,65 +2455,6 @@
       "event": "power_outage"
     },
     {
-      "id": "wind-warning-actions",
-      "title": "When a wind or hurricane warning is issued",
-      "category": "climate_risks",
-      "category_label": "Climate risks",
-      "why": "Loose items become projectiles, and the hours before a storm are your last chance to protect windows and doors. Afterwards, downed lines and damaged trees are the biggest hazards.",
-      "how": [
-        "Before: bring in or tie down outdoor furniture, bins and decorations; close shutters or board windows; park cars away from trees.",
-        "After: stay well away from downed power lines and anything touching them. Treat them as live and report them to your utility.",
-        "When it's safe, walk around and look for missing shingles, damaged siding, broken windows and hanging branches. Photograph damage and call your insurer or condo board."
-      ],
-      "how_short": [
-        "Before: bring in loose items and close shutters.",
-        "After: avoid downed lines, then photograph damage for your insurer."
-      ],
-      "minutes": [
-        30,
-        60
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 5,
-      "safety": true,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Public Safety Canada (Get Prepared)",
-          "title": "Power outages - Get prepared",
-          "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/power-outages/how-prepare.html"
-        },
-        {
-          "publisher": "Public Safety Canada (Get Prepared)",
-          "title": "Hurricanes – Get prepared",
-          "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/hurricanes/how-prepare.html"
-        },
-        {
-          "publisher": "Electrical Safety Foundation International (ESFI)",
-          "title": "Power Lines Safety Tips",
-          "url": "https://www.esfi.org/power-lines-safety-tips/"
-        },
-        {
-          "publisher": "NOAA National Weather Service",
-          "title": "After a High Wind Event",
-          "url": "https://www.weather.gov/safety/wind-after"
-        },
-        {
-          "publisher": "NOAA National Weather Service",
-          "title": "What to Do After Severe Weather",
-          "url": "https://www.weather.gov/safety/thunderstorm-after"
-        },
-        {
-          "publisher": "FEMA / Ready.gov",
-          "title": "Hurricanes",
-          "url": "https://www.ready.gov/hurricanes"
-        }
-      ],
-      "task_url": null,
-      "event": "high_wind"
-    },
-    {
       "id": "pipe-freeze-warning",
       "title": "Protect pipes when a deep freeze is forecast",
       "category": "water_plumbing",
@@ -2721,6 +2548,65 @@
       ],
       "task_url": null,
       "event": "wildfire_smoke"
+    },
+    {
+      "id": "wind-warning-actions",
+      "title": "When a wind or hurricane warning is issued",
+      "category": "climate_risks",
+      "category_label": "Climate risks",
+      "why": "Loose items become projectiles, and the hours before a storm are your last chance to protect windows and doors. Afterwards, downed lines and damaged trees are the biggest hazards.",
+      "how": [
+        "Before: bring in or tie down outdoor furniture, bins and decorations; close shutters or board windows; park cars away from trees.",
+        "After: stay well away from downed power lines and anything touching them. Treat them as live and report them to your utility.",
+        "When it's safe, walk around and look for missing shingles, damaged siding, broken windows and hanging branches. Photograph damage and call your insurer or condo board."
+      ],
+      "how_short": [
+        "Before: bring in loose items and close shutters.",
+        "After: avoid downed lines, then photograph damage for your insurer."
+      ],
+      "minutes": [
+        30,
+        60
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 4,
+      "safety": true,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "Public Safety Canada (Get Prepared)",
+          "title": "Power outages - Get prepared",
+          "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/power-outages/how-prepare.html"
+        },
+        {
+          "publisher": "Public Safety Canada (Get Prepared)",
+          "title": "Hurricanes – Get prepared",
+          "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/hurricanes/how-prepare.html"
+        },
+        {
+          "publisher": "Electrical Safety Foundation International (ESFI)",
+          "title": "Power Lines Safety Tips",
+          "url": "https://www.esfi.org/power-lines-safety-tips/"
+        },
+        {
+          "publisher": "NOAA National Weather Service",
+          "title": "After a High Wind Event",
+          "url": "https://www.weather.gov/safety/wind-after"
+        },
+        {
+          "publisher": "NOAA National Weather Service",
+          "title": "What to Do After Severe Weather",
+          "url": "https://www.weather.gov/safety/thunderstorm-after"
+        },
+        {
+          "publisher": "FEMA / Ready.gov",
+          "title": "Hurricanes",
+          "url": "https://www.ready.gov/hurricanes"
+        }
+      ],
+      "task_url": null,
+      "event": "high_wind"
     }
   ],
   "systems": [

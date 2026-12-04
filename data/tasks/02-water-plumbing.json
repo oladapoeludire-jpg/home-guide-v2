@@ -1913,7 +1913,12 @@
           "offset_days": -30
         }
       ],
-      "conditions": [],
+      "conditions": [
+        "!home_type=condo"
+      ],
+      "condo_note": {
+        "reason": "The steps are for garages, crawl spaces and attics. The job has no source for a condo version (Dapo, review of c7cdd66)."
+      },
       "climate_requires": [
         "hard_freeze"
       ],

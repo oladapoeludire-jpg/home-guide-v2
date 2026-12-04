@@ -47,9 +47,10 @@ export function climateKinds(climate: Climate): Set<'no_frost' | 'no_heating_sea
   return out;
 }
 
-/** The task with the first matching variant's wording (engine-spec §3.8). */
-export function withVariant(t: Task, climate: Climate): Task {
-  const kinds = climateKinds(climate);
+/** The task with the first matching variant's wording (engine-spec §3.8; condo variants since the review of c7cdd66). */
+export function withVariant(t: Task, climate: Climate, a: Answers = {}): Task {
+  const kinds: Set<string> = climateKinds(climate);
+  if (a.home_type === 'condo') kinds.add('condo');
   const v = t.variants?.find((x) => kinds.has(x.when));
   if (!v) return t;
   return { ...t, title: v.title ?? t.title, why: v.why ?? t.why, how: v.how ?? t.how, how_short: v.how_short ?? t.how_short };
@@ -80,8 +81,10 @@ export function selectTasks(data: Data, a: Answers, climate: Climate): { selecte
       else { excluded.push({ id: t.id, reason: `climate: needs ${missing.join(', ')}` }); continue; }
     }
     const boost = t.climate_boost.some((fl) => climateYes(fl, climate) === true) ? 1 : 0;
-    const tv = withVariant(t, climate);
+    const tv = withVariant(t, climate, a);
     const how = tv.how.filter((h) => !h.if || conditionTri(h.if, a) === true).map((h) => h.text);
+    // Every step left out for this home (e.g. a condo with no furnace filter to stock): nothing to do, so no job.
+    if (!how.length) { excluded.push({ id: t.id, reason: 'no steps apply to this home' }); continue; }
     selected.push({ task: tv, priority: Math.min(5, t.priority + boost), how, event, reason: c === null ? 'safety task shown although an answer was "not sure"' : 'matches' });
   }
   return { selected, excluded };

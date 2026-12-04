@@ -109,3 +109,10 @@ test('Miami month introductions for April, September and November fit a place wi
     COLD.lastIndex = 0;
   }
 });
+
+test('hurricane flag in Canada: 5 or more storms of any status within 200 km (Dapo, review of c7cdd66)', () => {
+  const flag = (pc: string) => (buildPlan({ postal_code: pc, heating_type: 'gas_furnace' }, data(), '2027-03-01') as Plan).climate.flags.some((f) => f.name === 'hurricane_prone');
+  for (const pc of ['M5V 2T6', 'H2X 1Y4']) assert.equal(flag(pc), false, `${pc}: no hurricanes`);
+  for (const pc of ['B3H 1A1', 'C1A 1A1', 'E1C 1A1', 'E2L 1A1', 'E3B 1A1', 'A1C 1A1', 'A2H 1A1', 'G4X 1A1']) assert.equal(flag(pc), true, `${pc}: hurricanes`);
+  assert.equal(flag('33133'), true, 'Miami keeps it (FEMA)');
+});

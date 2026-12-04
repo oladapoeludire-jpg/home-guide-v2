@@ -1,7 +1,7 @@
-// Climate lookup: postal code -> lookup key, and the short string format (version step9) -> fields. Pure functions.
+// Climate lookup: postal code -> lookup key, and the short string format (version step10) -> fields. Pure functions.
 import type { Lookup } from './types.ts';
 
-export const LOOKUP_VERSION = 'step9';
+export const LOOKUP_VERSION = 'step10';
 export const ENTRY_PATTERN = /^[01?]{16}(?:\d{4}|\?{4}|-{4}){13}[nlf][rsn?]e?$/;
 export const KEY_PATTERN = /^(?:[A-Z]\d[A-Z]|\d{5}|\d{3}\*)$/;
 

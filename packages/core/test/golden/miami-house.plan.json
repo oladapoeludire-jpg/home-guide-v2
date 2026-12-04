@@ -2,8 +2,8 @@
   "meta": {
     "plan_version": "1.4.0",
     "engine_version": "0.7.2",
-    "data_version": "110799675021",
-    "lookup_version": "step9",
+    "data_version": "0292d62009c9",
+    "lookup_version": "step10",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
   },
@@ -3934,12 +3934,12 @@
       "label": "Roof: tile or slate",
       "plan_year": 2019,
       "plan_source": "From your answers",
-      "life_low": null,
+      "life_low": 60,
       "life_high": null,
-      "life_text": null,
+      "life_text": "60+ years",
       "watch_at_least": false,
-      "status": null,
-      "status_text": "No typical life on record. Ask a pro at your next service.",
+      "status": "OK",
+      "status_text": null,
       "tip": null,
       "cost": null
     },

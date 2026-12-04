@@ -22,4 +22,5 @@ Raw downloads are cached in `CLIMATE_RAW` (default `~/home-guide-climate-raw`), 
 - `us_hazards.py`: US fallbacks for FEMA "No Rating" (Wildfire Risk to Communities, U.S. Drought Monitor).
 - `report_step7e.py`: writes data/review/climate-step7e.md.
 - `termites_trace.py`: traces the US termite bands from the Forest Service figure (Home and Garden Bulletin 64, 2006) into `data/climate/termite_bands.json`. Run once; needs pypdf and pillow.
+- `full/fix_step10.py`: Step 10 overlay (Dapo, review of c7cdd66): Canada's hurricane flag needs 5 or more Atlantic storms of any status within 200 km, 1991–2020 (was 3). Writes the `step10` lookup. Run it after `fix_step9.py` on any rebuild.
 - `full/fix_step9.py`: Step 9 overlay after the Step 8 fixes: frost groups, hot-place heating rule, season borrowing, US termite flag. Writes the `step9` lookup. Run: `python3 scripts/climate/full/fix_step9.py` (or `--out DIR` to check without touching data/climate).

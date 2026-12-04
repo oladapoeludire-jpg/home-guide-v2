@@ -47,7 +47,8 @@ export interface Task {
 }
 
 export interface TaskVariant {
-  when: 'no_frost' | 'no_heating_season';
+  /** no_frost / no_heating_season: climate (§3.8). condo: the home is a condo (Dapo, review of c7cdd66). */
+  when: 'no_frost' | 'no_heating_season' | 'condo';
   title?: string;
   why?: string;
   how?: { text: string; if?: Condition }[];

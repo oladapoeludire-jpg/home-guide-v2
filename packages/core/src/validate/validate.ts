@@ -104,7 +104,7 @@ export function checkTasks(data: Data, sourceSchema: Schema): { errors: string[]
       if (!Array.isArray(t.variants)) errors.push(`${w}: variants must be a list`);
       else t.variants.forEach((v: any, i) => {
         const vw = `${w} variants[${i}]`;
-        if (!['no_frost', 'no_heating_season'].includes(v?.when)) errors.push(`${vw}: when must be no_frost or no_heating_season`);
+        if (!['no_frost', 'no_heating_season', 'condo'].includes(v?.when)) errors.push(`${vw}: when must be no_frost, no_heating_season or condo`);
         for (const k of Object.keys(v ?? {})) if (!['when', 'title', 'why', 'how', 'how_short'].includes(k)) errors.push(`${vw}: unexpected field "${k}"`);
         for (const k of ['title', 'why']) if (k in v && (typeof v[k] !== 'string' || !v[k])) errors.push(`${vw}: ${k} must be text`);
         if ('how' in v) {
@@ -115,8 +115,11 @@ export function checkTasks(data: Data, sourceSchema: Schema): { errors: string[]
             if (h?.if !== undefined) errors.push(...checkConditions([h.if], keys, `${vw} how[${j}]`));
           });
         }
-        if ('how_short' in v && !(Array.isArray(v.how_short) && v.how_short.length === t.how_short.length && v.how_short.every((s: unknown) => typeof s === 'string' && s)))
-          errors.push(`${vw}: how_short must be text lines, as many as the task's own`);
+        // A condo variant may drop lines (it drops steps that don't apply); climate variants keep the same number.
+        const nShort = Array.isArray(v.how_short) ? v.how_short.length : 0;
+        const okCount = v?.when === 'condo' ? nShort >= 1 && nShort <= t.how_short.length : nShort === t.how_short.length;
+        if ('how_short' in v && !(okCount && v.how_short.every((s: unknown) => typeof s === 'string' && s)))
+          errors.push(`${vw}: how_short must be text lines, as many as the task's own (a condo variant may have fewer)`);
       });
     }
     if (t.cost !== null && t.cost !== undefined) {

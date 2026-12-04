@@ -99,3 +99,5 @@ Asphalt 15–30 (Allstate Canada); flat roof 15–25 (EPDM, shown as "flat roof"
 
 - **Electric baseboards: applied.** 20+ years, from the US Department of Energy's home heating sheet (the same sheet as the furnace and boiler figures). Its Electric heating column covers electric resistance heating, which is what baseboards are: "FUEL Electricity ... LIFE EXPECTANCY 20+ years". Open-ended, so no Plan to replace status. There are no cost rows for baseboards.
 - **Tile or slate roof: waiting for Dapo.** InterNACHI's life expectancy table (the source for the metal and flat roof figures, read 2026-12-04) gives "Clay/Concrete 100+" and "Slate 60 to 150". The two differ, so there's no single honest figure for "tile or slate". The options: split the roof question into tile (clay or concrete) and slate, or show the lower end both share, "60+ years".
+
+- **Tile or slate roof: applied (review of c7cdd66).** "60+ years" for both, the lower end InterNACHI's two rows share. No form question added.

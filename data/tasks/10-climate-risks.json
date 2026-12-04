@@ -242,7 +242,21 @@
       "climate_boost": [],
       "priority": 2,
       "safety": false,
-      "sources": []
+      "sources": [],
+      "variants": [
+        {
+          "when": "condo",
+          "how": [
+            {
+              "text": "Buy spare furnace filters in your size and batteries for flashlights.",
+              "if": "has_forced_air"
+            }
+          ],
+          "how_short": [
+            "Stock spare furnace filters and flashlight batteries."
+          ]
+        }
+      ]
     },
     {
       "id": "spring-melt-prep",
