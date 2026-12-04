@@ -1,15 +1,8 @@
-Subject: June: 13 jobs for your home, 2 for safety
+Subject: June: 3 jobs, 2 for safety
 
 June 2027
 
-Get ready for the hottest weeks. Keep your cooling system breathing.
-
-Check the deck's structure, railings and stairs (Safety)
-1. Check the ledger, posts and joists for rot and rusted fasteners.
-2. Push on railings and walk the stairs: nothing should wobble.
-Time: 30–45 min · Who: DIY
-See how to do it →
-https://davesaysfixit.test/g/sample/2027-06#deck-structure-check
+June's focus: get ready for the hottest weeks. Keep your cooling system breathing.
 
 Practise your home fire escape plan (Safety)
 1. Find two ways out of every room and pick a meeting place.
@@ -17,6 +10,17 @@ Practise your home fire escape plan (Safety)
 Time: 20–30 min · Who: DIY
 See how to do it →
 https://davesaysfixit.test/g/sample/2027-06#fire-escape-drill
+Add it to your Service log →
+https://davesaysfixit.test/g/sample#tracker
+
+Check the deck's structure, railings and stairs (Safety)
+1. Check the ledger, posts and joists for rot and rusted fasteners.
+2. Push on railings and walk the stairs: nothing should wobble.
+Time: 30–45 min · Who: DIY
+See how to do it →
+https://davesaysfixit.test/g/sample/2027-06#deck-structure-check
+Add it to your Service log →
+https://davesaysfixit.test/g/sample#tracker
 
 Clean and check the gutters
 1. Scoop out debris and flush gutters and downspouts with a hose.
@@ -24,28 +28,14 @@ Clean and check the gutters
 Time: 60–120 min · Who: DIY or Pro
 See how to do it →
 https://davesaysfixit.test/g/sample/2027-06#gutter-clean
-
-Tune up the garage door
-1. Lubricate rollers, hinges and springs; tighten loose bolts.
-2. Worn springs or cables? Call a technician; never adjust them yourself.
-3. Never run engines in the garage, even with the door open.
-Time: 20–30 min · Who: DIY
-See how to do it →
-https://davesaysfixit.test/g/sample/2027-06#garage-door-tuneup
-
-Keep indoor humidity in check during humid months
-1. Check a hygrometer in the basement and a main room.
-2. Too high? Run the AC or a dehumidifier and look for musty spots.
-Time: 15–20 min · Who: DIY
-See how to do it →
-https://davesaysfixit.test/g/sample/2027-06#humid-season-humidity-check
-And 8 more this month on your plan page →
-https://davesaysfixit.test/g/sample/2027-06
+Add it to your Service log →
+https://davesaysfixit.test/g/sample#tracker
 Also this month: Check the furnace or air handler filter; Test smoke and CO alarms (Safety); Test the garage door's auto-reverse and sensors (Safety).
-Done one? Add it to your Service log.
+See your full June plan →
+https://davesaysfixit.test/g/sample/2027-06
 
 --
-You're getting this because you asked for monthly emails about your home plan.
+You're getting this because monthly reminders are part of your home plan.
 Unsubscribe from all emails: https://davesaysfixit.test/u/sample?all=1
 Stop only these: https://davesaysfixit.test/u/sample?list=monthly
-Dave Says Fix It · 14239 1St NorthWest, Calgary · help@davesaysfixit.com
+Dave Says Fix It · 14239 1 street, NorthWest, Calgary, Alberta T3P 1Y4 · help@davesaysfixit.com

@@ -1,15 +1,17 @@
-Subject: April: 6 jobs for your home, 1 for safety
+Subject: April: 3 jobs, 1 for safety
 
 April 2027
 
-See where rain and meltwater go around your home, and fix any low spots.
+April's focus: see where rain and meltwater go around your home, and fix any low spots.
 
 Check the basement for moisture and mould (Safety)
 1. Look for damp spots, stains, white deposits and musty smells.
-2. Tape foil to the wall for 2 days. Damp outside: humid room air. Damp underneath: water coming in.
+2. Tape foil to the wall for 2 days. Moisture on the room side of the foil means humid air. Moisture under the foil means water is coming through the wall.
 Time: 20–30 min · Who: DIY
 See how to do it →
 https://davesaysfixit.test/g/sample/2027-04#basement-moisture-check
+Add it to your Service log →
+https://davesaysfixit.test/g/sample#tracker
 
 Get ready for the spring melt
 1. Shovel snow away from the foundation and window wells.
@@ -17,6 +19,8 @@ Get ready for the spring melt
 Time: 30–60 min · Who: DIY
 See how to do it →
 https://davesaysfixit.test/g/sample/2027-04#spring-melt-prep
+Add it to your Service log →
+https://davesaysfixit.test/g/sample#tracker
 
 Test the sump pump
 1. Pour water into the pit and check the pump starts and empties it.
@@ -24,27 +28,14 @@ Test the sump pump
 Time: 15–20 min · Who: DIY
 See how to do it →
 https://davesaysfixit.test/g/sample/2027-04#sump-pump-test
-
-Make sure downspouts drain away from the foundation
-1. Check every downspout has an extension pointing away from the house.
-2. Reattach loose ones; aim water away from paths and neighbours.
-Time: 15–20 min · Who: DIY
-See how to do it →
-https://davesaysfixit.test/g/sample/2027-04#downspout-extensions
-
-Get ready for hail season
-1. Take dated photos of the roof, siding, windows and AC.
-2. Check your deductible and who covers roof and siding.
-Time: 20–30 min · Who: DIY
-See how to do it →
-https://davesaysfixit.test/g/sample/2027-04#hail-season-prep
-And 1 more this month on your plan page →
-https://davesaysfixit.test/g/sample/2027-04
+Add it to your Service log →
+https://davesaysfixit.test/g/sample#tracker
 Also this month: Check the furnace or air handler filter; Test smoke and CO alarms (Safety); Test the garage door's auto-reverse and sensors (Safety).
-Done one? Add it to your Service log.
+See your full April plan →
+https://davesaysfixit.test/g/sample/2027-04
 
 --
-You're getting this because you asked for monthly emails about your home plan.
+You're getting this because monthly reminders are part of your home plan.
 Unsubscribe from all emails: https://davesaysfixit.test/u/sample?all=1
 Stop only these: https://davesaysfixit.test/u/sample?list=monthly
-Dave Says Fix It · 14239 1St NorthWest, Calgary · help@davesaysfixit.com
+Dave Says Fix It · 14239 1 street, NorthWest, Calgary, Alberta T3P 1Y4 · help@davesaysfixit.com

@@ -2,7 +2,7 @@
   "meta": {
     "plan_version": "1.4.0",
     "engine_version": "0.7.1",
-    "data_version": "ca93757a170b",
+    "data_version": "51a1ad73a681",
     "lookup_version": "step9",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
@@ -1053,12 +1053,12 @@
       "why": "Damp basements grow mould, rot framing and ruin stored belongings. Finding the source early is far cheaper than drying out a finished room.",
       "how": [
         "Look for damp spots, water stains, white powdery deposits (efflorescence) on walls, rust on nails, and musty smells.",
-        "To find where moisture comes from, tape a square of foil to the wall and leave it for 2 days. Damp on the outside of the foil means humid room air. Damp underneath means water is coming through the wall.",
+        "To find where moisture comes from, tape a square of foil to the wall and leave it for 2 days. Moisture on the room side of the foil means humid air. Moisture under the foil means water is coming through the wall.",
         "Keep stored items on shelves off the floor, and fix grading, gutters or leaks that feed the moisture."
       ],
       "how_short": [
         "Look for damp spots, stains, white deposits and musty smells.",
-        "Tape foil to the wall for 2 days. Damp outside: humid room air. Damp underneath: water coming in."
+        "Tape foil to the wall for 2 days. Moisture on the room side of the foil means humid air. Moisture under the foil means water is coming through the wall."
       ],
       "minutes": [
         20,

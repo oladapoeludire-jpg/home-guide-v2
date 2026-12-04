@@ -101,8 +101,9 @@ const isRepeating = (t: PlanTask) => t.repeat_rule.endsWith('every 30 days') || 
 // ------------------------------------------------------------------ Next 30 days (engine-spec §7.1)
 export interface Next30Line { text: string; date: string; overdue: boolean; safety: boolean; ids: string[] }
 
-export function next30(plan: Plan): Next30Line[] {
-  const start = plan.meta.as_of, end = addDays(start, 30);
+/** The next 30 days from `from` (the plan's start by default): the PDF's first page, and the welcome email's Start with. */
+export function next30(plan: Plan, from?: string): Next30Line[] {
+  const start = from ?? plan.meta.as_of, end = addDays(start, 30);
   type Occ = { t: PlanTask; date: string; overdue: boolean };
   const occ: Occ[] = [];
   for (const t of plan.tasks) {

@@ -34,7 +34,7 @@ This is the plan for the email writer, written on 2026-12-02 after Dapo approved
 **Footer, the same in every email.** This covers Canada's anti-spam law (CASL) and the US CAN-SPAM Act:
 - **Who it's from:** "Dave Says Fix It" plus the mailing address. Both laws ask for a postal address.
 - **Another way to reach us:** help@davesaysfixit.com. CASL asks for a second contact method that stays valid for 60 days.
-- **Why they're getting it:** "You're getting this because you bought a home plan" (welcome), or "because you asked for monthly emails" (monthly), or "because you asked for weather alerts" (alerts).
+- **Why they're getting it:** "You're getting this because you bought a home plan" (welcome), "You're getting this because monthly reminders are part of your home plan." (monthly), or "because weather alerts for your area are part of your home plan" (alerts).
 - **Unsubscribe:** a working link that takes one click and asks nothing more than the email address, as both laws require. Requests are processed right away. CASL allows up to 10 business days, and CAN-SPAM the same.
   - The link must keep working for 60 days (CASL; CAN-SPAM asks for 30).
   - Resend's send call also carries `List-Unsubscribe` and `List-Unsubscribe-Post: List-Unsubscribe=One-Click` headers, so Gmail and Apple Mail show their own unsubscribe button.
@@ -44,7 +44,7 @@ The writer refuses to make a sendable email without a mailing address. Since 202
 
 Sources: [CRTC CASL FAQ](https://crtc.gc.ca/eng/com500/faq500.htm), [CRTC: what a commercial message must include](https://crtc.gc.ca/pubs/CASL_Infograph5_Eng.pdf), and the [FTC CAN-SPAM compliance guide](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business). This is my reading, not legal advice.
 
-**Consent.** The welcome email delivers what the buyer paid for, so it's always sent. CASL exempts it from needing consent (it still gets the footer), and CAN-SPAM treats it as transactional. Monthly emails and weather alerts are sent only when the buyer ticked the consent box: one box, unticked by default, reading "Email me my home jobs each month, and weather alerts for my area when they launch. I can unsubscribe anytime." (`CONSENT_TEXT`, version `CONSENT_VERSION`; Dapo 2026-12-04). Each email type keeps its own "Stop only these" link, so a buyer can stop monthly emails and keep alerts, or the other way round. The website records the time, the wording they agreed to and the form version, as CASL asks. That check sits in the website, not the writer. The writer is told which email to make.
+**Consent** (Dapo's review of 4d8ecf2, 2026-12-04). The welcome email, monthly emails and weather alerts are all part of what the buyer bought (CASL s.6(6), delivering a product; CAN-SPAM treats them as transactional), so monthly emails and alerts are on for every buyer by default (`PLAN_EMAILS_ON_BY_DEFAULT`). Each still has its own "Stop only these" link and the full sender details. The one unticked box on the intake is only for news and offers (future products, picks we recommend): proposed wording "Email me news and offers from Dave Says Fix It, like new products and tools we recommend. I can unsubscribe anytime." (`CONSENT_TEXT`). The website records the time, the wording and the form version with each yes, as CASL asks.
 
 ## 2. Welcome email (always sent)
 
@@ -140,11 +140,11 @@ Building the alerts is a later step.
 
 ## 5. Decided (Dapo, 2026-12-04)
 
-1. **Footer address:** 14239 1St NorthWest, Calgary, in `EMAIL_CONFIG.mailingAddress`, to be swapped for a mailbox address later.
+1. **Footer address:** 14239 1 street, NorthWest, Calgary, Alberta T3P 1Y4, in `EMAIL_CONFIG.mailingAddress`, to be swapped for a mailbox address later.
 2. **From** hello@davesaysfixit.com, **reply-to** help@davesaysfixit.com. Forwarding for hello@ is Dapo's to set up.
 3. **Sender name:** "Dave Says Fix It".
 4. **Resend:** the free plan (100 a day, 3,000 a month), with the send queue below.
-5. **Consent:** the one unticked box above; "Stop only these" stays per email type.
+5. **Consent:** monthly emails and alerts on by default as part of the plan; the one unticked box is for news and offers only; "Stop only these" stays per email type (review of 4d8ecf2).
 
 ## 6. The send queue
 
@@ -152,6 +152,15 @@ Building the alerts is a later step.
 - **Limits:** at most 100 emails a day (`EMAIL_CONFIG.dailyLimit`), and never more than 3,000 in a calendar month (`monthlyLimit`), Resend's free plan. A second run on the same day counts what already went out.
 - **Order:** welcome emails always first, then weather alerts (once built, because they're about now), then monthly emails. Within a kind, the oldest due date first, then the order they joined the queue.
 - **Over the limit:** the rest wait and go first in line the next day, behind any new welcome emails.
+- **Time for Pro:** once active buyers pass 80 (`PRO_PLAN_WARN_AT`), each run logs a warning that it's time to move Resend to the Pro plan.
 - **Late monthly emails:** any monthly email sent, or still waiting, more than 2 days after its date (`lateAfterDays`) gets a line in the log, for example "2027-04-04: monthly email m000 sent 3 days late (due 2027-04-01)".
 - **Sending:** `resendPayload()` builds Resend's send call: from "Dave Says Fix It <hello@davesaysfixit.com>", reply-to help@, and the one-click `List-Unsubscribe` headers. Nothing in this repo calls Resend.
 - **What this means at scale:** with 100 a day, a month with 300 monthly emails takes three days, so some go out on the 3rd and get logged. More than about 3,000 emails a month would need a paid plan.
+
+## 7. Review of 4d8ecf2 (Dapo, 2026-12-04)
+
+- **Monthly email:** at most 3 jobs (`MONTHLY_MAX`), safety first, then by due date. The subject counts only the jobs in the email ("April: 3 jobs, 1 for safety"). The opening line is "April's focus: …" from the month's note. Each job has "Watch Dave do it →" where the website's video table has a video for it (passed in as `links.videos`), otherwise "See how to do it →", and "Add it to your Service log →". The rest of the month sits behind one "See your full April plan →" link.
+- **Their own tracker:** we only know the address of a buyer's own copy if they save it on their plan page (`links.tracker`). Until then "Add it to your Service log →" goes to the plan page, where both tracker links are.
+- **Welcome email:** Start with is the PDF's first page list (`next30`), counted from the day the email goes out (`sendDate`), with "This week: fill in your Emergency tab and print it." above it. The file is the "tracker" and the tab the "Service log" in both emails.
+- Sections 2 and 3 above describe the earlier version where they differ from this list.
+

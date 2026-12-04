@@ -4,7 +4,7 @@ import type { Plan, PlanTask } from '@homeguide/plan';
 import { monthNote, next30, taskMeta, type Notes } from '../pdf/model.ts';
 import { COLOURS } from '../pdf/render.ts';
 import { EMAIL_CONFIG } from './config.ts';
-export { EMAIL_CONFIG, CONSENT_TEXT, CONSENT_VERSION, fromHeader } from './config.ts';
+export { EMAIL_CONFIG, CONSENT_TEXT, CONSENT_VERSION, PLAN_EMAILS_ON_BY_DEFAULT, PRO_PLAN_WARN_AT, fromHeader } from './config.ts';
 export * from './queue.ts';
 
 export interface EmailLinks {
@@ -17,12 +17,17 @@ export interface EmailLinks {
   /** Google Sheets "make a copy" link (…/copy) */
   sheetCopy: string;
   xlsx: string;
+  /**
+   * The buyer's own tracker, for "Add it to your Service log" (Dapo 2026-12-04). We only know it if the buyer saved it on
+   * their plan page; without it the link goes to the plan page, where both tracker links are.
+   */
+  tracker?: string;
   /** one-click unsubscribe pages */
   unsubscribeAll: string;
   unsubscribeThis?: string;
   /**
-   * Task ids whose task page has a Dave video. Only these get "Watch Dave do it"; the rest get "See how to do it".
-   * Passed in rather than read from the plan, so a video can be added without re-making plans (architecture.md).
+   * Task ids whose task page has a Dave video (from the website's Supabase video table). Only these get "Watch Dave do it";
+   * the rest get "See how to do it". Passed in rather than read from the plan, so a video can be added without re-making plans.
    */
   videos?: ReadonlySet<string>;
 }
@@ -39,14 +44,19 @@ export interface Email { subject: string; preview: string; html: string; text: s
 export const SENDER_DEFAULTS: Omit<Sender, 'mailingAddress'> = { name: EMAIL_CONFIG.senderName, helpEmail: EMAIL_CONFIG.replyTo };
 /** The sender every real email uses: name, reply-to and footer address all from EMAIL_CONFIG (Dapo, 2026-12-04). */
 export const SENDER: Sender = { ...SENDER_DEFAULTS, mailingAddress: EMAIL_CONFIG.mailingAddress };
-export const MONTHLY_MAX = 5;
+/** At most three jobs in a monthly email; the rest are behind one link (Dapo 2026-12-04). */
+export const MONTHLY_MAX = 3;
 const ADDRESS_PLACEHOLDER = '[MAILING ADDRESS GOES HERE]';
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const GOOGLE_NOTIFY = "Google Calendar doesn't keep the reminders in the file. To get reminders, set a default notification for the calendar (Settings > your calendar > Event notifications).";
-// Buyer-facing name for the workbook (Dapo 2026-12-02): "home maintenance log", or "your log" for short.
-const LOG = 'home maintenance log';
+// Buyer-facing name for the workbook in emails (Dapo 2026-12-04): "tracker" for the file, "Service log" for the tab.
+const TRACKER = 'tracker';
 
-interface Options { draft?: boolean }
+interface Options {
+  draft?: boolean;
+  /** The day the welcome email goes out (YYYY-MM-DD). Start with counts 30 days from here; defaults to the plan's start. */
+  sendDate?: string;
+}
 
 // ------------------------------------------------------------------ welcome
 export function welcomeEmail(plan: Plan, notes: Notes, links: EmailLinks, sender: Sender, opts: Options = {}): Email {
@@ -54,9 +64,10 @@ export function welcomeEmail(plan: Plan, notes: Notes, links: EmailLinks, sender
   const name = plan.home.first_name;
   const place = plan.home.place_name.text;
   const planPage = pageUrl(links);
-  const start = next30(plan);
+  // Start with: the same list as the PDF's first page, counted from the day the email goes out.
+  const start = next30(plan, opts.sendDate);
   const subject = name ? `${name}, your home plan is ready` : 'Your home plan is ready';
-  const preview = `Your guide, ${LOG} and calendar for your home ${place}.`;
+  const preview = `Your guide, ${TRACKER} and calendar for your home ${place}.`;
   // Order and wording from Dapo's review of 7161a83. The log's line makes no claim about resale value or price.
   const body: Part[] = [
     { k: 'h1', text: name ? `Welcome, ${name}` : 'Welcome' },
@@ -67,15 +78,16 @@ export function welcomeEmail(plan: Plan, notes: Notes, links: EmailLinks, sender
     { k: 'h3', text: 'Your home guide (PDF)' },
     { k: 'p', text: 'Every job for your home, month by month, with the steps, rough costs and what to do in an emergency. Print it or keep it on your phone.' },
     { k: 'button', text: 'Download your guide (PDF)', href: links.pdf },
-    { k: 'h3', text: 'Your home maintenance log' },
-    { k: 'p', text: "Add each job to your Service log as you go, and it shows what's due and what's overdue. Over time it builds a dated record of the care your home gets. That's handy for insurance claims, and it shows buyers the home was looked after when you sell." },
-    { k: 'buttons', items: [{ text: 'Copy your log to Google Sheets', href: links.sheetCopy }, { text: 'Download your log for Excel', href: links.xlsx }] },
+    { k: 'h3', text: 'Your home maintenance tracker' },
+    { k: 'p', text: "Add each job to the Service log tab as you go, and your tracker shows what's due and what's overdue. Over time it builds a dated record of the care your home gets. That's handy for insurance claims, and it shows buyers the home was looked after when you sell." },
+    { k: 'buttons', items: [{ text: 'Copy your tracker to Google Sheets', href: links.sheetCopy }, { text: 'Download your tracker for Excel', href: links.xlsx }] },
     { k: 'h2', text: 'Never miss a job' },
     { k: 'p', text: "Add your plan to your calendar, and each job reminds you a couple of days before it's due, even if you never open another email from us." },
     { k: 'button', text: 'Add all jobs to your calendar', href: links.ics },
     { k: 'p', text: 'On an iPhone or Mac, open the file to add every job to Apple Calendar. In Google Calendar, choose Settings > Import and pick the file.' },
     { k: 'note', text: GOOGLE_NOTIFY },
     { k: 'h2', text: 'Start with' },
+    { k: 'note', text: 'This week: fill in your Emergency tab and print it.' },
     { k: 'list', items: start.map((l) => ({ text: l.text, safety: l.safety, overdue: l.overdue })) },
     { k: 'help', email: sender.helpEmail },
   ];
@@ -86,8 +98,7 @@ export function welcomeEmail(plan: Plan, notes: Notes, links: EmailLinks, sender
 export interface MonthJob { t: PlanTask; date: string; catchUp: boolean }
 
 /**
- * The month's dated jobs (same as the PDF month page): safety first, then catch-ups, then priority.
- * Within the same priority, the earliest date comes first, then the name. A job's plan date is its do-by date:
+ * The month's dated jobs (the same jobs as the PDF month page): safety first, then by due date. A job's plan date is its do-by date:
  * jobs tied to an event (snowmelt, first frost) are dated ahead of it by their offset.
  */
 export function monthJobs(plan: Plan, ym: string): { jobs: MonthJob[]; monthly: PlanTask[] } {
@@ -99,8 +110,9 @@ export function monthJobs(plan: Plan, ym: string): { jobs: MonthJob[]; monthly: 
     if (t.catch_up_date?.startsWith(ym)) jobs.push({ t, date: t.catch_up_date, catchUp: true });
     for (const d of t.plan_dates) if (d.startsWith(ym)) jobs.push({ t, date: d, catchUp: false });
   }
-  jobs.sort((a, b) => Number(b.t.safety) - Number(a.t.safety) || Number(b.catchUp) - Number(a.catchUp) || b.t.priority - a.t.priority
-    || (a.date < b.date ? -1 : a.date > b.date ? 1 : 0) || (a.t.title < b.t.title ? -1 : a.t.title > b.t.title ? 1 : 0));
+  // Safety first, then by due date (Dapo 2026-12-04), then the higher priority, then the name.
+  jobs.sort((a, b) => Number(b.t.safety) - Number(a.t.safety) || (a.date < b.date ? -1 : a.date > b.date ? 1 : 0)
+    || b.t.priority - a.t.priority || (a.t.title < b.t.title ? -1 : a.t.title > b.t.title ? 1 : 0));
   const monthly = plan.tasks.filter(repeating).filter((t) => !t.season_windows.length || t.season_windows.some((w) => monthIn(m, w.start, w.end)));
   return { jobs, monthly };
 }
@@ -110,24 +122,30 @@ export function monthlyEmail(plan: Plan, ym: string, notes: Notes, links: EmailL
   const month = MONTHS[Number(ym.slice(5, 7)) - 1];
   const { jobs, monthly } = monthJobs(plan, ym);
   const shown = jobs.slice(0, MONTHLY_MAX);
-  const safety = jobs.filter((j) => j.t.safety).length;
-  const n = jobs.length;
-  const subject = n === 0 ? `${month}: your monthly checks` : `${month}: ${n} ${n === 1 ? 'job' : 'jobs'} for your home${safety ? `, ${safety} for safety` : ''}`;
+  // The subject counts only the jobs in the email (Dapo 2026-12-04): "April: 3 jobs, 1 for safety".
+  const safety = shown.filter((j) => j.t.safety).length;
+  const n = shown.length;
+  const subject = n === 0 ? `${month}: your monthly checks` : `${month}: ${n} ${n === 1 ? 'job' : 'jobs'}${safety ? `, ${safety} for safety` : ''}`;
   const lead = monthNote(notes, plan, Number(ym.slice(5, 7)));
+  const focus = lead ? `${month}'s focus: ${lead.charAt(0).toLowerCase()}${lead.slice(1)}` : '';
   const monthPage = `${pageUrl(links)}/${ym}`;
-  const body: Part[] = [{ k: 'h1', text: `${month} ${ym.slice(0, 4)}` }, { k: 'p', text: lead }];
+  const tracker = links.tracker ?? `${pageUrl(links)}#tracker`;
+  const body: Part[] = [{ k: 'h1', text: `${month} ${ym.slice(0, 4)}` }];
+  if (focus) body.push({ k: 'p', text: focus });
   if (!n) body.push({ k: 'note', text: 'No dated jobs this month. Keep up with the monthly checks.' });
   for (const j of shown) {
     const m = taskMeta(j.t);
     body.push({
       k: 'task', title: j.t.title, safety: j.t.safety, catchUp: j.catchUp, steps: j.t.how_short, meta: `Time: ${m.time} · Who: ${m.who}`,
-      // "Watch Dave do it" only where a video exists; otherwise "See how to do it" (Dapo's review of 7161a83).
-      link: { text: links.videos?.has(j.t.id) ? 'Watch Dave do it →' : 'See how to do it →', href: j.t.task_url ?? `${monthPage}#${j.t.id}` },
+      links: [
+        // "Watch Dave do it" only where a video exists; otherwise "See how to do it" (Dapo's review of 7161a83).
+        { text: links.videos?.has(j.t.id) ? 'Watch Dave do it →' : 'See how to do it →', href: j.t.task_url ?? `${monthPage}#${j.t.id}` },
+        { text: 'Add it to your Service log →', href: tracker },
+      ],
     });
   }
-  if (n > shown.length) body.push({ k: 'link', text: `And ${n - shown.length} more this month on your plan page →`, href: monthPage });
   if (monthly.length) body.push({ k: 'also', lead: 'Also this month:', items: monthly.map((t) => ({ text: t.title, safety: t.safety })) });
-  body.push({ k: 'small', text: 'Done one? Add it to your Service log.' });
+  body.push({ k: 'link', text: `See your full ${month} plan →`, href: monthPage });
   return render(subject, lead, body, sender, footerWhy('monthly'), links, true);
 }
 
@@ -142,7 +160,7 @@ type Part =
   | { k: 'help'; email: string }
   | { k: 'also'; lead: string; items: { text: string; safety: boolean }[] }
   | { k: 'list'; items: { text: string; safety: boolean; overdue: boolean }[] }
-  | { k: 'task'; title: string; safety: boolean; catchUp: boolean; steps: string[]; meta: string; link: { text: string; href: string } };
+  | { k: 'task'; title: string; safety: boolean; catchUp: boolean; steps: string[]; meta: string; links: { text: string; href: string }[] };
 
 const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 const HEAD = "Impact, 'Arial Narrow Bold', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif";
@@ -151,8 +169,8 @@ const C = COLOURS;
 function footerWhy(kind: 'welcome' | 'monthly' | 'alert'): string {
   return {
     welcome: "You're getting this because you bought a home plan.",
-    monthly: "You're getting this because you asked for monthly emails about your home plan.",
-    alert: "You're getting this because you asked for weather alerts for your area.",
+    monthly: "You're getting this because monthly reminders are part of your home plan.",
+    alert: "You're getting this because weather alerts for your area are part of your home plan.",
   }[kind];
 }
 
@@ -239,7 +257,7 @@ function part(p: Part): string {
 <p style="margin:0 0 6px 0;font-size:17px;font-weight:700;line-height:1.3;">${esc(p.title)}${p.safety ? SAFETY_TAG : ''}${p.catchUp ? CATCHUP_TAG : ''}</p>
 <ol style="margin:0 0 6px 0;padding-left:22px;font-size:15px;line-height:1.45;">${p.steps.map((s) => `<li style="margin:0 0 2px 0;">${esc(s)}</li>`).join('')}</ol>
 <p style="margin:0 0 6px 0;font-size:14px;">${esc(p.meta)}</p>
-<p style="margin:0;font-size:15px;"><a href="${attr(p.link.href)}" style="${LINK_BOLD}">${linkText(p.link.text)}</a></p>
+${p.links.map((l, i) => `<p style="margin:${i ? '4px' : '0'} 0 0 0;font-size:15px;"><a href="${attr(l.href)}" style="${LINK_BOLD}">${linkText(l.text)}</a></p>`).join('')}
 </td></tr></table>`;
   }
 }
@@ -256,7 +274,7 @@ function partText(p: Part): string {
     case 'help': return `Questions? Reply to this email or write to ${p.email}.`;
     case 'also': return `${p.lead} ${p.items.map((i) => `${i.text}${i.safety ? ' (Safety)' : ''}`).join('; ')}.`;
     case 'list': return p.items.map((i) => `- ${i.text}${i.safety ? ' (Safety)' : ''}${i.overdue ? ' (past its usual date)' : ''}`).join('\n');
-    case 'task': return [`\n${p.title}${p.safety ? ' (Safety)' : ''}${p.catchUp ? ' (past its usual date)' : ''}`, ...p.steps.map((s, i) => `${i + 1}. ${s}`), p.meta, p.link.text, p.link.href].join('\n');
+    case 'task': return [`\n${p.title}${p.safety ? ' (Safety)' : ''}${p.catchUp ? ' (past its usual date)' : ''}`, ...p.steps.map((s, i) => `${i + 1}. ${s}`), p.meta, ...p.links.map((l) => `${l.text}\n${l.href}`)].join('\n');
   }
 }
 

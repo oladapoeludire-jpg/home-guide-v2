@@ -253,9 +253,10 @@ DTEND;VALUE=DATE:20270425
 RRULE:FREQ=YEARLY
 SUMMARY:Check the basement for moisture and mould
 DESCRIPTION:1. Look for damp spots\, stains\, white deposits and musty smel
- ls.\n2. Tape foil to the wall for 2 days. Damp outside: humid room air. Da
- mp underneath: water coming in.\n\nTime: 20–30 min · Who: DIY\nSafety: 
- a safety job. Do it first.
+ ls.\n2. Tape foil to the wall for 2 days. Moisture on the room side of the
+  foil means humid air. Moisture under the foil means water is coming throu
+ gh the wall.\n\nTime: 20–30 min · Who: DIY\nSafety: a safety job. Do it
+  first.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY

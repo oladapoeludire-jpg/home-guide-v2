@@ -67,7 +67,7 @@
           "text": "Look for damp spots, water stains, white powdery deposits (efflorescence) on walls, rust on nails, and musty smells."
         },
         {
-          "text": "To find where moisture comes from, tape a square of foil to the wall and leave it for 2 days. Damp on the outside of the foil means humid room air. Damp underneath means water is coming through the wall."
+          "text": "To find where moisture comes from, tape a square of foil to the wall and leave it for 2 days. Moisture on the room side of the foil means humid air. Moisture under the foil means water is coming through the wall."
         },
         {
           "text": "Check behind stored boxes, along the bottom of drywall, and at carpet edges on outside walls.",
@@ -79,7 +79,7 @@
       ],
       "how_short": [
         "Look for damp spots, stains, white deposits and musty smells.",
-        "Tape foil to the wall for 2 days. Damp outside: humid room air. Damp underneath: water coming in."
+        "Tape foil to the wall for 2 days. Moisture on the room side of the foil means humid air. Moisture under the foil means water is coming through the wall."
       ],
       "minutes": [
         20,

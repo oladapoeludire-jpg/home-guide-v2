@@ -1,8 +1,8 @@
-Subject: May: 12 jobs for your home, 3 for safety
+Subject: May: 3 jobs, 3 for safety
 
 May 2027
 
-Outdoor season is here. Start the outside jobs once the weather settles.
+May's focus: outdoor season is here. Start the outside jobs once the weather settles.
 
 Pick and practise your tornado shelter spot (Safety)
 1. Pick the lowest, most interior room with no windows.
@@ -10,6 +10,8 @@ Pick and practise your tornado shelter spot (Safety)
 Time: 20–30 min · Who: DIY
 See how to do it →
 https://davesaysfixit.test/g/sample/2027-05#tornado-shelter-plan
+Add it to your Service log →
+https://davesaysfixit.test/g/sample#tracker
 
 Test GFCI outlets and breakers (Safety)
 1. Press TEST on each GFCI outlet: power should cut off.
@@ -17,6 +19,8 @@ Test GFCI outlets and breakers (Safety)
 Time: 10–20 min · Who: DIY
 See how to do it →
 https://davesaysfixit.test/g/sample/2027-05#gfci-test
+Add it to your Service log →
+https://davesaysfixit.test/g/sample#tracker
 
 Get ready for extreme heat (Safety)
 1. Check AC or fans and shade sun-facing windows.
@@ -24,27 +28,14 @@ Get ready for extreme heat (Safety)
 Time: 20–30 min · Who: DIY
 See how to do it →
 https://davesaysfixit.test/g/sample/2027-05#extreme-heat-prep
-
-Check the ground slopes away from the house
-1. Look for puddles or soggy soil against the foundation.
-2. Fill low spots so the ground slopes away from the walls.
-Time: 30–120 min · Who: DIY
-See how to do it →
-https://davesaysfixit.test/g/sample/2027-05#grading-check
-
-Inspect the roof from the ground
-1. Look over the roof from the ground.
-2. Look for missing pieces, flashing gaps and debris in valleys.
-Time: 15–20 min · Who: DIY
-See how to do it →
-https://davesaysfixit.test/g/sample/2027-05#roof-ground-inspection
-And 7 more this month on your plan page →
-https://davesaysfixit.test/g/sample/2027-05
+Add it to your Service log →
+https://davesaysfixit.test/g/sample#tracker
 Also this month: Check the furnace or air handler filter; Test smoke and CO alarms (Safety); Test the garage door's auto-reverse and sensors (Safety).
-Done one? Add it to your Service log.
+See your full May plan →
+https://davesaysfixit.test/g/sample/2027-05
 
 --
-You're getting this because you asked for monthly emails about your home plan.
+You're getting this because monthly reminders are part of your home plan.
 Unsubscribe from all emails: https://davesaysfixit.test/u/sample?all=1
 Stop only these: https://davesaysfixit.test/u/sample?list=monthly
-Dave Says Fix It · 14239 1St NorthWest, Calgary · help@davesaysfixit.com
+Dave Says Fix It · 14239 1 street, NorthWest, Calgary, Alberta T3P 1Y4 · help@davesaysfixit.com

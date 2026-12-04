@@ -1,7 +1,7 @@
 // Email setup and send queue (Dapo, 2026-12-04). Nothing is sent.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { planDay, resendPayload, EMAIL_CONFIG, CONSENT_TEXT, SENDER, fromHeader, type QueuedEmail } from '../src/email/index.ts';
+import { planDay, resendPayload, EMAIL_CONFIG, CONSENT_TEXT, SENDER, fromHeader, PLAN_EMAILS_ON_BY_DEFAULT, PRO_PLAN_WARN_AT, type QueuedEmail } from '../src/email/index.ts';
 
 const q = (id: string, kind: QueuedEmail['kind'], due: string, queuedAt = `${due}T08:00:00Z`): QueuedEmail => ({ id, kind, to: `${id}@example.com`, due, queuedAt });
 
@@ -11,7 +11,11 @@ test('setup: sender, reply-to and footer address come from one config', () => {
   assert.equal(SENDER.name, 'Dave Says Fix It');
   assert.equal(SENDER.helpEmail, EMAIL_CONFIG.replyTo);
   assert.equal(SENDER.mailingAddress, EMAIL_CONFIG.mailingAddress);
-  assert.equal(CONSENT_TEXT, 'Email me my home jobs each month, and weather alerts for my area when they launch. I can unsubscribe anytime.');
+  assert.equal(EMAIL_CONFIG.mailingAddress, '14239 1 street, NorthWest, Calgary, Alberta T3P 1Y4');
+  // Monthly emails and alerts are part of the plan, on by default; the box is only for news and offers (Dapo 2026-12-04).
+  assert.deepEqual(PLAN_EMAILS_ON_BY_DEFAULT, { monthly: true, alerts: true });
+  assert.match(CONSENT_TEXT, /^Email me news and offers/);
+  assert.ok(!/month|alert/i.test(CONSENT_TEXT), 'the box is not about plan emails');
   assert.equal(EMAIL_CONFIG.dailyLimit, 100);
 });
 
@@ -46,6 +50,14 @@ test('queue: a monthly email more than 2 days late is logged, sent or still wait
   assert.match(p.late[0], /^2027-04-04: monthly email m000 sent 3 days late \(due 2027-04-01\)$/);
   assert.match(p.late[100], /still waiting, 3 days late/);
   assert.deepEqual(planDay([q('w', 'welcome', '2027-04-01')], '2027-04-09').late, [], 'only monthly emails are logged');
+});
+
+test('queue: a warning once active buyers pass 80 (time for the Pro plan)', () => {
+  assert.equal(PRO_PLAN_WARN_AT, 80);
+  assert.deepEqual(planDay([], '2027-04-01', 0, 0, undefined, 80).warnings, []);
+  const w = planDay([], '2027-04-01', 0, 0, undefined, 81).warnings;
+  assert.equal(w.length, 1);
+  assert.match(w[0], /81 active buyers, over 80\. Time to move Resend to the Pro plan/);
 });
 
 test('Resend payload: from, reply-to and one-click unsubscribe headers', () => {

@@ -1,8 +1,8 @@
-Subject: April: 12 jobs for your home
+Subject: April: 3 jobs
 
 April 2027
 
-See where rain goes around your home, and fix any low spots before the wet season.
+April's focus: see where rain goes around your home, and fix any low spots before the wet season.
 
 Book a termite inspection
 1. Book a licensed termite inspection.
@@ -10,6 +10,8 @@ Book a termite inspection
 Time: 10 min · Who: Pro
 See how to do it →
 https://davesaysfixit.test/g/sample/2027-04#termite-inspection
+Add it to your Service log →
+https://davesaysfixit.test/g/sample#tracker
 
 Check skylights for leaks
 1. Look for stains or drips around each skylight inside.
@@ -17,6 +19,8 @@ Check skylights for leaks
 Time: 10–15 min · Who: DIY
 See how to do it →
 https://davesaysfixit.test/g/sample/2027-04#skylight-check
+Add it to your Service log →
+https://davesaysfixit.test/g/sample#tracker
 
 Inspect the roof from the ground
 1. Look over the roof from the ground.
@@ -24,27 +28,14 @@ Inspect the roof from the ground
 Time: 15–20 min · Who: DIY
 See how to do it →
 https://davesaysfixit.test/g/sample/2027-04#roof-ground-inspection
-
-Re-caulk gaps around windows, doors and wall openings
-1. Check caulk around windows, doors, vents and pipes.
-2. Replace cracked caulk on a dry day; leave drain holes open.
-Time: 45–90 min · Who: DIY
-See how to do it →
-https://davesaysfixit.test/g/sample/2027-04#exterior-caulking
-
-Check soffits and fascia boards
-1. Look along the roof edge for stains, soft boards and missing soffits.
-2. Repair rot and seal holes that let animals into the attic.
-Time: 15–20 min · Who: DIY
-See how to do it →
-https://davesaysfixit.test/g/sample/2027-04#soffit-fascia-check
-And 7 more this month on your plan page →
-https://davesaysfixit.test/g/sample/2027-04
+Add it to your Service log →
+https://davesaysfixit.test/g/sample#tracker
 Also this month: Test smoke and CO alarms (Safety).
-Done one? Add it to your Service log.
+See your full April plan →
+https://davesaysfixit.test/g/sample/2027-04
 
 --
-You're getting this because you asked for monthly emails about your home plan.
+You're getting this because monthly reminders are part of your home plan.
 Unsubscribe from all emails: https://davesaysfixit.test/u/sample?all=1
 Stop only these: https://davesaysfixit.test/u/sample?list=monthly
-Dave Says Fix It · 14239 1St NorthWest, Calgary · help@davesaysfixit.com
+Dave Says Fix It · 14239 1 street, NorthWest, Calgary, Alberta T3P 1Y4 · help@davesaysfixit.com

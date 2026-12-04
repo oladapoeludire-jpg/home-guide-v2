@@ -44,24 +44,29 @@ test('welcome: subject, every link Dapo listed, the Google Calendar notification
     }
     assert.match(e.html, /Google Calendar doesn't keep the reminders in the file/);
     // Dapo's order: plan page button, Your guide (PDF, then the log), Never miss a job (calendar), Start with, help.
-    const order = ['Open your plan page', '>Your guide<', 'Your home guide (PDF)', 'Download your guide (PDF)<', 'Your home maintenance log', 'Copy your log to Google Sheets<', 'Download your log for Excel<',
+    const order = ['Open your plan page', '>Your guide<', 'Your home guide (PDF)', 'Download your guide (PDF)<', 'Your home maintenance tracker', 'Copy your tracker to Google Sheets<', 'Download your tracker for Excel<',
       '>Never miss a job<', 'Add all jobs to your calendar<', 'On an iPhone or Mac', "Google Calendar doesn't keep", '>Start with<', 'Questions?'];
     const at = order.map((s) => e.html.indexOf(s));
     assert.ok(at.every((x, i) => x > 0 && (i === 0 || x > at[i - 1])), `${home}: welcome order ${at}`);
     for (const s of ['Every job for your home, month by month, with the steps, rough costs and what to do in an emergency. Print it or keep it on your phone.',
-      "Add each job to your Service log as you go, and it shows what's due and what's overdue. Over time it builds a dated record of the care your home gets. That's handy for insurance claims, and it shows buyers the home was looked after when you sell.",
+      "Add each job to the Service log tab as you go, and your tracker shows what's due and what's overdue. Over time it builds a dated record of the care your home gets. That's handy for insurance claims, and it shows buyers the home was looked after when you sell.",
+      'This week: fill in your Emergency tab and print it.',
       "Add your plan to your calendar, and each job reminds you a couple of days before it's due, even if you never open another email from us."]) assert.ok(e.text.includes(s), `${home}: ${s.slice(0, 30)}`);
     assert.ok(!/resale|value|price/i.test(e.text.split('\n--\n')[0]), `${home}: no resale value claim`);
     noSheet(e.html, home); noSheet(e.text, home); noSheet(e.preview, home);
     assert.ok(e.text.includes('Questions? Reply to this email or write to help@davesaysfixit.com.'));
     assert.ok(e.html.includes('href="mailto:help@davesaysfixit.com" style="color:#2A2019;text-decoration:underline;">help@davesaysfixit.com</a>'));
     for (const l of next30(p)) assert.ok(e.text.includes(l.text), `${home}: start with ${l.text}`);
+    // Start with counts 30 days from the day the email goes out: the same list as the PDF's first page on that day.
+    const later = new Date(Date.parse(`${p.meta.as_of}T00:00:00Z`) + 20 * 86_400_000).toISOString().slice(0, 10);
+    const e2 = welcomeEmail(p, notes, links, sender, { sendDate: later });
+    for (const l of next30(p, later)) assert.ok(e2.text.includes(l.text), `${home}: start with from the send date ${l.text}`);
     assert.ok(!e.html.includes('Stop only these'), 'welcome has unsubscribe from all only');
     footerChecks(e.html, e.text);
   }
 });
 
-test('monthly: at most five jobs, safety first, then catch-ups; the rest counted; each with steps, time and a link', () => {
+test('monthly: at most three jobs, safety first, then by due date; one link to the full month; each with steps, time and two links', () => {
   for (const home of homes) {
     const p = plan(home);
     const y = Number(p.meta.as_of.slice(0, 4)), m = Number(p.meta.as_of.slice(5, 7));
@@ -70,18 +75,24 @@ test('monthly: at most five jobs, safety first, then catch-ups; the rest counted
       const { jobs } = monthJobs(p, ym);
       const e = monthlyEmail(p, ym, notes, links, sender);
       const shown = jobs.slice(0, MONTHLY_MAX);
-      for (let i = 1; i < jobs.length; i++) assert.ok(Number(jobs[i - 1].t.safety) >= Number(jobs[i].t.safety), `${home} ${ym}: safety first`);
+      for (let i = 1; i < jobs.length; i++) {
+        assert.ok(Number(jobs[i - 1].t.safety) >= Number(jobs[i].t.safety), `${home} ${ym}: safety first`);
+        if (jobs[i - 1].t.safety === jobs[i].t.safety) assert.ok(jobs[i - 1].date <= jobs[i].date, `${home} ${ym}: then by due date`);
+      }
       for (const j of shown) {
         assert.ok(e.text.includes(j.t.title), `${home} ${ym}: ${j.t.id}`);
         for (const s of j.t.how_short) assert.ok(e.text.includes(s));
         assert.ok(e.html.includes(`href="${site}/g/tok/${ym}#${j.t.id}" style="color:#2A2019;text-decoration:underline;font-weight:700;">See how to do it&nbsp;→<`), 'See how to do it →, to the month page while task_url is null');
       }
-      for (const j of jobs.slice(MONTHLY_MAX)) assert.ok(!e.text.includes(`\n${j.t.title}`) || shown.some((s) => s.t.title === j.t.title), `${home} ${ym}: only five`);
-      if (jobs.length > MONTHLY_MAX) assert.ok(e.text.includes(`And ${jobs.length - MONTHLY_MAX} more this month on your plan page`));
+      for (const j of jobs.slice(MONTHLY_MAX)) assert.ok(!e.text.includes(`\n${j.t.title}`) || shown.some((s) => s.t.title === j.t.title), `${home} ${ym}: only three`);
+      const month = new Date(Date.UTC(2000, Number(ym.slice(5, 7)) - 1, 1)).toLocaleString('en-CA', { month: 'long', timeZone: 'UTC' });
+      assert.ok(e.text.includes(`See your full ${month} plan →\n${site}/g/tok/${ym}`), `${home} ${ym}: full plan link`);
+      assert.equal(e.text.split('Add it to your Service log →').length - 1, shown.length, 'one Service log link per job');
+      assert.ok(e.text.startsWith(`${month} ${ym.slice(0, 4)}\n\n${month}'s focus: `), `${home} ${ym}: focus line`);
       for (const a of p.after_storm) assert.ok(!e.text.includes(a.title) || p.tasks.some((t) => t.title === a.title), `${home}: no after-storm jobs`);
       assert.ok(e.html.includes('Stop only these'));
       assert.ok(!e.html.includes('Watch Dave do it'), 'no video links passed in');
-      assert.ok(e.text.includes('Done one? Add it to your Service log.'));
+      assert.ok(e.text.includes("You're getting this because monthly reminders are part of your home plan."));
       noSheet(e.html, `${home} ${ym}`); noSheet(e.text, `${home} ${ym}`);
       footerChecks(e.html, e.text);
     }
@@ -92,7 +103,9 @@ test('monthly subject counts the jobs and the safety ones; "Watch Dave do it" on
   const p = plan('calgary-house');
   const e = monthlyEmail(p, '2027-05', notes, links, sender);
   const { jobs } = monthJobs(p, '2027-05');
-  assert.equal(e.subject, `May: ${jobs.length} jobs for your home, ${jobs.filter((j) => j.t.safety).length} for safety`);
+  // Only the jobs in the email count (Dapo 2026-12-04): "May: 3 jobs, 1 for safety".
+  const inMail = jobs.slice(0, MONTHLY_MAX), safe = inMail.filter((j) => j.t.safety).length;
+  assert.equal(e.subject, `May: ${inMail.length} jobs${safe ? `, ${safe} for safety` : ''}`);
   const first = jobs[0].t;
   const linked = { ...p, tasks: p.tasks.map((t) => (t.id === first.id ? { ...t, task_url: 'https://davesaysfixit.test/t/x' } : t)) };
   const e2 = monthlyEmail(linked, '2027-05', notes, links, sender);
@@ -110,7 +123,7 @@ test('monthly order: within the same priority the earliest date first; April in 
       const { jobs } = monthJobs(p, `2027-${String(mo).padStart(2, '0')}`);
       for (let i = 1; i < jobs.length; i++) {
         const a = jobs[i - 1], b = jobs[i];
-        if (a.t.safety === b.t.safety && a.catchUp === b.catchUp && a.t.priority === b.t.priority) assert.ok(a.date <= b.date, `${home} ${mo}: ${a.t.id} before ${b.t.id}`);
+        if (a.t.safety === b.t.safety) assert.ok(a.date <= b.date, `${home} ${mo}: ${a.t.id} before ${b.t.id}`);
       }
     }
   }
@@ -166,7 +179,7 @@ test('every link is a button or underlined, in every email (Dapo\'s review of 6d
 test('welcome buttons: the dark plan page button, then yellow buttons for the guide, the log (two) and the calendar; at least 44px; plain text puts the address on its own line', () => {
   const e = welcomeEmail(plan('calgary-house'), notes, links, sender);
   const buttons = anchors(e.html).filter((a) => /class="btn"/.test(a.attrs));
-  assert.deepEqual(buttons.map((b) => b.text), ['Open your plan page', 'Download your guide (PDF)', 'Copy your log to Google Sheets', 'Download your log for Excel', 'Add all jobs to your calendar']);
+  assert.deepEqual(buttons.map((b) => b.text), ['Open your plan page', 'Download your guide (PDF)', 'Copy your tracker to Google Sheets', 'Download your tracker for Excel', 'Add all jobs to your calendar']);
   assert.match(buttons[0].attrs, /color:#FFD23F/);
   for (const b of buttons.slice(1)) assert.match(b.attrs, /color:#2A2019/);
   // the cell around each secondary button is yellow with a dark border; the main one is dark
@@ -181,10 +194,10 @@ test('welcome buttons: the dark plan page button, then yellow buttons for the gu
   // the log's two buttons: each at most 272px, inline-block, so two fit the 560px column; a phone rule makes each full width
   assert.equal((e.html.match(/class="stack" style="display:inline-block;width:100%;max-width:272px/g) ?? []).length, 2);
   assert.match(e.html, /@media only screen and \(max-width:480px\)\{\.stack\{max-width:100%!important;/);
-  for (const [label, href] of [['Open your plan page', `${site}/g/tok`], ['Download your guide (PDF)', links.pdf], ['Copy your log to Google Sheets', links.sheetCopy],
-    ['Download your log for Excel', links.xlsx], ['Add all jobs to your calendar', links.ics]]) assert.ok(e.text.includes(`${label}\n${href}\n`), label);
+  for (const [label, href] of [['Open your plan page', `${site}/g/tok`], ['Download your guide (PDF)', links.pdf], ['Copy your tracker to Google Sheets', links.sheetCopy],
+    ['Download your tracker for Excel', links.xlsx], ['Add all jobs to your calendar', links.ics]]) assert.ok(e.text.includes(`${label}\n${href}\n`), label);
   // reason line above each download button, how-to lines below the calendar button
   const at = (x: string) => e.html.indexOf(x);
-  assert.ok(at('Every job for your home') < at('Download your guide (PDF)<') && at('Add each job to your Service log as you go') < at('Copy your log to Google Sheets<'));
+  assert.ok(at('Every job for your home') < at('Download your guide (PDF)<') && at('Add each job to the Service log tab as you go') < at('Copy your tracker to Google Sheets<'));
   assert.ok(at('Add your plan to your calendar') < at('Add all jobs to your calendar<') && at('Add all jobs to your calendar<') < at('On an iPhone or Mac'));
 });
