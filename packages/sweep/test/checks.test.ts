@@ -75,8 +75,11 @@ test('data catches a replacement cost with no checked source and a Know your hom
   it.sources = [];
   const g = o.plan.checklist!.items.find((x) => x.id === 'find-water-shutoff');
   if (g) g.safety = true;
+  const t = o.plan.tasks[0];
+  t.cost = { low: 10, high: 20, currency: 'CAD', label: 'x', estimate: true } as never;
   const f = run('data', o);
   assert.ok(found(f, /has a cost with no entry in the costs file/), 'cost');
+  assert.ok(found(f, new RegExp(`plan ${t.id} \\| cost with no source for the figure`)), 'task cost');
   assert.ok(found(f, new RegExp(`checklist ${it.id} \\| safety item with no source`)), 'checklist source');
   if (g) assert.ok(found(f, /checklist find-water-shutoff \| safety flag on an item §3.3a took it off/), 'checklist flag');
 });
@@ -132,10 +135,10 @@ test('emails catch more than 3 jobs, a link outside the allowed pages and a wron
 
 /** One home where each group C entry turns up (from the full sweep). */
 const C_SAMPLES: Record<string, string> = {
-  C1: 'calgary-detached-a', C2: 'calgary-detached-b', C3: 'calgary-detached-a', C4: 'miami-detached-a', C5: 'houston-detached-a', C6: 'miami-townhouse-a',
+  C4: 'miami-detached-a', C5: 'houston-detached-a', C6: 'miami-townhouse-a',
   C7: 'calgary-detached-b', C8: 'calgary-townhouse-a', C9: 'calgary-detached-a', C10: 'calgary-condo-a', C11: 'calgary-condo-a', C12: 'toronto-mobile-a',
   C13: 'calgary-detached-a', C14: 'calgary-condo-a', C15: 'calgary-detached-a', C16: 'calgary-detached-a', C17: 'calgary-detached-b', C18: 'calgary-detached-a',
-  C19: 'calgary-detached-a', C20: 'houston-detached-b', C21: 'calgary-detached-b', C22: 'calgary-condo-a', C23: 'calgary-detached-b',
+  C19: 'calgary-detached-a', C20: 'houston-detached-b', C23: 'calgary-detached-b',
 };
 
 test('every group C entry still turns up (take fixed ones off src/after-launch.ts and docs/after-launch.md)', async () => {

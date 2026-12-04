@@ -111,7 +111,9 @@ export function buildSystems(data: Data, a: Answers, asOf: string, country: stri
     const sys = findSystem(data, 'sump_pump', a);
     if (sys) out.push(row(data, 'sump_pump', sys, '', null, a, year, country, currency));
   }
-  return out;
+  // A row without a sourced typical life is left out until it's sourced, as with the baseboard (Dapo's review of 495c0c3,
+  // C2): in-floor heating, wood stove, heat pump water heater and "Roof: type not sure" today.
+  return out.filter((r) => r.life_text);
 }
 
 // ------------------------------------------------------------------ emergency (worksheet spec Tab 4 and Tab 6)

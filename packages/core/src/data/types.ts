@@ -47,8 +47,8 @@ export interface Task {
 }
 
 export interface TaskVariant {
-  /** no_frost / no_heating_season: climate (§3.8). condo: the home is a condo (Dapo, review of c7cdd66). */
-  when: 'no_frost' | 'no_heating_season' | 'condo' | 'lacks';
+  /** no_frost / no_heating_season / no_hurricane: climate (§3.8). condo: the home is a condo (Dapo, review of c7cdd66). */
+  when: 'no_frost' | 'no_heating_season' | 'no_hurricane' | 'condo' | 'lacks';
   /**
    * With when 'lacks': the variant applies unless this condition is yes, the same test a step's `if` uses, so the short
    * lines drop what the steps drop (sweep, Dapo's review of c7cdd66: winter supplies without a furnace filter line).

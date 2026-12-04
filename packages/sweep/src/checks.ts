@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Plan, PlanTask } from '../../plan/src/index.ts';
 import { buildPlan } from '../../core/src/engine/buildPlan.ts';
+import { costSourced } from '../../core/src/engine/tasks.ts';
 import { fillAnswers } from '../../core/src/answers/answers.ts';
 import { loadData, REPO_DATA_DIR } from '../../core/src/data/load.ts';
 import type { Data } from '../../core/src/data/types.ts';
@@ -329,6 +330,7 @@ function homeFit(o: Outputs, f: Failure[]) {
   // A condo's month notes: no roof, yard, gutter or outside jobs (Dapo's review of c7cdd66).
   if (a.home_type === 'condo') {
     for (const n of monthNotes(o)) if (/\b(gutters?|yard|outside of your home|outside jobs|outdoor season)\b/i.test(n.text)) add(n.where, `condo month note about the outside of a house: "${n.text}"`);
+    if (a.has_balcony !== true) for (const n of monthNotes(o)) if (/balcon/i.test(n.text)) add(n.where, `condo month note names a balcony the unit doesn't have: "${n.text}"`);
     for (const s of o.plan.systems) if (s.row === 'roof') add(`My home row ${s.row}`, `condo has a roof row: "${s.label}"`);
   }
 }
@@ -339,6 +341,8 @@ function homeFit(o: Outputs, f: Failure[]) {
 export const NOT_SAFETY = ['ac-spring-startup', 'roof-ground-inspection', 'roof-pro-inspection', 'flat-roof-inspect', 'skylight-check', 'soffit-fascia-check',
   'shed-check', 'garage-door-tuneup', 'flood-season-prep', 'pipe-freeze-warning', 'gutter-clean', 'humid-season-humidity-check', 'find-furnace-switch', 'find-water-shutoff'];
 export const SAFETY = ['panel-labels', 'find-gas-valve', 'find-propane-valve', 'co-alarm-every-level'];
+
+const TASKS = new Map(data().tasks.flatMap((x) => x.tasks).map((t) => [t.id, t]));
 
 function dataChecks(o: Outputs, f: Failure[]) {
   const add = (where: string, detail: string) => f.push({ home: o.home.id, check: 'data', where, detail });
@@ -371,7 +375,9 @@ function dataChecks(o: Outputs, f: Failure[]) {
     if (SAFETY.includes(it.id) && !it.safety) add(`checklist ${it.id}`, 'no safety flag on an item §3.3a keeps as safety');
   }
   for (const t of [...p.tasks, ...p.after_storm]) {
-    if (t.cost && !t.sources.length) add(`plan ${t.id}`, 'cost with no source');
+    // A task cost needs a source for the figure itself (Dapo's review of 495c0c3, C1).
+    const src = TASKS.get(t.id);
+    if (t.cost && !(src && costSourced(src))) add(`plan ${t.id}`, 'cost with no source for the figure');
     if (t.safety && !t.sources.length) add(`plan ${t.id}`, 'safety job with no source');
     if (NOT_SAFETY.includes(t.id) && t.safety) add(`plan ${t.id}`, 'safety flag on a job §3.3a took it off');
     if (SAFETY.includes(t.id) && !t.safety) add(`plan ${t.id}`, 'no safety flag on a job §3.3a keeps as safety');

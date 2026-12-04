@@ -8,9 +8,6 @@ export interface Known { id: string; title: string; match: (f: Failure) => boole
 const is = (check: string, where: RegExp, detail: RegExp) => (f: Failure) => f.check === check && where.test(f.where) && detail.test(f.detail);
 
 export const AFTER_LAUNCH: Known[] = [
-  { id: 'C1', title: 'Task costs have no source', match: is('data', /^plan /, /^cost with no source$/) },
-  { id: 'C2', title: 'Four My home rows have no typical life', match: is('data', /^(My home row|tracker My home)/, /no typical life/) },
-  { id: 'C3', title: 'Hurricane wording where there is no hurricane risk', match: is('climate fit', /./, /^hurricane wording/) },
   { id: 'C4', title: '"Embers" in three explanations where wildfire is not a risk', match: is('climate fit', /./, /^wildfire wording.*embers/i) },
   { id: 'C5', title: '"Ice dams" in three explanations in Houston', match: is('climate fit', /./, /^ice dam wording/) },
   { id: 'C6', title: '"Snow removal" in the condo bylaws step in Miami', match: is('climate fit', /^PDF page/, /snow removal/) },
@@ -28,8 +25,6 @@ export const AFTER_LAUNCH: Known[] = [
   { id: 'C18', title: '"Window wells" in the spring melt short line for homes without them', match: is('home fit', /spring-melt-prep$/, /^window wells/) },
   { id: 'C19', title: '"Lower the humidifier" for homes without one', match: is('home fit', /winter-humidity-check$/, /^humidifier/) },
   { id: 'C20', title: 'Snow wording left in five jobs in Houston and Phoenix: the no-snow wording would drop freeze advice, or the job is a safety job', match: (f) => f.check === 'climate fit' && /^snow or meltwater wording/.test(f.detail) && /(houston|phoenix)-/.test(f.home) && /heat-pump-outdoor-clear|downspout-extensions|attic-inspect|heating-vents-clear|tree-check|outdoor unit|snow clearing|Brush them clear|vent through the wall|keep snow cleared|Dead branches/.test(`${f.where} ${f.detail}`) },
-  { id: 'C21', title: 'Twice-yearly jobs less than three months apart', match: is('dates and labels', /^plan /, /^twice-yearly job only/) },
-  { id: 'C22', title: "A condo's month notes talk about the outside of a house", match: is('home fit', /note$/, /^condo month note/) },
   { id: 'C23', title: '"Your furnace filter size" in Know your home for homes without a furnace', match: is('home fit', /^checklist record-model-numbers$/, /^furnace/) },
 ];
 

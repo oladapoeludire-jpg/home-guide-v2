@@ -1,8 +1,8 @@
 {
   "meta": {
     "plan_version": "1.4.0",
-    "engine_version": "0.7.4",
-    "data_version": "e50bc25bb4d3",
+    "engine_version": "0.7.5",
+    "data_version": "18f8f2478760",
     "lookup_version": "step10",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
@@ -186,13 +186,7 @@
         5
       ],
       "who": "DIY",
-      "cost": {
-        "low": 8,
-        "high": 50,
-        "currency": "CAD",
-        "label": "per filter",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 5,
       "safety": false,
       "condo_note": null,
@@ -249,13 +243,7 @@
         30
       ],
       "who": "DIY",
-      "cost": {
-        "low": 25,
-        "high": 75,
-        "currency": "CAD",
-        "label": "per alarm",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 5,
       "safety": true,
       "condo_note": null,
@@ -420,13 +408,7 @@
         30
       ],
       "who": "DIY or Pro",
-      "cost": {
-        "low": 15,
-        "high": 60,
-        "currency": "CAD",
-        "label": "for a test kit (more for an inspector)",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": true,
       "condo_note": null,
@@ -741,13 +723,7 @@
         20
       ],
       "who": "DIY",
-      "cost": {
-        "low": 15,
-        "high": 50,
-        "currency": "CAD",
-        "label": "per extension",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 5,
       "safety": false,
       "condo_note": null,
@@ -908,13 +884,7 @@
         120
       ],
       "who": "DIY",
-      "cost": {
-        "low": 25,
-        "high": 180,
-        "currency": "CAD",
-        "label": "for fill soil",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 5,
       "safety": false,
       "condo_note": null,
@@ -1057,13 +1027,7 @@
         60
       ],
       "who": "DIY",
-      "cost": {
-        "low": 25,
-        "high": 100,
-        "currency": "CAD",
-        "label": "for blade, oil and filter",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 1,
       "safety": false,
       "condo_note": null,
@@ -1471,13 +1435,7 @@
         120
       ],
       "who": "DIY or Pro",
-      "cost": {
-        "low": 120,
-        "high": 350,
-        "currency": "CAD",
-        "label": "if hired",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 5,
       "safety": false,
       "condo_note": null,
@@ -1539,13 +1497,7 @@
         30
       ],
       "who": "DIY",
-      "cost": {
-        "low": 12,
-        "high": 25,
-        "currency": "CAD",
-        "label": "for lubricant (a pro tune-up costs more)",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": false,
       "condo_note": null,
@@ -1672,13 +1624,7 @@
         60
       ],
       "who": "DIY",
-      "cost": {
-        "low": 25,
-        "high": 75,
-        "currency": "CAD",
-        "label": "for crack filler",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 2,
       "safety": false,
       "condo_note": null,
@@ -1902,13 +1848,7 @@
         20
       ],
       "who": "DIY",
-      "cost": {
-        "low": 15,
-        "high": 40,
-        "currency": "CAD",
-        "label": "for a hygrometer",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": false,
       "condo_note": null,
@@ -1956,13 +1896,7 @@
         90
       ],
       "who": "DIY",
-      "cost": {
-        "low": 12,
-        "high": 50,
-        "currency": "CAD",
-        "label": "for caulk and a gun",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": false,
       "condo_note": null,
@@ -2057,13 +1991,7 @@
         15
       ],
       "who": "Pro",
-      "cost": {
-        "low": 150,
-        "high": 450,
-        "currency": "CAD",
-        "label": "inspection",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 3,
       "safety": false,
       "condo_note": null,
@@ -2158,13 +2086,7 @@
         360
       ],
       "who": "DIY or Pro",
-      "cost": {
-        "low": 75,
-        "high": 300,
-        "currency": "CAD",
-        "label": "for stain and supplies (more if hired)",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": false,
       "condo_note": null,
@@ -2201,13 +2123,7 @@
         180
       ],
       "who": "DIY",
-      "cost": {
-        "low": 40,
-        "high": 120,
-        "currency": "CAD",
-        "label": "for paint and supplies",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 3,
       "safety": false,
       "condo_note": null,
@@ -2244,13 +2160,7 @@
         120
       ],
       "who": "DIY",
-      "cost": {
-        "low": 25,
-        "high": 75,
-        "currency": "CAD",
-        "label": "for deck cleaner",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 2,
       "safety": false,
       "condo_note": null,
@@ -2398,13 +2308,7 @@
         60
       ],
       "who": "DIY",
-      "cost": {
-        "low": 25,
-        "high": 75,
-        "currency": "CAD",
-        "label": "for crack filler",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 3,
       "safety": false,
       "condo_note": null,
@@ -2441,13 +2345,7 @@
         90
       ],
       "who": "DIY",
-      "cost": {
-        "low": 15,
-        "high": 60,
-        "currency": "CAD",
-        "label": "for foam insulation",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 3,
       "safety": false,
       "condo_note": null,
@@ -2484,13 +2382,7 @@
         60
       ],
       "who": "DIY",
-      "cost": {
-        "low": 15,
-        "high": 50,
-        "currency": "CAD",
-        "label": "for steel wool, caulk and door sweeps",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 3,
       "safety": true,
       "condo_note": null,
@@ -2576,13 +2468,7 @@
         10
       ],
       "who": "Pro",
-      "cost": {
-        "low": 120,
-        "high": 280,
-        "currency": "CAD",
-        "label": "per visit",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 5,
       "safety": true,
       "condo_note": null,
@@ -2708,13 +2594,7 @@
         45
       ],
       "who": "DIY",
-      "cost": {
-        "low": 12,
-        "high": 70,
-        "currency": "CAD",
-        "label": "for weatherstripping and sweeps",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": false,
       "condo_note": null,
@@ -2788,13 +2668,7 @@
         30
       ],
       "who": "DIY",
-      "cost": {
-        "low": 25,
-        "high": 75,
-        "currency": "CAD",
-        "label": "for de-icer and supplies",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 2,
       "safety": false,
       "condo_note": null,
@@ -2820,7 +2694,7 @@
       "how": [
         "Clean cushions and let them dry completely, then store them indoors or in a ventilated deck box.",
         "Clean furniture and stack it under cover, or use breathable covers; don't wrap tightly in plastic.",
-        "When a high wind, hurricane or wildfire warning is issued, bring in or tie down anything loose."
+        "When a high wind or wildfire warning is issued, bring in or tie down anything loose."
       ],
       "how_short": [
         "Dry cushions fully and store them indoors.",
@@ -2831,13 +2705,7 @@
         60
       ],
       "who": "DIY",
-      "cost": {
-        "low": 40,
-        "high": 180,
-        "currency": "CAD",
-        "label": "for covers or a deck box, if needed",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 1,
       "safety": false,
       "condo_note": null,
@@ -3005,13 +2873,7 @@
         15
       ],
       "who": "DIY",
-      "cost": {
-        "low": 25,
-        "high": 75,
-        "currency": "CAD",
-        "label": "for an optional top cover",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 3,
       "safety": false,
       "condo_note": null,
@@ -3106,13 +2968,7 @@
         15
       ],
       "who": "DIY",
-      "cost": {
-        "low": 40,
-        "high": 80,
-        "currency": "CAD",
-        "label": "for a test kit",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 5,
       "safety": true,
       "condo_note": null,
@@ -3197,13 +3053,7 @@
         60
       ],
       "who": "DIY or Pro",
-      "cost": {
-        "low": 40,
-        "high": 100,
-        "currency": "CAD",
-        "label": "for the part (more if hired)",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 3,
       "safety": false,
       "condo_note": null,
@@ -3350,13 +3200,7 @@
         10
       ],
       "who": "DIY",
-      "cost": {
-        "low": 30,
-        "high": 75,
-        "currency": "CAD",
-        "label": "per extinguisher, if needed",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 3,
       "safety": true,
       "condo_note": null,
@@ -3410,13 +3254,7 @@
         30
       ],
       "who": "DIY",
-      "cost": {
-        "low": 6,
-        "high": 25,
-        "currency": "CAD",
-        "label": "for batteries",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 5,
       "safety": true,
       "condo_note": null,
@@ -3512,13 +3350,7 @@
         20
       ],
       "who": "DIY",
-      "cost": {
-        "low": 20,
-        "high": 50,
-        "currency": "CAD",
-        "label": "per braided hose",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": false,
       "condo_note": null,
@@ -3682,13 +3514,7 @@
         30
       ],
       "who": "DIY",
-      "cost": {
-        "low": 35,
-        "high": 75,
-        "currency": "CAD",
-        "label": "for a water filter, if your fridge has one",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 2,
       "safety": false,
       "condo_note": null,
@@ -3726,13 +3552,7 @@
         45
       ],
       "who": "DIY or Pro",
-      "cost": {
-        "low": 120,
-        "high": 225,
-        "currency": "CAD",
-        "label": "if hired",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": true,
       "condo_note": null,
@@ -4058,13 +3878,7 @@
         60
       ],
       "who": "DIY",
-      "cost": {
-        "low": 12,
-        "high": 30,
-        "currency": "CAD",
-        "label": "for caulk and a tool",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 3,
       "safety": false,
       "condo_note": null,
@@ -4169,13 +3983,7 @@
         45
       ],
       "who": "DIY",
-      "cost": {
-        "low": 50,
-        "high": 120,
-        "currency": "CAD",
-        "label": "for a roof rake",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 5,
       "safety": true,
       "condo_note": null,
@@ -4432,13 +4240,7 @@
         20
       ],
       "who": "DIY",
-      "cost": {
-        "low": 25,
-        "high": 350,
-        "currency": "CAD",
-        "label": "from a filter upgrade to a portable air cleaner",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": true,
       "condo_note": null,
@@ -4459,7 +4261,7 @@
     },
     {
       "id": "wind-warning-actions",
-      "title": "When a wind or hurricane warning is issued",
+      "title": "When a high wind warning is issued",
       "category": "climate_risks",
       "category_label": "Climate risks",
       "why": "Loose items become projectiles, and the hours before a storm are your last chance to protect windows and doors. Afterwards, downed lines and damaged trees are the biggest hazards.",

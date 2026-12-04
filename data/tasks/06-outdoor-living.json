@@ -842,7 +842,23 @@
       ],
       "priority": 1,
       "safety": false,
-      "sources": []
+      "sources": [],
+      "variants": [
+        {
+          "when": "no_hurricane",
+          "how": [
+            {
+              "text": "Clean cushions and let them dry completely, then store them indoors or in a ventilated deck box."
+            },
+            {
+              "text": "Clean furniture and stack it under cover, or use breathable covers; don't wrap tightly in plastic."
+            },
+            {
+              "text": "When a high wind or wildfire warning is issued, bring in or tie down anything loose."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "grill-safety-check",

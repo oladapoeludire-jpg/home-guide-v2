@@ -1,8 +1,8 @@
 {
   "meta": {
     "plan_version": "1.4.0",
-    "engine_version": "0.7.4",
-    "data_version": "e50bc25bb4d3",
+    "engine_version": "0.7.5",
+    "data_version": "18f8f2478760",
     "lookup_version": "step10",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
@@ -176,13 +176,7 @@
         5
       ],
       "who": "DIY",
-      "cost": {
-        "low": 5,
-        "high": 40,
-        "currency": "USD",
-        "label": "per filter",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 5,
       "safety": false,
       "condo_note": null,
@@ -234,13 +228,7 @@
         15
       ],
       "who": "DIY",
-      "cost": {
-        "low": 30,
-        "high": 60,
-        "currency": "USD",
-        "label": "for a metal ash can",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 5,
       "safety": true,
       "condo_note": null,
@@ -298,13 +286,7 @@
         30
       ],
       "who": "DIY",
-      "cost": {
-        "low": 20,
-        "high": 60,
-        "currency": "USD",
-        "label": "per alarm",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 5,
       "safety": true,
       "condo_note": null,
@@ -469,13 +451,7 @@
         30
       ],
       "who": "DIY",
-      "cost": {
-        "low": 0,
-        "high": 100,
-        "currency": "USD",
-        "label": "for a lab test (often free from your utility)",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": true,
       "condo_note": null,
@@ -953,13 +929,7 @@
         20
       ],
       "who": "DIY",
-      "cost": {
-        "low": 10,
-        "high": 40,
-        "currency": "USD",
-        "label": "per extension",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 5,
       "safety": false,
       "condo_note": null,
@@ -1062,6 +1032,61 @@
       "how_often": "Yearly, before the cooling season (starts June 6)"
     },
     {
+      "id": "well-water-test",
+      "title": "Test your well water",
+      "category": "water_plumbing",
+      "category_label": "Water & plumbing",
+      "why": "You can't see or taste most contaminants. Private well owners are responsible for their own water safety, and regular testing catches problems early.",
+      "how": [
+        "Get sample bottles from an accredited lab or your local health unit.",
+        "Ask for at least bacteria (total coliform and E. coli) and nitrate, plus anything local health officials recommend for your area.",
+        "Follow the sampling instructions exactly and get the bottles to the lab within the time they give.",
+        "Keep results in your tracker so you can spot changes."
+      ],
+      "how_short": [
+        "Get sample bottles from an accredited lab or health unit.",
+        "Test for bacteria and nitrate, and keep the results."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 5,
+      "safety": true,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "Health Canada",
+          "title": "Well water and your health: Test your well water",
+          "url": "https://www.canada.ca/en/health-canada/services/environment/drinking-water/well/test.html"
+        },
+        {
+          "publisher": "Government of Ontario (Ministry of Agriculture, Food and Agribusiness)",
+          "title": "Disinfecting private water wells",
+          "url": "https://www.ontario.ca/page/disinfecting-private-water-wells"
+        },
+        {
+          "publisher": "U.S. Environmental Protection Agency (EPA)",
+          "title": "Protect Your Home's Water",
+          "url": "https://www.epa.gov/privatewells/protect-your-homes-water"
+        }
+      ],
+      "task_url": null,
+      "frequency": "twice_yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-05-29",
+        "2027-08-28"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "May and August",
+      "how_often": "Twice a year (late May and late August)"
+    },
+    {
       "id": "gfci-test",
       "title": "Test GFCI outlets and breakers",
       "category": "electrical_safety",
@@ -1138,13 +1163,7 @@
         30
       ],
       "who": "DIY",
-      "cost": {
-        "low": 10,
-        "high": 20,
-        "currency": "USD",
-        "label": "for lubricant (a pro tune-up costs more)",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": false,
       "condo_note": null,
@@ -1191,12 +1210,12 @@
       "repeat_rule": "Climate event",
       "plan_dates": [
         "2027-05-29",
-        "2027-08-14"
+        "2027-08-28"
       ],
       "catch_up_date": null,
       "season_windows": [],
       "due_month_label": "May and August",
-      "how_often": "Twice a year (late May and mid-August)"
+      "how_often": "Twice a year (late May and late August)"
     },
     {
       "id": "firewood-prepare",
@@ -1403,13 +1422,7 @@
         60
       ],
       "who": "DIY",
-      "cost": {
-        "low": 20,
-        "high": 60,
-        "currency": "USD",
-        "label": "for crack filler",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 2,
       "safety": false,
       "condo_note": null,
@@ -1446,13 +1459,7 @@
         120
       ],
       "who": "DIY",
-      "cost": {
-        "low": 20,
-        "high": 150,
-        "currency": "USD",
-        "label": "for fill soil",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 5,
       "safety": false,
       "condo_note": null,
@@ -1490,13 +1497,7 @@
         120
       ],
       "who": "DIY or Pro",
-      "cost": {
-        "low": 100,
-        "high": 300,
-        "currency": "USD",
-        "label": "if hired",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 5,
       "safety": false,
       "condo_note": null,
@@ -1556,13 +1557,7 @@
         20
       ],
       "who": "DIY",
-      "cost": {
-        "low": 10,
-        "high": 30,
-        "currency": "USD",
-        "label": "for a hygrometer",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": false,
       "condo_note": null,
@@ -1770,13 +1765,7 @@
         120
       ],
       "who": "DIY",
-      "cost": {
-        "low": 20,
-        "high": 60,
-        "currency": "USD",
-        "label": "for deck cleaner",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 2,
       "safety": false,
       "condo_note": null,
@@ -1813,13 +1802,7 @@
         15
       ],
       "who": "Pro",
-      "cost": {
-        "low": 150,
-        "high": 400,
-        "currency": "USD",
-        "label": "inspection",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 2,
       "safety": false,
       "condo_note": null,
@@ -1877,13 +1860,7 @@
         15
       ],
       "who": "Pro",
-      "cost": {
-        "low": 300,
-        "high": 600,
-        "currency": "USD",
-        "label": "inspection and pumping",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 5,
       "safety": false,
       "condo_note": null,
@@ -2002,67 +1979,6 @@
       "how_often": "Yearly, after the last frost (late May)"
     },
     {
-      "id": "well-water-test",
-      "title": "Test your well water",
-      "category": "water_plumbing",
-      "category_label": "Water & plumbing",
-      "why": "You can't see or taste most contaminants. Private well owners are responsible for their own water safety, and regular testing catches problems early.",
-      "how": [
-        "Get sample bottles from an accredited lab or your local health unit.",
-        "Ask for at least bacteria (total coliform and E. coli) and nitrate, plus anything local health officials recommend for your area.",
-        "Follow the sampling instructions exactly and get the bottles to the lab within the time they give.",
-        "Keep results in your tracker so you can spot changes."
-      ],
-      "how_short": [
-        "Get sample bottles from an accredited lab or health unit.",
-        "Test for bacteria and nitrate, and keep the results."
-      ],
-      "minutes": [
-        20,
-        30
-      ],
-      "who": "DIY",
-      "cost": {
-        "low": 50,
-        "high": 200,
-        "currency": "USD",
-        "label": "lab fees, depending on tests",
-        "estimate": true
-      },
-      "priority": 5,
-      "safety": true,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Health Canada",
-          "title": "Well water and your health: Test your well water",
-          "url": "https://www.canada.ca/en/health-canada/services/environment/drinking-water/well/test.html"
-        },
-        {
-          "publisher": "Government of Ontario (Ministry of Agriculture, Food and Agribusiness)",
-          "title": "Disinfecting private water wells",
-          "url": "https://www.ontario.ca/page/disinfecting-private-water-wells"
-        },
-        {
-          "publisher": "U.S. Environmental Protection Agency (EPA)",
-          "title": "Protect Your Home's Water",
-          "url": "https://www.epa.gov/privatewells/protect-your-homes-water"
-        }
-      ],
-      "task_url": null,
-      "frequency": "twice_yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-06-26",
-        "2027-07-31"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "June and July",
-      "how_often": "Twice a year (late June and late July)"
-    },
-    {
       "id": "chimney-exterior-check",
       "title": "Check the chimney cap, crown and flashing",
       "category": "roof_gutters",
@@ -2083,13 +1999,7 @@
         15
       ],
       "who": "DIY",
-      "cost": {
-        "low": 100,
-        "high": 400,
-        "currency": "USD",
-        "label": "for a new cap, if needed",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": true,
       "condo_note": null,
@@ -2172,6 +2082,60 @@
       "how_often": "Yearly, after snowmelt (late May)"
     },
     {
+      "id": "fire-escape-drill",
+      "title": "Practise your home fire escape plan",
+      "category": "electrical_safety",
+      "category_label": "Electrical & safety",
+      "why": "In a fire you may have very little time to get out. Practising means everyone knows two ways out of each room and where to meet.",
+      "how": [
+        "Walk through the home with everyone and find two ways out of every room.",
+        "Agree on a meeting place outside, and make sure windows and doors on escape routes open easily.",
+        "Practise the drill, including at night if you can, and teach children how to escape on their own."
+      ],
+      "how_short": [
+        "Find two ways out of every room and pick a meeting place.",
+        "Practise the drill with everyone in the home."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 4,
+      "safety": true,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "Government of Ontario (Office of the Fire Marshal)",
+          "title": "Fire safety at home",
+          "url": "https://www.ontario.ca/page/fire-safety-home"
+        },
+        {
+          "publisher": "FEMA / Ready.gov",
+          "title": "Practice Your Home Fire Escape Plan",
+          "url": "https://www.ready.gov/home-fire-escape-plan"
+        },
+        {
+          "publisher": "U.S. Fire Administration (FEMA)",
+          "title": "Home Fire Escape Plans",
+          "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/"
+        }
+      ],
+      "task_url": null,
+      "frequency": "twice_yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-07-03",
+        "2027-10-02"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "July and October",
+      "how_often": "Twice a year (early July and early October)"
+    },
+    {
       "id": "exterior-caulking",
       "title": "Re-caulk gaps around windows, doors and wall openings",
       "category": "exterior",
@@ -2191,13 +2155,7 @@
         90
       ],
       "who": "DIY",
-      "cost": {
-        "low": 10,
-        "high": 40,
-        "currency": "USD",
-        "label": "for caulk and a gun",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": false,
       "condo_note": null,
@@ -2292,13 +2250,7 @@
         10
       ],
       "who": "Pro",
-      "cost": {
-        "low": 150,
-        "high": 350,
-        "currency": "USD",
-        "label": "inspection and sweep",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 5,
       "safety": true,
       "condo_note": null,
@@ -2347,60 +2299,6 @@
       "how_often": "Yearly, before the heating season (starts August 26)"
     },
     {
-      "id": "fire-escape-drill",
-      "title": "Practise your home fire escape plan",
-      "category": "electrical_safety",
-      "category_label": "Electrical & safety",
-      "why": "In a fire you may have very little time to get out. Practising means everyone knows two ways out of each room and where to meet.",
-      "how": [
-        "Walk through the home with everyone and find two ways out of every room.",
-        "Agree on a meeting place outside, and make sure windows and doors on escape routes open easily.",
-        "Practise the drill, including at night if you can, and teach children how to escape on their own."
-      ],
-      "how_short": [
-        "Find two ways out of every room and pick a meeting place.",
-        "Practise the drill with everyone in the home."
-      ],
-      "minutes": [
-        20,
-        30
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 4,
-      "safety": true,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Government of Ontario (Office of the Fire Marshal)",
-          "title": "Fire safety at home",
-          "url": "https://www.ontario.ca/page/fire-safety-home"
-        },
-        {
-          "publisher": "FEMA / Ready.gov",
-          "title": "Practice Your Home Fire Escape Plan",
-          "url": "https://www.ready.gov/home-fire-escape-plan"
-        },
-        {
-          "publisher": "U.S. Fire Administration (FEMA)",
-          "title": "Home Fire Escape Plans",
-          "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/"
-        }
-      ],
-      "task_url": null,
-      "frequency": "twice_yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-07-10",
-        "2027-10-02"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "July and October",
-      "how_often": "Twice a year (early July and early October)"
-    },
-    {
       "id": "deck-seal-stain",
       "title": "Seal or re-stain the wood deck",
       "category": "outdoor_living",
@@ -2420,13 +2318,7 @@
         360
       ],
       "who": "DIY or Pro",
-      "cost": {
-        "low": 60,
-        "high": 250,
-        "currency": "USD",
-        "label": "for stain and supplies (more if hired)",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": false,
       "condo_note": null,
@@ -2463,13 +2355,7 @@
         180
       ],
       "who": "DIY",
-      "cost": {
-        "low": 30,
-        "high": 100,
-        "currency": "USD",
-        "label": "for paint and supplies",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 3,
       "safety": false,
       "condo_note": null,
@@ -2553,13 +2439,7 @@
         60
       ],
       "who": "DIY",
-      "cost": {
-        "low": 20,
-        "high": 60,
-        "currency": "USD",
-        "label": "for crack filler",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 3,
       "safety": false,
       "condo_note": null,
@@ -2596,13 +2476,7 @@
         90
       ],
       "who": "DIY",
-      "cost": {
-        "low": 10,
-        "high": 50,
-        "currency": "USD",
-        "label": "for foam insulation",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 3,
       "safety": false,
       "condo_note": null,
@@ -2639,13 +2513,7 @@
         60
       ],
       "who": "DIY",
-      "cost": {
-        "low": 10,
-        "high": 40,
-        "currency": "USD",
-        "label": "for steel wool, caulk and door sweeps",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 3,
       "safety": true,
       "condo_note": null,
@@ -2693,13 +2561,7 @@
         10
       ],
       "who": "Pro",
-      "cost": {
-        "low": 100,
-        "high": 250,
-        "currency": "USD",
-        "label": "per visit",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 5,
       "safety": true,
       "condo_note": null,
@@ -2821,13 +2683,7 @@
         45
       ],
       "who": "DIY",
-      "cost": {
-        "low": 10,
-        "high": 60,
-        "currency": "USD",
-        "label": "for weatherstripping and sweeps",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": false,
       "condo_note": null,
@@ -2977,13 +2833,7 @@
         60
       ],
       "who": "DIY or Pro",
-      "cost": {
-        "low": 150,
-        "high": 350,
-        "currency": "USD",
-        "label": "for a standby generator service",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": true,
       "condo_note": null,
@@ -3173,13 +3023,7 @@
         30
       ],
       "who": "DIY",
-      "cost": {
-        "low": 20,
-        "high": 60,
-        "currency": "USD",
-        "label": "for de-icer and supplies",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 2,
       "safety": false,
       "condo_note": null,
@@ -3205,7 +3049,7 @@
       "how": [
         "Clean cushions and let them dry completely, then store them indoors or in a ventilated deck box.",
         "Clean furniture and stack it under cover, or use breathable covers; don't wrap tightly in plastic.",
-        "When a high wind, hurricane or wildfire warning is issued, bring in or tie down anything loose."
+        "When a high wind or wildfire warning is issued, bring in or tie down anything loose."
       ],
       "how_short": [
         "Dry cushions fully and store them indoors.",
@@ -3216,13 +3060,7 @@
         60
       ],
       "who": "DIY",
-      "cost": {
-        "low": 30,
-        "high": 150,
-        "currency": "USD",
-        "label": "for covers or a deck box, if needed",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 2,
       "safety": false,
       "condo_note": null,
@@ -3260,13 +3098,7 @@
         15
       ],
       "who": "DIY",
-      "cost": {
-        "low": 15,
-        "high": 50,
-        "currency": "USD",
-        "label": "for a test kit",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 5,
       "safety": true,
       "condo_note": null,
@@ -3561,13 +3393,7 @@
         20
       ],
       "who": "DIY",
-      "cost": {
-        "low": 15,
-        "high": 40,
-        "currency": "USD",
-        "label": "per braided hose",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": false,
       "condo_note": null,
@@ -3603,13 +3429,7 @@
         60
       ],
       "who": "DIY",
-      "cost": {
-        "low": 10,
-        "high": 25,
-        "currency": "USD",
-        "label": "for caulk and a tool",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 3,
       "safety": false,
       "condo_note": null,
@@ -3647,13 +3467,7 @@
         30
       ],
       "who": "DIY",
-      "cost": {
-        "low": 5,
-        "high": 20,
-        "currency": "USD",
-        "label": "for batteries",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 5,
       "safety": true,
       "condo_note": null,
@@ -3712,13 +3526,7 @@
         45
       ],
       "who": "DIY or Pro",
-      "cost": {
-        "low": 100,
-        "high": 200,
-        "currency": "USD",
-        "label": "if hired",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": true,
       "condo_note": null,
@@ -3776,13 +3584,7 @@
         60
       ],
       "who": "DIY or Pro",
-      "cost": {
-        "low": 30,
-        "high": 80,
-        "currency": "USD",
-        "label": "for the part (more if hired)",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 3,
       "safety": false,
       "condo_note": null,
@@ -3873,13 +3675,7 @@
         10
       ],
       "who": "DIY",
-      "cost": {
-        "low": 25,
-        "high": 60,
-        "currency": "USD",
-        "label": "per extinguisher, if needed",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": true,
       "condo_note": null,
@@ -4055,13 +3851,7 @@
         30
       ],
       "who": "DIY",
-      "cost": {
-        "low": 30,
-        "high": 60,
-        "currency": "USD",
-        "label": "for a water filter, if your fridge has one",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 2,
       "safety": false,
       "condo_note": null,
@@ -4166,13 +3956,7 @@
         45
       ],
       "who": "DIY",
-      "cost": {
-        "low": 40,
-        "high": 100,
-        "currency": "USD",
-        "label": "for a roof rake",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 5,
       "safety": true,
       "condo_note": null,
@@ -4351,13 +4135,7 @@
         60
       ],
       "who": "DIY or Pro",
-      "cost": {
-        "low": 50,
-        "high": 200,
-        "currency": "USD",
-        "label": "per lab test",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 5,
       "safety": true,
       "condo_note": null,
@@ -4484,13 +4262,7 @@
         20
       ],
       "who": "DIY",
-      "cost": {
-        "low": 20,
-        "high": 300,
-        "currency": "USD",
-        "label": "from a filter upgrade to a portable air cleaner",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": true,
       "condo_note": null,
@@ -4511,7 +4283,7 @@
     },
     {
       "id": "wind-warning-actions",
-      "title": "When a wind or hurricane warning is issued",
+      "title": "When a high wind warning is issued",
       "category": "climate_risks",
       "category_label": "Climate risks",
       "why": "Loose items become projectiles, and the hours before a storm are your last chance to protect windows and doors. Afterwards, downed lines and damaged trees are the biggest hazards.",

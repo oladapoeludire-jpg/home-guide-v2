@@ -39,14 +39,16 @@ export interface Excluded { id: string; reason: string }
 
 // ------------------------------------------------------------------ §3.8 climate-fit wording
 /** No frost here: the frost group is "never". No heating season: the lookup has no heating season start. */
-export function climateKinds(climate: Climate): Set<'no_frost' | 'no_heating_season' | 'no_snow'> {
-  const out = new Set<'no_frost' | 'no_heating_season' | 'no_snow'>();
+export function climateKinds(climate: Climate): Set<'no_frost' | 'no_heating_season' | 'no_snow' | 'no_hurricane'> {
+  const out = new Set<'no_frost' | 'no_heating_season' | 'no_snow' | 'no_hurricane'>();
   if (climate.frostGroup === 'never') out.add('no_frost');
   // It freezes but has no snow or ice dam risk and only a short frost season (Houston, Phoenix): see withVariant
   // (engine-spec §3.8). "No heavy snow" alone isn't "no snow" (Atlanta, Dallas and Seattle get some), so the frost group
   // must be "some years" or the frost season under 60 days. An unknown flag counts as yes (§3.3).
   else if (climate.flags.heavy_snow === false && climate.flags.ice_dam_risk === false
     && (climate.frostGroup === 'some_years' || (frostSeasonDays(climate) ?? Infinity) < 60)) out.add('no_snow');
+  // No hurricane risk (flag no; unknown counts as yes): "high wind" wording (Dapo's review of 495c0c3, C3).
+  if (climate.flags.hurricane_prone === false) out.add('no_hurricane');
   const hs = climate.dates.heating_season_start;
   if (!hs || hs === 'none') out.add('no_heating_season');
   return out;
@@ -361,6 +363,7 @@ export function dateTasks(sel: Selected[], ctx: Ctx): { dated: Dated[]; notes: s
   level(dated, ctx, notes);
   placeFlexible(dated, flexOnce, flexYearly, ctx);
   spread(dated, ctx, notes);
+  spaceTwiceYearly(dated, ctx, notes);
   catchUps(dated, ctx, notes);
   for (const d of dated) {
     d.howOften = howOften(d, ctx);
@@ -432,6 +435,57 @@ function spread(dated: Dated[], ctx: Ctx, notes: string[]): void {
       }
       if (!moved) break;
     }
+  }
+}
+
+// ------------------------------------------------------------------ §5.3 twice-yearly jobs at least 3 months apart
+/** Dapo's review of 495c0c3 (C21). Not where the frost-free summer is under 60 days (V0L, X0B): see §4.1. */
+export const MIN_TWICE_YEARLY_GAP = 90;
+
+function spaceTwiceYearly(dated: Dated[], ctx: Ctx, notes: string[]): void {
+  const season = frostSeasonDays(ctx.climate);
+  if (season !== null && 365 - season < 60) return;
+  for (const d of dated) {
+    if (d.kind !== 'anchored' || d.sel.task.frequency !== 'twice_yearly' || d.dates.length !== 2) continue;
+    if (daysApartInYear(d.dates[0], d.dates[1]) >= MIN_TWICE_YEARLY_GAP) continue;
+    // The short gap runs forward from one date (`from`) to the other (`to`, perhaps next year): widen it by moving `from`
+    // earlier or `to` later, a week at a time, inside each date's season window and on the right side of its anchor.
+    const [a, b] = d.dates[0] <= d.dates[1] ? [0, 1] : [1, 0];
+    const within = (Date.parse(d.dates[b]) - Date.parse(d.dates[a])) / 86400000 <= 182;
+    const from = within ? a : b, to = within ? b : a;
+    // Greedy, a week at a time, alternating the two ends; undone if the gap can't reach 3 months. A date that would move
+    // before today moves to the same week next year instead (its window and anchor move with it).
+    const saved = { dates: [...d.dates], wins: [...d.wins], anchorDates: [...d.anchorDates] };
+    const gap = () => daysApartInYear(d.dates[0], d.dates[1]);
+    let moved = true;
+    while (gap() < MIN_TWICE_YEARLY_GAP && moved) {
+      moved = false;
+      for (const [i, shift] of [[from, -7], [to, 7]] as const) {
+        const other = d.dates[i === from ? to : from];
+        let x = addDays(d.dates[i], shift);
+        if (daysApartInYear(x, other) <= daysApartInYear(d.dates[i], other)) continue;
+        if (x < ctx.asOf && d.wins[i] && d.anchorDates[i]) {
+          const y = addDays(x, 364);
+          const win = { start: addDays(d.wins[i].start, 364), end: addDays(d.wins[i].end, 364) }, anchor = addDays(d.anchorDates[i], 364);
+          const off = d.offsets[i] ?? 0;
+          if (y > addDays(ctx.asOf, 364) || y < win.start || y > win.end || (off < 0 && y > anchor) || (off > 0 && y < anchor)) continue;
+          d.wins[i] = win; d.anchorDates[i] = anchor; x = y;
+        } else if (!canMoveTo(d, i, x, ctx.asOf)) continue;
+        d.dates[i] = x;
+        moved = true;
+        if (gap() >= MIN_TWICE_YEARLY_GAP) break;
+      }
+    }
+    if (gap() >= MIN_TWICE_YEARLY_GAP) { notes.push(`spaced: ${d.sel.task.id} ${saved.dates.join(', ')} -> ${d.dates.join(', ')}`); continue; }
+    Object.assign(d, { dates: saved.dates, wins: saved.wins, anchorDates: saved.anchorDates });
+    if (d.sel.task.safety) { notes.push(`spaced: ${d.sel.task.id} (safety) kept at ${d.dates.join(', ')}: its season has no room for 3 months`); continue; }
+    // No room for two visits 3 months apart in this climate (Vancouver's leaf fall and snowmelt are 9 weeks apart): once a
+    // year, on the next of its two dates.
+    const keep = d.dates[0] <= d.dates[1] ? 0 : 1;
+    for (const k of ['dates', 'offsets', 'anchorDates', 'wins', 'anchorNames'] as const) (d[k] as unknown[]) = [(d[k] as unknown[])[keep]];
+    d.sel = { ...d.sel, task: { ...d.sel.task, frequency: 'yearly' } };
+    d.repeat = repeatRule(d.sel.task, d.kind, d.yearlyFromSeasonal);
+    notes.push(`spaced: ${d.sel.task.id} once a year here (${d.dates[0]}): its two dates can't be 3 months apart`);
   }
 }
 
@@ -590,12 +644,20 @@ function monthLabel(d: Dated): string {
   return months.length > 1 ? months.join(' and ') : months[0] ?? '';
 }
 
+/**
+ * A task's cost shows only when a source backs the figure itself: one of its sources lists `cost` in a claim's fields
+ * (Dapo's review of 495c0c3, C1). No task has one yet, so task costs come back one by one as each is sourced.
+ */
+export function costSourced(t: Task): boolean {
+  return (t.sources as any[]).some((x) => (x.supports ?? []).some((p: any) => (p.fields ?? []).some((f: string) => /^cost\b/.test(f))));
+}
+
 function base(s: Selected, data: Data, currency: 'CAD' | 'USD') {
   const t = s.task;
   return {
     id: t.id, title: t.title, category: t.category, category_label: data.vocab.categories[t.category], why: t.why,
     how: s.how, how_short: t.how_short, minutes: t.minutes, who: t.who as PlanTask['who'],
-    cost: t.cost ? { low: t.cost[currency][0], high: t.cost[currency][1], currency, label: t.cost.label, estimate: t.cost.estimate } : null,
+    cost: t.cost && costSourced(t) ? { low: t.cost[currency][0], high: t.cost[currency][1], currency, label: t.cost.label, estimate: t.cost.estimate } : null,
     priority: s.priority, safety: t.safety, condo_note: null,
     sources: (t.sources as any[]).map((x) => ({ publisher: x.publisher, title: x.title, url: x.url })),
     task_url: null,

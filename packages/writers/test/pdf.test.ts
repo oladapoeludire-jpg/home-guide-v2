@@ -259,3 +259,21 @@ test('the QR block never sits alone on a page: it stays with the month\'s last j
     for (const p of qrPages) assert.match(p.t, /Do by|No dated jobs/, `${home} page ${p.i + 1}: the QR block is alone`);
   }
 });
+
+test('condo month notes talk about the unit, the balcony (if any) and the board (Dapo, review of 495c0c3, C22)', async () => {
+  const { monthNote } = await import('../src/pdf/model.ts');
+  const condo = plan('toronto-condo');
+  assert.equal(condo.home.answers.has_balcony, true);
+  const noBalcony = structuredClone(condo); noBalcony.home.answers.has_balcony = false;
+  for (const m of [3, 5, 7, 10, 11]) {
+    assert.equal(monthNote(notes, condo, m), notes.months_condo![String(m)]);
+    assert.equal(monthNote(notes, noBalcony, m), notes.months_condo_no_balcony![String(m)]);
+    assert.ok(!/balcon/i.test(monthNote(notes, noBalcony, m)));
+    assert.ok(!/\b(gutters?|yard|outside of your home|outside jobs|outdoor season)\b/i.test(monthNote(notes, condo, m)));
+  }
+  assert.equal(monthNote(notes, condo, 1), notes.months['1'], 'other months unchanged');
+  assert.equal(monthNote(notes, plan('calgary-house'), 3), notes.months['3'], 'houses unchanged');
+  // The no-frost November line has a condo version too.
+  const warm = structuredClone(condo); warm.climate.frost_group = 'never'; warm.climate.dates.heating_season_start = 'none';
+  assert.equal(monthNote(notes, warm, 11), notes.months_condo!['11_no_frost']);
+});

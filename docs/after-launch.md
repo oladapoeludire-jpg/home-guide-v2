@@ -7,20 +7,20 @@ Group A (safety or factual errors) and group B (fit errors with a clear rule) we
 - Each item has the same id in `packages/sweep/src/after-launch.ts`. The sweep tests leave these out, and fail when an item stops turning up, so take it off both lists when it's fixed.
 - Counts are test homes out of 90.
 
-## Needs sources (on Dapo's list, but fixing it would mean new figures)
+## Fixed after Dapo's review of 495c0c3
 
-The rule is "every cost has a source" and "every row has a typical life". Fixing either needs a source, and the brief says not to invent one, so these stay here.
+These were taken off the list (engine 0.7.5):
 
-| Id | What | Homes | Why not fixed | Possible fix |
-|---|---|---|---|---|
-| C1 | **Task costs have no source.** 71 tasks show a cost, all marked "(estimate)". None has a source for the cost itself. 43 of them have no source of any kind (`sources: []`, only `legacy_sources`). | 90 | Needs a source for each figure. | Source the 71 figures. Or, the safe stopgap: stop showing task costs that have no source (one switch in the engine). That removes the Cost line from most cards. |
-| C2 | **Four My home rows have no typical life:** in-floor heating, wood stove, heat pump water heater, and "Roof: type not sure". The rows show with a blank life. | 34 | Dapo's rule for the baseboard was "sourced, else leave out". No source has been found yet for these. | Find a source for each, or drop the row. |
+- **C1, task costs.** A task's cost shows only when one of its sources backs the figure itself (a claim with `cost` in its fields). No task has one yet, so no task card or tracker row shows a cost. The What's coming and My home replacement costs stay, because they're sourced. Task costs come back one by one as each figure is sourced, alongside the sourcing work for the 103 tasks.
+- **C2, rows with no typical life.** In-floor heating, wood stove, heat pump water heater and "Roof: type not sure" are left out of My home and What's coming until each is sourced, as with the baseboard.
+- **C3, hurricane wording.** Where the hurricane flag is off, the after-storm job is "When a high wind warning is issued" and the outdoor furniture step says "When a high wind or wildfire warning is issued...". The steps are unchanged, and homes with hurricane risk (or an unknown flag) keep the old wording.
+- **C21, twice-yearly spacing.** Twice-a-year jobs are at least 3 months (90 days) apart. Where the season leaves no room, the job is done once a year: for example window wells in Vancouver, where leaf fall and snowmelt are nine weeks apart. Short northern summers (V0L, X0B) are the exception.
+- **C22, condo month notes.** Condos get their own March, May, July, October and November notes, and a no-frost November note. They talk about the unit, the balcony and reporting to the board, and a condo without a balcony gets a version that doesn't mention one.
 
 ## Climate wording
 
 | Id | What | Homes | Why not fixed |
 |---|---|---|---|
-| C3 | **Hurricane wording where there is no hurricane risk.** The after-storm job and PDF heading "When a wind or hurricane warning is issued" (a safety job) shows in every home. So does the outdoor furniture step "When a high wind, hurricane or wildfire warning is issued". The Toronto condo sample still shows it. | 60 | Safety wording, and there's no variant for "no hurricane risk" yet. Possible fix: a title without "or hurricane" where the flag is off. |
 | C4 | **"Embers" in three explanations where wildfire is not a risk:** chimney-exterior-check, gutter-clean and fall-leaf-cleanup. | 27 | Explanation text, not a step. Drop the sentence where there's no wildfire risk? |
 | C5 | **"Ice dams" in three explanations in Houston,** which freezes but has no ice dam risk: attic-inspect, attic-insulation-level, and gutter-clean where it keeps its own words. | 14 | The no-snow wording for attic-inspect would also drop "frosty roof sheathing", and attic-insulation-level has no other wording. |
 | C6 | **"Snow removal" in the condo bylaws step in Miami** ("Find out who maintains the roof, siding, windows, landscaping and snow removal"). | 15 | Know your home steps have no climate wording yet. |
@@ -45,14 +45,7 @@ None of these adds a job for a missing part. Each is one line inside a job the h
 | C17 | "...and in the basement" in the humid-season check for homes without a basement. | 72 |
 | C18 | "Shovel snow away from the foundation and window wells" for homes without window wells. | 30 |
 | C19 | "Wet or frosty? Run fans longer and lower the humidifier" for homes without a humidifier. | 45 |
-| C22 | **A condo's month notes talk about the outside of a house:** March "Walk around the outside of your home", May "Start the outside jobs", July "keep up with the yard", October "Keep gutters, drains and vents clear", November "Close out the outdoor season" (and the no-frost "outside jobs"). Shown on the PDF month pages and in the emails. A condo version of each note would be new wording. | 27 |
 | C23 | "Write the model numbers and your furnace filter size..." in Know your home for homes without a furnace. | 54 |
-
-## Dates
-
-| Id | What | Homes |
-|---|---|---|
-| C21 | **Twice-yearly jobs less than three months apart.** Examples: the well water test in Fairbanks and rural Ontario (42 to 63 days, late June and August), the garage door tune-up, and fire escape drills in January and March. Some come from the two frost anchors being close; others come from levelling moving one date. No rule sets a minimum gap. Is 3 months right? Two northern postal areas with a frost-free summer under 60 days (V0L, X0B) also get close dates, since moving them to March and December would put the jobs in deep winter. | 37 |
 
 ## How the checks decide (my own calls, for Dapo to review)
 
@@ -61,7 +54,7 @@ None of these adds a job for a missing part. Each is one line inside a job the h
 - **Two choices.** A line that names a missing part next to one the home has ("the basement or crawl space") doesn't count.
 - **Yes/no defaults.** A yes/no question left blank takes its default, which counts as the answer, since there's no "not sure" for those.
 - **Condo extras.** The extra condo words are roof, yard, grading, landscaping, siding, soffits and fascia. "Outside walls" is left out, because a unit has outside walls ("cabinet doors under sinks on outside walls").
-- **Costs.** The cost check reads "the task has a source". No task has a cost-specific source, so C1 really covers all 71 task costs.
+- **Task costs.** A task cost shown without a source for the figure fails (the C1 rule).
 - **Replacement costs.** A cost on a My home row must come from an entry in `data/costs/whats-coming-sources.json` with a page, a quote and a status of confirmed, confirmed with conflict, or partial. A shown range that differs from the quote needs a note. No shown cost fails.
 - **Know your home.** Safety items need a source, and the §3.3a flags are checked there too. All pass.
 - **Off-season check for yearly jobs.** A job whose How often names an event ("after the last frost") fails when its date is more than 92 days from that event. That's a stand-in for the §4.8 season windows, not the windows themselves.

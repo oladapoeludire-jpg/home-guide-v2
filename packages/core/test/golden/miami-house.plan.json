@@ -1,8 +1,8 @@
 {
   "meta": {
     "plan_version": "1.4.0",
-    "engine_version": "0.7.4",
-    "data_version": "e50bc25bb4d3",
+    "engine_version": "0.7.5",
+    "data_version": "18f8f2478760",
     "lookup_version": "step10",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
@@ -237,13 +237,7 @@
         20
       ],
       "who": "DIY",
-      "cost": {
-        "low": 10,
-        "high": 40,
-        "currency": "USD",
-        "label": "per extension",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 5,
       "safety": false,
       "condo_note": null,
@@ -279,13 +273,7 @@
         30
       ],
       "who": "DIY",
-      "cost": {
-        "low": 20,
-        "high": 60,
-        "currency": "USD",
-        "label": "per alarm",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 5,
       "safety": true,
       "condo_note": null,
@@ -460,13 +448,7 @@
         30
       ],
       "who": "DIY or Pro",
-      "cost": {
-        "low": 10,
-        "high": 50,
-        "currency": "USD",
-        "label": "for a test kit (more for an inspector)",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": true,
       "condo_note": null,
@@ -552,13 +534,7 @@
         30
       ],
       "who": "DIY",
-      "cost": {
-        "low": 0,
-        "high": 100,
-        "currency": "USD",
-        "label": "for a lab test (often free from your utility)",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": true,
       "condo_note": null,
@@ -611,13 +587,7 @@
         15
       ],
       "who": "Pro",
-      "cost": {
-        "low": 150,
-        "high": 400,
-        "currency": "USD",
-        "label": "for an inspection",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": true,
       "condo_note": null,
@@ -814,13 +784,7 @@
         120
       ],
       "who": "DIY",
-      "cost": {
-        "low": 20,
-        "high": 150,
-        "currency": "USD",
-        "label": "for fill soil",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 5,
       "safety": false,
       "condo_note": null,
@@ -858,13 +822,7 @@
         120
       ],
       "who": "DIY or Pro",
-      "cost": {
-        "low": 100,
-        "high": 300,
-        "currency": "USD",
-        "label": "if hired",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 5,
       "safety": false,
       "condo_note": null,
@@ -1062,12 +1020,12 @@
       "repeat_rule": "Climate event",
       "plan_dates": [
         "2027-03-27",
-        "2028-01-01"
+        "2027-12-25"
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "January and March",
-      "how_often": "Twice a year (early January and late March)"
+      "due_month_label": "March and December",
+      "how_often": "Twice a year (late March and late December)"
     },
     {
       "id": "sprinkler-startup",
@@ -1190,13 +1148,7 @@
         10
       ],
       "who": "Pro",
-      "cost": {
-        "low": 0,
-        "high": 200,
-        "currency": "USD",
-        "label": "often free with a treatment plan",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": false,
       "condo_note": null,
@@ -1334,13 +1286,7 @@
         90
       ],
       "who": "DIY",
-      "cost": {
-        "low": 10,
-        "high": 40,
-        "currency": "USD",
-        "label": "for caulk and a gun",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": false,
       "condo_note": null,
@@ -1509,13 +1455,7 @@
         15
       ],
       "who": "Pro",
-      "cost": {
-        "low": 150,
-        "high": 400,
-        "currency": "USD",
-        "label": "inspection",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 3,
       "safety": false,
       "condo_note": null,
@@ -1573,13 +1513,7 @@
         240
       ],
       "who": "DIY",
-      "cost": {
-        "low": 30,
-        "high": 120,
-        "currency": "USD",
-        "label": "for joint sand",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 3,
       "safety": false,
       "condo_note": null,
@@ -1616,13 +1550,7 @@
         180
       ],
       "who": "DIY",
-      "cost": {
-        "low": 30,
-        "high": 100,
-        "currency": "USD",
-        "label": "for paint and supplies",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 3,
       "safety": false,
       "condo_note": null,
@@ -1697,13 +1625,7 @@
         360
       ],
       "who": "DIY or Pro",
-      "cost": {
-        "low": 150,
-        "high": 400,
-        "currency": "USD",
-        "label": "if hired",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 2,
       "safety": false,
       "condo_note": null,
@@ -2035,13 +1957,7 @@
         5
       ],
       "who": "DIY",
-      "cost": {
-        "low": 5,
-        "high": 40,
-        "currency": "USD",
-        "label": "per filter",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 5,
       "safety": false,
       "condo_note": null,
@@ -2095,13 +2011,7 @@
         20
       ],
       "who": "DIY",
-      "cost": {
-        "low": 10,
-        "high": 30,
-        "currency": "USD",
-        "label": "for a hygrometer",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": false,
       "condo_note": null,
@@ -2149,13 +2059,7 @@
         30
       ],
       "who": "DIY",
-      "cost": {
-        "low": 30,
-        "high": 100,
-        "currency": "USD",
-        "label": "per month for chemicals",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": true,
       "condo_note": null,
@@ -2208,13 +2112,7 @@
         15
       ],
       "who": "Pro",
-      "cost": {
-        "low": 125,
-        "high": 400,
-        "currency": "USD",
-        "label": "camera inspection",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 3,
       "safety": false,
       "condo_note": null,
@@ -2251,13 +2149,7 @@
         60
       ],
       "who": "DIY or Pro",
-      "cost": {
-        "low": 30,
-        "high": 80,
-        "currency": "USD",
-        "label": "for the part (more if hired)",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 3,
       "safety": false,
       "condo_note": null,
@@ -2294,13 +2186,7 @@
         20
       ],
       "who": "DIY",
-      "cost": {
-        "low": 15,
-        "high": 40,
-        "currency": "USD",
-        "label": "per braided hose",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": false,
       "condo_note": null,
@@ -2459,13 +2345,7 @@
         30
       ],
       "who": "DIY",
-      "cost": {
-        "low": 5,
-        "high": 20,
-        "currency": "USD",
-        "label": "for batteries",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 5,
       "safety": true,
       "condo_note": null,
@@ -2562,13 +2442,7 @@
         45
       ],
       "who": "DIY or Pro",
-      "cost": {
-        "low": 100,
-        "high": 200,
-        "currency": "USD",
-        "label": "if hired",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": true,
       "condo_note": null,
@@ -2626,13 +2500,7 @@
         10
       ],
       "who": "DIY",
-      "cost": {
-        "low": 25,
-        "high": 60,
-        "currency": "USD",
-        "label": "per extinguisher, if needed",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 3,
       "safety": true,
       "condo_note": null,
@@ -2739,13 +2607,7 @@
         30
       ],
       "who": "DIY",
-      "cost": {
-        "low": 30,
-        "high": 60,
-        "currency": "USD",
-        "label": "for a water filter, if your fridge has one",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 2,
       "safety": false,
       "condo_note": null,
@@ -2856,13 +2718,7 @@
         10
       ],
       "who": "Pro",
-      "cost": {
-        "low": 100,
-        "high": 250,
-        "currency": "USD",
-        "label": "per visit",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 5,
       "safety": false,
       "condo_note": null,
@@ -2898,13 +2754,7 @@
         45
       ],
       "who": "DIY",
-      "cost": {
-        "low": 10,
-        "high": 60,
-        "currency": "USD",
-        "label": "for weatherstripping and sweeps",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": false,
       "condo_note": null,
@@ -3066,13 +2916,7 @@
         15
       ],
       "who": "DIY",
-      "cost": {
-        "low": 15,
-        "high": 50,
-        "currency": "USD",
-        "label": "for a test kit",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 5,
       "safety": true,
       "condo_note": null,
@@ -3231,13 +3075,7 @@
         60
       ],
       "who": "DIY",
-      "cost": {
-        "low": 20,
-        "high": 60,
-        "currency": "USD",
-        "label": "for crack filler",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 3,
       "safety": false,
       "condo_note": null,
@@ -3274,13 +3112,7 @@
         60
       ],
       "who": "DIY",
-      "cost": {
-        "low": 10,
-        "high": 40,
-        "currency": "USD",
-        "label": "for steel wool, caulk and door sweeps",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 3,
       "safety": true,
       "condo_note": null,
@@ -3365,13 +3197,7 @@
         60
       ],
       "who": "DIY",
-      "cost": {
-        "low": 30,
-        "high": 150,
-        "currency": "USD",
-        "label": "for covers or a deck box, if needed",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 2,
       "safety": false,
       "condo_note": null,
@@ -3481,29 +3307,22 @@
         60
       ],
       "who": "DIY",
-      "cost": {
-        "low": 20,
-        "high": 80,
-        "currency": "USD",
-        "label": "for blade, oil and filter",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 1,
       "safety": false,
       "condo_note": null,
       "sources": [],
       "task_url": null,
-      "frequency": "twice_yearly",
+      "frequency": "yearly",
       "every_years": null,
       "repeat_rule": "Climate event",
       "plan_dates": [
-        "2027-12-11",
-        "2028-02-12"
+        "2027-12-11"
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "February and December",
-      "how_often": "Twice a year (mid-February and mid-December)"
+      "due_month_label": "December",
+      "how_often": "Yearly (mid-December)"
     },
     {
       "id": "tree-check",
@@ -3525,13 +3344,7 @@
         30
       ],
       "who": "DIY",
-      "cost": {
-        "low": 200,
-        "high": 1500,
-        "currency": "USD",
-        "label": "for arborist pruning, varies widely",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": true,
       "condo_note": null,
@@ -3630,13 +3443,7 @@
         60
       ],
       "who": "DIY",
-      "cost": {
-        "low": 10,
-        "high": 25,
-        "currency": "USD",
-        "label": "for caulk and a tool",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": false,
       "condo_note": null,
@@ -3901,13 +3708,7 @@
         20
       ],
       "who": "DIY",
-      "cost": {
-        "low": 20,
-        "high": 300,
-        "currency": "USD",
-        "label": "from a filter upgrade to a portable air cleaner",
-        "estimate": true
-      },
+      "cost": null,
       "priority": 4,
       "safety": true,
       "condo_note": null,

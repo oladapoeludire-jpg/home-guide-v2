@@ -22,5 +22,23 @@
     "4": "See where rain goes around your home, and fix any low spots before the wet season.",
     "9": "A good month to catch up on indoor jobs and plan for the cooler months.",
     "11": "Milder weather is here. A good time for outside jobs and repairs."
+  },
+  "months_condo": {
+    "about": "Used instead of the lines above for a condo with a balcony (Dapo's review of 495c0c3): the unit, the balcony and reporting to the board. Keys ending _no_frost replace the no-frost line.",
+    "3": "Spring is close. Look over your unit and balcony, and note anything to report to the board.",
+    "5": "Warmer weather is here. Get your balcony ready and report any outside damage to the board.",
+    "7": "Peak summer. Keep your cooling system breathing, and report any storm damage to the board.",
+    "10": "Keep your vents clear and tidy the balcony as the weather turns.",
+    "11": "Bring in balcony items for the winter and check your heating.",
+    "11_no_frost": "Milder weather is here. A good time for jobs around your unit and balcony."
+  },
+  "months_condo_no_balcony": {
+    "about": "The same for a condo without a balcony.",
+    "3": "Spring is close. Look over your unit and note anything to report to the board.",
+    "5": "Warmer weather is here. Report any outside damage you notice to the board.",
+    "7": "Peak summer. Keep your cooling system breathing, and report any storm damage to the board.",
+    "10": "Keep your vents clear as the weather turns.",
+    "11": "Check your heating before the cold months.",
+    "11_no_frost": "Milder weather is here. A good time for jobs around your unit."
   }
 }

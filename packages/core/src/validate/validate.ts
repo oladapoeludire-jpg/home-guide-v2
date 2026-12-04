@@ -104,7 +104,7 @@ export function checkTasks(data: Data, sourceSchema: Schema): { errors: string[]
       if (!Array.isArray(t.variants)) errors.push(`${w}: variants must be a list`);
       else t.variants.forEach((v: any, i) => {
         const vw = `${w} variants[${i}]`;
-        if (!['no_frost', 'no_heating_season', 'condo', 'lacks'].includes(v?.when)) errors.push(`${vw}: when must be no_frost, no_heating_season, condo or lacks`);
+        if (!['no_frost', 'no_heating_season', 'no_hurricane', 'condo', 'lacks'].includes(v?.when)) errors.push(`${vw}: when must be no_frost, no_heating_season, no_hurricane, condo or lacks`);
         for (const k of Object.keys(v ?? {})) if (!['when', 'title', 'why', 'how', 'how_short', 'lacks', 'cost'].includes(k)) errors.push(`${vw}: unexpected field "${k}"`);
         if ('cost' in (v ?? {}) && v.cost !== null) errors.push(`${vw}: cost can only be null (no cost shown)`);
         if ((v?.when === 'lacks') !== (v?.lacks !== undefined)) errors.push(`${vw}: lacks goes with when "lacks", and only there`);
@@ -358,6 +358,13 @@ export function checkNotes(notes: any): string[] {
     if (k === 'about') continue;
     if (!/^([1-9]|1[0-2])$/.test(k)) errs.push(`notes: months_no_frost has an unknown month "${k}"`);
     lines.push([`no-frost month ${k}`, v]);
+  }
+  // Condo month lines (Dapo's review of 495c0c3): optional; "N_no_frost" replaces the no-frost line.
+  for (const set of ['months_condo', 'months_condo_no_balcony']) for (const [k, v] of Object.entries(notes?.[set] ?? {})) {
+    if (k === 'about') continue;
+    if (!/^([1-9]|1[0-2])(_no_frost)?$/.test(k)) errs.push(`notes: ${set} has an unknown month "${k}"`);
+    if (set === 'months_condo_no_balcony' && /balcon/i.test(String(v))) errs.push(`notes: ${set} ${k} mentions a balcony`);
+    lines.push([`${set} ${k}`, v]);
   }
   for (const [k, v] of lines) {
     if (typeof v !== 'string' || !v.trim()) errs.push(`notes: ${k} is missing`);

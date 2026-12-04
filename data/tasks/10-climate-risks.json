@@ -895,6 +895,12 @@
           "last_checked": "2026-11-28",
           "link_status": "ok"
         }
+      ],
+      "variants": [
+        {
+          "when": "no_hurricane",
+          "title": "When a high wind warning is issued"
+        }
       ]
     },
     {

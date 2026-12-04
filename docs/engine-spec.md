@@ -129,9 +129,10 @@ A task can carry `variants`: other wording for a kind of climate. Each variant h
 - **`no_heating_season`:** the climate lookup has no heating season. Tasks tied to a heating season (thermostat check, heat pump, furnace, boiler and gas fireplace service, furnace humidifier, window AC) get a version that says "once a year, before the cooler months" or "before and after the hot months". None is skipped: each still applies where the system exists, and its sources describe a yearly job.
 - **`no_snow`** (sweep, Dapo's review of c7cdd66, engine 0.7.3; narrowed in 0.7.4): the home freezes but has no snow and no ice dam risk (both flags no; an unknown flag counts as yes), and freezes only briefly: the frost group is "some years", or first frost to last frost is under 60 days. That's Houston, Phoenix and New Orleans, about 2,300 of the 36,330 lookup keys. "No heavy snow" alone isn't enough, because Atlanta, Dallas and Seattle get some snow. A `no_frost` variant is used there too, but never on a safety job, and only when the lines it leaves out say nothing about freezing, frozen pipes or frost, so a home that freezes keeps its freeze advice (the hot tub's "In freezing weather...", the heat pump's defrost cycle). A job dated from snowmelt says "Yearly (early February)" there, not "after snowmelt" (§4.7). The PDF's and emails' April note uses its no-frost line ("See where rain goes...") there.
 - **`condo`** (review of c7cdd66): wording for a condo, which may drop steps and short lines. A job left with no step is dropped. A variant may set `cost: null` when the task's figure covers steps it leaves out: a condo's winter supplies shows no "for de-icer and supplies" cost (sweep).
+- **`no_hurricane`** (Dapo's review of 495c0c3, C3, engine 0.7.5): the hurricane flag is no (an unknown flag counts as yes). The after-storm job is "When a high wind warning is issued", and the outdoor furniture step says "When a high wind or wildfire warning is issued, bring in or tie down anything loose." Steps otherwise unchanged. The PDF's after-storm heading follows the same rule.
 - **`lacks`** (sweep, engine 0.7.3): with a condition in `lacks`, the variant is used unless that condition is yes (the same test as a step's `if`). Its short lines drop what the steps drop. Winter supplies uses it: without forced air, the short lines leave out "Stock spare furnace filters...".
 - A variant is used only when its `when` holds; otherwise the task's own text is used. The first variant that holds wins.
-- `data/notes.json` `months_no_frost` holds month introductions for a home with no frost and no heating season (April, September and November so far); the writers use them in place of the usual line for those months.
+- `data/notes.json` `months_no_frost` holds month introductions for a home with no frost and no heating season (April, September and November so far); the writers use them in place of the usual line for those months. `months_condo` and `months_condo_no_balcony` (Dapo's review of 495c0c3, C22) hold a condo's March, May, July, October and November lines about the unit, the balcony and the board, and `11_no_frost` replaces the no-frost November line.
 
 Still worded for cold climates, and listed for Dapo: `radon-test` ("Fall and winter are the best times", from its sources about a closed-up house) and `hvac-filter-check` ("freeze the indoor coil", which happens to AC coils anywhere).
 
@@ -224,6 +225,13 @@ Each is placed in the month with the fewest tasks in the next 12. Next month com
   - They can leave the first Saturdays above 4. Miami has 6 on March 6: two catch-ups and four one-time safety checks.
 - **Result in Calgary:** busiest Saturday 4 tasks. The 9 tasks on Aug 21 are now spread over Aug 7, 14 and 21.
 
+### 5.3 Twice-yearly jobs at least 3 months apart (Dapo's review of 495c0c3, C21, engine 0.7.5)
+
+- After §5.1 and §5.2, a twice-yearly job whose two dates are under 90 days apart (counted round the year) is spaced out. The two ends of the short gap move apart a week at a time, alternating, each staying inside its season window and on the right side of its anchor. A date that would fall before today moves to the same week next year.
+- **No room:** if the season can't hold two dates 90 days apart, a non-safety job becomes yearly on the next of its two dates (Vancouver's window wells: leaf fall Dec 1 and snowmelt Feb 2). A safety job keeps both dates (none in the 90 test homes or the golden plans).
+- **Exception:** where the frost-free summer is under 60 days (V0L, X0B), nothing is spaced (§4.1).
+- Spacing can take a Saturday above the §5.2 cap.
+
 ## 6. Catch-ups (old, PRODUCT.md)
 
 - **Which tasks:** a yearly or twice-yearly task whose usual date passed within 90 days (priority 5) or 45 days (priority 4), and that isn't due again for more than 60 days.
@@ -259,7 +267,7 @@ Rules from the worksheet spec, Tab 3 (decided 2026-11-30 and 2026-12-01).
 | Sump pump | the home has one |
 
 - A heat pump or mini-split that both heats and cools is one row: Heating.
-- A roof whose material is "not sure" shows as "Roof: type not sure", with no life figure and the status text "Find out your roof type to see its expected life." (decided 2026-12-02).
+- ~~A roof whose material is "not sure" shows as "Roof: type not sure"...~~ Since Dapo's review of 495c0c3 (C2, engine 0.7.5), **a row with no sourced typical life is left out** until it's sourced, as with the baseboard. Today that's in-floor heating, wood stove, heat pump water heater and "Roof: type not sure".
 
 **Label:** for example "Heating: gas furnace" or "Roof: asphalt shingle". The system's name comes from `data/systems.json`, without a trailing "roof" or "water heater".
 
@@ -276,6 +284,8 @@ Rules from the worksheet spec, Tab 3 (decided 2026-11-30 and 2026-12-01).
 - From the low end to the high end: Watch.
 - Below the low end: OK. An estimated age never sets Watch by itself; estimated rows say "Estimated age. Check the label to be sure."
 - Open-ended figures never reach Plan to replace. No figure on record means no status, and the text "No typical life on record. Ask a pro at your next service."
+
+**Task costs** (Dapo's review of 495c0c3, C1, engine 0.7.5): a task's cost shows only when one of its sources backs the figure, meaning a claim lists `cost` in its fields (`costSourced` in tasks.ts). No task has one yet, so `cost` is null on every task and after-storm job. They come back one by one as each figure is sourced.
 
 **What's coming cost:**
 - Comes from `data/costs/whats-coming-sources.json`, through each system's new `cost_system` key.

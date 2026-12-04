@@ -48,9 +48,12 @@ test('past the high end is Plan to replace; open-ended figures never are', () =>
   assert.equal(sys(q, 'water_heater')!.status, 'OK');   // "20+ years": Watch only from 20
 });
 
-test('no figure on record: status text instead of a status', () => {
-  const wood = sys(buildPlan({ postal_code: 'T2E 1A1', heating_type: 'wood_stove' }, data(), '2027-03-01'), 'heating')!;
-  assert.deepEqual([wood.label, wood.status, wood.status_text, wood.plan_year], ['Heating: wood stove', null, 'No typical life on record. Ask a pro at your next service.', null]);
+test('no typical life on record: the row is left out until it is sourced (Dapo, review of 495c0c3, C2)', () => {
+  for (const a of [{ heating_type: 'wood_stove' }, { heating_type: 'radiant_floor' }, { water_heater_type: 'heat_pump' }]) {
+    const p = buildPlan({ postal_code: 'T2E 1A1', ...a }, data(), '2027-03-01');
+    assert.ok(p.systems.every((s) => s.life_text), JSON.stringify(a));
+  }
+  assert.equal(sys(buildPlan({ postal_code: 'T2E 1A1', heating_type: 'wood_stove' }, data(), '2027-03-01'), 'heating'), undefined);
   // Electric baseboards: DOE's electric heating figure, 20+ years, open-ended (Dapo, review of 3be2592).
   const bb = sys(H['toronto-condo'], 'heating')!;
   assert.deepEqual([bb.label, bb.life_text, bb.status, bb.status_text], ['Heating: electric baseboard', '20+ years', 'OK', null]);
@@ -97,10 +100,9 @@ test('climate box: flags with labels, unknown flags, frost group', () => {
   assert.deepEqual(H['calgary-house'].climate.unknown_flags.map((f) => f.name), ['drought', 'wildfire_risk']);
 });
 
-test('roof type "not sure": a row with the find-your-roof-type note', () => {
+test('roof type "not sure": no roof row (no typical life to show; Dapo, review of 495c0c3, C2)', () => {
   const p = buildPlan({ postal_code: 'T2E 1A1', home_type: 'detached', roof_material: 'not_sure' }, data(), '2027-03-01');
-  const r = sys(p, 'roof')!;
-  assert.deepEqual([r.label, r.status, r.status_text], ['Roof: type not sure', null, 'Find out your roof type to see its expected life.']);
+  assert.equal(sys(p, 'roof'), undefined);
 });
 
 test('checklist: First 90 days for under a year, Catch-up otherwise; items follow their conditions', () => {

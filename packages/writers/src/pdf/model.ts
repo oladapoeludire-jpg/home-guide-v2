@@ -2,7 +2,11 @@
 // its two small inputs (notes, links). No clock, network or randomness, so the same plan always gives the same model.
 import { assertPlanVersion, type Plan, type PlanTask } from '@homeguide/plan';
 
-export interface Notes { welcome: string; months: Record<string, string>; /** places with no frost and no heating season (Dapo 2026-12-03) */ months_no_frost?: Record<string, string> }
+export interface Notes {
+  welcome: string; months: Record<string, string>; /** places with no frost and no heating season (Dapo 2026-12-03) */ months_no_frost?: Record<string, string>;
+  /** condo lines, with and without a balcony (Dapo's review of 495c0c3); "11_no_frost" replaces the no-frost line */
+  months_condo?: Record<string, string>; months_condo_no_balcony?: Record<string, string>;
+}
 
 /** The month's opening line: the no-frost version where the home has no frost and no heating season (or, where it doesn't snow, for a line about snow), else the usual one. */
 export function monthNote(notes: Notes, plan: Plan, month: number): string {
@@ -14,7 +18,14 @@ export function monthNote(notes: Notes, plan: Plan, month: number): string {
   const risks = new Set([...plan.climate.flags, ...plan.climate.unknown_flags].map((f) => f.name));
   const snowless = plan.climate.frost_group === 'never' || (!risks.has('heavy_snow') && !risks.has('ice_dam_risk'));
   const swap = warm || (snowless && /\b(snow\w*|meltwater)\b/i.test(usual));
-  return (swap ? notes.months_no_frost?.[String(month)] : undefined) ?? usual;
+  const noFrost = swap ? notes.months_no_frost?.[String(month)] : undefined;
+  // A condo: a line about the unit, the balcony (if it has one) and the board instead of the outside of a house.
+  if (plan.home.home_type === 'condo') {
+    const set = plan.home.answers.has_balcony === true ? notes.months_condo : notes.months_condo_no_balcony;
+    const condo = set?.[noFrost ? `${month}_no_frost` : String(month)];
+    if (condo) return condo;
+  }
+  return noFrost ?? usual;
 }
 export interface Links { site: string; token: string }
 
@@ -348,7 +359,9 @@ function afterStorm(plan: Plan): Page {
   const order = ['freeze_warning', 'after_freeze', 'flood', 'heavy_rain', 'heavy_snow', 'hailstorm', 'high_wind', 'power_outage', 'wildfire_smoke'];
   const blocks: Block[] = [{ t: 'text', text: "These jobs have no date. Do them when the weather calls for it.", style: 'lead' }];
   for (const ev of [...groups.keys()].sort((a, b) => order.indexOf(a) - order.indexOf(b))) {
-    blocks.push({ t: 'heading', text: EVENT[ev] ?? ev });
+    // No hurricane risk (flag off, not unknown): "high wind", as the engine's job title (Dapo's review of 495c0c3, C3).
+    const hurricane = [...plan.climate.flags, ...plan.climate.unknown_flags].some((f) => f.name === 'hurricane_prone');
+    blocks.push({ t: 'heading', text: ev === 'high_wind' && !hurricane ? 'When a high wind warning is issued' : EVENT[ev] ?? ev });
     for (const t of groups.get(ev)!) {
       const m = taskMeta(t);
       blocks.push({ t: 'task', title: t.title, badge: null, why: t.why, steps: t.how_short, doBy: null, time: m.time, who: m.who, cost: m.cost, watch: t.task_url, marks: t.safety ? ['safety'] : [] });
