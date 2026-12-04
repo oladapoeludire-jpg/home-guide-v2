@@ -66,6 +66,21 @@ test('data catches a row with no typical life, a safety job with no source and a
   if (g) assert.ok(found(f, /gutter-clean \| safety flag on a job §3.3a took it off/));
 });
 
+test('data catches a replacement cost with no checked source and a Know your home safety item with no source', async () => {
+  const o = await outputs('calgary-detached-a');
+  const s = o.plan.systems.find((x) => x.cost && x.cost.low !== null)!;
+  s.cost = { ...s.cost!, low: 1, high: 2 };
+  s.system_id = 'x-no-such-system';
+  const it = o.plan.checklist!.items.find((x) => x.safety)!;
+  it.sources = [];
+  const g = o.plan.checklist!.items.find((x) => x.id === 'find-water-shutoff');
+  if (g) g.safety = true;
+  const f = run('data', o);
+  assert.ok(found(f, /has a cost with no entry in the costs file/), 'cost');
+  assert.ok(found(f, new RegExp(`checklist ${it.id} \\| safety item with no source`)), 'checklist source');
+  if (g) assert.ok(found(f, /checklist find-water-shutoff \| safety flag on an item §3.3a took it off/), 'checklist flag');
+});
+
 test('layout catches Start here running over, a page holding only a QR block and an empty month page', async () => {
   const o = await outputs('calgary-detached-a');
   assert.deepEqual(run('layout', o), []);

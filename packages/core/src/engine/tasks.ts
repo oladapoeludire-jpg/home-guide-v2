@@ -42,9 +42,11 @@ export interface Excluded { id: string; reason: string }
 export function climateKinds(climate: Climate): Set<'no_frost' | 'no_heating_season' | 'no_snow'> {
   const out = new Set<'no_frost' | 'no_heating_season' | 'no_snow'>();
   if (climate.frostGroup === 'never') out.add('no_frost');
-  // It freezes but has no snow or ice dam risk (Houston, Phoenix): see withVariant (engine-spec §3.8). An unknown flag
-  // counts as yes (§3.3), so the snow wording stays where snow can't be ruled out.
-  else if (climate.flags.heavy_snow === false && climate.flags.ice_dam_risk === false) out.add('no_snow');
+  // It freezes but has no snow or ice dam risk and only a short frost season (Houston, Phoenix): see withVariant
+  // (engine-spec §3.8). "No heavy snow" alone isn't "no snow" (Atlanta, Dallas and Seattle get some), so the frost group
+  // must be "some years" or the frost season under 60 days. An unknown flag counts as yes (§3.3).
+  else if (climate.flags.heavy_snow === false && climate.flags.ice_dam_risk === false
+    && (climate.frostGroup === 'some_years' || (frostSeasonDays(climate) ?? Infinity) < 60)) out.add('no_snow');
   const hs = climate.dates.heating_season_start;
   if (!hs || hs === 'none') out.add('no_heating_season');
   return out;
@@ -53,12 +55,13 @@ export function climateKinds(climate: Climate): Set<'no_frost' | 'no_heating_sea
 /**
  * A no-frost variant used where it freezes but doesn't snow (sweep, Dapo's review of c7cdd66: no snow wording where the
  * climate doesn't have it): only when the lines it leaves out say nothing about freezing or frost, so a home that
- * freezes keeps its freeze advice (the hot tub's "In freezing weather...", the heat pump's defrost cycle).
+ * freezes keeps its freeze advice (the hot tub's "In freezing weather...", the heat pump's defrost cycle). Safety jobs keep
+ * their own wording.
  */
 function snowOnly(t: Task, v: NonNullable<Task['variants']>[number]): boolean {
   const own = [t.title, t.why, ...t.how.map((h) => h.text), ...t.how_short];
   const kept = new Set([v.title ?? t.title, v.why ?? t.why, ...(v.how ?? t.how).map((h) => h.text), ...(v.how_short ?? t.how_short)]);
-  return own.filter((x) => !kept.has(x)).every((x) => !/freez|frost/i.test(x));
+  return own.filter((x) => !kept.has(x)).every((x) => !/freez|froz|frost/i.test(x));
 }
 
 /** The task with the first matching variant's wording (engine-spec §3.8; condo variants since the review of c7cdd66). */
@@ -66,7 +69,7 @@ export function withVariant(t: Task, climate: Climate, a: Answers = {}): Task {
   const kinds: Set<string> = climateKinds(climate);
   if (a.home_type === 'condo') kinds.add('condo');
   const v = t.variants?.find((x) => (x.when === 'lacks' ? !!x.lacks && conditionTri(x.lacks, a) !== true
-    : kinds.has(x.when) || (x.when === 'no_frost' && kinds.has('no_snow') && snowOnly(t, x))));
+    : kinds.has(x.when) || (x.when === 'no_frost' && kinds.has('no_snow') && !t.safety && snowOnly(t, x))));
   if (!v) return t;
   return { ...t, title: v.title ?? t.title, why: v.why ?? t.why, how: v.how ?? t.how, how_short: v.how_short ?? t.how_short, cost: v.cost === null ? null : t.cost };
 }
@@ -128,6 +131,14 @@ function anchorDay(anchor: string, ctx: Ctx): { md: string; note: string } | nul
     if (cs && cs !== 'none') return { md: cs, note: 'humid season falls back to the cooling season' };
   }
   return null;
+}
+
+/** Days from the first frost forward to the last frost (the frost season), or null without both dates. */
+function frostSeasonDays(climate: Climate): number | null {
+  const ff = climate.dates.first_frost, lf = climate.dates.last_frost;
+  if (!ff || !lf || ff === 'none' || lf === 'none') return null;
+  const doy = (x: string) => (Date.UTC(2001, Number(x.slice(0, 2)) - 1, Number(x.slice(3, 5))) - Date.UTC(2001, 0, 1)) / 86400000;
+  return (doy(lf) - doy(ff) + 365) % 365;
 }
 
 /** Days between two dates' month-days, the short way round the year (Dec 25 and Jan 30 are 36 days apart). */
@@ -331,10 +342,12 @@ export function dateTasks(sel: Selected[], ctx: Ctx): { dated: Dated[]; notes: s
       }
       };
       place(false);
-      const ff = ctx.climate.dates.first_frost, lf = ctx.climate.dates.last_frost;
-      const shortFrost = !!ff && !!lf && ff !== 'none' && lf !== 'none' && daysApartInYear(`2001-${ff}`, `2001-${lf}`) < 60
+      // Measured from first frost forward to last frost, so a short summer between frosts (northern Canada) doesn't count.
+      const season = frostSeasonDays(ctx.climate);
+      const shortSummer = season !== null && 365 - season < 60;
+      const shortFrost = season !== null && season < 60
         && timing.some((e) => e.anchor && SPRING_ANCHORS.has(e.anchor)) && timing.some((e) => e.anchor && FALL_ANCHORS.has(e.anchor));
-      if (t.frequency === 'twice_yearly' && d.dates.length === 2 && (shortFrost || daysApartInYear(d.dates[0], d.dates[1]) < 31)) {
+      if (t.frequency === 'twice_yearly' && d.dates.length === 2 && (shortFrost || (!shortSummer && daysApartInYear(d.dates[0], d.dates[1]) < 31))) {
         d.dates = []; d.offsets = []; d.anchorNames = []; d.anchorDates = []; d.wins = [];
         place(true);
       }

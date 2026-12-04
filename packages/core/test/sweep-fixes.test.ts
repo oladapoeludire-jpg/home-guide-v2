@@ -38,6 +38,21 @@ test('§3.8 no_snow: Houston and Phoenix get the no-frost wording where it only 
   assert.ok(cal.how.join(' ').includes('snow'));
 });
 
+test('§4.1: a short summer between frosts (V0L: last frost Jul 23, first frost Aug 10) is not a short frost season', () => {
+  const t = plan({ postal_code: 'V0L 1A0', ...house }, '2027-03-01').tasks.find((x) => x.id === 'disposal-clean')!;
+  assert.equal(t.plan_dates.length, 2);
+  assert.ok(!t.plan_dates.some((d) => d.endsWith('-03-01') || d.endsWith('-12-01')), String(t.plan_dates));
+});
+
+test('§3.8 no_snow: not where there is only no heavy snow risk (Atlanta, Dallas, Seattle), and never on a safety job', () => {
+  for (const pc of ['30303', '75201', '98101']) {
+    const ww = plan({ postal_code: pc, ...house }).tasks.find((t) => t.id === 'window-wells-clear')!;
+    assert.ok(ww.how.join(' ').includes('snow'), `${pc}: window wells keep the snow line`);
+  }
+  const vents = plan({ postal_code: '77002', ...house, heating_type: 'gas_furnace' }).tasks.find((t) => t.id === 'heating-vents-clear')!;
+  assert.ok(vents.how.join(' ').includes('keep snow cleared from the vents'), 'Houston: safety job keeps its own words');
+});
+
 test('§3.8 lacks: winter supplies drops the furnace filter line for a home without forced air', () => {
   const ws = (heating: string) => plan({ postal_code: 'T2E 1A1', ...house, heating_type: heating }).tasks.find((t) => t.id === 'winter-supplies')!;
   assert.deepEqual(ws('electric_baseboard').how_short, ['Get concrete-safe de-icer and check your shovels.']);

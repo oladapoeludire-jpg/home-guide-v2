@@ -351,9 +351,24 @@ function dataChecks(o: Outputs, f: Failure[]) {
   const home = o.sheet['My home'] ?? [];
   for (const s of p.systems) if (!home.some((r) => r.includes(s.label) && r.includes(s.life_text ?? '\u0000'))) add('tracker My home', `"${s.label}" row has no typical life (${s.life_text})`);
   const sys = new Map(data().systems.systems.map((x) => [x.id, x]));
+  const country = /^\d/.test(String(o.home.answers.postal_code)) ? 'US' : 'CA';
   for (const s of p.systems) {
-    if (s.cost && !(sys.get(s.system_id)?.sources?.length)) add(`My home row ${s.row}`, `"${s.label}" has a cost with no source`);
     if (s.system_id && !(sys.get(s.system_id)?.sources?.length) && s.life_text) add(`My home row ${s.row}`, `"${s.label}" has a typical life with no source`);
+    // A replacement cost comes from data/costs/whats-coming-sources.json (cost_system), not the lifespan sources: the
+    // entry shown needs a page, a quote and a checked status, and a shown range that differs from the quote needs a note.
+    if (!s.cost) continue;
+    const key = sys.get(s.system_id)?.cost_system;
+    const e = data().costs.entries.find((x) => x.system === key && x.country === country && (x.role === 'primary' || x.role === 'gap_fill'));
+    if (!e) { add(`My home row ${s.row}`, `"${s.label}" has a cost with no entry in the costs file`); continue; }
+    if (!e.url || !e.quote) add(`My home row ${s.row}`, `"${s.label}" cost source ${e.id} has no page or quote`);
+    if (!['confirmed', 'confirmed_with_conflict', 'partial'].includes(String(e.status))) add(`My home row ${s.row}`, `"${s.label}" cost source ${e.id} is "${e.status}", not checked`);
+    if (s.cost.low !== null && (s.cost.low !== e.low || s.cost.high !== e.high) && !e.note) add(`My home row ${s.row}`, `"${s.label}" shows ${s.cost.low} to ${s.cost.high} but ${e.id} quotes ${e.low} to ${e.high}, with no note`);
+  }
+  // Know your home (the checklist) has safety items too (§3.3a: find-gas-valve, panel-labels...).
+  for (const it of p.checklist?.items ?? []) {
+    if (it.safety && !it.sources.length) add(`checklist ${it.id}`, 'safety item with no source');
+    if (NOT_SAFETY.includes(it.id) && it.safety) add(`checklist ${it.id}`, 'safety flag on an item §3.3a took it off');
+    if (SAFETY.includes(it.id) && !it.safety) add(`checklist ${it.id}`, 'no safety flag on an item §3.3a keeps as safety');
   }
   for (const t of [...p.tasks, ...p.after_storm]) {
     if (t.cost && !t.sources.length) add(`plan ${t.id}`, 'cost with no source');
