@@ -1432,13 +1432,17 @@
       },
       "conditions": [
         "sewer=city",
-        "year_built=before_1950,1950_79"
+        "year_built=before_1950,1950_79",
+        "!home_type=condo"
       ],
       "climate_requires": [],
       "climate_boost": [],
       "priority": 3,
       "safety": false,
-      "sources": []
+      "sources": [],
+      "condo_note": {
+        "reason": "The sewer line from the building to the street belongs to the condo corporation, not the unit owner (sweep, Dapo's review of c7cdd66)."
+      }
     },
     {
       "id": "backwater-valve-check",

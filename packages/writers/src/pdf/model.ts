@@ -4,11 +4,17 @@ import { assertPlanVersion, type Plan, type PlanTask } from '@homeguide/plan';
 
 export interface Notes { welcome: string; months: Record<string, string>; /** places with no frost and no heating season (Dapo 2026-12-03) */ months_no_frost?: Record<string, string> }
 
-/** The month's opening line: the no-frost version where the home has no frost and no heating season, else the usual one. */
+/** The month's opening line: the no-frost version where the home has no frost and no heating season (or, where it doesn't snow, for a line about snow), else the usual one. */
 export function monthNote(notes: Notes, plan: Plan, month: number): string {
   const hs = plan.climate.dates.heating_season_start;
   const warm = plan.climate.frost_group === 'never' && (!hs || hs === 'none');
-  return (warm ? notes.months_no_frost?.[String(month)] : undefined) ?? notes.months[String(month)] ?? '';
+  const usual = notes.months[String(month)] ?? '';
+  // Where it doesn't snow (it never freezes, or no snow or ice dam risk is listed, as in Houston), a line that mentions
+  // snow or meltwater takes its no-frost version too (sweep, Dapo's review of c7cdd66).
+  const risks = new Set([...plan.climate.flags, ...plan.climate.unknown_flags].map((f) => f.name));
+  const snowless = plan.climate.frost_group === 'never' || (!risks.has('heavy_snow') && !risks.has('ice_dam_risk'));
+  const swap = warm || (snowless && /\b(snow\w*|meltwater)\b/i.test(usual));
+  return (swap ? notes.months_no_frost?.[String(month)] : undefined) ?? usual;
 }
 export interface Links { site: string; token: string }
 

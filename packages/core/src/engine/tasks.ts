@@ -39,19 +39,34 @@ export interface Excluded { id: string; reason: string }
 
 // ------------------------------------------------------------------ §3.8 climate-fit wording
 /** No frost here: the frost group is "never". No heating season: the lookup has no heating season start. */
-export function climateKinds(climate: Climate): Set<'no_frost' | 'no_heating_season'> {
-  const out = new Set<'no_frost' | 'no_heating_season'>();
+export function climateKinds(climate: Climate): Set<'no_frost' | 'no_heating_season' | 'no_snow'> {
+  const out = new Set<'no_frost' | 'no_heating_season' | 'no_snow'>();
   if (climate.frostGroup === 'never') out.add('no_frost');
+  // It freezes but has no snow or ice dam risk (Houston, Phoenix): see withVariant (engine-spec §3.8). An unknown flag
+  // counts as yes (§3.3), so the snow wording stays where snow can't be ruled out.
+  else if (climate.flags.heavy_snow === false && climate.flags.ice_dam_risk === false) out.add('no_snow');
   const hs = climate.dates.heating_season_start;
   if (!hs || hs === 'none') out.add('no_heating_season');
   return out;
+}
+
+/**
+ * A no-frost variant used where it freezes but doesn't snow (sweep, Dapo's review of c7cdd66: no snow wording where the
+ * climate doesn't have it): only when the lines it leaves out say nothing about freezing or frost, so a home that
+ * freezes keeps its freeze advice (the hot tub's "In freezing weather...", the heat pump's defrost cycle).
+ */
+function snowOnly(t: Task, v: NonNullable<Task['variants']>[number]): boolean {
+  const own = [t.title, t.why, ...t.how.map((h) => h.text), ...t.how_short];
+  const kept = new Set([v.title ?? t.title, v.why ?? t.why, ...(v.how ?? t.how).map((h) => h.text), ...(v.how_short ?? t.how_short)]);
+  return own.filter((x) => !kept.has(x)).every((x) => !/freez|frost/i.test(x));
 }
 
 /** The task with the first matching variant's wording (engine-spec §3.8; condo variants since the review of c7cdd66). */
 export function withVariant(t: Task, climate: Climate, a: Answers = {}): Task {
   const kinds: Set<string> = climateKinds(climate);
   if (a.home_type === 'condo') kinds.add('condo');
-  const v = t.variants?.find((x) => kinds.has(x.when));
+  const v = t.variants?.find((x) => (x.when === 'lacks' ? !!x.lacks && conditionTri(x.lacks, a) !== true
+    : kinds.has(x.when) || (x.when === 'no_frost' && kinds.has('no_snow') && snowOnly(t, x))));
   if (!v) return t;
   return { ...t, title: v.title ?? t.title, why: v.why ?? t.why, how: v.how ?? t.how, how_short: v.how_short ?? t.how_short };
 }
@@ -113,6 +128,13 @@ function anchorDay(anchor: string, ctx: Ctx): { md: string; note: string } | nul
     if (cs && cs !== 'none') return { md: cs, note: 'humid season falls back to the cooling season' };
   }
   return null;
+}
+
+/** Days between two dates' month-days, the short way round the year (Dec 25 and Jan 30 are 36 days apart). */
+function daysApartInYear(a: string, b: string): number {
+  const doy = (x: string) => (Date.UTC(2001, Number(x.slice(5, 7)) - 1, Number(x.slice(8, 10))) - Date.UTC(2001, 0, 1)) / 86400000;
+  const diff = Math.abs(doy(a) - doy(b));
+  return Math.min(diff, 365 - diff);
 }
 
 /** The date `n` calendar months after `d` (day clamped to the month's end). */
@@ -273,10 +295,17 @@ export function dateTasks(sel: Selected[], ctx: Ctx): { dated: Dated[]; notes: s
         d.dates = [saturday(day, 1)];
       }
     } else {
+      // A twice-yearly job tied to both frosts where the frosty part of the year is under 60 days (Houston: first frost
+      // Dec 25, last frost Feb 2), or whose two dates fall within 31 days, would land twice in one month. Its frost
+      // anchors then use the §4.3 fixed dates, 1 March and 1 December (sweep, Dapo's review of c7cdd66: no duplicate
+      // jobs in a month).
+      const place = (fixedFrost: boolean) => {
       for (const e of timing) {
         if (e.if && conditionTri(e.if, ctx.answers) !== true) continue;
         if (e.anchor === 'flexible') { d.kind = 'flexible'; continue; }
         let a = e.anchor ? anchorDay(e.anchor, ctx) : null;
+        if (fixedFrost && e.anchor && SPRING_ANCHORS.has(e.anchor)) a = { md: SPRING, note: `${e.anchor}: fixed 1 March (frost dates too close together for a twice-yearly job)` };
+        if (fixedFrost && e.anchor && FALL_ANCHORS.has(e.anchor)) a = { md: FALL, note: `${e.anchor}: fixed 1 December (frost dates too close together for a twice-yearly job)` };
         let off = e.offset_days ?? 0;
         let name = e.anchor ?? null;
         if (!a && e.fallback) { a = anchorDay(e.fallback.anchor, ctx); off = e.fallback.offset_days; name = e.fallback.anchor; }
@@ -299,6 +328,15 @@ export function dateTasks(sel: Selected[], ctx: Ctx): { dated: Dated[]; notes: s
         d.offsets.push(off);
         d.anchorDates.push(o.anchor);
         d.wins.push(o.win);
+      }
+      };
+      place(false);
+      const ff = ctx.climate.dates.first_frost, lf = ctx.climate.dates.last_frost;
+      const shortFrost = !!ff && !!lf && ff !== 'none' && lf !== 'none' && daysApartInYear(`2001-${ff}`, `2001-${lf}`) < 60
+        && timing.some((e) => e.anchor && SPRING_ANCHORS.has(e.anchor)) && timing.some((e) => e.anchor && FALL_ANCHORS.has(e.anchor));
+      if (t.frequency === 'twice_yearly' && d.dates.length === 2 && (shortFrost || daysApartInYear(d.dates[0], d.dates[1]) < 31)) {
+        d.dates = []; d.offsets = []; d.anchorNames = []; d.anchorDates = []; d.wins = [];
+        place(true);
       }
       if (d.kind === 'flexible') (t.frequency === 'once' ? flexOnce : flexYearly).push(d);
       else if (!d.dates.length) { d.notes.push('no date could be worked out'); }
@@ -512,6 +550,9 @@ function howOften(d: Dated, ctx: Ctx): string {
   const point = name ? POINT_EVENTS[name] : undefined, season = name ? SEASON_EVENTS[name] : undefined;
   const eventMd = point ? ctx.climate.dates[point.date] : season ? ctx.climate.dates[name!] : undefined;
   if (!eventMd || eventMd === 'none' || !d.anchorDates[0]) return `Yearly (${partOfMonth(d.dates[0])})`;
+  // Where it doesn't snow (§3.8 no_snow), the snowmelt date only places the job: leave the word out, as for a fixed
+  // date (§4.7; sweep, Dapo's review of c7cdd66: no snow wording where the climate doesn't have it).
+  if (name === 'snowmelt' && climateKinds(ctx.climate).has('no_snow')) return `Yearly (${partOfMonth(d.dates[0])})`;
   // Where the job falls next to the event: within a week either side is "around", otherwise "before" or "after".
   // first_frost_prep's anchor is itself ahead of the first frost, so measure from the first frost.
   const year = Number(d.anchorDates[0].slice(0, 4));

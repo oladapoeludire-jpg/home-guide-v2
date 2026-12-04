@@ -255,6 +255,13 @@
           "how_short": [
             "Stock spare furnace filters and flashlight batteries."
           ]
+        },
+        {
+          "when": "lacks",
+          "lacks": "has_forced_air",
+          "how_short": [
+            "Get concrete-safe de-icer and check your shovels."
+          ]
         }
       ]
     },

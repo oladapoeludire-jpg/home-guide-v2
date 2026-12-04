@@ -1,8 +1,8 @@
 {
   "meta": {
     "plan_version": "1.4.0",
-    "engine_version": "0.7.2",
-    "data_version": "0292d62009c9",
+    "engine_version": "0.7.3",
+    "data_version": "9243d3f41825",
     "lookup_version": "step10",
     "answers_version": "1.0.0",
     "as_of": "2027-03-01"
@@ -672,13 +672,11 @@
       "why": "Carpenter ants tunnel into damp or rotting wood. Large black ants indoors in spring often mean a nest in the house.",
       "how": [
         "Watch for large black ants indoors, especially in spring, and small piles of fine sawdust near baseboards, window frames or the attic.",
-        "Trim tree branches that touch the roof or walls, and fix leaks that keep wood damp.",
         "If you find signs of a nest, call a pest control company; the nest is often hidden in a wall.",
         "In a condo, tell your property manager too; the nest may be in a shared wall."
       ],
       "how_short": [
-        "Watch for big black ants and fine sawdust piles indoors.",
-        "Trim branches touching the house and fix damp wood."
+        "Watch for big black ants and fine sawdust piles indoors."
       ],
       "minutes": [
         15,

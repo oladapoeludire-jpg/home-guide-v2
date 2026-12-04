@@ -88,6 +88,13 @@ Each condition is **yes**, **no** or **not known**. A condition is "not known" w
 - **Condos skip wildfire defensible space** (decided 2026-12-01: `!home_type=condo` added to the task). Wildfire smoke steps stay on the after-storm list for everyone.
 - Tasks marked `!home_type=condo` aren't in a condo's plan. Their `condo_note` explains why, so `condo_note` is always null in a plan.
 - The condo-only tasks (walk-around, reserve fund, spring melt check) show for condos.
+- Sweep (engine 0.7.3):
+  - `sewer-line-scope` skips condos, because the sewer line belongs to the condo corporation.
+  - `carpenter-ant-check` has a condo version without "Trim tree branches that touch the roof or walls".
+- Other sweep data fixes:
+  - `downspout-extensions` needs `has_gutters`;
+  - `basement-after-heavy-rain` shows its gutter step only with gutters;
+  - `fall-leaf-cleanup` shows its lawn step only with a lawn.
 
 ### 3.6 After-storm tasks
 
@@ -120,7 +127,10 @@ A task can carry `variants`: other wording for a kind of climate. Each variant h
 
 - **`no_frost`:** the home's frost group is "never" (§3.4). For tasks whose steps mention snow, ice, frost or meltwater, the variant gives the same job without them (gutters, sump pump, window wells, grading, downspouts, attic, flat roof, siding, brick, pergola, lawn, trees, driveway, hot tub, heat pump outdoor unit, furnace vents, HRV hoods, oil tank, firewood).
 - **`no_heating_season`:** the climate lookup has no heating season. Tasks tied to a heating season (thermostat check, heat pump, furnace, boiler and gas fireplace service, furnace humidifier, window AC) get a version that says "once a year, before the cooler months" or "before and after the hot months". None is skipped: each still applies where the system exists, and its sources describe a yearly job.
-- A variant is used only when its `when` holds; otherwise the task's own text is used. No task has both kinds.
+- **`no_snow`** (sweep, Dapo's review of c7cdd66, engine 0.7.3): the home freezes but has no snow and no ice dam risk (both flags no; an unknown flag counts as yes), as in Houston and Phoenix. A `no_frost` variant is used there too, but only when the lines it leaves out say nothing about freezing or frost, so a home that freezes keeps its freeze advice (the hot tub's "In freezing weather...", the heat pump's defrost cycle). A job dated from snowmelt says "Yearly (early February)" there, not "after snowmelt" (§4.7). The PDF's and emails' April note uses its no-frost line ("See where rain goes...") there.
+- **`condo`** (review of c7cdd66): wording for a condo, which may drop steps and short lines. A job left with no step is dropped.
+- **`lacks`** (sweep, engine 0.7.3): with a condition in `lacks`, the variant is used unless that condition is yes (the same test as a step's `if`). Its short lines drop what the steps drop. Winter supplies uses it: without forced air, the short lines leave out "Stock spare furnace filters...".
+- A variant is used only when its `when` holds; otherwise the task's own text is used. The first variant that holds wins.
 - `data/notes.json` `months_no_frost` holds month introductions for a home with no frost and no heating season (April, September and November so far); the writers use them in place of the usual line for those months.
 
 Still worded for cold climates, and listed for Dapo: `radon-test` ("Fall and winter are the best times", from its sources about a closed-up house) and `hvac-filter-check` ("freeze the indoor coil", which happens to AC coils anywhere).
@@ -134,6 +144,11 @@ All plan dates are **Saturdays on or after `asOf`** (old: tasks land on Saturday
 - The date is the anchor's month-day plus `offset_days`.
 - It's moved to a Saturday: the Saturday on or before for prep tasks (negative offset), or on or after for everything else (proposed; the old engine used "the nth Saturday of the month").
 - The plan date is the first such date on or after `asOf`. A twice-yearly task gets two dates.
+- **Short frost season** (sweep, Dapo's review of c7cdd66, engine 0.7.3). A twice-yearly job tied to both frosts uses the §4.3 fixed dates (1 March and 1 December) for its frost anchors when either of these holds:
+  - the frosty part of the year, first frost to last frost, is under 60 days (Houston: Dec 25 to Feb 2);
+  - its two dates fall within 31 days of each other.
+
+  Without this rule, the job could land twice in one month (Houston's garbage disposal job on Jan 2 and Jan 30). Spacing beyond that is listed for Dapo in `docs/after-launch.md` (C21).
 - 29 February becomes 1 March in other years.
 
 ### 4.2 One-time tasks

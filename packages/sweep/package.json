@@ -1,0 +1,7 @@
+{
+  "name": "@homeguide/sweep",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The sweep: a set of test homes and automatic checks run on every home's plan, PDF, tracker, calendar and emails."
+}

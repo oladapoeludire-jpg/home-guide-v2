@@ -120,7 +120,8 @@
       "why": "Wet leaves kill grass, clog storm drains and window wells, and dry leaves piled against the house are fuel for embers.",
       "how": [
         {
-          "text": "Rake or mulch-mow leaves on the lawn."
+          "text": "Rake or mulch-mow leaves on the lawn.",
+          "if": "has_lawn"
         },
         {
           "text": "Clear leaves from the street drain in front of your home and the base of walls and fences."

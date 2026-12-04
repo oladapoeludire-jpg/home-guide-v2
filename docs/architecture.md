@@ -239,6 +239,7 @@ home-guide-v2/
       test/homes/          the five sample homes (answers + as-of date)
       test/golden/         the expected plan for each
     writers/               pdf/, phone/, ics/, workbook/, email/, notes/
+    sweep/                 90 test homes and the checks run on every output (sweep, 2026-12-04; docs/after-launch.md)
   apps/
     web/                   Next.js site, API routes, Supabase, Stripe, Resend
   scripts/                 Build tools (climate untouched; places, pack)

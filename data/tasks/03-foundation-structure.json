@@ -193,7 +193,8 @@
           "text": "Walk the basement or crawl space during or right after the storm and look for water on floors and at the base of walls."
         },
         {
-          "text": "Outside, check gutters aren't overflowing and downspouts are draining away from the house."
+          "text": "Outside, check gutters aren't overflowing and downspouts are draining away from the house.",
+          "if": "has_gutters"
         },
         {
           "text": "Dry wet areas within a day or two to prevent mould, and note where water came in."
@@ -457,7 +458,8 @@
         }
       ],
       "conditions": [
-        "!home_type=condo"
+        "!home_type=condo",
+        "has_gutters"
       ],
       "climate_requires": [],
       "climate_boost": [
@@ -1031,7 +1033,27 @@
       ],
       "priority": 2,
       "safety": false,
-      "sources": []
+      "sources": [],
+      "variants": [
+        {
+          "when": "condo",
+          "how": [
+            {
+              "text": "Watch for large black ants indoors, especially in spring, and small piles of fine sawdust near baseboards, window frames or the attic."
+            },
+            {
+              "text": "If you find signs of a nest, call a pest control company; the nest is often hidden in a wall."
+            },
+            {
+              "text": "In a condo, tell your property manager too; the nest may be in a shared wall.",
+              "if": "home_type=condo"
+            }
+          ],
+          "how_short": [
+            "Watch for big black ants and fine sawdust piles indoors."
+          ]
+        }
+      ]
     },
     {
       "id": "rodent-proofing",
