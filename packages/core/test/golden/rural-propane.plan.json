@@ -2048,43 +2048,6 @@
       "how_often": "Twice a year (mid-June and mid-October)"
     },
     {
-      "id": "drought-care",
-      "title": "Care for the yard and foundation during drought",
-      "category": "climate_risks",
-      "category_label": "Climate risks",
-      "why": "Dry, shrinking soil can pull away from foundations and open cracks, and watering restrictions mean every drop needs to count.",
-      "how": [
-        "Follow local watering restrictions; water deeply and less often, early in the morning.",
-        "Mulch garden beds to hold moisture, keeping mulch away from the siding.",
-        "Watch for new gaps between the soil and the foundation, and new cracks inside, and note them for your foundation check."
-      ],
-      "how_short": [
-        "Follow watering rules; water deeply, early, less often.",
-        "Watch for soil pulling away from the foundation."
-      ],
-      "minutes": [
-        15,
-        20
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 2,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-06-26"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "June",
-      "how_often": "Yearly, after the cooling season starts (May 24)"
-    },
-    {
       "id": "shed-check",
       "title": "Check the shed",
       "category": "yard_grounds",
@@ -2363,6 +2326,43 @@
       "season_windows": [],
       "due_month_label": "July",
       "how_often": "Yearly, after the last frost (late May)"
+    },
+    {
+      "id": "drought-care",
+      "title": "Care for the yard and foundation during drought",
+      "category": "climate_risks",
+      "category_label": "Climate risks",
+      "why": "Dry, shrinking soil can pull away from foundations and open cracks, and watering restrictions mean every drop needs to count.",
+      "how": [
+        "Follow local watering restrictions; water deeply and less often, early in the morning.",
+        "Mulch garden beds to hold moisture, keeping mulch away from the siding.",
+        "Watch for new gaps between the soil and the foundation, and new cracks inside, and note them for your foundation check."
+      ],
+      "how_short": [
+        "Follow watering rules; water deeply, early, less often.",
+        "Watch for soil pulling away from the foundation."
+      ],
+      "minutes": [
+        15,
+        20
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 2,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-07-03"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "July",
+      "how_often": "Yearly, after the cooling season starts (May 24)"
     },
     {
       "id": "trim-paint-touchup",

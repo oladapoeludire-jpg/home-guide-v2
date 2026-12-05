@@ -228,9 +228,10 @@ Each is placed in the month with the fewest tasks in the next 12. Next month com
 ### 5.3 Twice-yearly jobs at least 3 months apart (Dapo's review of 495c0c3, C21, engine 0.7.5)
 
 - After §5.1 and §5.2, a twice-yearly job whose two dates are under 90 days apart (counted round the year) is spaced out. The two ends of the short gap move apart a week at a time, alternating, each staying inside its season window and on the right side of its anchor. A date that would fall before today moves to the same week next year.
-- **No room:** if the season can't hold two dates 90 days apart, a non-safety job becomes yearly on the next of its two dates (Vancouver's window wells: leaf fall Dec 1 and snowmelt Feb 2). A safety job keeps both dates (none in the 90 test homes or the golden plans).
+- **No room:** if the season can't hold two dates 90 days apart, a non-safety job becomes yearly on the date of its first timing entry, whatever the day the guide is made (Vancouver's window wells: after leaf fall, not before snowmelt, which is only nine weeks later). Across all 36,330 lookup keys, for a house with every feature: window wells go yearly in about 6,240 keys, yard equipment in 3,910, garage door and hot tub in 290 each, the window AC in 18 and the flat roof in 2.
+- **A safety job keeps both dates.** That leaves the well water test under 90 days apart in 14 to 35 high, cold US ZIPs (depending on the date the guide is made, e.g. 85920), where both visits must stay in the summer window (§4.8). None of the 90 test homes or the golden plans has one.
 - **Exception:** where the frost-free summer is under 60 days (V0L, X0B), nothing is spaced (§4.1).
-- Spacing can take a Saturday above the §5.2 cap.
+- §5.1 and §5.2 run again afterwards, and no levelling move may bring a spaced job back under 90 days, so the busy-month and busy-Saturday limits still hold.
 
 ## 6. Catch-ups (old, PRODUCT.md)
 

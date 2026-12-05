@@ -51,7 +51,7 @@ test('welcome: subject, every link Dapo listed, the Google Calendar notification
       '>Never miss a job<', 'Add all jobs to your calendar<', 'On an iPhone or Mac', "Google Calendar doesn't keep", '>Start with<', 'Questions?'];
     const at = order.map((s) => e.html.indexOf(s));
     assert.ok(at.every((x, i) => x > 0 && (i === 0 || x > at[i - 1])), `${home}: welcome order ${at}`);
-    for (const s of ['Every job for your home, month by month, with the steps, rough costs and what to do in an emergency. Print it or keep it on your phone.',
+    for (const s of ['Every job for your home, month by month, with the steps and what to do in an emergency. Print it or keep it on your phone.',
       "Add each job to the Service log tab as you go, and your tracker shows what's due and what's overdue. Over time it builds a dated record of the care your home gets. That's handy for insurance claims, and it shows buyers the home was looked after when you sell.",
       'This week: fill in your Emergency tab and print it.',
       "Add your plan to your calendar, and each job reminds you a couple of days before it's due, even if you never open another email from us."]) assert.ok(e.text.includes(s), `${home}: ${s.slice(0, 30)}`);

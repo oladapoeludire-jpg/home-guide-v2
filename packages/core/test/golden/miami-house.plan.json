@@ -974,58 +974,41 @@
       "how_often": "Yearly (late March)"
     },
     {
-      "id": "fire-escape-drill",
-      "title": "Practise your home fire escape plan",
-      "category": "electrical_safety",
-      "category_label": "Electrical & safety",
-      "why": "In a fire you may have very little time to get out. Practising means everyone knows two ways out of each room and where to meet.",
+      "id": "patio-check",
+      "title": "Check the patio for settling and trip hazards",
+      "category": "outdoor_living",
+      "category_label": "Outdoor living",
+      "why": "Heaved or sunken slabs and pavers are trip hazards, and a patio that slopes toward the house sends water at the foundation.",
       "how": [
-        "Walk through the home with everyone and find two ways out of every room.",
-        "Agree on a meeting place outside, and make sure windows and doors on escape routes open easily.",
-        "Practise the drill, including at night if you can, and teach children how to escape on their own."
+        "Look for cracks, heaved or sunken sections, and edges that catch your foot.",
+        "After rain, check water runs away from the house, not toward it.",
+        "Pull weeds from joints and cracks before roots widen them."
       ],
       "how_short": [
-        "Find two ways out of every room and pick a meeting place.",
-        "Practise the drill with everyone in the home."
+        "Look for heaved or sunken sections that could trip someone.",
+        "Check water runs away from the house."
       ],
       "minutes": [
-        20,
-        30
+        15,
+        20
       ],
       "who": "DIY",
       "cost": null,
       "priority": 3,
-      "safety": true,
+      "safety": false,
       "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Government of Ontario (Office of the Fire Marshal)",
-          "title": "Fire safety at home",
-          "url": "https://www.ontario.ca/page/fire-safety-home"
-        },
-        {
-          "publisher": "FEMA / Ready.gov",
-          "title": "Practice Your Home Fire Escape Plan",
-          "url": "https://www.ready.gov/home-fire-escape-plan"
-        },
-        {
-          "publisher": "U.S. Fire Administration (FEMA)",
-          "title": "Home Fire Escape Plans",
-          "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/"
-        }
-      ],
+      "sources": [],
       "task_url": null,
-      "frequency": "twice_yearly",
+      "frequency": "yearly",
       "every_years": null,
       "repeat_rule": "Climate event",
       "plan_dates": [
-        "2027-03-27",
-        "2027-12-25"
+        "2027-03-27"
       ],
       "catch_up_date": null,
       "season_windows": [],
-      "due_month_label": "March and December",
-      "how_often": "Twice a year (late March and late December)"
+      "due_month_label": "March",
+      "how_often": "Yearly (late March)"
     },
     {
       "id": "sprinkler-startup",
@@ -1362,43 +1345,6 @@
       "how_often": "Yearly (early April)"
     },
     {
-      "id": "patio-check",
-      "title": "Check the patio for settling and trip hazards",
-      "category": "outdoor_living",
-      "category_label": "Outdoor living",
-      "why": "Heaved or sunken slabs and pavers are trip hazards, and a patio that slopes toward the house sends water at the foundation.",
-      "how": [
-        "Look for cracks, heaved or sunken sections, and edges that catch your foot.",
-        "After rain, check water runs away from the house, not toward it.",
-        "Pull weeds from joints and cracks before roots widen them."
-      ],
-      "how_short": [
-        "Look for heaved or sunken sections that could trip someone.",
-        "Check water runs away from the house."
-      ],
-      "minutes": [
-        15,
-        20
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 3,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-04-10"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "April",
-      "how_often": "Yearly (early April)"
-    },
-    {
       "id": "window-tracks-weep-holes",
       "title": "Clean window and sliding-door tracks and weep holes",
       "category": "exterior",
@@ -1492,6 +1438,60 @@
       "season_windows": [],
       "due_month_label": "April",
       "how_often": "Every 3 years"
+    },
+    {
+      "id": "fire-escape-drill",
+      "title": "Practise your home fire escape plan",
+      "category": "electrical_safety",
+      "category_label": "Electrical & safety",
+      "why": "In a fire you may have very little time to get out. Practising means everyone knows two ways out of each room and where to meet.",
+      "how": [
+        "Walk through the home with everyone and find two ways out of every room.",
+        "Agree on a meeting place outside, and make sure windows and doors on escape routes open easily.",
+        "Practise the drill, including at night if you can, and teach children how to escape on their own."
+      ],
+      "how_short": [
+        "Find two ways out of every room and pick a meeting place.",
+        "Practise the drill with everyone in the home."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 3,
+      "safety": true,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "Government of Ontario (Office of the Fire Marshal)",
+          "title": "Fire safety at home",
+          "url": "https://www.ontario.ca/page/fire-safety-home"
+        },
+        {
+          "publisher": "FEMA / Ready.gov",
+          "title": "Practice Your Home Fire Escape Plan",
+          "url": "https://www.ready.gov/home-fire-escape-plan"
+        },
+        {
+          "publisher": "U.S. Fire Administration (FEMA)",
+          "title": "Home Fire Escape Plans",
+          "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/"
+        }
+      ],
+      "task_url": null,
+      "frequency": "twice_yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-04-10",
+        "2028-01-01"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "January and April",
+      "how_often": "Twice a year (early January and early April)"
     },
     {
       "id": "paver-joint-sand",
@@ -3288,43 +3288,6 @@
       "how_often": "Yearly (mid-December)"
     },
     {
-      "id": "yard-equipment-service",
-      "title": "Service the mower and yard equipment",
-      "category": "yard_grounds",
-      "category_label": "Yard & grounds",
-      "why": "A sharp blade and fresh oil help the mower start and cut cleanly. Fuel left in engines over the off-season gums up carburetors.",
-      "how": [
-        "In spring: with the spark plug wire disconnected, sharpen or replace the blade, change the oil and clean or replace the air filter, following the manual.",
-        "At the end of the season: add fuel stabilizer and run the engine briefly, or run it dry, before storing.",
-        "For battery equipment, store batteries indoors, partly charged, as the manual says."
-      ],
-      "how_short": [
-        "Spring: sharpen the blade, change oil and clean the filter.",
-        "Fall: stabilize or run out the fuel before storing."
-      ],
-      "minutes": [
-        30,
-        60
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 1,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-12-11"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "December",
-      "how_often": "Yearly (mid-December)"
-    },
-    {
       "id": "tree-check",
       "title": "Check trees near the house",
       "category": "yard_grounds",
@@ -3502,6 +3465,43 @@
       "season_windows": [],
       "due_month_label": "January",
       "how_often": "Yearly"
+    },
+    {
+      "id": "yard-equipment-service",
+      "title": "Service the mower and yard equipment",
+      "category": "yard_grounds",
+      "category_label": "Yard & grounds",
+      "why": "A sharp blade and fresh oil help the mower start and cut cleanly. Fuel left in engines over the off-season gums up carburetors.",
+      "how": [
+        "In spring: with the spark plug wire disconnected, sharpen or replace the blade, change the oil and clean or replace the air filter, following the manual.",
+        "At the end of the season: add fuel stabilizer and run the engine briefly, or run it dry, before storing.",
+        "For battery equipment, store batteries indoors, partly charged, as the manual says."
+      ],
+      "how_short": [
+        "Spring: sharpen the blade, change oil and clean the filter.",
+        "Fall: stabilize or run out the fuel before storing."
+      ],
+      "minutes": [
+        30,
+        60
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 1,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2028-02-12"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "February",
+      "how_often": "Yearly (mid-February)"
     }
   ],
   "after_storm": [

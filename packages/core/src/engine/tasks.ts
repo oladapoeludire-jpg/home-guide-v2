@@ -217,6 +217,11 @@ function nextOcc(md: string, offset: number, asOf: string, named?: Season): Occ 
 function canMoveTo(d: Dated, i: number, x: string, asOf: string): boolean {
   const off = d.offsets[i] ?? 0, win = d.wins[i], anchor = d.anchorDates[i];
   if (!win || !anchor || x < asOf || x < win.start || x > win.end) return false;
+  // A twice-yearly job already 3 months apart stays so (§5.3).
+  if (d.sel.task.frequency === 'twice_yearly' && d.dates.length === 2) {
+    const other = d.dates[1 - i];
+    if (daysApartInYear(d.dates[i], other) >= MIN_TWICE_YEARLY_GAP && daysApartInYear(x, other) < MIN_TWICE_YEARLY_GAP) return false;
+  }
   return off < 0 ? x <= anchor : off > 0 ? x >= anchor : true;
 }
 
@@ -364,6 +369,8 @@ export function dateTasks(sel: Selected[], ctx: Ctx): { dated: Dated[]; notes: s
   placeFlexible(dated, flexOnce, flexYearly, ctx);
   spread(dated, ctx, notes);
   spaceTwiceYearly(dated, ctx, notes);
+  level(dated, ctx, notes);    // again, for months and Saturdays the spacing filled
+  spread(dated, ctx, notes);
   catchUps(dated, ctx, notes);
   for (const d of dated) {
     d.howOften = howOften(d, ctx);
@@ -480,8 +487,8 @@ function spaceTwiceYearly(dated: Dated[], ctx: Ctx, notes: string[]): void {
     Object.assign(d, { dates: saved.dates, wins: saved.wins, anchorDates: saved.anchorDates });
     if (d.sel.task.safety) { notes.push(`spaced: ${d.sel.task.id} (safety) kept at ${d.dates.join(', ')}: its season has no room for 3 months`); continue; }
     // No room for two visits 3 months apart in this climate (Vancouver's leaf fall and snowmelt are 9 weeks apart): once a
-    // year, on the next of its two dates.
-    const keep = d.dates[0] <= d.dates[1] ? 0 : 1;
+    // year, on its first timing entry's date, so the visit kept doesn't depend on the day the guide was made.
+    const keep = 0;
     for (const k of ['dates', 'offsets', 'anchorDates', 'wins', 'anchorNames'] as const) (d[k] as unknown[]) = [(d[k] as unknown[])[keep]];
     d.sel = { ...d.sel, task: { ...d.sel.task, frequency: 'yearly' } };
     d.repeat = repeatRule(d.sel.task, d.kind, d.yearlyFromSeasonal);

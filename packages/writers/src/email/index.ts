@@ -79,7 +79,7 @@ export function welcomeEmail(plan: Plan, notes: Notes, links: EmailLinks, sender
     { k: 'small', text: "Bookmark it. It's the same page the QR codes in your guide open." },
     { k: 'h2', text: 'Your guide' },
     { k: 'h3', text: 'Your home guide (PDF)' },
-    { k: 'p', text: 'Every job for your home, month by month, with the steps, rough costs and what to do in an emergency. Print it or keep it on your phone.' },
+    { k: 'p', text: 'Every job for your home, month by month, with the steps and what to do in an emergency. Print it or keep it on your phone.' },
     { k: 'button', text: 'Download your guide (PDF)', href: links.pdf },
     { k: 'h3', text: 'Your home maintenance tracker' },
     { k: 'p', text: "Add each job to the Service log tab as you go, and your tracker shows what's due and what's overdue. Over time it builds a dated record of the care your home gets. That's handy for insurance claims, and it shows buyers the home was looked after when you sell." },

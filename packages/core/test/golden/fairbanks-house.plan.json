@@ -811,6 +811,43 @@
       "how_often": "Yearly"
     },
     {
+      "id": "condensate-line-flush",
+      "title": "Flush the condensate drain line",
+      "category": "heating_cooling",
+      "category_label": "Heating & cooling",
+      "why": "AC coils and high-efficiency furnaces make water that drains through a small line. If it clogs, water can overflow, damage floors or shut the system off.",
+      "how": [
+        "Find the plastic drain line coming out of the furnace or air handler.",
+        "Check the trap and line for algae or blockage.",
+        "Pour a cup of plain water or diluted vinegar through the access cap, and check it drains freely."
+      ],
+      "how_short": [
+        "Find the small drain line at the furnace or air handler.",
+        "Pour water through it and check it drains freely."
+      ],
+      "minutes": [
+        10,
+        15
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 3,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-04-24"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "April",
+      "how_often": "Yearly, before the cooling season (starts June 6)"
+    },
+    {
       "id": "flood-season-prep",
       "title": "Flood-proof your home before the wet season",
       "category": "climate_risks",
@@ -982,43 +1019,6 @@
           "url": "https://www.ready.gov/heat"
         }
       ],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-05-22"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "May",
-      "how_often": "Yearly, before the cooling season (starts June 6)"
-    },
-    {
-      "id": "condensate-line-flush",
-      "title": "Flush the condensate drain line",
-      "category": "heating_cooling",
-      "category_label": "Heating & cooling",
-      "why": "AC coils and high-efficiency furnaces make water that drains through a small line. If it clogs, water can overflow, damage floors or shut the system off.",
-      "how": [
-        "Find the plastic drain line coming out of the furnace or air handler.",
-        "Check the trap and line for algae or blockage.",
-        "Pour a cup of plain water or diluted vinegar through the access cap, and check it drains freely."
-      ],
-      "how_short": [
-        "Find the small drain line at the furnace or air handler.",
-        "Pour water through it and check it drains freely."
-      ],
-      "minutes": [
-        10,
-        15
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 3,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
       "task_url": null,
       "frequency": "yearly",
       "every_years": null,
@@ -1239,43 +1239,6 @@
       "who": "DIY",
       "cost": null,
       "priority": 3,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-05-29"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "May",
-      "how_often": "Yearly, around the last frost (late May)"
-    },
-    {
-      "id": "window-tracks-weep-holes",
-      "title": "Clean window and sliding-door tracks and weep holes",
-      "category": "exterior",
-      "category_label": "Exterior",
-      "why": "Weep holes are small drain slots at the bottom of window and patio-door frames. If they clog, water collects in the frame and can leak inside.",
-      "how": [
-        "Vacuum window and sliding-door tracks.",
-        "Clear the small slots on the outside bottom of the frames with a pipe cleaner, then pour a little water in the track to check it drains outside.",
-        "Check screens for tears while you're there."
-      ],
-      "how_short": [
-        "Vacuum window and sliding-door tracks.",
-        "Clear the drain slots and check water drains outside."
-      ],
-      "minutes": [
-        30,
-        45
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 2,
       "safety": false,
       "condo_note": null,
       "sources": [],
@@ -1878,59 +1841,6 @@
       "how_often": "Every 3 years"
     },
     {
-      "id": "roof-ground-inspection",
-      "title": "Inspect the roof from the ground",
-      "category": "roof_gutters",
-      "category_label": "Roof & gutters",
-      "why": "A lifted shingle or cracked vent boot is a cheap fix. Found later as a ceiling stain, it means rotten sheathing and wet insulation.",
-      "how": [
-        "Look at the roof from the ground. Don't climb onto the roof.",
-        "Look for missing, curled, cracked or lifted shingles, and piles of granules at downspout outlets.",
-        "Check flashing around chimneys, vents and walls, cracked rubber boots on plumbing vents, and debris piled in valleys."
-      ],
-      "how_short": [
-        "Look over the roof from the ground.",
-        "Look for missing pieces, flashing gaps and debris in valleys."
-      ],
-      "minutes": [
-        15,
-        20
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 5,
-      "safety": false,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Maine Emergency Management Agency",
-          "title": "Removing Snow from Roofs",
-          "url": "https://www1.maine.gov/mema/hazards/natural-hazards/severe-winter-storms/roof-snow-removal"
-        },
-        {
-          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
-          "title": "CCOHS: Health and Safety Report - Past Issues",
-          "url": "https://www.ccohs.ca/newsletters/hsreport/issues/2016/08/ezine.html"
-        },
-        {
-          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
-          "title": "HOME SAFE - OUTDOOR REPAIRS",
-          "url": "https://www.cpsc.gov/s3fs-public/Home_Safe_Outdoor-Repairs_checklist_COVID19_FINAL_0.pdf"
-        }
-      ],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-06-26"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "June",
-      "how_often": "Yearly, after snowmelt (late May)"
-    },
-    {
       "id": "well-cap-inspect",
       "title": "Inspect the wellhead and cap",
       "category": "water_plumbing",
@@ -1966,6 +1876,97 @@
           "url": "https://www.epa.gov/privatewells/protect-your-homes-water"
         }
       ],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-06-26"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "June",
+      "how_often": "Yearly, after the last frost (late May)"
+    },
+    {
+      "id": "fire-escape-drill",
+      "title": "Practise your home fire escape plan",
+      "category": "electrical_safety",
+      "category_label": "Electrical & safety",
+      "why": "In a fire you may have very little time to get out. Practising means everyone knows two ways out of each room and where to meet.",
+      "how": [
+        "Walk through the home with everyone and find two ways out of every room.",
+        "Agree on a meeting place outside, and make sure windows and doors on escape routes open easily.",
+        "Practise the drill, including at night if you can, and teach children how to escape on their own."
+      ],
+      "how_short": [
+        "Find two ways out of every room and pick a meeting place.",
+        "Practise the drill with everyone in the home."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 4,
+      "safety": true,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "Government of Ontario (Office of the Fire Marshal)",
+          "title": "Fire safety at home",
+          "url": "https://www.ontario.ca/page/fire-safety-home"
+        },
+        {
+          "publisher": "FEMA / Ready.gov",
+          "title": "Practice Your Home Fire Escape Plan",
+          "url": "https://www.ready.gov/home-fire-escape-plan"
+        },
+        {
+          "publisher": "U.S. Fire Administration (FEMA)",
+          "title": "Home Fire Escape Plans",
+          "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/"
+        }
+      ],
+      "task_url": null,
+      "frequency": "twice_yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-06-26",
+        "2027-10-02"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "June and October",
+      "how_often": "Twice a year (late June and early October)"
+    },
+    {
+      "id": "window-tracks-weep-holes",
+      "title": "Clean window and sliding-door tracks and weep holes",
+      "category": "exterior",
+      "category_label": "Exterior",
+      "why": "Weep holes are small drain slots at the bottom of window and patio-door frames. If they clog, water collects in the frame and can leak inside.",
+      "how": [
+        "Vacuum window and sliding-door tracks.",
+        "Clear the small slots on the outside bottom of the frames with a pipe cleaner, then pour a little water in the track to check it drains outside.",
+        "Check screens for tears while you're there."
+      ],
+      "how_short": [
+        "Vacuum window and sliding-door tracks.",
+        "Clear the drain slots and check water drains outside."
+      ],
+      "minutes": [
+        30,
+        45
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 2,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
       "task_url": null,
       "frequency": "yearly",
       "every_years": null,
@@ -2080,60 +2081,6 @@
       "season_windows": [],
       "due_month_label": "July",
       "how_often": "Yearly, after snowmelt (late May)"
-    },
-    {
-      "id": "fire-escape-drill",
-      "title": "Practise your home fire escape plan",
-      "category": "electrical_safety",
-      "category_label": "Electrical & safety",
-      "why": "In a fire you may have very little time to get out. Practising means everyone knows two ways out of each room and where to meet.",
-      "how": [
-        "Walk through the home with everyone and find two ways out of every room.",
-        "Agree on a meeting place outside, and make sure windows and doors on escape routes open easily.",
-        "Practise the drill, including at night if you can, and teach children how to escape on their own."
-      ],
-      "how_short": [
-        "Find two ways out of every room and pick a meeting place.",
-        "Practise the drill with everyone in the home."
-      ],
-      "minutes": [
-        20,
-        30
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 4,
-      "safety": true,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Government of Ontario (Office of the Fire Marshal)",
-          "title": "Fire safety at home",
-          "url": "https://www.ontario.ca/page/fire-safety-home"
-        },
-        {
-          "publisher": "FEMA / Ready.gov",
-          "title": "Practice Your Home Fire Escape Plan",
-          "url": "https://www.ready.gov/home-fire-escape-plan"
-        },
-        {
-          "publisher": "U.S. Fire Administration (FEMA)",
-          "title": "Home Fire Escape Plans",
-          "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/"
-        }
-      ],
-      "task_url": null,
-      "frequency": "twice_yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-07-03",
-        "2027-10-02"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "July and October",
-      "how_often": "Twice a year (early July and early October)"
     },
     {
       "id": "exterior-caulking",
@@ -2299,6 +2246,54 @@
       "how_often": "Yearly, before the heating season (starts August 26)"
     },
     {
+      "id": "skylight-check",
+      "title": "Check skylights for leaks",
+      "category": "roof_gutters",
+      "category_label": "Roof & gutters",
+      "why": "Skylights are a common leak point. Failed seals and flashing let water in slowly, staining ceilings and rotting the frame.",
+      "how": [
+        "From inside, look for stains, peeling paint, drips or mould around the skylight well, and fog between glass panes.",
+        "From the ground or a window, check flashing and debris around the skylight. Never step or lean on a skylight; it may not hold your weight.",
+        "Clean the interior glass, and call a roofer or the skylight installer about any leak or failed seal."
+      ],
+      "how_short": [
+        "Look for stains or drips around each skylight inside.",
+        "Check the outside flashing and call a pro about leaks."
+      ],
+      "minutes": [
+        10,
+        15
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 4,
+      "safety": false,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "Ontario Ministry of Labour, Immigration, Training and Skills Development",
+          "title": "Workers falling through skylights",
+          "url": "https://www.ontario.ca/page/workers-falling-through-skylights"
+        },
+        {
+          "publisher": "U.S. Occupational Safety and Health Administration (OSHA)",
+          "title": "Winter Weather - Hazards/Precautions",
+          "url": "https://www.osha.gov/winter-weather/hazards"
+        }
+      ],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-07-10"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "July",
+      "how_often": "Yearly, after snowmelt (late May)"
+    },
+    {
       "id": "deck-seal-stain",
       "title": "Seal or re-stain the wood deck",
       "category": "outdoor_living",
@@ -2373,39 +2368,44 @@
       "how_often": "Yearly, after the last frost (late May)"
     },
     {
-      "id": "skylight-check",
-      "title": "Check skylights for leaks",
+      "id": "roof-ground-inspection",
+      "title": "Inspect the roof from the ground",
       "category": "roof_gutters",
       "category_label": "Roof & gutters",
-      "why": "Skylights are a common leak point. Failed seals and flashing let water in slowly, staining ceilings and rotting the frame.",
+      "why": "A lifted shingle or cracked vent boot is a cheap fix. Found later as a ceiling stain, it means rotten sheathing and wet insulation.",
       "how": [
-        "From inside, look for stains, peeling paint, drips or mould around the skylight well, and fog between glass panes.",
-        "From the ground or a window, check flashing and debris around the skylight. Never step or lean on a skylight; it may not hold your weight.",
-        "Clean the interior glass, and call a roofer or the skylight installer about any leak or failed seal."
+        "Look at the roof from the ground. Don't climb onto the roof.",
+        "Look for missing, curled, cracked or lifted shingles, and piles of granules at downspout outlets.",
+        "Check flashing around chimneys, vents and walls, cracked rubber boots on plumbing vents, and debris piled in valleys."
       ],
       "how_short": [
-        "Look for stains or drips around each skylight inside.",
-        "Check the outside flashing and call a pro about leaks."
+        "Look over the roof from the ground.",
+        "Look for missing pieces, flashing gaps and debris in valleys."
       ],
       "minutes": [
-        10,
-        15
+        15,
+        20
       ],
       "who": "DIY",
       "cost": null,
-      "priority": 4,
+      "priority": 5,
       "safety": false,
       "condo_note": null,
       "sources": [
         {
-          "publisher": "Ontario Ministry of Labour, Immigration, Training and Skills Development",
-          "title": "Workers falling through skylights",
-          "url": "https://www.ontario.ca/page/workers-falling-through-skylights"
+          "publisher": "Maine Emergency Management Agency",
+          "title": "Removing Snow from Roofs",
+          "url": "https://www1.maine.gov/mema/hazards/natural-hazards/severe-winter-storms/roof-snow-removal"
         },
         {
-          "publisher": "U.S. Occupational Safety and Health Administration (OSHA)",
-          "title": "Winter Weather - Hazards/Precautions",
-          "url": "https://www.osha.gov/winter-weather/hazards"
+          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
+          "title": "CCOHS: Health and Safety Report - Past Issues",
+          "url": "https://www.ccohs.ca/newsletters/hsreport/issues/2016/08/ezine.html"
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "HOME SAFE - OUTDOOR REPAIRS",
+          "url": "https://www.cpsc.gov/s3fs-public/Home_Safe_Outdoor-Repairs_checklist_COVID19_FINAL_0.pdf"
         }
       ],
       "task_url": null,

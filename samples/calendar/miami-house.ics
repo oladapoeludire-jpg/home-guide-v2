@@ -421,37 +421,20 @@ DESCRIPTION:Check for carpenter ants is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:fire-escape-drill-1@59873e3b10592153.davesaysfixit
+UID:patio-check-1@59873e3b10592153.davesaysfixit
 DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20270327
 DTEND;VALUE=DATE:20270328
 RRULE:FREQ=YEARLY
-SUMMARY:Practise your home fire escape plan
-DESCRIPTION:1. Find two ways out of every room and pick a meeting place.\n2
- . Practise the drill with everyone in the home.\n\nTime: 20–30 min · Wh
- o: DIY\nSafety: a safety job. Do it first.
+SUMMARY:Check the patio for settling and trip hazards
+DESCRIPTION:1. Look for heaved or sunken sections that could trip someone.\
+ n2. Check water runs away from the house.\n\nTime: 15–20 min · Who: DIY
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
-DESCRIPTION:Practise your home fire escape plan is coming up in 3 days.
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:fire-escape-drill-2@59873e3b10592153.davesaysfixit
-DTSTAMP:20270301T000000Z
-DTSTART;VALUE=DATE:20271225
-DTEND;VALUE=DATE:20271226
-RRULE:FREQ=YEARLY
-SUMMARY:Practise your home fire escape plan
-DESCRIPTION:1. Find two ways out of every room and pick a meeting place.\n2
- . Practise the drill with everyone in the home.\n\nTime: 20–30 min · Wh
- o: DIY\nSafety: a safety job. Do it first.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P2DT15H
-DESCRIPTION:Practise your home fire escape plan is coming up in 3 days.
+DESCRIPTION:Check the patio for settling and trip hazards is coming up in 3
+  days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -574,23 +557,6 @@ DESCRIPTION:Check soffits and fascia boards is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:patio-check-1@59873e3b10592153.davesaysfixit
-DTSTAMP:20270301T000000Z
-DTSTART;VALUE=DATE:20270410
-DTEND;VALUE=DATE:20270411
-RRULE:FREQ=YEARLY
-SUMMARY:Check the patio for settling and trip hazards
-DESCRIPTION:1. Look for heaved or sunken sections that could trip someone.\
- n2. Check water runs away from the house.\n\nTime: 15–20 min · Who: DIY
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P2DT15H
-DESCRIPTION:Check the patio for settling and trip hazards is coming up in 3
-  days.
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:window-tracks-weep-holes-1@59873e3b10592153.davesaysfixit
 DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20270410
@@ -621,6 +587,40 @@ BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
 DESCRIPTION:Have a roofer inspect the roof is coming up in 3 days.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fire-escape-drill-1@59873e3b10592153.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+RRULE:FREQ=YEARLY
+SUMMARY:Practise your home fire escape plan
+DESCRIPTION:1. Find two ways out of every room and pick a meeting place.\n2
+ . Practise the drill with everyone in the home.\n\nTime: 20–30 min · Wh
+ o: DIY\nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Practise your home fire escape plan is coming up in 3 days.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fire-escape-drill-2@59873e3b10592153.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20280101
+DTEND;VALUE=DATE:20280102
+RRULE:FREQ=YEARLY
+SUMMARY:Practise your home fire escape plan
+DESCRIPTION:1. Find two ways out of every room and pick a meeting place.\n2
+ . Practise the drill with everyone in the home.\n\nTime: 20–30 min · Wh
+ o: DIY\nSafety: a safety job. Do it first.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Practise your home fire escape plan is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1324,23 +1324,6 @@ DESCRIPTION:Clear fallen leaves from the yard and drains is coming up in 3
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:yard-equipment-service-1@59873e3b10592153.davesaysfixit
-DTSTAMP:20270301T000000Z
-DTSTART;VALUE=DATE:20271211
-DTEND;VALUE=DATE:20271212
-RRULE:FREQ=YEARLY
-SUMMARY:Service the mower and yard equipment
-DESCRIPTION:1. Spring: sharpen the blade\, change oil and clean the filter.
- \n2. Fall: stabilize or run out the fuel before storing.\n\nTime: 30–60 
- min · Who: DIY
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P2DT15H
-DESCRIPTION:Service the mower and yard equipment is coming up in 3 days.
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:tree-check-1@59873e3b10592153.davesaysfixit
 DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20271218
@@ -1404,6 +1387,23 @@ BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
 DESCRIPTION:Clean the range hood filter is coming up in 3 days.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:yard-equipment-service-1@59873e3b10592153.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20280212
+DTEND;VALUE=DATE:20280213
+RRULE:FREQ=YEARLY
+SUMMARY:Service the mower and yard equipment
+DESCRIPTION:1. Spring: sharpen the blade\, change oil and clean the filter.
+ \n2. Fall: stabilize or run out the fuel before storing.\n\nTime: 30–60 
+ min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Service the mower and yard equipment is coming up in 3 days.
 END:VALARM
 END:VEVENT
 END:VCALENDAR

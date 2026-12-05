@@ -1728,69 +1728,6 @@
       "how_often": "Yearly, after the last frost (mid-May)"
     },
     {
-      "id": "shed-check",
-      "title": "Check the shed",
-      "category": "yard_grounds",
-      "category_label": "Yard & grounds",
-      "why": "Leaky roofs, rotting floors and gaps let in water and animals, and sheds often store fuel and chemicals that need safe storage.",
-      "how": [
-        "Look for roof leaks, rot at the base and floor, and doors that don't close.",
-        "Seal gaps where animals could get in, and clear leaves and debris from around the base.",
-        "Store fuel in approved, capped containers away from heat and flames. Keep chemicals closed in their original labelled containers, out of reach of children and pets."
-      ],
-      "how_short": [
-        "Check the shed roof, floor and door for leaks and rot.",
-        "Seal animal gaps and store fuel and chemicals safely."
-      ],
-      "minutes": [
-        20,
-        30
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 2,
-      "safety": false,
-      "condo_note": null,
-      "sources": [
-        {
-          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
-          "title": "Garages - Fuel Safety",
-          "url": "https://www.ccohs.ca/oshanswers/safety_haz/garages/fuel.html"
-        },
-        {
-          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
-          "title": "CPSC Promotes Fuel Container Safety During National Consumer Protection Week (March 5-11)",
-          "url": "https://www.cpsc.gov/Newsroom/News-Releases/2023/CPSC-Promotes-Fuel-Container-Safety-During-National-Consumer-Protection-Week-March-5-11"
-        },
-        {
-          "publisher": "U.S. Fire Administration (FEMA)",
-          "title": "Basement and Garage Fire Safety",
-          "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/basement-and-garage/"
-        },
-        {
-          "publisher": "Health Canada",
-          "title": "Use household chemicals safely",
-          "url": "https://www.canada.ca/en/health-canada/services/home-safety/household-chemical-safety.html"
-        },
-        {
-          "publisher": "U.S. Environmental Protection Agency (EPA)",
-          "title": "Storing Pesticides Safely",
-          "url": "https://www.epa.gov/safepestcontrol/storing-pesticides-safely"
-        }
-      ],
-      "task_url": null,
-      "frequency": "yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-06-12"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "June",
-      "how_often": "Yearly, after the last frost (mid-May)"
-    },
-    {
       "id": "window-tracks-weep-holes",
       "title": "Clean window and sliding-door tracks and weep holes",
       "category": "exterior",
@@ -1826,6 +1763,43 @@
       "season_windows": [],
       "due_month_label": "June",
       "how_often": "Yearly, after the last frost (mid-May)"
+    },
+    {
+      "id": "floor-drain-refill",
+      "title": "Pour water into basement floor drains",
+      "category": "water_plumbing",
+      "category_label": "Water & plumbing",
+      "why": "Floor drains have a water-filled trap that blocks sewer gas. If it dries out, odours come into the basement.",
+      "how": [
+        "Pour a few litres of water into each floor drain to refill the trap.",
+        "Lift the grate and clear any debris you can reach."
+      ],
+      "how_short": [
+        "Pour water into each floor drain.",
+        "Lift the grate and clear any debris."
+      ],
+      "minutes": [
+        5,
+        10
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 2,
+      "safety": false,
+      "condo_note": null,
+      "sources": [],
+      "task_url": null,
+      "frequency": "twice_yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-06-12",
+        "2027-10-02"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "June and October",
+      "how_often": "Twice a year (mid-June and early October)"
     },
     {
       "id": "humid-season-humidity-check",
@@ -2141,6 +2115,69 @@
       "how_often": "Yearly, after the last frost (mid-May)"
     },
     {
+      "id": "shed-check",
+      "title": "Check the shed",
+      "category": "yard_grounds",
+      "category_label": "Yard & grounds",
+      "why": "Leaky roofs, rotting floors and gaps let in water and animals, and sheds often store fuel and chemicals that need safe storage.",
+      "how": [
+        "Look for roof leaks, rot at the base and floor, and doors that don't close.",
+        "Seal gaps where animals could get in, and clear leaves and debris from around the base.",
+        "Store fuel in approved, capped containers away from heat and flames. Keep chemicals closed in their original labelled containers, out of reach of children and pets."
+      ],
+      "how_short": [
+        "Check the shed roof, floor and door for leaks and rot.",
+        "Seal animal gaps and store fuel and chemicals safely."
+      ],
+      "minutes": [
+        20,
+        30
+      ],
+      "who": "DIY",
+      "cost": null,
+      "priority": 2,
+      "safety": false,
+      "condo_note": null,
+      "sources": [
+        {
+          "publisher": "Canadian Centre for Occupational Health and Safety (CCOHS)",
+          "title": "Garages - Fuel Safety",
+          "url": "https://www.ccohs.ca/oshanswers/safety_haz/garages/fuel.html"
+        },
+        {
+          "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+          "title": "CPSC Promotes Fuel Container Safety During National Consumer Protection Week (March 5-11)",
+          "url": "https://www.cpsc.gov/Newsroom/News-Releases/2023/CPSC-Promotes-Fuel-Container-Safety-During-National-Consumer-Protection-Week-March-5-11"
+        },
+        {
+          "publisher": "U.S. Fire Administration (FEMA)",
+          "title": "Basement and Garage Fire Safety",
+          "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/basement-and-garage/"
+        },
+        {
+          "publisher": "Health Canada",
+          "title": "Use household chemicals safely",
+          "url": "https://www.canada.ca/en/health-canada/services/home-safety/household-chemical-safety.html"
+        },
+        {
+          "publisher": "U.S. Environmental Protection Agency (EPA)",
+          "title": "Storing Pesticides Safely",
+          "url": "https://www.epa.gov/safepestcontrol/storing-pesticides-safely"
+        }
+      ],
+      "task_url": null,
+      "frequency": "yearly",
+      "every_years": null,
+      "repeat_rule": "Climate event",
+      "plan_dates": [
+        "2027-07-03"
+      ],
+      "catch_up_date": null,
+      "season_windows": [],
+      "due_month_label": "July",
+      "how_often": "Yearly, after the last frost (mid-May)"
+    },
+    {
       "id": "deck-clean",
       "title": "Clean the deck",
       "category": "outdoor_living",
@@ -2176,43 +2213,6 @@
       "season_windows": [],
       "due_month_label": "July",
       "how_often": "Yearly, after the last frost (mid-May)"
-    },
-    {
-      "id": "floor-drain-refill",
-      "title": "Pour water into basement floor drains",
-      "category": "water_plumbing",
-      "category_label": "Water & plumbing",
-      "why": "Floor drains have a water-filled trap that blocks sewer gas. If it dries out, odours come into the basement.",
-      "how": [
-        "Pour a few litres of water into each floor drain to refill the trap.",
-        "Lift the grate and clear any debris you can reach."
-      ],
-      "how_short": [
-        "Pour water into each floor drain.",
-        "Lift the grate and clear any debris."
-      ],
-      "minutes": [
-        5,
-        10
-      ],
-      "who": "DIY",
-      "cost": null,
-      "priority": 2,
-      "safety": false,
-      "condo_note": null,
-      "sources": [],
-      "task_url": null,
-      "frequency": "twice_yearly",
-      "every_years": null,
-      "repeat_rule": "Climate event",
-      "plan_dates": [
-        "2027-07-03",
-        "2027-10-02"
-      ],
-      "catch_up_date": null,
-      "season_windows": [],
-      "due_month_label": "July and October",
-      "how_often": "Twice a year (early July and early October)"
     },
     {
       "id": "drought-care",

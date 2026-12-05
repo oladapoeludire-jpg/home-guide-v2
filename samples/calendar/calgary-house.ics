@@ -698,23 +698,6 @@ DESCRIPTION:Check the fence and gates is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:shed-check-1@4db1622a0bd21186.davesaysfixit
-DTSTAMP:20270301T000000Z
-DTSTART;VALUE=DATE:20270612
-DTEND;VALUE=DATE:20270613
-RRULE:FREQ=YEARLY
-SUMMARY:Check the shed
-DESCRIPTION:1. Check the shed roof\, floor and door for leaks and rot.\n2. 
- Seal animal gaps and store fuel and chemicals safely.\n\nTime: 20–30 min
-  · Who: DIY
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P2DT15H
-DESCRIPTION:Check the shed is coming up in 3 days.
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:window-tracks-weep-holes-1@4db1622a0bd21186.davesaysfixit
 DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20270612
@@ -729,6 +712,38 @@ ACTION:DISPLAY
 TRIGGER:-P2DT15H
 DESCRIPTION:Clean window and sliding-door tracks and weep holes is coming u
  p in 3 days.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:floor-drain-refill-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270612
+DTEND;VALUE=DATE:20270613
+RRULE:FREQ=YEARLY
+SUMMARY:Pour water into basement floor drains
+DESCRIPTION:1. Pour water into each floor drain.\n2. Lift the grate and cle
+ ar any debris.\n\nTime: 5–10 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Pour water into basement floor drains is coming up in 3 days.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:floor-drain-refill-2@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20271002
+DTEND;VALUE=DATE:20271003
+RRULE:FREQ=YEARLY
+SUMMARY:Pour water into basement floor drains
+DESCRIPTION:1. Pour water into each floor drain.\n2. Lift the grate and cle
+ ar any debris.\n\nTime: 5–10 min · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Pour water into basement floor drains is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -853,6 +868,23 @@ DESCRIPTION:Touch up paint on trim\, sills and door frames is coming up in
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:shed-check-1@4db1622a0bd21186.davesaysfixit
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270703
+DTEND;VALUE=DATE:20270704
+RRULE:FREQ=YEARLY
+SUMMARY:Check the shed
+DESCRIPTION:1. Check the shed roof\, floor and door for leaks and rot.\n2. 
+ Seal animal gaps and store fuel and chemicals safely.\n\nTime: 20–30 min
+  · Who: DIY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2DT15H
+DESCRIPTION:Check the shed is coming up in 3 days.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:deck-clean-1@4db1622a0bd21186.davesaysfixit
 DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20270703
@@ -867,38 +899,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2DT15H
 DESCRIPTION:Clean the deck is coming up in 3 days.
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:floor-drain-refill-1@4db1622a0bd21186.davesaysfixit
-DTSTAMP:20270301T000000Z
-DTSTART;VALUE=DATE:20270703
-DTEND;VALUE=DATE:20270704
-RRULE:FREQ=YEARLY
-SUMMARY:Pour water into basement floor drains
-DESCRIPTION:1. Pour water into each floor drain.\n2. Lift the grate and cle
- ar any debris.\n\nTime: 5–10 min · Who: DIY
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P2DT15H
-DESCRIPTION:Pour water into basement floor drains is coming up in 3 days.
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:floor-drain-refill-2@4db1622a0bd21186.davesaysfixit
-DTSTAMP:20270301T000000Z
-DTSTART;VALUE=DATE:20271002
-DTEND;VALUE=DATE:20271003
-RRULE:FREQ=YEARLY
-SUMMARY:Pour water into basement floor drains
-DESCRIPTION:1. Pour water into each floor drain.\n2. Lift the grate and cle
- ar any debris.\n\nTime: 5–10 min · Who: DIY
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P2DT15H
-DESCRIPTION:Pour water into basement floor drains is coming up in 3 days.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT

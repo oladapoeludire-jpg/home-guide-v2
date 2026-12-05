@@ -45,4 +45,14 @@ test('C21: twice-yearly jobs are at least 3 months apart, except in a short nort
   const ww = plan({ postal_code: 'V6B 1A1', ...house }, '2027-06-20').tasks.find((t) => t.id === 'window-wells-clear')!;
   assert.equal(ww.frequency, 'yearly');
   assert.equal(ww.plan_dates.length, 1);
+  // The visit kept is its first timing entry (after leaf fall), whatever the day the guide is made.
+  for (const asOf of ['2027-01-15', '2027-03-01', '2027-06-20', '2027-11-01'])
+    assert.equal(plan({ postal_code: 'V6B 1A1', ...house }, asOf).tasks.find((t) => t.id === 'window-wells-clear')!.plan_dates[0].slice(5, 7), '12', asOf);
+});
+
+test('C21: spacing keeps §5.2: no Saturday it fills past 4 dated tasks', () => {
+  const p = plan({ postal_code: 'K0L 1B0', ...house }, '2027-03-01');
+  const n = new Map<string, number>();
+  for (const t of p.tasks) if (!['monthly', 'once'].includes(t.frequency) && !t.catch_up_date) for (const d of t.plan_dates) n.set(d, (n.get(d) ?? 0) + 1);
+  assert.ok([...n.values()].every((v) => v <= 4), JSON.stringify([...n].filter(([, v]) => v > 4)));
 });
