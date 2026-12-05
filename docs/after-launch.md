@@ -1,6 +1,6 @@
 # After launch: group C from the sweep (2026-12-04)
 
-The sweep (Dapo's review of c7cdd66) runs automatic checks on 90 test homes: plan, PDF, tracker, calendar and 12 monthly emails each. It covers 4 home types in 9 places, 2 set-ups each, plus 2 "not sure" homes per place. The code is in `packages/sweep/`, and `node packages/sweep/scripts/sweep.ts` prints the report.
+The sweep (Dapo's review of c7cdd66) runs automatic checks on 90 test homes: plan, PDF, tracker, calendar, 12 monthly emails and the phone plan page (opened on the start date and at each email's month) each. It covers 4 home types in 9 places, 2 set-ups each, plus 2 "not sure" homes per place. The code is in `packages/sweep/`, and `node packages/sweep/scripts/sweep.ts` prints the report.
 
 Group A (safety or factual errors) and group B (fit errors with a clear rule) were fixed; see `docs/engine-spec.md` §3.8, §4.1 and the commit. Everything below is group C: polish or a judgement call, left for Dapo.
 
@@ -23,8 +23,8 @@ These were taken off the list (engine 0.7.5):
 |---|---|---|---|
 | C4 | **"Embers" in three explanations where wildfire is not a risk:** chimney-exterior-check, gutter-clean and fall-leaf-cleanup. | 27 | Explanation text, not a step. Drop the sentence where there's no wildfire risk? |
 | C5 | **"Ice dams" in three explanations in Houston,** which freezes but has no ice dam risk: attic-inspect, attic-insulation-level, and gutter-clean where it keeps its own words. | 14 | The no-snow wording for attic-inspect would also drop "frosty roof sheathing", and attic-insulation-level has no other wording. |
-| C6 | **"Snow removal" in the condo bylaws step in Miami** ("Find out who maintains the roof, siding, windows, landscaping and snow removal"). | 15 | Know your home steps have no climate wording yet. |
-| C20 | **Snow wording left in five jobs in Houston and Phoenix:** heat-pump-outdoor-clear, downspout-extensions and attic-inspect, whose no-frost wording would also drop freeze advice (the defrost cycle, "a walkway that freezes", frosty sheathing); and two safety jobs, heating-vents-clear and tree-check, which keep their sourced wording. | 17 | Needs wording that keeps the freeze advice without the snow, and sourced safety wording. |
+| C6 | **"Snow removal" in the condo bylaws step in Miami, Houston and Phoenix** ("Find out who maintains the roof, siding, windows, landscaping and snow removal"), in the PDF and the phone page. | 15 | Know your home steps have no climate wording yet. |
+| C20 | **Snow wording left in five jobs in Houston and Phoenix:** heat-pump-outdoor-clear, downspout-extensions and attic-inspect, whose no-frost wording would also drop freeze advice (the defrost cycle, "a walkway that freezes", frosty sheathing); and two safety jobs, heating-vents-clear and tree-check, which keep their sourced wording. The phone page shows the full steps, so heat-pump-outdoor-clear's "keep snow away from the sides and top" also turns up there. | 17 | Needs wording that keeps the freeze advice without the snow, and sourced safety wording. |
 
 ## Home fit: wording that names a part the home doesn't have
 
@@ -59,3 +59,11 @@ None of these adds a job for a missing part. Each is one line inside a job the h
 - **Know your home.** Safety items need a source, and the §3.3a flags are checked there too. All pass.
 - **Off-season check for yearly jobs.** A job whose How often names an event ("after the last frost") fails when its date is more than 92 days from that event. That's a stand-in for the §4.8 season windows, not the windows themselves.
 - **Known climate wording.** The PDF's climate notes ("Frost doesn't happen here...", "No regular heating season here.") and "freeze the indoor coil" (an AC coil can ice up anywhere, already listed in engine-spec §3.8) are allowed.
+
+## Month pages
+
+| Id | What | Homes |
+|---|---|---|
+| C24 | **Jobs due in the last days of the plan year fall after the 12 month pages.** The PDF and the phone page show 12 months from the start date's month, so a plan that starts on June 20 ends on June 19 the next year, and jobs dated June 1 to 19 of that year are on no month page (they're in the calendar and tracker). 86 jobs in 25 homes, all in plans that start mid-month. Found when the phone page joined the sweep; it was already so in the PDF. | 25 |
+
+Ways to fix it, for Dapo: add a 13th month page when the plan starts after the 1st, or end the dated plan at the end of the 12th month (those jobs then come next year). Either changes the PDF's page count or the engine's dates, so I left it.

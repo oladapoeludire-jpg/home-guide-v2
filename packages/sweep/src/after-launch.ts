@@ -10,7 +10,7 @@ const is = (check: string, where: RegExp, detail: RegExp) => (f: Failure) => f.c
 export const AFTER_LAUNCH: Known[] = [
   { id: 'C4', title: '"Embers" in three explanations where wildfire is not a risk', match: is('climate fit', /./, /^wildfire wording.*embers/i) },
   { id: 'C5', title: '"Ice dams" in three explanations in Houston', match: is('climate fit', /./, /^ice dam wording/) },
-  { id: 'C6', title: '"Snow removal" in the condo bylaws step in Miami', match: is('climate fit', /^PDF page/, /snow removal/) },
+  { id: 'C6', title: '"Snow removal" in the condo bylaws step in Miami', match: is('climate fit', /^(PDF page|plan page$)/, /snow removal/) },
   { id: 'C7', title: '"Flooded basement" in the flood clean-up steps for homes without a basement', match: is('home fit', /after-flood$/, /^basement/) },
   { id: 'C8', title: '"Check the basement after heavy rain" for crawl space homes', match: is('home fit', /basement-after-heavy-rain$/, /^basement/) },
   { id: 'C9', title: '"Granules in downspouts" after a hailstorm for homes without gutters', match: is('home fit', /after-hailstorm$/, /^gutters/) },
@@ -24,8 +24,9 @@ export const AFTER_LAUNCH: Known[] = [
   { id: 'C17', title: '"In the basement" in the humid-season check for homes without one', match: is('home fit', /humid-season-humidity-check$/, /^basement/) },
   { id: 'C18', title: '"Window wells" in the spring melt short line for homes without them', match: is('home fit', /spring-melt-prep$/, /^window wells/) },
   { id: 'C19', title: '"Lower the humidifier" for homes without one', match: is('home fit', /winter-humidity-check$/, /^humidifier/) },
-  { id: 'C20', title: 'Snow wording left in five jobs in Houston and Phoenix: the no-snow wording would drop freeze advice, or the job is a safety job', match: (f) => f.check === 'climate fit' && /^snow or meltwater wording/.test(f.detail) && /(houston|phoenix)-/.test(f.home) && /heat-pump-outdoor-clear|downspout-extensions|attic-inspect|heating-vents-clear|tree-check|outdoor unit|snow clearing|Brush them clear|vent through the wall|keep snow cleared|Dead branches/.test(`${f.where} ${f.detail}`) },
+  { id: 'C20', title: 'Snow wording left in five jobs in Houston and Phoenix: the no-snow wording would drop freeze advice, or the job is a safety job', match: (f) => f.check === 'climate fit' && /^snow or meltwater wording/.test(f.detail) && /(houston|phoenix)-/.test(f.home) && /heat-pump-outdoor-clear|downspout-extensions|attic-inspect|heating-vents-clear|tree-check|outdoor unit|snow clearing|Brush them clear|vent through the wall|keep snow cleared|keep snow away from the sides|Dead branches/.test(`${f.where} ${f.detail}`) },
   { id: 'C23', title: '"Your furnace filter size" in Know your home for homes without a furnace', match: is('home fit', /^checklist record-model-numbers$/, /^furnace/) },
+  { id: 'C24', title: 'Jobs due in the last days of the plan year fall after the 12 month pages (plans that start mid-month)', match: is('layout', /^month pages /, /inside the plan year but after the last month page/) },
 ];
 
 /** The failures nothing in group C explains: groups A and B. */

@@ -51,7 +51,9 @@ export const SENDER: Sender = { ...SENDER_DEFAULTS, mailingAddress: EMAIL_CONFIG
 export const MONTHLY_MAX = 3;
 const ADDRESS_PLACEHOLDER = '[MAILING ADDRESS GOES HERE]';
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const GOOGLE_NOTIFY = "Google Calendar doesn't keep the reminders in the file. To get reminders, set a default notification for the calendar (Settings > your calendar > Event notifications).";
+export const GOOGLE_NOTIFY = "Google Calendar doesn't keep the reminders in the file. To get reminders, set a default notification for the calendar (Settings > your calendar > Event notifications).";
+export const CALENDAR_HOW = 'On an iPhone or Mac, open the file to add every job to Apple Calendar. In Google Calendar, choose Settings > Import and pick the file.';
+export const TRACKER_WHY = "Add each job to the Service log tab as you go, and your tracker shows what's due and what's overdue. Over time it builds a dated record of the care your home gets. That's handy for insurance claims, and it shows buyers the home was looked after when you sell.";
 // Buyer-facing name for the workbook in emails (Dapo 2026-12-04): "tracker" for the file, "Service log" for the tab.
 const TRACKER = 'tracker';
 
@@ -82,12 +84,12 @@ export function welcomeEmail(plan: Plan, notes: Notes, links: EmailLinks, sender
     { k: 'p', text: 'Every job for your home, month by month, with the steps and what to do in an emergency. Print it or keep it on your phone.' },
     { k: 'button', text: 'Download your guide (PDF)', href: links.pdf },
     { k: 'h3', text: 'Your home maintenance tracker' },
-    { k: 'p', text: "Add each job to the Service log tab as you go, and your tracker shows what's due and what's overdue. Over time it builds a dated record of the care your home gets. That's handy for insurance claims, and it shows buyers the home was looked after when you sell." },
+    { k: 'p', text: TRACKER_WHY },
     { k: 'buttons', items: [{ text: 'Open in Google Sheets', href: links.sheetCopy }, { text: 'Download for Excel', href: links.xlsx }] },
     { k: 'h2', text: 'Never miss a job' },
     { k: 'p', text: "Add your plan to your calendar, and each job reminds you a couple of days before it's due, even if you never open another email from us." },
     { k: 'button', text: 'Add all jobs to your calendar', href: links.ics },
-    { k: 'p', text: 'On an iPhone or Mac, open the file to add every job to Apple Calendar. In Google Calendar, choose Settings > Import and pick the file.' },
+    { k: 'p', text: CALENDAR_HOW },
     { k: 'note', text: GOOGLE_NOTIFY },
     { k: 'h2', text: 'Start with' },
     { k: 'note', text: 'This week: fill in your Emergency tab and print it.' },

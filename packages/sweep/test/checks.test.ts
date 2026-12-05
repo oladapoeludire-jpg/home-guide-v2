@@ -133,12 +133,34 @@ test('emails catch more than 3 jobs, a link outside the allowed pages and a wron
   assert.ok(found(f, /subject ".*" should end/), 'subject');
 });
 
+test('plan page catches an outside link, a missing job anchor, a job the plan lacks, an email address and a broken email link', async () => {
+  const o = await outputs('calgary-detached-a');
+  assert.deepEqual(run('plan page', o), []);
+  const pg = o.pages.find((x) => x.ym)!;
+  const e = o.emails.find((x) => x.ym === pg.ym)!;
+  const t = o.plan.tasks.find((x) => pg.html.includes(` id="${x.id}"`))!;
+  pg.html = pg.html.replace(` id="${t.id}"`, '').replace('</footer>', '<a href="https://example.com/offer">deal</a><span class="name">Paint the fence purple</span><p>sam@example.com</p></footer>');
+  e.html += `<a href="https://davesaysfixit.test/g/tok/${pg.ym}#not-a-job">x</a>`;
+  const f = run('plan page', o);
+  assert.ok(found(f, /link outside the allowed pages: https:\/\/example.com\/offer/), 'link');
+  assert.ok(found(f, new RegExp(`no anchor for ${t.id}`)), 'anchor');
+  assert.ok(found(f, /job "Paint the fence purple" isn't in the plan/), 'job');
+  assert.ok(found(f, /email address other than help@/), 'email');
+  assert.ok(found(f, /email links to #not-a-job/), 'email link');
+});
+
+test('climate fit reads the plan page', async () => {
+  const o = await outputs('miami-detached-a');
+  o.pages[0].html = o.pages[0].html.replace('</main>', '<p>Shovel the snow off the walk.</p></main>');
+  assert.ok(found(run('climate fit', o), /plan page \| snow or meltwater wording.*Shovel/));
+});
+
 /** One home where each group C entry turns up (from the full sweep). */
 const C_SAMPLES: Record<string, string> = {
   C4: 'miami-detached-a', C5: 'houston-detached-a', C6: 'miami-townhouse-a',
   C7: 'calgary-detached-b', C8: 'calgary-townhouse-a', C9: 'calgary-detached-a', C10: 'calgary-condo-a', C11: 'calgary-condo-a', C12: 'toronto-mobile-a',
   C13: 'calgary-detached-a', C14: 'calgary-condo-a', C15: 'calgary-detached-a', C16: 'calgary-detached-a', C17: 'calgary-detached-b', C18: 'calgary-detached-a',
-  C19: 'calgary-detached-a', C20: 'houston-detached-b', C23: 'calgary-detached-b',
+  C19: 'calgary-detached-a', C20: 'houston-detached-b', C23: 'calgary-detached-b', C24: 'calgary-townhouse-a',
 };
 
 test('every group C entry still turns up (take fixed ones off src/after-launch.ts and docs/after-launch.md)', async () => {

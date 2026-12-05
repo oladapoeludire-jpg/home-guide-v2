@@ -3,13 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Writers: turn a plan into the PDF, the calendar file, the workbook and the emails. They read only the plan.",
+  "description": "Writers: turn a plan into the PDF, the calendar file, the workbook, the emails and the phone plan page. They read only the plan.",
   "exports": {
     "./pdf": "./src/pdf/index.ts",
     "./ics": "./src/ics/index.ts",
     "./sheet": "./src/sheet/index.ts",
     "./sheet/google": "./src/sheet/google.ts",
-    "./email": "./src/email/index.ts"
+    "./email": "./src/email/index.ts",
+    "./page": "./src/page/index.ts"
   },
   "dependencies": {
     "@fontsource/anton": "^5.3.0",

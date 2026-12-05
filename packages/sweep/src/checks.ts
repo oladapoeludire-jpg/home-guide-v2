@@ -14,6 +14,8 @@ import { pdfText } from '../../writers/scripts/pdf-text.ts';
 import { buildWorkbook } from '../../writers/src/sheet/index.ts';
 import { writeIcs, icsEvents, inSeason } from '../../writers/src/ics/index.ts';
 import { monthlyEmail, monthJobs, welcomeEmail, MONTHLY_MAX, SENDER, type EmailLinks } from '../../writers/src/email/index.ts';
+import { planPage, planMonths, monthRows, type PageLinks } from '../../writers/src/page/index.ts';
+import { next30 } from '../../writers/src/pdf/model.ts';
 import type { SweepHome } from './homes.ts';
 
 export interface Failure { home: string; check: string; where: string; detail: string }
@@ -28,6 +30,7 @@ export const EMAIL_LINKS: EmailLinks = {
   site: SITE, token: 'tok', pdf: `${SITE}/f/guide.pdf`, ics: `${SITE}/f/cal.ics`, sheetCopy: 'https://docs.google.com/spreadsheets/d/X/copy',
   xlsx: `${SITE}/f/home-maintenance-tracker.xlsx`, unsubscribeAll: `${SITE}/u/tok?all=1`, unsubscribeThis: `${SITE}/u/tok?list=monthly`,
 };
+const PAGE_LINKS: PageLinks = { site: SITE, token: 'tok', pdf: EMAIL_LINKS.pdf, ics: EMAIL_LINKS.ics, sheetCopy: EMAIL_LINKS.sheetCopy, xlsx: EMAIL_LINKS.xlsx };
 const VIDEO_HOSTS = ['www.youtube.com', 'youtube.com', 'youtu.be'];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
@@ -37,6 +40,8 @@ export interface Outputs {
   pdfPages: string[]; modelPages: ReturnType<typeof buildPdfModel>['pages'];
   sheet: Record<string, string[][]>; ics: string;
   emails: { ym: string; subject: string; text: string; html: string }[]; welcome: { subject: string; text: string; html: string };
+  /** The phone plan page, opened on the plan's start date (ym null) and at each email's month (/g/<token>/YYYY-MM). */
+  pages: { ym: string | null; html: string }[];
 }
 
 export async function makeOutputs(home: SweepHome): Promise<Outputs> {
@@ -72,7 +77,8 @@ export async function makeOutputs(home: SweepHome): Promise<Outputs> {
     emails.push({ ym, ...monthlyEmail(plan, ym, notes, EMAIL_LINKS, SENDER) });
   }
   const welcome = welcomeEmail(plan, notes, EMAIL_LINKS, SENDER);
-  return { home, plan, filled, pdfPages, modelPages: model.pages, sheet, ics, emails, welcome };
+  const pages = [null, ...emails.map((e) => e.ym)].map((ym) => ({ ym, html: planPage(plan, notes, PAGE_LINKS, { today: home.as_of, month: ym ?? undefined }) }));
+  return { home, plan, filled, pdfPages, modelPages: model.pages, sheet, ics, emails, welcome, pages };
 }
 
 // ------------------------------------------------------------------------------------------------ helpers
@@ -96,8 +102,14 @@ function outputTexts(o: Outputs): { where: string; text: string }[] {
   out.push({ where: 'calendar', text: unfoldIcs(o.ics) });
   for (const e of o.emails) out.push({ where: `email ${e.ym}`, text: `${e.subject}\n${e.text}` });
   out.push({ where: 'welcome email', text: `${o.welcome.subject}\n${o.welcome.text}` });
+  out.push({ where: 'plan page', text: pageText(o.pages[0].html) });
   return out;
 }
+
+/** The words a plan page shows: no CSS or script, one line per block, entities decoded. */
+export const pageText = (html: string) => html.replace(/<(style|script)>[\s\S]*?<\/\1>/g, '').replace(/<\/(p|li|h\d|summary|span|div|a|b|ol|ul|details|section|header|footer)>/g, '\n')
+  .replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+  .split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n');
 
 const unfoldIcs = (s: string) => s.replace(/\r\n[ \t]/g, '').replace(/\\n/g, '\n').replace(/\\([,;\\])/g, '$1');
 
@@ -295,7 +307,13 @@ export const OPTIONAL_WORDING: { task: string; re: RegExp }[] = [
 
 /** The month notes a home's PDF and emails show (the line under each month's title). */
 function monthNotes(o: Outputs): { where: string; text: string }[] {
-  return o.modelPages.filter((x) => x.kind === 'month').map((m) => ({ where: `PDF ${m.title} note`, text: m.blocks.find((b) => b.t === 'text')?.t === 'text' ? (m.blocks.find((b) => b.t === 'text') as { text: string }).text : '' }));
+  // The plan page's This month note, opened at each month.
+  const page = o.pages.filter((x) => x.ym).map((x) => {
+    const sec = x.html.slice(x.html.indexOf('<section id="this-month">'));
+    const at = sec.indexOf('<p class="lead">');
+    return { where: `plan page ${x.ym} note`, text: pageText(sec.slice(at, sec.indexOf('</p>', at) + 4)) };
+  });
+  return [...page, ...o.modelPages.filter((x) => x.kind === 'month').map((m) => ({ where: `PDF ${m.title} note`, text: m.blocks.find((b) => b.t === 'text')?.t === 'text' ? (m.blocks.find((b) => b.t === 'text') as { text: string }).text : '' }))];
 }
 
 function homeFit(o: Outputs, f: Failure[]) {
@@ -392,6 +410,18 @@ function layout(o: Outputs, f: Failure[]) {
   const start = pages.findIndex((x) => x.includes('START HERE: YOUR NEXT 30 DAYS'));
   if (start < 0) add('PDF', 'no Start here page');
   else if (pages[start + 1]?.includes('START HERE')) add(`PDF page ${start + 2}`, 'Start here runs onto a second page');
+  // A job due inside the plan year is on a month page (PDF and plan page). The months run from the start date's month for
+  // 12 months, so a plan that starts mid-month ends partway through a 13th month.
+  {
+    const end = new Date(`${o.plan.meta.as_of}T00:00:00Z`); end.setUTCFullYear(end.getUTCFullYear() + 1);
+    const last = planMonths(o.plan)[11], yearEnd = end.toISOString().slice(0, 10);
+    const onMonths = new Set(planMonths(o.plan).flatMap((ym) => { const r = monthRows(o.plan, ym); return [...r.rows.map((x) => x.t.id), ...r.monthly.map((t) => t.id)]; }));
+    for (const t of o.plan.tasks) {
+      if (onMonths.has(t.id)) continue;
+      const d = t.plan_dates.find((x) => x.slice(0, 7) > last && x < yearEnd);
+      if (d) add(`month pages ${t.id}`, `due ${d}, inside the plan year but after the last month page (${last})`);
+    }
+  }
   pages.forEach((x, i) => {
     const body = x.split('\n').slice(1, -1).join('\n').replace(/Page \d+\s*$/, '').trim();
     const rest = body.replace(/Scan for this month's jobs and videos|Your monthly page link comes by email/g, '').replace(/^[A-Z][A-Z ]+\d{4}.*$/m, '').trim();
@@ -550,9 +580,48 @@ function emails(o: Outputs, f: Failure[]) {
   }
 }
 
+// ------------------------------------------------------------------------------------------------ 7. plan page
+
+function planPageChecks(o: Outputs, f: Failure[]) {
+  const add = (where: string, detail: string) => f.push({ home: o.home.id, check: 'plan page', where, detail });
+  const p = o.plan, plan = `${SITE}/g/tok`;
+  const taskPages = new Set([...p.tasks, ...p.after_storm].map((t) => t.task_url).filter((u): u is string => !!u));
+  const files = new Set([PAGE_LINKS.pdf, PAGE_LINKS.ics, PAGE_LINKS.sheetCopy, PAGE_LINKS.xlsx, `mailto:${SENDER.helpEmail}`, 'tel:911']);
+  // Every job title the page shows is one the plan has (so the page can't add a job the home doesn't fit).
+  const titles = new Set([...p.tasks, ...p.after_storm].map((t) => t.title).concat((p.checklist?.items ?? []).map((c) => c.title), next30(p, o.home.as_of).map((l) => l.text)));
+  // Jobs on a month of the page (dated in one of its 12 months, or a monthly job in season in one) need an anchor.
+  const months = planMonths(p);
+  const onMonths = new Set(months.flatMap((ym) => { const r = monthRows(p, ym); return [...r.rows.map((x) => x.t.id), ...r.monthly.map((t) => t.id)]; }));
+  for (const pg of o.pages) {
+    const where = `plan page${pg.ym ? ` ${pg.ym}` : ''}`;
+    const html = pg.html;
+    for (const [, raw] of html.matchAll(/href="([^"]*)"/g)) {
+      const h = raw.replace(/&amp;/g, '&');
+      const ok = h.startsWith('#') || h === plan || h.startsWith(`${plan}/`) || files.has(h) || taskPages.has(h)
+        || (/^https:\/\//.test(h) && VIDEO_HOSTS.includes(new URL(h).hostname));
+      if (!ok) add(where, `link outside the allowed pages: ${h}`);
+    }
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+    for (const d of dupes(ids)) add(where, `id "${d}" twice`);
+    const have = new Set(ids);
+    for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) if (!have.has(id)) add(where, `link to #${id}, which isn't on the page`);
+    for (const t of [...p.tasks.filter((x) => onMonths.has(x.id)), ...p.after_storm]) if (!have.has(t.id)) add(where, `no anchor for ${t.id}`);
+    for (const [, n] of html.matchAll(/<span class="name">([^<]+)<\/span>/g)) {
+      const name = pageText(n);
+      if (!titles.has(name) && !/^[A-Z][a-z]+ \d{4}$/.test(name)) add(where, `job "${name}" isn't in the plan`);
+    }
+    if (/<img|<script[^>]+src|<link|@import|url\(/i.test(html)) add(where, 'loads something from elsewhere');
+    if (!html.includes('<meta name="robots" content="noindex, nofollow">')) add(where, 'no noindex');
+    if (/[\w.+-]+@[\w-]+\.[\w.]+/.test(html.replaceAll(SENDER.helpEmail, ''))) add(where, 'shows an email address other than help@');
+    // Every job link in that month's email lands on a job on the page opened at that month.
+    const e = pg.ym ? o.emails.find((x) => x.ym === pg.ym) : undefined;
+    if (e) for (const [, id] of e.html.matchAll(new RegExp(`href="${plan}(?:/${pg.ym})?#([^"]+)"`, 'g'))) if (!have.has(id)) add(where, `the ${pg.ym} email links to #${id}, which isn't on the page`);
+  }
+}
+
 // ------------------------------------------------------------------------------------------------ run
 
-export const CHECKS = { 'climate fit': climateFit, 'home fit': homeFit, data: dataChecks, layout, 'dates and labels': datesAndLabels, emails } as const;
+export const CHECKS = { 'climate fit': climateFit, 'home fit': homeFit, data: dataChecks, layout, 'dates and labels': datesAndLabels, emails, 'plan page': planPageChecks } as const;
 
 export async function sweepHome(home: SweepHome): Promise<Failure[]> {
   const o = await makeOutputs(home);

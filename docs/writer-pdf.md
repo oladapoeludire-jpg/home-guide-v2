@@ -3,7 +3,7 @@
 Written 2026-12-02 after the engine golden plans were approved (8a30842); **built the same day** (`packages/writers/src/pdf/`), with Dapo's decisions below. It follows docs/architecture.md (Block 4) and the brief (CLAUDE.md, "What the customer gets"; old PRODUCT.md §3.1 and §10 for reference only).
 
 **Decisions (Dapo, 2026-12-02):**
-- **Mocks:** skipped at first; the approved mocks then arrived in `docs/mocks/` (Dapo, 2026-12-02), and they win over the brand file wherever they differ. Applied: `Sample-pdf-2.html` (the Start here page). There's no month mock, so month pages and After a storm reuse the same card style. `sale-page2.html` and `Phone-view.html` wait for the website step.
+- **Mocks:** skipped at first; the approved mocks then arrived in `docs/mocks/` (Dapo, 2026-12-02), and they win over the brand file wherever they differ. Applied: `Sample-pdf-2.html` (the Start here page). There's no month mock, so month pages and After a storm reuse the same card style. `sale-page2.html` waits for the website step. `Phone-view.html` is the design of the phone plan page (Writer 5, [writer-plan-page.md](writer-plan-page.md)).
 - **Checklist:** carry over the eight items, with sources for the safety ones. Done: `data/checklists.json`, plan format 1.2.0.
 - **Month labels:** from climate dates only.
 - **Page size:** US Letter for both countries.
